@@ -8,10 +8,12 @@
   .fig { width: 800px; padding: 28px; }
   .flow { margin-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
   .q { min-width: 220px; text-align: center; }
-  .fork { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; margin-top: 4px; }
-  .col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .fork { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; margin-top: 4px; padding-right: 28px; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; }
   .n { width: 100%; text-align: center; }
   .n .t { font-size: 18px; }
+  .tries { font-size: 14px; font-weight: 700; color: var(--ds-content); line-height: 1.2; margin-top: 2px; }
+  .ret { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 3; }
   .token { width: 18px; height: 18px; border-radius: 50%; background: var(--ds-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ds-accent) 25%, transparent); }
   .dim { opacity: 0.38; }
   .lit { opacity: 1; }
@@ -24,7 +26,7 @@
   <h1>Wait until you can see it</h1>
   <p class="sub">Enter only after the message is on screen.</p>
   <div class="flow">
-    <div class="n agent" id="paste"><span class="tag">Paste</span><div class="t">Paste</div></div>
+    <div class="n agent" id="paste"><div class="t">Paste</div></div>
     <div class="ar">↓</div>
     <div class="n review q" id="q"><span class="tag">Check</span><div class="t">Can I see it?</div></div>
     <div class="fork">
@@ -39,12 +41,20 @@
         <div class="n infra" id="wait"><span class="tag">Wait</span><div class="t">wait 3 s</div></div>
         <div class="ar">↓</div>
         <div class="n agent" id="again"><span class="tag">Retry</span><div class="t">paste again</div><div class="counter" id="ctr">counter 1..5</div></div>
-        <div class="ar">↓</div>
+        <div class="ar" id="toamber"><div>↓</div><div class="tries">after 15 s (5 tries)</div></div>
         <div class="n blocked" id="amber"><span class="tag">Stop</span><div class="t">unconfirmed</div><div class="d">Enter never pressed</div></div>
       </div>
     </div>
   </div>
   <p class="note" id="note">Both endings: submitted, or unconfirmed.</p>
+  <svg class="ret" id="ret" aria-hidden="true">
+    <defs>
+      <marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+        <path d="M0,0 L8,4 L0,8 Z" style="fill: var(--ds-agent)"/>
+      </marker>
+    </defs>
+    <path id="retpath" fill="none" style="stroke: var(--ds-agent)" stroke-width="2.5" marker-end="url(#ah)"/>
+  </svg>
 </div>
 <script>
 const q = new URLSearchParams(location.search);
@@ -81,13 +91,22 @@ document.getElementById('note').style.opacity = both ? '1' : '0.75';
 const pip = document.getElementById('pip');
 const anchorId = both ? 'sub' : [...on][0];
 const anchor = document.getElementById(anchorId);
+const host = document.querySelector('.fig').getBoundingClientRect();
 if (anchor && pip) {
   const r = anchor.getBoundingClientRect();
-  const host = document.querySelector('.fig').getBoundingClientRect();
   pip.style.left = (r.left - host.left + 14) + 'px';
   pip.style.top = (r.top - host.top + 16) + 'px';
   pip.style.display = 'block';
 }
+const again = document.getElementById('again').getBoundingClientRect();
+const question = document.getElementById('q').getBoundingClientRect();
+const startX = again.right - host.left - 2;
+const gutter = Math.min(host.width - 16, question.right - host.left + 18);
+const yFrom = again.top - host.top + 22;
+const yTo = question.top - host.top + question.height * 0.55;
+const tipX = question.right - host.left - 1;
+const path = document.getElementById('retpath');
+path.setAttribute('d', `M ${startX} ${yFrom} H ${gutter} V ${yTo} H ${tipX}`);
 </script>
 </body>
 </html>
