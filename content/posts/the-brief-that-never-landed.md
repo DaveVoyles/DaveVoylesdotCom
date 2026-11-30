@@ -1,5 +1,6 @@
 +++
-draft = true
+date = "2026-12-27T08:00:00-05:00"
+draft = false
 title = 'My agent waited 27 minutes for a message I never delivered'
 author = 'Dave Voyles'
 description = "My dispatcher pasted a task into a new agent's terminal, pressed Enter, and reported success. The agent never saw the task and sat at an empty prompt for 27 minutes. Here's why the success check lied, what I changed, and the fix to that fix later the same day."
