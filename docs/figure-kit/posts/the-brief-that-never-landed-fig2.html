@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/css/extended/00-tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  .fig { width: 800px; padding: 28px; }
+  .flow { margin-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .q { min-width: 220px; text-align: center; }
+  .fork { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; margin-top: 4px; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .n { width: 100%; text-align: center; }
+  .n .t { font-size: 18px; }
+  .token { width: 18px; height: 18px; border-radius: 50%; background: var(--ds-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ds-accent) 25%, transparent); }
+  .dim { opacity: 0.38; }
+  .lit { opacity: 1; }
+  .counter { font-size: 16px; font-weight: 700; color: var(--ds-content); }
+</style>
+</head>
+<body>
+<div class="fig" style="position:relative">
+  <div class="token" id="pip" style="display:none;position:absolute;z-index:5"></div>
+  <h1>Wait until you can see it</h1>
+  <p class="sub">Enter only after the message is on screen.</p>
+  <div class="flow">
+    <div class="n agent" id="paste"><span class="tag">Paste</span><div class="t">Paste</div></div>
+    <div class="ar">↓</div>
+    <div class="n review q" id="q"><span class="tag">Check</span><div class="t">Can I see it?</div></div>
+    <div class="fork">
+      <div class="col">
+        <div class="ar">Yes</div>
+        <div class="n verified" id="enter"><span class="tag">Yes</span><div class="t">Enter</div></div>
+        <div class="ar">↓</div>
+        <div class="n verified" id="sub"><span class="tag">Result</span><div class="t">submitted</div></div>
+      </div>
+      <div class="col">
+        <div class="ar">No</div>
+        <div class="n infra" id="wait"><span class="tag">Wait</span><div class="t">wait 3 s</div></div>
+        <div class="ar">↓</div>
+        <div class="n agent" id="again"><span class="tag">Retry</span><div class="t">paste again</div><div class="counter" id="ctr">counter 1..5</div></div>
+        <div class="ar">↓</div>
+        <div class="n blocked" id="amber"><span class="tag">Stop</span><div class="t">unconfirmed</div><div class="d">Enter never pressed</div></div>
+      </div>
+    </div>
+  </div>
+  <p class="note" id="note">Both endings: submitted, or unconfirmed.</p>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+const f = Number(q.get('f') ?? '17');
+const nodes = ['paste','q','enter','sub','wait','again','amber'];
+const steps = [
+  ['paste'],
+  ['q'],
+  ['wait','again'],
+  ['paste'],
+  ['q'],
+  ['wait','again'],
+  ['q'],
+  ['enter'],
+  ['sub'],
+  ['again'],
+  ['again'],
+  ['again'],
+  ['amber'],
+  ['sub','amber']
+];
+const counters = [null, null, '1', null, null, '2', null, null, null, '3', '4', '5', '5', '1..5'];
+const idx = Math.max(0, Math.min(steps.length - 1, f));
+const on = new Set(steps[idx]);
+const both = idx === steps.length - 1;
+for (const id of nodes) {
+  const el = document.getElementById(id);
+  const active = both || on.has(id);
+  el.classList.toggle('dim', !active);
+  el.classList.toggle('lit', active);
+}
+document.getElementById('ctr').textContent = 'counter ' + (counters[idx] || '1..5');
+document.getElementById('note').style.opacity = both ? '1' : '0.75';
+const pip = document.getElementById('pip');
+const anchorId = both ? 'sub' : [...on][0];
+const anchor = document.getElementById(anchorId);
+if (anchor && pip) {
+  const r = anchor.getBoundingClientRect();
+  const host = document.querySelector('.fig').getBoundingClientRect();
+  pip.style.left = (r.left - host.left + 14) + 'px';
+  pip.style.top = (r.top - host.top + 16) + 'px';
+  pip.style.display = 'block';
+}
+</script>
+</body>
+</html>

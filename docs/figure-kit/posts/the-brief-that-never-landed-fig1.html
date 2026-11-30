@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/css/extended/00-tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  .fig { width: 800px; padding: 26px 28px 22px; }
+  .fig h1 { font-size: 26px; }
+  .stage { position: relative; margin-top: 14px; }
+  .axis { position: relative; height: 22px; margin-left: 168px; }
+  .axis .line { position: absolute; left: 0; right: 0; top: 18px; height: 2px; background: var(--ds-border); }
+  .tick { position: absolute; top: 0; transform: translateX(-50%); font-size: 14px; font-weight: 700; color: var(--ds-text-muted); }
+  .cursor { position: absolute; top: 22px; width: 2px; height: 248px; background: var(--ds-accent); z-index: 2; }
+  .row { display: grid; grid-template-columns: 160px 1fr; gap: 8px; align-items: center; min-height: 62px; }
+  .name { font-size: 15px; font-weight: 700; line-height: 1.2; color: var(--ds-text-muted); }
+  .name b { display: block; color: var(--ds-ink); font-size: 15px; }
+  .track { position: relative; height: 52px; border-radius: 8px; background: color-mix(in srgb, var(--ds-border) 50%, var(--ds-canvas)); }
+  .box { position: absolute; top: 10px; height: 32px; border-radius: 6px; border: 2px solid var(--ds-agent); background: var(--ds-canvas); }
+  .dot { position: absolute; top: 18px; width: 14px; height: 14px; border-radius: 50%; transform: translateX(-7px); }
+  .key { position: absolute; top: 10px; transform: translateX(-50%); font-size: 15px; font-weight: 700; color: var(--ds-ink); border: 2px solid var(--ds-review); border-radius: 6px; padding: 4px 8px; background: var(--ds-canvas); white-space: nowrap; }
+  .band { position: absolute; top: 8px; bottom: 8px; border-radius: 6px; }
+  .marks { position: relative; height: 22px; margin: 6px 0 0 168px; }
+  .mark { position: absolute; top: 0; transform: translateX(-50%); font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .mark.drop { color: var(--ds-blocked); }
+  .mark.land { color: var(--ds-verified); }
+  .cap { margin: 8px 0 0 168px; font-size: 16px; font-weight: 700; color: var(--ds-content); }
+  .bottom { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+  .prompt { width: 260px; height: 58px; border: 2px solid var(--ds-border); border-radius: 8px; background: var(--ds-canvas); position: relative; }
+  .prompt .cur { position: absolute; left: 14px; top: 16px; width: 12px; height: 22px; border-radius: 1px; background: var(--ds-accent); }
+  .prompt.flash { box-shadow: 0 0 0 4px var(--ds-accent); }
+  .subm { font-size: 20px; font-weight: 700; color: var(--ds-verified); border: 2px solid var(--ds-verified); border-radius: 8px; padding: 8px 12px; background: color-mix(in srgb, var(--ds-verified) 16%, var(--ds-canvas)); }
+  .pdrop { position: absolute; z-index: 4; font-size: 14px; font-weight: 700; color: var(--ds-blocked); border: 2px solid var(--ds-blocked); border-radius: 6px; padding: 3px 8px; background: var(--ds-canvas); }
+</style>
+</head>
+<body>
+<div class="fig" id="fig">
+  <h1>The first eight seconds</h1>
+  <p class="sub">The stamp can say submitted while the prompt is still empty.</p>
+  <div class="stage" id="stage">
+    <div class="axis" id="axis"><div class="line"></div></div>
+    <div class="cursor" id="cursor"></div>
+    <div class="row">
+      <div class="name">Screen<b>prompt drawn 0.6 s</b></div>
+      <div class="track" id="screen"></div>
+    </div>
+    <div class="row">
+      <div class="name">Dispatcher<b>ready check 0.8 s</b></div>
+      <div class="track" id="disp"></div>
+    </div>
+    <div class="row">
+      <div class="name">Listening</div>
+      <div class="track" id="listen"></div>
+    </div>
+    <div class="marks" id="marks"></div>
+    <p class="cap">app starts accepting input (about 3.6–6 s)</p>
+  </div>
+  <div class="bottom">
+    <div class="prompt" id="prompt"><div class="cur"></div></div>
+    <div class="subm" id="subm">submitted</div>
+  </div>
+  <div class="pdrop" id="pdrop">paste</div>
+</div>
+<script>
+const SPAN = 9;
+const AXIS0 = 196;
+const AXISW = 548;
+const xAt = (s) => AXIS0 + (s / SPAN) * AXISW;
+const t = Math.max(0, Math.min(8, Number(new URLSearchParams(location.search).get('t') ?? '8')));
+
+function tick(sec, label) {
+  const d = document.createElement('div');
+  d.className = 'tick';
+  d.style.left = (xAt(sec) - 168) + 'px';
+  d.textContent = label;
+  document.getElementById('axis').appendChild(d);
+}
+[0, 1, 2, 3, 4, 5, 6, 7, 8].forEach((n) => tick(n, String(n)));
+const beyond = document.createElement('div');
+beyond.className = 'tick';
+beyond.style.left = (xAt(9) - 168) + 'px';
+beyond.textContent = '→';
+document.getElementById('axis').appendChild(beyond);
+
+const cursor = document.getElementById('cursor');
+cursor.style.left = xAt(t) + 'px';
+
+if (t >= 0.6) {
+  const box = document.createElement('div');
+  box.className = 'box';
+  box.style.left = (xAt(0.6) - 168) + 'px';
+  box.style.width = '86px';
+  document.getElementById('screen').appendChild(box);
+}
+if (t >= 0.8) {
+  const dot = document.createElement('div');
+  dot.className = 'dot';
+  dot.style.left = (xAt(0.8) - 168) + 'px';
+  dot.style.background = 'var(--ds-review)';
+  document.getElementById('disp').appendChild(dot);
+}
+if (t >= 1.35) {
+  const key = document.createElement('div');
+  key.className = 'key';
+  key.textContent = 'Enter';
+  key.style.left = (xAt(1.7) - 168) + 'px';
+  if (t < 1.65) key.style.transform = 'translateX(-50%) scale(0.9)';
+  document.getElementById('disp').appendChild(key);
+}
+if (t >= 3.6) {
+  const band = document.createElement('div');
+  band.className = 'band';
+  const left = xAt(3.6) - 168;
+  const right = xAt(9) - 168;
+  band.style.left = left + 'px';
+  band.style.width = (right - left) + 'px';
+  band.style.background = 'linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--ds-verified) 55%, var(--ds-canvas)) 44%, color-mix(in srgb, var(--ds-verified) 55%, var(--ds-canvas)) 100%)';
+  band.style.opacity = t >= 6 ? '1' : String(0.45 + (t - 3.6) / 4);
+  document.getElementById('listen').appendChild(band);
+}
+function mark(sec, text, kind) {
+  if (t + 0.02 < sec) return;
+  const d = document.createElement('div');
+  d.className = 'mark ' + kind;
+  d.style.left = (xAt(sec) - 168) + 'px';
+  d.textContent = text;
+  document.getElementById('marks').appendChild(d);
+}
+mark(1, 'dropped', 'drop');
+mark(2.5, 'dropped', 'drop');
+mark(4, 'landed', 'land');
+mark(5.5, 'landed', 'land');
+mark(8, 'landed', 'land');
+
+const prompt = document.getElementById('prompt');
+prompt.style.opacity = '1';
+prompt.classList.toggle('flash', t >= 7.45 && t < 7.85);
+document.getElementById('subm').style.visibility = t >= 8 ? 'visible' : 'hidden';
+
+const pdrop = document.getElementById('pdrop');
+if (t >= 0.8 && t < 1.3) {
+  const k = (t - 0.8) / 0.5;
+  pdrop.style.left = (xAt(0.8) - 8) + 'px';
+  pdrop.style.top = (168 + k * 54) + 'px';
+  pdrop.style.opacity = String(1 - k * 0.7);
+} else {
+  pdrop.style.display = 'none';
+}
+</script>
+</body>
+</html>
