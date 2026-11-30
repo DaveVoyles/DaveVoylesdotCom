@@ -45,6 +45,10 @@ If you run more than one agent, some version of this problem is already on your 
 
 **A log that is not the vault.** An indexer on the Pro writes every bus message into a searchable SQLite database, on a sixty-second cycle. Raw coordination traffic is high-volume and mostly worthless a week later, so it stays out of the git vault. What earns a vault note is the curated stuff: decisions, results, plans. The bus is the conversation. The vault is the record.
 
+![The bus memory: agents publish to JetStream streams, an indexer writes every message to a SQLite log with a full-text index every sixty seconds, and a waking agent searches that log for a summary, open claims, and the last few messages](/images/posts/i-gave-my-agents-a-phone-system-fig3-log.png)
+
+*The bus remembers so the agents do not have to. The log is what makes shared context possible.*
+
 Sending, once all of that exists, is one command:
 
 ```sh
