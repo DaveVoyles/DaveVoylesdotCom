@@ -6,7 +6,7 @@
 <a class="post-figure-link" href="{{ $gif | relURL }}" data-lightbox="post" data-alt="{{ $alt | htmlEscape }}" aria-label="Enlarge: {{ $alt }}">
 <picture>
 <source media="(prefers-reduced-motion: reduce)" srcset="{{ $still | relURL }}">
-<img src="{{ $gif | relURL }}" alt="{{ $alt }}" {{ with .Get "width" }}width="{{ . }}"{{ end }} {{ with .Get "height" }}height="{{ . }}"{{ end }} loading="lazy" decoding="async" style="width:100%;height:auto;display:block">
+<img src="{{ $gif | relURL }}" alt="{{ $alt }}" {{ with .Get "width" }}width="{{ . }}"{{ end }} {{ with .Get "height" }}height="{{ . }}"{{ end }} loading="lazy" decoding="async" style="width:100%;height:auto;display:block;margin:0">
 </picture>
 </a>
 </figure>
