@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/css/extended/00-tokens.css">
+<link rel="stylesheet" href="../kit.css">
+</head>
+<body>
+<svg class="cover" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A terminal window with an empty prompt and a blinking cursor, a sticky note with a check mark on the monitor, and a paper airplane on the desk">
+  <rect width="800" height="450" style="fill:var(--ds-canvas)"/>
+  <ellipse cx="340" cy="190" rx="250" ry="150" style="fill:var(--ds-accent);fill-opacity:.07"/>
+  <ellipse cx="400" cy="430" rx="340" ry="28" style="fill:var(--ds-ink);fill-opacity:.05"/>
+
+  <!-- desk -->
+  <path d="M40 332 H760 L790 450 H10 Z" style="fill:var(--ds-surface)"/>
+  <path d="M40 332 H760" style="stroke:var(--ds-border)" stroke-width="3"/>
+  <path d="M70 368 H730" style="stroke:var(--ds-ink);stroke-opacity:.08" stroke-width="2"/>
+
+  <!-- monitor shadow -->
+  <ellipse cx="330" cy="348" rx="150" ry="10" style="fill:var(--ds-ink);fill-opacity:.16"/>
+
+  <!-- stand -->
+  <path d="M292 304 H372 L388 338 H276 Z" style="fill:var(--ds-infra)"/>
+  <rect x="248" y="332" width="168" height="12" rx="4" style="fill:var(--ds-infra)"/>
+
+  <!-- bezel -->
+  <rect x="138" y="42" width="384" height="268" rx="16" style="fill:var(--ds-infra)"/>
+  <rect x="138" y="42" width="384" height="268" rx="16" fill="none" style="stroke:var(--ds-ink);stroke-opacity:.35" stroke-width="2"/>
+  <!-- screen -->
+  <rect x="158" y="60" width="344" height="214" rx="6" style="fill:var(--ds-canvas)"/>
+  <rect x="158" y="60" width="344" height="28" style="fill:var(--ds-surface)"/>
+  <circle cx="176" cy="74" r="4" style="fill:var(--ds-blocked);fill-opacity:.8"/>
+  <circle cx="190" cy="74" r="4" style="fill:var(--ds-review);fill-opacity:.8"/>
+  <circle cx="204" cy="74" r="4" style="fill:var(--ds-verified);fill-opacity:.55"/>
+
+  <!-- empty prompt: a line and a cursor block, no letters -->
+  <rect x="182" y="128" width="220" height="36" rx="4" fill="none" style="stroke:var(--ds-border)" stroke-width="2"/>
+  <rect x="194" y="136" width="12" height="20" rx="1" style="fill:var(--ds-accent)"/>
+
+  <!-- sticky note on the right bezel, check mark only -->
+  <g transform="rotate(7 498 118)">
+    <rect x="462" y="78" width="72" height="72" rx="4" style="fill:var(--ds-review)"/>
+    <path d="M480 116 L494 132 L518 96" fill="none" style="stroke:var(--ds-canvas)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- paper airplane on the desk, short of the screen -->
+  <g transform="translate(548 352) rotate(-24)">
+    <ellipse cx="46" cy="58" rx="48" ry="8" style="fill:var(--ds-ink);fill-opacity:.18"/>
+    <path d="M4 36 L96 4 L40 32 L92 40 L34 48 Z" style="fill:var(--ds-ink)"/>
+    <path d="M40 32 L62 28 L34 48" style="fill:var(--ds-surface)"/>
+    <path d="M18 34 L78 14" fill="none" style="stroke:var(--ds-canvas);stroke-opacity:.35" stroke-width="1.5"/>
+  </g>
+</svg>
+</body>
+</html>

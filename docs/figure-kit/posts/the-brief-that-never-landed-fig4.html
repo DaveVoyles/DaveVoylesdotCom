@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/css/extended/00-tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  .fig { width: 800px; padding: 28px; }
+  .map { margin-top: 18px; display: grid; grid-template-columns: 1fr 92px 1fr; gap: 8px; align-items: center; }
+  .side { margin-top: 16px; }
+  .n .t { font-size: 18px; line-height: 1.25; }
+  .xout { font-size: 15px; font-weight: 700; color: var(--ds-text-muted); text-decoration: line-through; text-decoration-thickness: 3px; text-decoration-color: var(--ds-blocked); opacity: 0.8; }
+  .live { font-size: 15px; font-weight: 700; color: var(--ds-verified); }
+  .arrows { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding-top: 28px; }
+</style>
+</head>
+<body>
+<div class="fig">
+  <h1>Two checks on two signals</h1>
+  <p class="sub">The caller reads the result, not the exit code.</p>
+  <div class="map">
+    <div class="panel agent">
+      <div class="head">Dispatcher</div>
+      <div class="n agent"><span class="tag">Ask</span><div class="t">can I see my message?</div></div>
+      <div class="n infra"><span class="tag">Writes</span><div class="t">submitted / unconfirmed</div></div>
+    </div>
+    <div class="arrows">
+      <div class="live">result</div>
+      <div class="xout">exit code</div>
+    </div>
+    <div class="panel human">
+      <div class="head">Orchestrator</div>
+      <div class="n verified"><span class="tag">Reads</span><div class="t">the result</div><div class="d">not the exit code</div></div>
+      <div class="n blocked"><span class="tag">If unconfirmed</span><div class="t">failed worker</div><div class="d">no retry for 24 h</div></div>
+    </div>
+  </div>
+  <div class="side panel review">
+    <div class="head">Separate check</div>
+    <div class="n review"><span class="tag">Signal</span><div class="t">no reply and no pull request after 20 minutes</div></div>
+    <div class="ar">↓</div>
+    <div class="n infra"><span class="tag">Feed</span><div class="t">one stalled line</div><div class="d">no kill, no claim drop</div></div>
+  </div>
+</div>
+</body>
+</html>
