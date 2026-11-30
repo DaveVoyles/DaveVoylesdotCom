@@ -22,7 +22,7 @@ This was a live test of my orchestrator, the agent that keeps watch over my repo
 
 What I took from it applies outside agents too. **Sent is not received.** The check belongs on the receiver's side, and it has to find something only that message could have put there. I learned the second half of that the same day, from my own fix.
 
-{{< motion-figure gif="/images/posts/the-brief-that-never-landed-fig1.webp" still="/images/posts/the-brief-that-never-landed-fig1-final.png" width="1600" height="920" alt="The first eight seconds of a session. The prompt box draws at 0.6 s, the paste at 0.8 s falls through, Enter is pressed, the startup repaint changes the screen, and a submitted stamp appears beside an empty prompt. A bar marks when the app starts listening, 3.6 to 6 s, and keeps going past that. separate test pastes at 1 and 2.5 s were dropped; at 4, 5.5 and 8 s they landed." >}}
+{{< motion-figure gif="/images/posts/the-brief-that-never-landed-fig1.webp" still="/images/posts/the-brief-that-never-landed-fig1-final.png" width="1600" height="920" alt="The first eight seconds of a session. The prompt box draws at 0.6 s, the paste at 0.8 s falls through, Enter is pressed, the startup repaint changes the screen, and a submitted stamp appears beside an empty prompt. A bar marks when the app starts listening, 3.6 to 6 s, and keeps going past that. Separate test pastes at 1 and 2.5 s were dropped; at 4, 5.5 and 8 s they landed." >}}
 
 *The early paste fell through. Listening started later, and the stamp still said submitted.*
 
