@@ -126,6 +126,6 @@ Agent or not, this is what I'd take from it:
 4. "I couldn't tell" has its own answer, and every caller reads that answer instead of trusting the exit code.
 5. A second check watches a different signal, like "no reply after 20 minutes," because the first check will have a blind spot that has not shown up yet.
 
-## What changes for me
+## Done when the other side shows it
 
 The decision I've made is that a handoff between my agents isn't done when one side sends it. It's done when the other side shows it. That costs a few seconds per start, and now and then a false alarm, which I'll take over a worker holding a claim and doing nothing. When the check is wrong, the way it was on Thanksgiving, I'd rather it be wrong in the direction that has me pressing Enter by hand than the one that lets a job sit in silence while everything says it's working.
