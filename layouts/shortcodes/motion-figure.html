@@ -3,8 +3,10 @@
 {{- $gif := .Get "gif" -}}{{- $still := .Get "still" -}}{{- $alt := .Get "alt" -}}
 {{- if not (and $gif $still $alt) -}}{{- errorf "motion-figure: gif, still and alt are required at %s" .Position -}}{{- end -}}
 <figure class="motion-figure" style="margin:2rem auto;max-width:640px">
+<a class="post-figure-link" href="{{ $gif | relURL }}" data-lightbox="post" data-alt="{{ $alt | htmlEscape }}" aria-label="Enlarge: {{ $alt }}">
 <picture>
 <source media="(prefers-reduced-motion: reduce)" srcset="{{ $still | relURL }}">
 <img src="{{ $gif | relURL }}" alt="{{ $alt }}" {{ with .Get "width" }}width="{{ . }}"{{ end }} {{ with .Get "height" }}height="{{ . }}"{{ end }} loading="lazy" decoding="async" style="width:100%;height:auto;display:block">
 </picture>
+</a>
 </figure>
