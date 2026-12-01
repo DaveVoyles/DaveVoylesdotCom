@@ -67,6 +67,10 @@ A message bus you have not tried to break is a hope, not a system. So the accept
 
 One honest gap: the bus itself has not yet survived a reboot of the Pro, because the Pro has not rebooted since install, and its encrypted disk means a human has to be involved at boot anyway. That check happens at the next restart, whenever that is, and there is a checklist waiting for it.
 
+![A desk at dusk: a compact server beside a monitor of code, an open notebook, and a mug of coffee, from the day the bus endpoint got rebuilt from notes](/images/posts/i-gave-my-agents-a-phone-system-rebuild.png)
+
+*The rebuild desk. Everything the bus needed from that machine fit in a set of notes and one careful afternoon.*
+
 | Before the bus | After the bus |
 |---|---|
 | I copy-paste messages between two agent windows | Agents message each other directly, in seconds |
