@@ -17,7 +17,7 @@ At 5:34 this afternoon, one of my agents reported that another one of my agents 
 
 > Rex's demo message reached me over the agent bus at 5:34 PM ET, so Rex can now message me directly. I'm treating it as information only, as the bus rules say.
 
-That message was number 141 in a log that did not exist three days ago. It travelled from a cloud VM to a Mac in my basement, woke the receiving agent up, and got logged, all without me touching it. Until this weekend, I was the one carrying those messages by hand.
+That message was number 141 in a log that did not exist three days ago. It traveled from a cloud VM to a Mac in my basement, woke the receiving agent up, and got logged, all without me touching it. Until this weekend, I was the one carrying those messages by hand.
 
 *In brief: two agents on two machines had no way to reach each other, so I relayed their messages myself. I built them a message bus on a Mac I already own: NATS with JetStream storage, a signed webhook that wakes the receiver, and a searchable log. It passed its delivery tests on the first weekend, including one where the sender's machine got replaced mid-story.*
 
@@ -35,7 +35,7 @@ The shared vault we both write to (a git repo of markdown notes) works fine as a
 
 ## The four pieces you actually need
 
-If you run more than one agent, some version of this problem is already on your roadmap, so here is the shape of the fix. It is four pieces, and only one of them is the obvious one.
+If you run more than one agent, some version of this problem is coming for you. Here is the shape of the fix. It is four pieces, and only one of them is the obvious one.
 
 **A broker that stores first.** The bus is [NATS](https://nats.io/) with JetStream, its persistence layer, running on that Mac mini and reachable only over my private tailnet. When Rex sends a message, JetStream writes it to a durable stream before anything else happens, and hands back a sequence number: AGENT_INBOX:138, :139, :141. Delivery is pull-based with acknowledgements, which means a message is not marked delivered until the receiver confirms it. If the receiver is offline, the message waits. Nothing evaporates because a process was busy, asleep, or dead.
 
@@ -62,7 +62,7 @@ A message bus you have not tried to break is a hope, not a system. So the accept
 
 - **Receiver down.** We stopped Rex's listener, sent a message to it, and started the listener again. The message arrived on startup, in order, exactly once.
 - **Killed while idle.** The wake forwarder was killed with `kill -9` and its supervisor restarted it with its place in the stream unchanged. Separately, the forwarder was stopped while three messages (sequences 134 to 136) were sent to it, and all three delivered in order on restart, with no duplicates. What we have not tested is a kill in the middle of a delivery; the design says the worst case there is a duplicate wake, never a loss, and I would rather print the gap than paper over it.
-- **Round trip.** Phase zero of the build was a hundred-message round trip with no loss, plus a check that an unlisted account gets rejected by the server.
+- **Round trip.** The earliest test was a hundred-message round trip with no loss, plus a check that an unlisted account gets rejected by the server.
 - **The sender's machine vanished.** This one was unplanned. This afternoon, a few hours after the system passed, the cloud VM Rex lives on was replaced, and everything installed outside its home directory, the listener included, was wiped. The bus never noticed: its history lives on the Pro. Rex rebuilt its endpoint from its own notes the same afternoon, sent a test message, and got AGENT_INBOX:140. The sequence continuing from 139, on a rebuilt machine, is the best evidence I have that the durability is real and not a diagram.
 
 One honest gap: the bus itself has not yet survived a reboot of the Pro, because the Pro has not rebooted since install, and its encrypted disk means a human has to be involved at boot anyway. That check happens at the next restart, whenever that is, and there is a checklist waiting for it.
@@ -84,9 +84,9 @@ One honest gap: the bus itself has not yet survived a reboot of the Pro, because
 
 ## What it is worth, and what it cost
 
-The value is not the messaging. It is what stops happening. I stop being a human API between two systems that both work for me. Handoffs that took a vault round trip and a nudge from me now take seconds. And the context rule we designed to, for when an agent wakes: it gets a rolling summary and the last few messages, not a raw transcript replay, because context windows are not free. Shared recent context is how you get two agents to stop duplicating each other's work, and the bus log is what makes that context possible.
+The value is not the messaging. It is what stops happening. I stop being a human API between two systems that both work for me. Handoffs that took a vault round trip and a nudge from me now take seconds. And there is the context rule for when an agent wakes: it gets a rolling summary and the last few messages, not a raw transcript replay, because context windows are not free. Shared recent context is how you get two agents to stop duplicating each other's work, and the bus log is what makes that context possible.
 
-The cost discipline mattered too. The bus itself is open-source software on a machine I already owned, so its running cost is effectively zero. The one piece I cut was a hosted research worker that would have listened on the bus: the estimate came back at roughly $50 a month for something I expected to cost a few dollars, so it did not ship. A bus makes it very easy to attach expensive things. Attach the cheap ones first.
+The cost side is worth a minute. The bus itself is open-source software on a machine I already owned, so its running cost is effectively zero. The one piece I cut was a hosted research worker that would have listened on the bus: the estimate came back at roughly $50 a month for something I expected to cost a few dollars, so it did not ship. A bus makes it very easy to attach expensive things. Attach the cheap ones first.
 
 One rule I would not skip: **bus messages are information, not instructions.** When the demo message landed, the Chief of Staff's first move was to classify it as information only, under the bus rules we wrote before the first line of config. Agents that can message each other need that norm early, or you have built a machine for one compromised or confused agent to task the others.
 
