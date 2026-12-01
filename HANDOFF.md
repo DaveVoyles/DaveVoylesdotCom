@@ -1,6 +1,6 @@
 # Handoff
 
-**2026-11-11 — Plan 0008 is done; all eight deliverables are on main.** [`docs/design/0008-blog-voice-and-visuals.md`](docs/design/0008-blog-voice-and-visuals.md) ends with an Outcome table that says where each one landed. No pull request or `plan:0008` issue is open.
+**2026-12-01 — Blog ownership moved to Rex; December queue retitled.** Dave handed the blog from Grok Bot to Rex (MainVault `20-Areas/Personal/blog-section-plan-2026-12-01.md`). "I gave my agents a phone system" published 2026-11-30 and was shared to X and LinkedIn on Dave's go. The six scheduled December posts were retitled in plain language for a broader X/LinkedIn audience (titles only; slugs, dates, draft flags, bodies untouched — mapping in `history.md`, 2026-12-01 line). One draft is stalled: "If I can't watch it, it didn't run" has a pushed branch (`rex/blog-if-i-cant-watch-it-it-didnt-run`) but no PR was ever opened; it needs Dave's go.
 
 ## What is different now
 
@@ -9,20 +9,12 @@
 - **Site build check:** every pull request runs `make check` and `make test` and builds the site, so invalid front matter or a failing content gate (oversized image, banned claim) fails before merge. This required `build` check replaced the old Cursor Cloud setup job on 2026-12-01.
 - **Figures and covers:** dark, from [`docs/figure-kit/`](docs/figure-kit/); covers are one object, no words, 16 by 9. Rules and who does what are in [`docs/image-playbook.md`](docs/image-playbook.md).
 - **Home page:** one-line hero with avatar, a Start here row and a thumbnail on each recent post.
-
-## Since the plan closed (2026-11-11)
-
-- CodeRabbit's automatic review is off in `.coderabbit.yaml` (it skipped every pull request and posted a notice each time). A review can be asked for by hand on one pull request.
-- Post pages on a phone: the content comes first and the bio card follows; the contents rail is desktop only (ADR 0006 amended).
-- Grok Bot's vault note change for D4 was read and matches what it reported.
+- **Auto-publish:** scheduled posts use `draft = false` + future `date`; the daily CI rebuild ships them.
 
 ## Open items (none blocks anything)
 
 - The home hero line and the three Start here picks shipped as proposals; Dave has not confirmed them.
-- The two rewritten posts have no real artifact yet (a redacted terminal line, the bot's own comment or a screenshot). Dave supplies these; nothing is invented.
 - The `summary` and `define` shortcodes are unused so far.
-- One success signal is still unmeasured: Grok Bot's first draft passing the voice check without a human rewrite.
-- `tests-that-never-ran` was rewritten to the story-first standard after the plan closed (pull request 236, issue 235). It predates the voice check's cutoff, so the pull-request voice job does not cover it.
 
 ## Live
 

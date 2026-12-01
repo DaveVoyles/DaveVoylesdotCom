@@ -1,5 +1,5 @@
 +++
-title = "Every agent I run was spending the same 5,000 points"
+title = "All my AI assistants were spending from the same wallet"
 date = "2026-12-23T08:00:00-05:00"
 draft = false
 author = "Dave Voyles"
