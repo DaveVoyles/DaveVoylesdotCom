@@ -6,7 +6,7 @@
 
 - **Writing:** the story-first standard is in [`docs/authoring-guide.md`](docs/authoring-guide.md). `advisory-pr-triage` and `per-checkout-isolation` are the approved examples of the voice.
 - **Voice check:** a pull request that touches a post dated 2026-11-01 or later fails on a finding (`make check-voice` locally). A post opts out with `voice_exempt` plus `voice_exempt_reason`. It is not part of `make check` and cannot stop the daily publish.
-- **Site build check:** every pull request builds the site, so invalid front matter fails before merge.
+- **Site build check:** every pull request runs `make check` and `make test` and builds the site, so invalid front matter or a failing content gate (oversized image, banned claim) fails before merge. This required `build` check replaced the old Cursor Cloud setup job on 2026-12-01.
 - **Figures and covers:** dark, from [`docs/figure-kit/`](docs/figure-kit/); covers are one object, no words, 16 by 9. Rules and who does what are in [`docs/image-playbook.md`](docs/image-playbook.md).
 - **Home page:** one-line hero with avatar, a Start here row and a thumbnail on each recent post.
 
