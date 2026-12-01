@@ -1,6 +1,6 @@
 +++
 date = '2026-11-30T17:45:00-05:00'
-draft = true
+draft = false
 title = 'I gave my agents a phone system'
 author = 'Dave Voyles'
 description = "My two AI agents could not talk to each other, so I was copy-pasting messages between them like a switchboard operator. This weekend I built them a message bus instead: durable, instant, and logged. Here is how it works, what it cost, and how to build your own."
