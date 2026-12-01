@@ -89,3 +89,5 @@
 - 2026-11-11: Phone check of the home page and the two rewritten posts at 390 pixels. Fixed two flaws on post pages: the bio card sat above the post title, and the contents box trailed the tags as a closed, empty-looking box. Content now comes first with the bio after it, and the contents rail is desktop only (ADR 0006 amended).
 
 - 2026-11-18: Lock post pre-publish fixes: removed three stray .html figure sources that Hugo was publishing from `static/images/posts/` (the real ones stay in `docs/figure-kit/posts/`), added `check-content.sh` failure on any `.html` under `static/images/`, and added the empty-lock race (a live run between `mkdir` and the pid write) to the post caveats. Post date and draft untouched.
+
+- 2026-12-01: Moved `make check` and `make test` into the required pull-request `build` check (site-build.yml) and deleted the separate cursor-cloud-setup workflow, which had been the only pull-request job running the content tests while not being required. `scripts/setup-cursor-cloud.sh` stays for Cursor Cloud's install step.

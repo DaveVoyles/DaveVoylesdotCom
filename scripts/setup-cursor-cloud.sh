@@ -3,7 +3,8 @@
 #   1. No Mini secrets, App tokens, board PATs, MainVault, or .env copies.
 #   2. Fail closed if a required prove tool is missing.
 #   3. Prove is the repo's secret-free core — not a Mini-only path.
-#   4. GitHub Actions job cursor-cloud-setup on the self-hosted macOS runners must stay green.
+#   4. Cursor Cloud's install step (.cursor/environment.json) runs this. CI runs the
+#      same make test in the required pull-request build (site-build.yml).
 # Portable Cloud prove: content/regression tests. Hugo preview stays optional.
 set -euo pipefail
 
