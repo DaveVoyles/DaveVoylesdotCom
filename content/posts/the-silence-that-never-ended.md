@@ -9,6 +9,7 @@ tags = ['Build-log', 'ffmpeg', 'timeouts', 'ops', 'AI agents']
 topics = ['Tech', 'AI and Agents']
 [cover]
 image = '/images/posts/the-silence-that-never-ended-cover.png'
+social = '/images/posts/the-silence-that-never-ended-cover-social.png'
 alt = 'A render progress bar stops partway while a flat line labeled silence runs on off the edge, with a small tag reading no error, no finish.'
 caption = 'No error and no finish. The render just stopped.'
 +++
@@ -94,3 +95,5 @@ This matters more when agents are writing the code. "Pad, then trim" reads as co
 ## A finish line for every call
 
 A hang is worse than a crash, because a crash at least tells you where to look. Every outside call needs a finish line and a sentence to say when it gets there.
+
+If you have a script that shells out to anything, pick its flakiest call this week, loop it until it misbehaves, and tell me what you find. The guard version of the same lesson, proving a check actually works before you lean on it, is in [Prove the guard before it becomes the floor](/posts/prove-hook-before-floor/).
