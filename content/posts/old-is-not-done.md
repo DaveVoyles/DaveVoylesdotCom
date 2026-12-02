@@ -9,11 +9,14 @@ tags = ['Build-log', 'dashboards', 'alerts', 'ops', 'AI agents']
 topics = ['Tech', 'AI and Agents']
 [cover]
 image = '/images/posts/old-is-not-done-cover.png'
+social = '/images/posts/old-is-not-done-cover-social.png'
 alt = 'A to-do list where an old card has been muted to gray while a red flag on it is still raised.'
 caption = 'Muted because it was old. Still needs action.'
 +++
 
-One morning my Needs you strip told me I had three things waiting. As far as I could tell, I had zero. That strip sits at the top of a small page that tells me what my coding agents need from me, and the point of it is that I can glance at it over coffee and know whether I have work to do. Two were alarms about nightly test runs that had gone red once and then passed every night since, and the third was a pull request that nobody had touched in days and that the page kept calling stuck. A strip that seems to cry wolf three times before breakfast is a strip you stop reading, which is worse than having no strip at all.
+One morning my Needs you strip told me I had three things waiting. As far as I could tell, I had zero. That strip sits at the top of a small page that tells me what my coding agents need from me, and the point of it is that I can glance at it over coffee and know whether I have work to do.
+
+Two were alarms about nightly test runs that had gone red once and then passed every night since, and the third was a pull request that nobody had touched in days and that the page kept calling stuck. A strip that seems to cry wolf three times before breakfast is a strip you stop reading, which is worse than having no strip at all.
 
 So my agents and I cleaned it up, and in the cleaning we hid a live blocked pull request that still needed action. My agents fixed it within a couple of hours, but the mistake is worth writing down, because I think it is one of the most common in any alert system: **age tells you when you last checked something, not whether it is done. Mute a row because you could not check it, never because it is old.**
 
@@ -80,3 +83,5 @@ Whether yours is an agent dashboard or an on-call page, here is the part of this
 ## What the strip does now
 
 Old is not the same as done, and sometimes old is the whole point. The strip is quieter now, for the right reason. Old alarms close themselves when a later run proves them over. Live work stays on the list for as long as it is live, and the only things that go gray are things the page honestly could not check. I like a dashboard I can trust more than one that is tidy, and those turned out to be different requests.
+
+If you keep a needs-attention list of your own, go read its mute rules tonight, especially any with a note saying the hiding is intended, and tell me what you find. The filter version of this mistake, a privacy rule that quietly threw away almost everything it touched, is in [A private repo is not private work](/posts/private-repo-not-private-work/).

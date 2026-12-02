@@ -9,11 +9,14 @@ tags = ['Build-log', 'privacy', 'automation', 'AI agents', 'checks']
 topics = ['Tech', 'AI and Agents']
 [cover]
 image = '/images/posts/private-repo-not-private-work-cover.png'
+social = '/images/posts/private-repo-not-private-work-cover-social.png'
 alt = 'A row of twelve plain gray folders, ten of them stamped PRIVATE.'
 caption = 'Ten of twelve stamped private. Nothing in them was secret.'
 +++
 
-Two of twelve. That is how many rows my nightly recap marked safe to write about the first time it ran on its own. Every night, a recap of what my coding agents shipped that day gets written into a file, one row per piece of work, and each row carries a small flag that says whether it is safe to write about in public. That flag matters to me because it is where the ideas for this blog come from. My blog bot reads the recap once a week, throws out every row marked private, and turns what is left into a short list of post ideas. If the flag is wrong in the cautious direction, nothing leaks, which is nice, and nothing gets written, which is less nice.
+Two of twelve. That is how many rows my nightly recap marked safe to write about the first time it ran on its own. Every night, a recap of what my coding agents shipped that day gets written into a file, one row per piece of work, and each row carries a small flag that says whether it is safe to write about in public. That flag matters to me because it is where the ideas for this blog come from. My blog bot reads the recap once a week, throws out every row marked private, and turns what is left into a short list of post ideas.
+
+If the flag is wrong in the cautious direction, nothing leaks, which is nice, and nothing gets written, which is less nice.
 
 For a while I built that recap by hand at the end of a long session. Then I set it up to run on its own after midnight, and before I trusted it, I had it do a practice run on a day I had already recapped by hand. The hand-built version had 17 rows and marked 16 of them public. The unattended version had 12 rows and marked 2 of them public. Same day, same 27 merged pull requests, same seven projects, and the automated one had decided that almost all of my work was too private to talk about.
 
@@ -91,4 +94,4 @@ If you have an automated step that filters for privacy, safety or anything else 
 
 Over-caution is still the cheaper mistake, but it is not free, and it is much quieter. Nothing alarms and nothing looks broken. The cost shows up as posts and fixes you never notice are missing.
 
-This post came out of that recap, by the way, from a row marked public.
+This post came out of that recap, by the way, from a row marked public. If you run any filter that errs on the safe side, go count what survives it this week, and tell me what you find. The opposite failure, a dashboard muting live work just because it was old, got its own post: [Old is not the same as done](/posts/old-is-not-done/).
