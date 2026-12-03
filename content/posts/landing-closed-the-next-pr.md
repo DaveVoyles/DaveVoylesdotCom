@@ -60,7 +60,7 @@ GitHub's docs say it automatically retargets open pull requests when their base 
 
 Closing B didn't by itself mean that Git had erased its commits. I don't know exactly how much of the work could have been recovered. What I do know is that a real change had to be rebuilt, even though the earlier merge appeared to have gone as planned.
 
-The merge log could look successful because the earlier change really had merged. That result alone didn't tell us that the dependent pull request had closed. To avoid relying on cleanup to preserve it, our automation now finds and retargets dependents before the merge. If a retarget fails, it stops rather than merging and deleting the branch anyway.
+The merge log could look successful because the earlier change really had merged. That result alone didn't tell us that the dependent pull request had closed.
 
 ## Why stacks are worth protecting
 
@@ -85,14 +85,6 @@ I wanted the land step to answer two questions before it changed anything that t
 The first question matters even when the automated checks are green. Those checks don't replace GitHub's assessment of whether the head can merge into its base. If GitHub reports a conflict, the land step stops and tells the operator to update from the default branch. If GitHub hasn't decided yet, the tool gives it a short retry, then stops if the answer is still UNKNOWN.
 
 Only after that check passes does the tool retarget dependents. If any retarget fails, it refuses to merge. Once they succeed, it merges and deletes the head in one step. The order matters because checking the dependent pull requests after deleting their base would be too late to prevent the interruption we saw.
-
-## How the pieces relate
-
-The author or agent is responsible for preparing a change and getting it reviewed. GitHub supplies the mergeability state and stores each pull request's base. The land tool coordinates the checks, the base changes, and the eventual merge.
-
-That makes the land tool a useful place to handle this dependency. It already knows which head branch it plans to delete and is already talking to GitHub. It can ask which open pull requests use that branch as their base before it proceeds, rather than leaving someone to discover a closed pull request afterward.
-
-A cleanup process that runs later wouldn't give us the same protection. By then, the merge and branch deletion would already have happened. For this fix, I wanted the retarget to be a condition of proceeding with the merge, not a repair attempted afterward.
 
 ## What we changed in the land step
 
@@ -126,6 +118,6 @@ I'd also make the dependent pull request part of the test. Check that it remains
 
 ## What changes
 
-I still want small pull requests, including changes that depend on one another. What changes is what I expect the landing tool to verify before it reports success. The current change needs to merge, but the next change also needs a base it can continue to use for review.
+I still want small pull requests, including changes that depend on one another. What changes is what I expect the landing tool to verify before it reports success. The current change needs to merge, but the next change also needs a base it can continue to use for review. Moving the dependents before the merge, and refusing to proceed when that move fails, keeps the dependency work in the tool that performs the merge, so the author doesn't have to remember a separate cleanup check every time a change lands.
 
-In our case, that meant moving the dependent pull requests before the merge and refusing to proceed when that move failed. It keeps the dependency work in the tool that performs the merge, so the author doesn't have to remember a separate cleanup check every time a change lands.
+If your tools land stacked changes, read their merge and cleanup steps together this week and tell me what you find. A companion failure, where the review landed only after the automation had already merged, shows up in [Old is not the same as done](/posts/old-is-not-done/).

@@ -9,6 +9,7 @@ tags = ['Pattern', 'PR triage', 'advisory', 'fail-open', 'CI', 'agents', 'confid
 topics = ['Tech', 'AI and Agents']
 [cover]
 image = "/images/posts/advisory-pr-triage-cover.png"
+social = "/images/posts/advisory-pr-triage-cover-social.png"
 alt = "Three purple agent chips joined by a line stop at a coral bar, short of a dashed blue circle that stands for the human merge button."
 caption = "Advisory triage stops before the ship button; a confidence floor that eats every typed answer is worse than a quiet bot."
 +++

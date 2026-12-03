@@ -1,8 +1,11 @@
 name: Site build
 
 # Pull requests only. Never called by the push build or the daily scheduled
-# publish (hugo.yml), which stays unchanged. Renders to memory, so no artifact
-# is kept: it only proves the site builds, e.g. that every post's front matter parses.
+# publish (hugo.yml), which stays unchanged. Runs the same content gates the
+# deploy runs (make check, make test) so a bad post fails before merge, not at
+# publish. Renders to memory, so no artifact is kept: it only proves the site
+# builds, e.g. that every post's front matter parses. This is the required
+# `build` check; it replaced the old cursor-cloud-setup job (2026-12-01).
 on:
   pull_request:
 
@@ -11,8 +14,8 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    runs-on: [self-hosted, macOS, ARM64, pr-ci, "tier:pro"]
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -20,10 +23,18 @@ jobs:
           submodules: true
 
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@2752ce1d29631191ea3f27c23495fa06139a5b78 # v3.2.1
-        with:
-          hugo-version: '0.164.0'
-          extended: true
+        uses: ./.github/actions/setup-hugo
+
+      - name: Install ripgrep
+        # Self-hosted macOS runner: ripgrep is preinstalled under
+        # /opt/homebrew/bin; brew is only a fallback if it is ever missing.
+        run: command -v rg >/dev/null || brew install ripgrep
+
+      - name: Check content
+        run: make check
+
+      - name: Test content checks
+        run: make test
 
       - name: Build site (in memory)
         run: hugo --minify --renderToMemory

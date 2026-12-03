@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Voice check for posts dated on or after a cutoff (default 2026-11-01).
+// Voice check for posts dated on or after a cutoff (default 2026-11-01), plus every undated post.
 // Usage: check-voice.mjs [--dir content/posts] [--since 2026-11-01] [--phrases FILE]
 // Prints one "WARN <file>: <rule>: <detail>" line per finding. Exits 1 when there is
 // any finding (blocking, D8). VOICE_WARN_ONLY=1 reports without failing.
@@ -106,14 +106,15 @@ const phrases = loadPhrases(PHRASES);
 const posts = walk(DIR).map((file) => {
   const src = readFileSync(file, 'utf8');
   const { front, body } = splitFront(src);
-  const date = parseDate(frontValue(front, 'date'));
+  // An undated post (a draft) counts as new: it sorts last and is always checked.
+  const date = parseDate(frontValue(front, 'date')) || { day: '9999-12-31', t: Number.MAX_SAFE_INTEGER };
   const text = strip(body);
   const exemptRaw = frontValue(front, 'voice_exempt');
   const exempt = exemptRaw ? [...exemptRaw.matchAll(/[A-Za-z][A-Za-z-]*/g)].map((m) => m[0]).filter((r) => RULES.includes(r)) : [];
   const reason = (frontValue(front, 'voice_exempt_reason') || '').replace(/^["']|["']$/g, '').trim();
   const heads = h2s(text);
   return { file, date, text, heads, first: firstSentence(text), last: heads[heads.length - 1] || '', exempt, reason, hasExempt: exemptRaw !== null };
-}).filter((p) => p.date).sort((a, b) => a.date.t - b.date.t || a.file.localeCompare(b.file));
+}).sort((a, b) => a.date.t - b.date.t || a.file.localeCompare(b.file));
 
 let findings = 0;
 posts.forEach((p, idx) => {

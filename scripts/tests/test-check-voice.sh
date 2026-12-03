@@ -265,6 +265,15 @@ d="$(new_dir oldpost)"
 post "$d" old 2026-10-30 "That was the annoying part — really. **a** **b** **c**"
 if run "$d" | grep -q '^WARN'; then bad "post dated before 2026-11-01 was checked"; else ok "posts dated before 2026-11-01 are exempt"; fi
 
+# 12b. undated posts (drafts) count as new: they are checked, dated ones keep the cutoff
+d="$(new_dir undated)"
+printf '+++\ntitle = "Draft"\ndraft = true\n+++\n\n%s\n\nThat was the annoying part.\n' "$GOOD_BODY" > "$d/draft.md"
+expect_rule "undated draft is checked" "$d" retired-phrase
+d="$(new_dir undatedclean)"
+printf '+++\ntitle = "Draft"\ndraft = true\n+++\n\n%s\n' "$GOOD_BODY" > "$d/draft.md"
+out="$(run "$d")"
+if echo "$out" | grep -q '1 post(s) dated 2026-11-01 or later, 0 finding(s)'; then ok "clean undated draft counts as checked"; else bad "undated clean draft"; echo "$out" | sed 's/^/     /'; fi
+
 # 13. a finding exits 1 (blocking); VOICE_WARN_ONLY=1 exits 0; the passing fixture exits 0
 d="$(new_dir exit)"; post "$d" new 2026-11-10 "$GOOD_BODY
 

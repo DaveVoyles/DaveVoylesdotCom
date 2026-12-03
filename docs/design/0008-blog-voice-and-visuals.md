@@ -91,7 +91,7 @@ The five live posts were read in full and the four scheduled ones in part, and a
 | The silence that never ended | 2026-11-13 | scheduled | 13 | 0 | 15 | numbers, manual quote |
 | Old is not done | 2026-11-18 | scheduled | 15 | 0 | 12 | numbers |
 | A private repo is not private work | 2026-11-23 | scheduled | 18 | 0 | 11 | numbers (17 rows against 12) |
-| The CI that only checked what I touched | 2026-12-03 | scheduled | 15 | 0 | 6 | numbers |
+| All my checks passed, and the build still broke (file: ci-that-only-checked-what-you-touched; retitled 2026-12-01) | 2026-12-03 | scheduled | 15 | 0 | 6 | numbers |
 
 Two live posts fail the checker's threshold (32 and 22). The two chosen for rewriting are the two newest, which sit at the top of the home page. `per-checkout-isolation` passes the threshold at 19 and is chosen anyway, because it has 38 bold spans and no incident, which the score does not weigh. Six habits make the weaker posts read as machine-written.
 
