@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --ds-canvas: rgb(10, 15, 12);
+    --ds-surface: rgb(16, 24, 19);
+    --ds-ink: rgb(232, 241, 234);
+    --ds-border: rgb(31, 47, 37);
+    --ds-text-muted: rgb(147, 166, 154);
+    --ds-accent: rgb(127, 211, 154);
+    --ds-accent-fg: rgb(10, 15, 12);
+    --ds-content: rgb(195, 211, 200);
+    --ds-verified: rgb(80, 196, 184);
+    --ds-review: rgb(232, 176, 80);
+    --ds-blocked: rgb(232, 120, 112);
+    --ds-infra: rgb(160, 168, 176);
+    --ds-human: rgb(110, 168, 230);
+    --ds-agent: rgb(176, 148, 220);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: var(--ds-canvas); }
+  .cover { width: 800px; height: 450px; display: block; }
+</style>
+</head>
+<body>
+<svg class="cover" viewBox="0 0 800 450" width="800" height="450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A closed box with a check mark, beside an empty outlined row that holds a small clock">
+  <defs>
+    <filter id="glow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+  <rect width="800" height="450" style="fill:var(--ds-canvas)"/>
+  <ellipse cx="390" cy="230" rx="280" ry="150" style="fill:var(--ds-accent);fill-opacity:.06"/>
+
+  <g data-prop="ground">
+    <rect x="48" y="324" width="704" height="88" rx="16" style="fill:var(--ds-surface)"/>
+    <path d="M64 324 H736" fill="none" style="stroke:var(--ds-ink);stroke-opacity:.28" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <ellipse data-prop="merge-glow" cx="246" cy="214" rx="128" ry="96" style="fill:var(--ds-accent);fill-opacity:.22" filter="url(#glow)"/>
+
+  <g data-prop="merge">
+    <rect x="132" y="132" width="236" height="184" rx="22" style="fill:var(--ds-border)"/>
+    <rect x="118" y="112" width="236" height="184" rx="22" style="fill:var(--ds-surface);stroke:var(--ds-accent)" stroke-width="5"/>
+    <path d="M140 132 H332" fill="none" style="stroke:var(--ds-ink);stroke-opacity:.35" stroke-width="2" stroke-linecap="round"/>
+    <rect x="142" y="156" width="188" height="112" rx="14" style="fill:var(--ds-canvas)"/>
+    <g transform="translate(154,128)" fill="none" style="stroke:var(--ds-ink);stroke-opacity:.7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="4" cy="4" r="3.2" style="fill:var(--ds-ink);stroke:none"/>
+      <circle cx="4" cy="18" r="3.2" style="fill:var(--ds-ink);stroke:none"/>
+      <path d="M8 6 C16 6 18 11 26 11 M8 16 C16 16 18 11 26 11"/>
+      <circle cx="30" cy="11" r="3.2" style="fill:var(--ds-accent);stroke:none"/>
+    </g>
+    <path d="M196 214 l28 30 62-68" fill="none" style="stroke:var(--ds-accent)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <ellipse cx="246" cy="312" rx="96" ry="8" style="fill:var(--ds-ink);fill-opacity:.14"/>
+
+  <g data-prop="row">
+    <rect x="412" y="236" width="268" height="72" rx="14" style="fill:var(--ds-canvas);stroke:var(--ds-ink);stroke-opacity:.82" stroke-width="4" stroke-dasharray="11 9"/>
+    <rect x="424" y="248" width="168" height="48" rx="8" fill="none" style="stroke:var(--ds-border)" stroke-width="2"/>
+  </g>
+  <ellipse cx="546" cy="316" rx="110" ry="7" style="fill:var(--ds-ink);fill-opacity:.1"/>
+
+  <g data-prop="clock">
+    <circle cx="640" cy="272" r="26" style="fill:var(--ds-surface);stroke:var(--ds-review)" stroke-width="4"/>
+    <circle cx="640" cy="272" r="2.4" style="fill:var(--ds-ink)"/>
+    <path d="M640 272 V254" fill="none" style="stroke:var(--ds-ink)" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M640 272 L654 280" fill="none" style="stroke:var(--ds-ink)" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+</svg>
+</body>
+</html>
