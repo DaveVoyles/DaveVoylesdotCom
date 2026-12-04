@@ -1,5 +1,6 @@
 +++
-draft = true
+draft = false
+date = "2026-12-31T08:00:00-05:00"
 title = 'My pull request was green before its tests had started'
 author = 'Dave Voyles'
 description = "Over two days my tools got \"is this pull request green?\" wrong three different ways. An old failed run blocked a good change, a check that hadn't started yet counted as a pass, and a test that caught a real problem had no power to stop the merge. Here's the rule I use now, with a small jq sketch you can run against your own repo."
