@@ -10,8 +10,8 @@ topics = ['Tech', 'AI and Agents']
 [cover]
 image = "/images/posts/green-before-it-started-cover.png"
 social = "/images/posts/green-before-it-started-cover-social.png"
-alt = "A pull request merge box showing a green all clear, while a small clock icon beside one check shows it has not started"
-caption = "All clear, said the box. One check was still in line."
+alt = "A green status lamp glows over an empty factory assembly line, with still belts and vacant fixtures and no one at the stations."
+caption = "The line had the all-clear. Nothing had started."
 +++
 
 My merge tool refused the same pull request twice, and both times it was right, because the wait tool that called it green was looking at a check list where the real tests hadn't started yet. I got the question, is this pull request green, wrong three different ways between November 30 and December 1.
