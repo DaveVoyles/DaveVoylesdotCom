@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --ds-canvas: rgb(10, 15, 12);
+    --ds-surface: rgb(16, 24, 19);
+    --ds-ink: rgb(232, 241, 234);
+    --ds-border: rgb(31, 47, 37);
+    --ds-text-muted: rgb(147, 166, 154);
+    --ds-accent: rgb(127, 211, 154);
+    --ds-content: rgb(195, 211, 200);
+    --ds-verified: rgb(80, 196, 184);
+    --ds-review: rgb(232, 176, 80);
+    --ds-blocked: rgb(232, 120, 112);
+    --ds-infra: rgb(160, 168, 176);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: var(--ds-canvas); }
+  .fig {
+    width: 800px;
+    padding: 28px;
+    background: var(--ds-canvas);
+    color: var(--ds-ink);
+    font: 600 18px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .log {
+    border: 2px solid var(--ds-border);
+    border-radius: 12px;
+    background: var(--ds-surface);
+  }
+  .panel {
+    padding: 18px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .panel + .panel { border-top: 2px solid var(--ds-border); }
+  h2 {
+    font-size: 32px;
+    line-height: 1.15;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 68px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 2px solid var(--ds-border);
+    background: var(--ds-canvas);
+  }
+  .row.failed { border-left: 8px solid var(--ds-blocked); }
+  .row.passed { border-left: 8px solid var(--ds-verified); }
+  .row.empty {
+    border-style: dashed;
+    border-left-style: dashed;
+    background: transparent;
+  }
+  .mark { width: 28px; height: 28px; flex: none; }
+  .row.failed .mark { color: var(--ds-blocked); }
+  .row.passed .mark { color: var(--ds-verified); }
+  .row.empty .mark { color: var(--ds-review); }
+  .name { font-size: 28px; font-weight: 700; color: var(--ds-ink); line-height: 1.15; }
+  .name.stack { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .state {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ds-ink);
+    margin-left: auto;
+    white-space: nowrap;
+    line-height: 1.15;
+  }
+  .age {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ds-content);
+    white-space: nowrap;
+    line-height: 1.15;
+  }
+  .row.empty .age { margin-left: auto; }
+  .answer {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ds-ink);
+    background: var(--ds-canvas);
+    border: 2px solid var(--c, var(--ds-border));
+    border-radius: 8px;
+    padding: 10px 14px;
+  }
+  .ans-no { --c: var(--ds-blocked); }
+  .ans-early { --c: var(--ds-review); }
+  .ans-open { --c: var(--ds-infra); }
+</style>
+</head>
+<body>
+<div class="fig">
+  <div class="log">
+    <section class="panel" data-panel="1">
+      <h2 data-box>Rerun</h2>
+      <div class="row failed" data-box>
+        <svg class="mark" viewBox="0 0 28 28" aria-hidden="true">
+          <path d="M8 8 L20 20 M20 8 L8 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="name">gates</span>
+        <span class="state">failed</span>
+        <span class="age">older</span>
+        <span class="age">required</span>
+      </div>
+      <div class="row passed" data-box>
+        <svg class="mark" viewBox="0 0 28 28" aria-hidden="true">
+          <path d="M7 14 l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="name">gates</span>
+        <span class="state">passed</span>
+        <span class="age">newer</span>
+        <span class="age">required</span>
+      </div>
+      <div class="answer ans-no" data-box>merge tool: no</div>
+    </section>
+
+    <section class="panel" data-panel="2">
+      <h2 data-box>Not started</h2>
+      <div class="row passed" data-box>
+        <svg class="mark" viewBox="0 0 28 28" aria-hidden="true">
+          <path d="M7 14 l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="name">triage</span>
+        <span class="state">passed</span>
+      </div>
+      <div class="row empty" data-box>
+        <svg class="mark" viewBox="0 0 28 28" aria-hidden="true">
+          <circle cx="14" cy="14" r="8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 3"/>
+        </svg>
+        <span class="name stack">gates<span>queued, no row yet</span></span>
+        <span class="age">required</span>
+      </div>
+      <div class="answer ans-early" data-box>wait tool: green</div>
+    </section>
+
+    <section class="panel" data-panel="3">
+      <h2 data-box>Not required</h2>
+      <div class="row failed" data-box>
+        <svg class="mark" viewBox="0 0 28 28" aria-hidden="true">
+          <path d="M8 8 L20 20 M20 8 L8 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="name">content tests</span>
+        <span class="state">failed</span>
+        <span class="age">not required</span>
+      </div>
+      <div class="answer ans-open" data-box>merge still open</div>
+    </section>
+  </div>
+</div>
+</body>
+</html>
