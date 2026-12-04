@@ -21,13 +21,13 @@
   .fig {
     width: 800px;
     height: 420px;
-    padding: 28px 32px 24px;
+    padding: 24px 28px 20px;
     background: var(--ds-canvas);
     color: var(--ds-ink);
     font: 600 18px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
   }
   h1 {
     font-size: 34px;
@@ -44,14 +44,15 @@
     border: 2px solid var(--ds-border);
     border-radius: 12px;
     background: var(--ds-surface);
-    padding: 16px 16px 16px 18px;
+    padding: 14px 14px 14px 16px;
     border-left: 6px solid var(--ds-border);
+    min-height: 0;
   }
   .row {
     display: flex;
     align-items: center;
     gap: 12px;
-    min-height: 64px;
+    min-height: 72px;
     padding: 8px 14px;
     border-radius: 8px;
     border: 2px solid var(--ds-border);
@@ -62,52 +63,63 @@
   .row.empty {
     border-style: dashed;
     background: transparent;
-    min-height: 64px;
   }
-  .slot { position: relative; min-height: 64px; }
-  .slot .layer { display: none; }
+  .slot { position: relative; }
+  .slot .layer { display: none; width: 100%; }
   body[data-beat="1"] .slot .empty,
   body[data-beat="2"] .slot .empty { display: flex; }
   body[data-beat="3"] .slot .progress { display: flex; }
   body[data-beat="4"] .slot .passed,
-  body[data-beat="4a"] .slot .passed,
   body[data-beat="5"] .slot .passed { display: flex; }
   .mark { width: 28px; height: 28px; flex: none; }
   .row.passed .mark { color: var(--ds-verified); }
   .row.progress .mark { color: var(--ds-review); }
   .row.empty .mark { color: var(--ds-review); }
   .name { font-size: 28px; font-weight: 700; color: var(--ds-ink); line-height: 1.15; }
-  .state { font-size: 22px; font-weight: 700; color: var(--ds-ink); margin-left: auto; }
+  .name.stack { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .state {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ds-ink);
+    margin-left: auto;
+    white-space: nowrap;
+    line-height: 1.15;
+  }
+  .age {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ds-content);
+    white-space: nowrap;
+    line-height: 1.15;
+  }
+  .row.empty .age { margin-left: auto; }
   .badge {
-    position: relative;
-    height: 60px;
+    min-height: 64px;
     border-radius: 8px;
     border: 2px solid var(--ds-border);
     background: var(--ds-canvas);
+    display: flex;
+    align-items: stretch;
   }
   .badge .b {
     display: none;
-    position: absolute;
-    inset: 0;
     align-items: center;
-    padding: 0 16px;
-    font-size: 26px;
+    width: 100%;
+    padding: 8px 16px;
+    font-size: 32px;
     font-weight: 700;
+    line-height: 1.15;
     color: var(--ds-ink);
-    border-radius: 6px;
+    white-space: nowrap;
   }
   body[data-beat="1"] .badge .old { display: flex; }
   body[data-beat="2"] .badge .wait,
   body[data-beat="3"] .badge .wait,
-  body[data-beat="4a"] .badge .wait { display: flex; }
-  body[data-beat="4"] .badge .green,
+  body[data-beat="4"] .badge .wait { display: flex; }
   body[data-beat="5"] .badge .green { display: flex; }
-  .badge .old { border: 2px solid var(--ds-verified); }
-  .badge .wait { border: 2px solid var(--ds-review); }
-  .badge .green { border: 2px solid var(--ds-accent); }
-  @media (prefers-reduced-motion: reduce) {
-    body { }
-  }
+  .badge .old { border: 2px solid var(--ds-verified); border-radius: 6px; }
+  .badge .wait { border: 2px solid var(--ds-review); border-radius: 6px; }
+  .badge .green { border: 2px solid var(--ds-accent); border-radius: 6px; }
 </style>
 </head>
 <body data-beat="1">
@@ -126,7 +138,8 @@
         <svg class="mark" viewBox="0 0 28 28" aria-hidden="true">
           <circle cx="14" cy="14" r="8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 3"/>
         </svg>
-        <span class="name">gates (queued, no row yet)</span>
+        <span class="name stack">gates<span>queued, no row yet</span></span>
+        <span class="age">required</span>
       </div>
       <div class="row progress layer progress" data-box data-layer="progress">
         <svg class="mark" viewBox="0 0 28 28" aria-hidden="true">
@@ -135,6 +148,7 @@
         </svg>
         <span class="name">gates</span>
         <span class="state">in progress</span>
+        <span class="age">required</span>
       </div>
       <div class="row passed layer passed" data-box data-layer="passed">
         <svg class="mark" viewBox="0 0 28 28" aria-hidden="true">
@@ -142,6 +156,7 @@
         </svg>
         <span class="name">gates</span>
         <span class="state">passed</span>
+        <span class="age">required</span>
       </div>
     </div>
   </div>
@@ -151,53 +166,5 @@
     <div class="b green" data-layer="green">fixed wait tool: green</div>
   </div>
 </div>
-<script>
-function showBeat(n) {
-  document.body.dataset.beat = String(n);
-  document.querySelectorAll("[data-layer]").forEach(function (el) {
-    el.style.display = "";
-    el.style.opacity = "";
-    el.style.position = "";
-    el.style.inset = "";
-  });
-}
-function showBlend(kind, toward) {
-  document.body.dataset.beat = "blend";
-  document.querySelectorAll("[data-layer]").forEach(function (el) {
-    el.style.display = "none";
-    el.style.opacity = "";
-    el.style.position = "";
-    el.style.inset = "";
-  });
-  var pairs = {
-    badge12: ["old", "wait"],
-    slot23: ["empty", "progress"],
-    passedWait: ["wait", "green"]
-  };
-  var pair = pairs[kind];
-  pair.forEach(function (name, i) {
-    var el = document.querySelector('[data-layer="' + name + '"]');
-    el.style.display = "flex";
-    el.style.position = "absolute";
-    el.style.inset = "0";
-    el.style.opacity = String(i === 0 ? 1 - toward : toward);
-  });
-  if (kind === "slot23") {
-    document.querySelector('[data-layer="old"]').style.display = "none";
-    var wait = document.querySelector('[data-layer="wait"]');
-    wait.style.display = "flex";
-    wait.style.position = "absolute";
-    wait.style.inset = "0";
-    wait.style.opacity = "1";
-  }
-  if (kind === "badge12" || kind === "passedWait") {
-    var slot = kind === "passedWait" ? "passed" : "empty";
-    var row = document.querySelector('.slot [data-layer="' + slot + '"]');
-    row.style.display = "flex";
-    row.style.position = "";
-    row.style.opacity = "1";
-  }
-}
-</script>
 </body>
 </html>

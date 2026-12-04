@@ -47,8 +47,8 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    min-height: 60px;
-    padding: 8px 14px;
+    min-height: 68px;
+    padding: 10px 14px;
     border-radius: 8px;
     border: 2px solid var(--ds-border);
     background: var(--ds-canvas);
@@ -60,20 +60,30 @@
     border-left-style: dashed;
     background: transparent;
   }
-  .row.flag {
-    border-style: dashed;
-    border-left: 8px solid var(--ds-infra);
-    min-height: 48px;
-  }
   .mark { width: 28px; height: 28px; flex: none; }
   .row.failed .mark { color: var(--ds-blocked); }
   .row.passed .mark { color: var(--ds-verified); }
   .row.empty .mark { color: var(--ds-review); }
   .name { font-size: 28px; font-weight: 700; color: var(--ds-ink); line-height: 1.15; }
-  .state { font-size: 22px; font-weight: 700; color: var(--ds-ink); margin-left: auto; }
-  .age { font-size: 18px; font-weight: 700; color: var(--ds-content); }
+  .name.stack { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .state {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ds-ink);
+    margin-left: auto;
+    white-space: nowrap;
+    line-height: 1.15;
+  }
+  .age {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ds-content);
+    white-space: nowrap;
+    line-height: 1.15;
+  }
+  .row.empty .age { margin-left: auto; }
   .answer {
-    font-size: 26px;
+    font-size: 32px;
     font-weight: 700;
     line-height: 1.2;
     color: var(--ds-ink);
@@ -99,6 +109,7 @@
         <span class="name">gates</span>
         <span class="state">failed</span>
         <span class="age">older</span>
+        <span class="age">required</span>
       </div>
       <div class="row passed" data-box>
         <svg class="mark" viewBox="0 0 28 28" aria-hidden="true">
@@ -107,6 +118,7 @@
         <span class="name">gates</span>
         <span class="state">passed</span>
         <span class="age">newer</span>
+        <span class="age">required</span>
       </div>
       <div class="answer ans-no" data-box>merge tool: no</div>
     </section>
@@ -124,7 +136,8 @@
         <svg class="mark" viewBox="0 0 28 28" aria-hidden="true">
           <circle cx="14" cy="14" r="8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 3"/>
         </svg>
-        <span class="name">gates (queued, no row yet)</span>
+        <span class="name stack">gates<span>queued, no row yet</span></span>
+        <span class="age">required</span>
       </div>
       <div class="answer ans-early" data-box>wait tool: green</div>
     </section>
@@ -137,9 +150,7 @@
         </svg>
         <span class="name">content tests</span>
         <span class="state">failed</span>
-      </div>
-      <div class="row flag" data-box>
-        <span class="name">not required</span>
+        <span class="age">not required</span>
       </div>
       <div class="answer ans-open" data-box>merge still open</div>
     </section>
