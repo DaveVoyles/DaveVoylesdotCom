@@ -1,6 +1,6 @@
 +++
-date = '2026-11-22T12:00:00-05:00'
-draft = true
+date = '2026-12-04T19:16:00-05:00'
+draft = false
 title = "If I can't watch it, it didn't run"
 author = 'Dave Voyles'
 description = "My agent wrote down that I watched a session I never saw. Now every run in my agent chain needs a window I can open or proof it left behind, and a run with neither counts as not run."
@@ -9,6 +9,7 @@ tags = ['Build-log', 'AI agents', 'agent tooling', 'Hermes', 'automation']
 topics = ['Tech', 'AI and Agents']
 [cover]
 image = '/images/posts/if-i-cant-watch-it-it-didnt-run-cover.png'
+social = '/images/posts/if-i-cant-watch-it-it-didnt-run-cover-social.png'
 alt = 'Two identical monitors side by side, one lit with activity and one dark, standing for a run I can watch next to one I cannot'
 caption = 'Two windows into the same basement. Only one of them was on.'
 +++
