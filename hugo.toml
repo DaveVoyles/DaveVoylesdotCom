@@ -101,6 +101,11 @@ disableThemeToggle = true
 ShowToc = true
 
 # Manifest / browser chrome — must match --ds-bg dark (web-design-standards).
+# Visitor counts (GoatCounter: no cookies, no consent banner needed). Put the site
+# code here, the part before .goatcounter.com in your dashboard address. Empty = off.
+[params.analytics]
+goatcounter = ""
+
 [params.assets]
 theme_color = "#0a0f0c"
 msapplication_TileColor = "#0a0f0c"

@@ -48,8 +48,9 @@ WordPress/Squarespace/Wix:
 - **🚫 No contact forms.** A static site can't run form-submission logic
   itself — you'd need a third-party form handler (like
   [Formspree](https://formspree.io/)) that the form just POSTs to.
-- **🚫 No built-in analytics.** Nothing tracks visitors unless you add a
-  snippet (Google Analytics, Plausible, etc.) yourself.
+- **📊 Analytics is opt-in.** The site ships a GoatCounter snippet (no cookies,
+  no personal data) that stays off until `params.analytics.goatcounter` in
+  `hugo.toml` holds the site code. It only loads in production builds.
 - **🚫 No live preview / WYSIWYG editor.** Every edit is a Markdown file. You
   (or an agent) edit the file, then `hugo server` locally shows you what it
   looks like before it goes live.

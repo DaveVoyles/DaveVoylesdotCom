@@ -1,3 +1,10 @@
 <link rel="preload" href="{{ "fonts/geist-latin-500-800.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{- partial "fx.html" . }}
 {{- partial "transitions.html" . }}
+{{- /* Visitor counts via GoatCounter: no cookies, no personal data, one small script.
+       Off until params.analytics.goatcounter holds the site code, and only in production builds. */ -}}
+{{- with site.Params.analytics.goatcounter }}
+{{- if hugo.IsProduction }}
+<script data-goatcounter="https://{{ . }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+{{- end }}
+{{- end }}
