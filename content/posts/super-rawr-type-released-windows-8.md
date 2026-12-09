@@ -16,4 +16,4 @@ Super Rawr-Type, my 2D sidescrolling JavaScript shooter, is finally available fo
 
 The project is open source, and [you can find my GitHub here.](https://github.com/DaveVoyles/Super-Rawr-Type-Windows8)
 
-I’ve also made a number of tutorials for the game, [which can be found here.](http://davevoyles.azurewebsites.net/html5-javascript/)
+I’ve also made a number of tutorials for the game, which can be found here.

@@ -12,7 +12,7 @@ topics = ["Gaming", "Tech"]
 
 **RESOURCES:** [You can find the source for this project on my GitHub.](https://github.com/DaveVoyles/prime31-azure)
 
-[In part 1 of my tutorial,](http://davevoyles.azurewebsites.net/prime31-azure-plugin-win8-wp8-unity-games/) I showed you how you how to set up the initial project with prime[31]. Now that we have it built, I’m going to walk you through the code, as well as how it all works.
+In part 1 of my tutorial, I showed you how you how to set up the initial project with prime[31]. Now that we have it built, I’m going to walk you through the code, as well as how it all works.
 
 Now that we have the project built, let’s open it up the metro folder, and launch the *Prime31* Visual Studio solution.
 
@@ -143,6 +143,6 @@ Now you’ll see top item in the leaderboard list says *Johnny Quest*. Head to 
 
 ## To Be Continued…
 
-[Find the final part of the tutorial, part 3, here.](http://davevoyles.azurewebsites.net/prime31-azure-plugin-win8-wp8-unity-games-part-3/)
+[Find the final part of the tutorial, part 3, here.](/posts/prime31-azure-plugin-win8-wp8-unity-games-part-3/)
 
 **RESOURCES:** [You can find the source for this project on my GitHub.](https://github.com/DaveVoyles/prime31-azure)

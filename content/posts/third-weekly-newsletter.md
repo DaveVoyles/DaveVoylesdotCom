@@ -21,7 +21,7 @@ Gaming / Game Dev
 * [Xamarin’s new 2D C# crossplatform gaming framework](http://blog.xamarin.com/introducing-cocossharp/)
 * [Universal Apps in Unity – Unity Blog](http://blogs.unity3d.com/2014/08/07/introducing-universal-windows-applications-in-unity/)
 * [Marketing tips from devs who have over 3 million downloads – MSDN](http://blogs.msdn.com/b/developerexperience/archive/2014/06/18/4-tips-from-a-moonlight-game-dev-on-reaching-3-million-downloads-through-windows-store.aspx)
-* [How to reach the press as a game dev – John Polson](http://davevoyles.azurewebsites.net/advanced-press-tips-beginners-get-game-noticed/)
+* How to reach the press as a game dev – John Polson
 * [John Romero is making another shooter – Joystiq](http://www.joystiq.com/2014/08/11/john-romero-i-havent-made-a-shooter-since-2000-so/)
 * [The js13kGames HTML5 and JavaScript Game Development Competition Has Begun](http://javascriptweekly.us1.list-manage.com/track/click?u=0618f6a79d6bb9675f313ceb2&id=5ee5985131&e=d1bf368708)
 * [Dan Adelman’s advice for indies](http://www.gamesindustry.biz/articles/2014-08-06-dan-adelmans-advice-for-indies)

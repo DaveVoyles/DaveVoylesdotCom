@@ -10,7 +10,7 @@ topics = ["Gaming", "Tech"]
 
 
 
-This ties into my previous post, where I spoke about **[how to get your game or app on Xbox One.](http://davevoyles.azurewebsites.net/get-game-app-xbox-one/)**
+This ties into my previous post, where I spoke about **[how to get your game or app on Xbox One.](/posts/get-game-app-xbox-one/)**
 
 Microsoft unveiled quiet a bit of information regarding SmartGlass during BUILD 2012, and much of it is available **[via this Power Point presentation.](http://video.ch9.ms/sessions/build/2012/2-028.pptx)**Ignore most of the C++ in there; I never had to touch any of that. All of my work was done via JavaScript and it worked fine.
 

@@ -37,4 +37,4 @@ Here’s a Power Point presentation that I wrote to get you started as well:
 
 [**Step-by-step guide for exporting from Construct2 to Windows phone**](https://skydrive.live.com/redir?resid=51CCFDB424CB429E!62574&authkey=!ALptfvBVqyRCgDY&ithint=file%2c.pdf)
 
-Have any questions? **[Feel free to get in touch with me!](mailto:%20Dvoyles@Microsoft.com)**
+Have any questions? **Feel free to get in touch with me!**

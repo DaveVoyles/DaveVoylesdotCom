@@ -8,4 +8,4 @@ tags = ["Programming", "Windows 8", "Windows Phone 8"]
 topics = ["Tech"]
 +++
 
-[iframe src=”http://www.slideshare.net/slideshow/embed\_code/34969684″ width=”676″ height=”600″ frameborder=”0″ marginwidth=”0″ marginheight=”0″ scrolling=”no”]
+The slides from this talk are on SlideShare: [Windows 8 app development for beginners](https://www.slideshare.net/slideshow/embed_code/34969684).

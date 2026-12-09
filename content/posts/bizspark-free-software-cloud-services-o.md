@@ -35,7 +35,7 @@ Whether you are a **stude**nt, **startup**, or an **indie game developer**, Micr
 
 ## A code to get you started
 
-If you think you qualify, feel free to reach out to me and let me know what you are working on. The BizSpark team will take a look at your profile, and you’ll hear back in a few days. If you do sign up, feel free to [shoot me an e-mail](mailto:Dvoyles@microsoft.com) and see how else I can help you!
+If you think you qualify, feel free to reach out to me and let me know what you are working on. The BizSpark team will take a look at your profile, and you’ll hear back in a few days. If you do sign up, feel free to shoot me an e-mail and see how else I can help you!
 
 I suggest starting with this [BizSpark Enrollment tutorial](http://bretstateham.com/bizspark-enrollment-tutorial/),  followed by [BuildYourBiz.org,](http://buildyourbiz.org/) which offers tons of tutorials. We also have [Microsoft Virtual Academy](http://www.microsoftvirtualacademy.com/) too.
 
@@ -45,4 +45,4 @@ You may have to log in with your Microsoft ID first, (the top right corner of th
 
 ## Marketing support from Microsoft
 
-We’re always looking to share the stories of developers who are building on our platform. Whether you currently have a product built with our tools, are are considering it, [reach out to me](mailto:dvoyles@microsoft.com) and I’d love to discuss an interview. Take a look at some of my other video work on [Channel 9](https://channel9.msdn.com/Niners/DaveVoyles) and interviews on the [Indie Dev Podcas](http://indiedevpodcast.com/)t.
+We’re always looking to share the stories of developers who are building on our platform. Whether you currently have a product built with our tools, are are considering it, reach out to me and I’d love to discuss an interview. Take a look at some of my other video work on [Channel 9](https://channel9.msdn.com/Niners/DaveVoyles) and interviews on the [Indie Dev Podcas](http://indiedevpodcast.com/)t.
