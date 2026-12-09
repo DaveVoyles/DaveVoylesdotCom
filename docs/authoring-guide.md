@@ -85,6 +85,34 @@ a different era. Do not mine posts that are scheduled but not yet live.
 - Public links only: no links from a post to private GitHub, and describe
   ADRs and repo files in prose.
 
+#### Plain-language bar (2026-12-08)
+
+Dave read the posts written to the standard above and found them "still too
+technical": they sounded like "a hardcore software engineer wrote it". The bar
+is now **an executive or a PM can follow it without stopping**. The model for
+that level is `content/posts/the-lock-that-outlived-its-owner.md` as rewritten
+on 2026-12-08; read it before drafting, and compare it with its earlier
+version in git history to see what changed. The two voice exemplars named
+above still show the sound; the lock post shows the level. The long form,
+with Dave's words, is the vault's `blog-creation-process` (rules 11 to 20).
+
+- One everyday picture carries the whole post (the lock post: an "in use"
+  sign on a meeting room). One picture, start to finish.
+- Open on that picture or on the moment something went wrong, not on what
+  the reader will learn.
+- Plain words first. A technical word appears once, introduced ("Programmers
+  call that sign a lock"), and only if the reader needs it later.
+- No command names, flags, file paths, error codes or function names in
+  running prose. Say what the thing does.
+- At most one code box, unchanged, introduced as optional for engineers.
+- Fewer caveats, in plain words. Still print the gap that is not fixed.
+- End on something a non-engineer can use: questions for their team, or
+  what to watch for. Not shell steps.
+- About 900-1,300 words. This replaces the 1,800 ceiling for teaching posts.
+- If a figure's artwork uses a technical word, the caption explains it.
+- A plain-language pass on an existing post freezes the facts: it may drop
+  detail and may not add any. Title, date and draft state do not change.
+
 #### Shapes to rotate
 
 A post picks one shape. The same shape does not run three times in a row.

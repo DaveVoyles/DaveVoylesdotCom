@@ -3,7 +3,7 @@ date = "2026-10-19T10:00:00-04:00"
 draft = false
 title = 'Tests that never ran now run'
 author = 'Dave Voyles'
-description = 'CI stayed green while a film render test failed on the default branch for about six hours — because the mixed browser-and-unit file that held it had sat off the schedule for a long time.'
+description = 'A test failed on my main branch for about six hours while every check stayed green, because the file holding it had never been on the list of things the checks run.'
 categories = ['Programming', 'AI']
 tags = ['Build-log', 'CI', 'testing', 'film', 'ops', 'AI agents']
 topics = ['Tech', 'AI and Agents']
@@ -13,63 +13,66 @@ alt = 'A tray of four round lamps: three lit green with check marks, and one dar
 caption = 'Green means the checks you scheduled passed. It does not mean every test you wrote ran.'
 +++
 
-A case that checks how a scene render names its output broke on the default branch and stayed broken for about six hours, until someone ran it by hand. CI never flagged it, because the file that held that case had sat off the continuous-integration checks for a long time. The dashboard had not been asked to run that file.
+A test in one of my projects failed on the main branch, the shared copy of the code that everyone's work feeds into, and it stayed failed for about six hours, until someone ran it by hand. The automatic checks stayed green the whole time, because the file that held that test had been off their list for a long time.
 
-The rule I took from it is that **green only proves the checks you scheduled.** That case never ran in CI, and the failure never showed up.
+Picture a building inspector who walks the halls with a clipboard, ticks every room on it, and signs off that the building is safe. Now picture a flooded basement that was never written on the clipboard. The sign-off was honest. Nobody had asked the inspector to go downstairs.
+
+**Green only tells you about the checks somebody put on the list.**
 
 <!-- figure: primary (D1), scheduled green path vs unscheduled failing case trapped off the board; comparison fork; Field Notes lane -->
 
-![A green CI board labeled All green beside a sealed Unscheduled folder with a failing, unseen test ticket inside, marked Not on the list](/images/posts/tests-that-never-ran-scheduled-vs-not.png "The board showed every scheduled check passing. The failing case sat in a file that was not on the list.")
+![A green CI board labeled All green beside a sealed Unscheduled folder with a failing, unseen test ticket inside, marked Not on the list](/images/posts/tests-that-never-ran-scheduled-vs-not.png "The board showed every scheduled check passing. The failing case sat in a file that was not on the list. (CI is the automatic check that runs when you propose a change.)")
 
-## The file that sat off the board
+## The file nobody had put on the clipboard
 
-**CI** (continuous integration) is the automatic check run that starts when you propose a change. Green means those checks passed. The CI schedule is the list of checks your workflow actually starts, and if a test is not on that list, green does not cover it. I already write about eval gates on this site: checks that are supposed to be real, not ones that cannot fail. **Schedule omission** is when the gate is honest about what it ran, and you never put the failing file on the stage.
+Whenever someone proposes a change to my code, a set of automatic checks starts up. Engineers call this **continuous integration**, or CI for short, and its green light is what most of us read as "safe to ship." What the light really means is narrower: every check the setup was told to start has passed. A test that isn't on that list doesn't get a vote.
 
-In a film and design toolchain I use for short product films and page kits, several test suites for film and design and related kits had never been wired into the checks workflow. One render test file mixed heavy browser-and-ffmpeg cases with a few pure argument-parsing cases. A browser case drives a real browser, often through Playwright, and sometimes shells out to ffmpeg for video or audio. A pure unit case needs only the language runtime: parse these flags, expect this name. No browser, no video encoder. Because the file as a whole needed Playwright and ffmpeg, it was left out of CI whole, so even the cheap cases never ran.
+The project in question is the toolkit I use to make short product films and page kits. Several of its test suites had never been connected to the checks at all. One of them was a mixed bag: a few heavy tests that open a real web browser and encode video, and a few light ones that only read a command and compare a name. The heavy ones are expensive to run, so the whole file was left out. That quietly took the cheap ones with it.
 
-That is a reasonable engineering compromise until the day a pure case starts failing on main and CI has no opinion about it.
+That's a sensible trade right up until the day one of the cheap ones starts failing and the checks have no opinion about it.
 
-## What the render case expected
+## What actually broke
 
-The case that hurt was a render `--scene` check. After a change in how renders name their output files, names follow the shape the film config picks, and the demo fixture produced a portrait frame. Aspect is the frame shape, and output filenames follow the shape the config picks. The test still hard-coded the older landscape expectation. The fixture itself had not changed in a long time. The test is what went stale.
+The failing test checks how a scene render names its output file. A change in how renders name those files meant the name now follows the frame shape the film's settings pick. The sample project the tests use, a small stand-in for a real film, produces a tall, portrait-shaped frame. The test still expected the older, wide landscape shape. The sample project hadn't changed in a long time. The test was the stale part.
 
-A fixture is a small canned project the tests use as a stand-in for a real film or page. Its aspect changed how the output is named, and the test still expected the old shape. It failed unseen on main while CI stayed green. Run locally with a name filter, it failed for a boring, honest reason: expected one aspect in the output name, got the other. On the default branch, CI never started that file, so the branch stayed green. That same afternoon, the suites that had never been on the board were wired into CI. The mixed file was still left off, and a change a few hours later broke a case inside it while CI stayed green.
+When someone ran it by hand, it failed for a plain reason: it expected one shape in the file name and got the other. On the main branch, the checks never started that file, so everything looked fine.
 
-| Piece | What we thought | What was true |
+That same afternoon, the suites that had never been on the list were connected. The mixed file stayed off, and a change a few hours later broke a test inside it while the light stayed green.
+
+| Piece | What I assumed | What was true |
 |---|---|---|
-| CI green | The important tests passed | The important *scheduled* tests passed |
-| Mixed test file | Too heavy for CI, so skip the file | The pure cases inside it were skipped too |
-| Render `--scene` case | Quiet / fine | Failing on main against the fixture’s aspect |
-| Unwired suites | “We will add them later” | Later arrived that afternoon, and the mixed file was still left off the board |
+| Green light | The important tests passed | The important tests on the list passed |
+| Mixed test file | Too heavy to run, so skip the file | The light tests inside got skipped too |
+| The file-name test | Quiet, so fine | Failing on main against the sample project |
+| Unconnected suites | "We'll add them later" | Later came that afternoon, and the mixed file was still left out |
 
 <!-- figure: cadence (D2), break shape: mixed file → whole file omitted → stale aspect red unseen; fix spine: pure case alone on schedule → expectation reads fixture → CI sees red then green; Field Notes lane -->
 
-![Broken path: Mixed file, Omit whole, Stale aspect. Fix path: Pure alone, Read fixture, CI sees it](/images/posts/tests-that-never-ran-fix-spine.png "The fix pulled the pure case out of the mixed file, pointed it at the real fixture, and put it on the schedule where CI can see it.")
+![Broken path: Mixed file, Omit whole, Stale aspect. Fix path: Pure alone, Read fixture, CI sees it](/images/posts/tests-that-never-ran-fix-spine.png "The fix pulled the light test out of the mixed file, pointed it at the real sample project, and put it on the list where the checks can see it. (A fixture is the small stand-in project the tests use.)")
 
-## Scheduled alone, not as a blob
+## Put the cheap test on the list by itself
 
-The file was not all-or-nothing. The pure case went on the schedule alone, and the heavy file stayed out as a whole until it has a real browser job, which was not "run everything."
+The fix was to stop treating the file as all or nothing. The light test doesn't need a browser, so it now runs alone as part of the cheap checks. The heavy tests stay out until there's a job built to host them. I didn't loosen anything to make it pass. The test now asks the sample project which frame shape to expect, and a second check covers the case where someone asks for landscape on purpose.
 
-The pure `--scene` argv case does not need a browser. It needs the test runner and a name pattern. So the film logic-only CI step now runs that case alone. The rest of the file, the part that truly needs Playwright and ffmpeg, stays out of that cheap step until there is a CI job that can host it. No expectation was loosened: the case now asks the fixture for the aspect it should expect, and a second assert covers an explicit landscape override.
+The afternoon's wiring had its own details. Each newly connected suite runs only when files in its own area change, so an untouched corner of the project doesn't pay for tests it can't have broken. Among them were checks on the "make me a new starter project" paths, and if those never run, a broken starter can ship looking fine. Renders also stopped depending on one personal copy of the code on one machine, and a couple of voice-related guard tests joined the checks, with the video tool they need installed on the machine that runs them.
 
-A few hours before the case broke, the suites that had never run at all had been wired into the checks workflow with path filters, so only the touched area pays for its tests. A **path filter** is a rule that runs a CI step only when files under a certain folder changed, so untouched areas do not pay for that step. Scaffold smoke checks cover a handful of "make a new starter" paths. A starter is a ready-made project template someone can copy. If its tests never run, a broken starter can ship looking fine. Renders stopped depending on a personal checkout on one machine, and a couple of voice-path guard tests joined CI the same way, path-filtered, honest about what they need on the runner (including ffmpeg on the path for the film voice step). All of that landed first. The mixed file was still off the board, and that is exactly where the next break hid.
+None of that touched the mixed file. As far as the checks were concerned, that file read "we meant to look someday" until the test went on the list, and then it read "we looked."
 
-None of that wiring covered this file. The board said "we meant to look someday" until the case was on the schedule, and then it said "we looked".
-
-| Failure mode | What it feels like | What to do |
+| Way this goes wrong | What it looks like | What to do |
 |---|---|---|
-| Theater gate | Checks that cannot really fail | Make failure possible and loud (different post) |
-| **Never scheduled** | Green while a known case is red on main | Inventory files not named in the workflow |
-| Mixed file left out whole | Browser cost teams out cheap cases | Split: schedule pure cases alone |
-| Stale fixture expectation | Test hard-codes a shape the fixture no longer implies | Assert against the fixture (or an explicit flag), not folklore |
-| Path filter that never matches | Step exists but never runs for real changes | Prove the filter with a deliberate touch |
+| Never put on the list | Green while a known test is red on main | Compare the files that exist with the files the checks start |
+| Mixed file left out whole | One heavy test costs you the cheap ones | Split it and schedule the light tests alone |
+| Stale expectation | The test assumes something the project no longer does | Make it ask the project, not memory |
+| A filter that never matches | The step exists but never runs on real changes | Prove it with one deliberate change |
 
-## When the next file is missing
+## How to find the next basement
 
-The pass is the same in a repo that trusts "CI is green": list the test files, diff that list against every job and step in the workflow. Anything missing is not covered by green. You flag mixed files in that pass. If one file needs a browser and also holds pure cases, the pure cases are one name-pattern away from CI, and you do not wait for a perfect browser job. When you mark a skip as "skip for now," you write down what you skipped. A comment in the workflow keeps the skip after the memory of it expires in a week. The step matters: run the newly scheduled case and confirm it fails for the reason you think, then land the expectation fix. Otherwise you have only scheduled a green that still means nothing. Orphan suites should run when their folder changes, not on every push, and not never.
+You can do this in any project that trusts its green light. List the test files, then compare that list with everything the checks actually start. Whatever is missing isn't covered, no matter what color the light is. Look especially for mixed files, because the light tests inside one are usually a short step from running on their own.
+
+When you decide to skip something for now, write down what you skipped, in the setup itself. A note there outlasts anyone's memory of the plan by a week. And when you add a test to the list, run it once and confirm it fails for the reason you think it does before you fix it. Otherwise you've only scheduled a green that still means nothing.
 
 ## What green is willing to miss
 
-Not every Playwright file belongs on the cheapest CI runner. Omission is a decision, and for a long time our decision was "leave the mixed file off the board," which quietly included a pure case that nobody was watching when it broke.
+Not every test belongs on the cheapest machine. Leaving something out is a decision, and ours was to leave the mixed file off, which also left out a light test nobody was watching when it broke.
 
-Green on that branch reported the cases on the schedule. If that is to mean "this branch is safe to ship," the schedule has to include the cases that would have stopped you, or you have to admit which failures you are willing not to see.
+If green is going to mean "this branch is safe to ship," the list has to include the tests that would have stopped you, or you have to say out loud which failures you're willing not to see. A fair question for any team is: what's on the clipboard, and who checks the rooms that aren't?
