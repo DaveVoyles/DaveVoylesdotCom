@@ -3,7 +3,7 @@ draft = false
 date = "2026-12-15T08:00:00-05:00"
 title = 'My computer thought I never left my desk'
 author = 'Dave Voyles'
-description = "A small script that was supposed to hand my laptop to CI when I walked away failed three times in one afternoon under launchd. The third time it didn't crash at all. It just read zero, forever. Here's the check I run on every launchd job now."
+description = "A small script meant to hand my laptop to the test machinery when I walked away failed three times in one afternoon. The third time it didn't crash. It just reported that I was always at my desk, and nobody noticed. Here's the check I run on every background job now."
 categories = ['Programming', 'AI']
 tags = ['automation', 'ops', 'macOS', 'How-to']
 topics = ['Tech', 'AI and Agents']
@@ -13,52 +13,46 @@ alt = "A single dark monitor alone on a desk edge, its readout a flat bar with n
 caption = "Nobody at the desk. The watcher said I had never left."
 +++
 
-Below is the two minute check that runs a launchd job the way launchd actually runs it. I wish I had run it before I spent a Monday afternoon watching the same small script fail three times.
+Picture a motion sensor over an office door, wired so that when it can't see anything, it assumes someone is in the room. The lights stay on, the log says "occupied," and nothing ever looks broken. Weeks later somebody asks why the building's power bill never drops at night.
 
-The script is what I call the idle watcher. My agents share a handful of Macs for test runs and reviews, and I wanted the MacBook Pro, the laptop I actually work on, to pick up pull request test jobs only when I'm not using it. The rule is short. When the laptop has been on power and idle for ten minutes, its CI runners start. When I come back, unplug it, or close the lid, they stop once the current job finishes. A short Python script checks those things on a timer, and launchd, the built-in macOS service that starts background jobs and keeps them running, runs the script. You can think of it as cron that also babysits.
+I had that sensor in a small script of mine, and I spent a Monday afternoon watching the same small script fail three times before I found it. My agents share a handful of Macs for test runs and reviews, and I wanted the MacBook Pro, the laptop I actually work on, to take on that work only when I'm away. The rule is short. When the laptop has been on power and idle for ten minutes, the test runners start. When I come back, unplug it, or close the lid, they stop once the current job finishes. A little Python script checks those things on a timer, and a macOS service called **launchd**, the built-in program that starts background jobs and keeps them running, runs the script. Think of it as a scheduler that also babysits.
 
-It worked fine in my terminal. Under launchd, it failed three different ways, and the third one was the one that worried me, because it didn't look like a failure at all.
+The script worked fine when I ran it myself. Under launchd it failed three different ways, and the third one worried me most, because it didn't look like a failure at all.
 
-A launchd job doesn't run in your shell. The environment launchd gives it is the test that counts. In the log, "I couldn't measure that" needs to look different from "I measured zero."
+**A background job that can't take a measurement has to say so, not report zero.**
 
 {{< motion-figure gif="/images/posts/the-watcher-that-read-zero-fig1.webp" still="/images/posts/the-watcher-that-read-zero-fig1-final.png" width="1440" height="700" alt="Three attempts on one timeline. Attempt 1 stops on a wrong Python, attempt 2 stops on a missing library, and attempt 3 finishes with a clean exit while its log reads idle_seconds=0.0 and a clock shows the real idle time passing 49 seconds." >}}
 
-*The third attempt didn't crash. It logged zero while the laptop had really been idle for 49 seconds.*
+*The third attempt didn't crash. It reported zero idle time while the laptop had really been idle for 49 seconds.*
 
-## Three failures, one afternoon
+## Two failures that were honest
 
-The first install failed almost right away. The job's plist pointed at `/usr/bin/python3`. The plist is that small XML file which tells launchd what to run and how. On a Mac, that path is the Python that comes with Apple's Command Line Tools. On this laptop it was 3.9. The watcher shares code that needs 3.10 or newer, so it fell over on import. My terminal never hit this, because the `python3` on my PATH was a newer one.
+The first install died almost immediately. The settings file that tells launchd what to run pointed at the copy of Python that Apple ships with its developer tools, and on this laptop that copy was version 3.9. The watcher shares code that needs 3.10 or newer, so it fell over on the spot. My own terminal never showed the problem, because the Python it found first was a newer one.
 
-The second failure was close behind. The script imports a pinned internal library, and it never told Python where that library lived, so launchd got `ModuleNotFoundError: config` instead of a running watcher. The fix for both was small. The plist now runs `/usr/bin/env python3`, its PATH already puts Homebrew first, and the script finds the pinned library on its own. Part of that same fix also made the watcher treat a missing system tool as "unknown" instead of crashing, which is a sensible thing for a watcher to do. Remember that one.
+The second failure came right behind it. The script relies on a pinned internal library and never told Python where that library lived, so launchd got an error about a missing module instead of a running watcher. Both fixes were small. The job now asks for whichever Python comes first on its search path, which puts Homebrew first, and the script finds its library on its own. That same round of changes also taught the watcher to treat a missing system tool as "unknown" instead of crashing. That's a sensible thing for a watcher to do. Hold on to it.
 
-Then I installed it for real, and both watcher jobs ran under launchd and exited with code 0. That should have been the end of it. Here's what they logged:
+Both of those failures were loud, and a loud failure is a gift. You see it, you fix it, you move on.
 
-```
-idle_seconds=0.0
-```
+## The failure that looked like success
 
-At that moment the laptop had actually been idle for 49 seconds. The watcher believed I had never taken my hands off the keyboard.
+After those fixes I installed the watcher for real. Both jobs ran under launchd and finished with a clean exit. The log said the laptop had zero seconds of idle time. At that moment it had actually been idle for 49 seconds, so the watcher believed I had never taken my hands off the keyboard.
 
-## Why the third one was quiet
+The cause was the environment. launchd doesn't give a job your terminal's setup. It gives it what the settings file says and very little else, and my file listed a handful of folders to search for programs. The tool the watcher uses to read idle time lives in a system folder that wasn't on that list. In my terminal that folder is on the list, so every time I tried the tool by hand, it worked.
 
-launchd doesn't hand your job your shell's environment. It gives the job what the plist says and very little else. This plist set the PATH to `~/.local/bin:/opt/homebrew/bin:/usr/bin:/bin`. The watcher reads idle time with `ioreg`, and `ioreg` lives in `/usr/sbin`, which isn't on that list. In my terminal `/usr/sbin` is on the PATH, so the call worked every time I tried it by hand.
-
-| | My terminal | Under launchd |
+| | In my terminal | Under launchd |
 |---|---|---|
-| `python3` | A newer one, 3.10+ | Command Line Tools 3.9, at first |
-| PATH includes `/usr/sbin` | Yes | No |
-| `ioreg` found | Yes | No |
-| What the watcher logged | Real idle time | `idle_seconds=0.0`, every time |
+| Which Python | A newer one, 3.10 or later | Apple's older 3.9, at first |
+| The system folder with the idle tool | On the search list | Not on the search list |
+| Idle tool found | Yes | No |
+| What the watcher reported | Real idle time | Zero, every time |
 
-So the `ioreg` call failed, the "treat it as unknown" code did its job, and the safe fallback filled in the blanks: idle time zero, lid open. With those numbers the watcher will never start a runner. That is the safe direction to fail in, since it means CI never grabs the laptop while I'm typing. It also means the watcher never did the one job it exists for, and nothing anywhere complained. The process exited clean and the log had a number in it. The number looked normal enough that I would have read right past it.
-
-The crash in the first two attempts was annoying, but a crash is honest. The third attempt took a missing tool and turned it into a measurement.
+So the tool call failed, the "unknown" handling from the earlier fix did exactly what I'd told it to, and the safe defaults filled the gap: no idle time, lid open. With those numbers the watcher will never start a runner. That is the safe direction to fail in, since the test machinery never grabs the laptop while I'm typing. It also meant the watcher never did the one thing it exists to do, and nothing complained. The log had a normal-looking number in it, which I would have read right past.
 
 ## The check I run now
 
-The third fix calls `pmset`, `ioreg` and `pgrep` by their full paths, the same way the rest of my dispatch code already did. It also added a test that checks every tool the watcher calls can be found using the plist's PATH alone. That test failed on the old code and passes now, which is what you want from a test written after a bug.
+The third fix calls the system tools by their full locations, the same way the rest of my dispatch code already did. It also added a test that confirms every tool the watcher uses can be found with only the settings file's search list. That test failed on the old code and passes on the new, which is what you want from a test written after a bug.
 
-You can do the same thing for any launchd job in a couple of minutes. This is a simplified sketch, not my exact files, and the label and script in it are yours to replace. The `raw` option for `plutil` needs macOS 12 or newer. If your plist doesn't set a PATH at all, that first command fails, and that's fine: launchd then gives the job its default of `/usr/bin:/bin:/usr/sbin:/sbin`, so use that string instead.
+You can do the same thing for any background job in a couple of minutes, with a few caveats. This is a simplified sketch, not my exact files, so swap in your own job's names. It needs macOS 12 or newer, and if your settings file doesn't set a search list at all, the first command fails, which is fine: launchd then uses its default, so use that instead. Everyone else can skip the box.
 
 ```bash
 # Pull the PATH the job will really get from its plist,
@@ -69,29 +63,23 @@ JOB_PATH=$(plutil -extract EnvironmentVariables.PATH raw \
 env -i HOME="$HOME" PATH="$JOB_PATH" /usr/bin/env python3 my-job.py
 ```
 
-`env -i` starts the command with an empty environment, so nothing from your shell leaks in, and anything that only worked because of your dotfiles breaks right there in front of you instead of at 2 AM. When I ran the fixed watcher on the laptop with `env -i` and only the plist's PATH, it reported 91.1 seconds of idle instead of zero.
-
-The tools need the same check, because a script can run fine and still call something it can't find:
-
-```python
-import shutil
-
-# The PATH from your plist.
-JOB_PATH = "/opt/homebrew/bin:/usr/bin:/bin"
-
-for tool in ("pmset", "ioreg", "pgrep"):
-    if shutil.which(tool, path=JOB_PATH) is None:
-        raise SystemExit(f"{tool} is not on the job's PATH")
-```
-
-The better version uses full paths for system tools and keeps the check anyway, since the next person to touch the script (very possibly an agent, in my house) won't know why the full paths are there.
+The trick is the empty environment. Starting the command with nothing from your shell means anything that only worked because of your own setup breaks right there in front of you, not at 2 AM. When I ran the fixed watcher that way on the laptop, it reported 91.1 seconds of idle instead of zero.
 
 ![A four step checklist in order: read the plist PATH, run the script with env -i, resolve each tool on that PATH, and see a real reading instead of a zero.](/images/posts/the-watcher-that-read-zero-fig3.png)
 
-*Four checks in order, and the last one is a real reading: 91.1 seconds of idle instead of zero.*
+*Four checks in order. The last one is a real reading: 91.1 seconds of idle instead of zero.*
 
 ## Make "unknown" loud
 
-The PATH was the bug, but the fallback is what hid it. Treating a missing reading as "assume the safe values" kept the laptop safe, and it also turned a broken watcher into one that looked healthy. If I were writing it fresh, a reading the watcher couldn't take would show up in the log as its own thing, with the tool's name, and a run where every reading came back unknown would count as a failure, not a quiet zero.
+The search list was the bug, but the fallback is what hid it. Quietly assuming safe values kept the laptop safe, and it also turned a broken watcher into one that looked healthy. If I were writing it fresh, a reading the watcher couldn't take would show up in the log as its own thing, with the tool's name attached, and a run where every reading came back unknown would count as a failure. I'd also keep the check in place even with full locations, because the next person to touch the script, quite possibly an agent in my house, won't know why they're there.
 
-Your launchd job runs on a stranger's Mac that happens to share your disk, with its own Python and its own PATH. The job gets tested there before you trust it, and a watcher that can't see something reports it instead of guessing.
+## Questions for whoever runs your jobs
+
+You don't need to read any of the script to use this.
+
+1. Has this background job ever been run the way the scheduler runs it, with nothing borrowed from someone's terminal?
+2. When it can't read something, does the log say "couldn't read," or does it fill in a number?
+3. Could a run where every reading failed still finish looking green?
+4. Does a test confirm the job can find every tool it calls?
+
+A job that can't see something should report that it can't, because a confident zero will send you the wrong way.

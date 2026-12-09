@@ -3,7 +3,7 @@ date = '2026-11-17T08:00:00-05:00'
 draft = false
 title = 'Landing one pull request closed the next'
 author = 'Dave Voyles'
-description = "A merge succeeded, but the next pull request in the stack closed during branch cleanup. Here is what happened, why we now move dependent pull requests before merging, and the status-print caveat we kept separate from that fix."
+description = "A reviewed change merged without a hitch, and the next change in line closed anyway. Here is what happened, and why our merge tool now moves the waiting changes first."
 categories = ['Programming', 'AI']
 tags = ['Pattern', 'pull requests', 'git', 'automation', 'AI agents']
 topics = ['Tech', 'AI and Agents']
@@ -13,111 +13,67 @@ still = '/images/posts/landing-closed-the-next-pr-cover-direction-2-final.png'
 social = '/images/posts/landing-closed-the-next-pr-cover-direction-2-social.png'
 mobile = '/images/posts/landing-closed-the-next-pr-cover-direction-2-portrait.gif'
 mobile_still = '/images/posts/landing-closed-the-next-pr-cover-direction-2-portrait-final.png'
-alt = "Time chart of our observed incident with three lanes: the default branch, an earlier change, and a dependent pull request based on it. First the earlier change merges, then its branch ends, then the dependent pull request closes. Its commit marks are still drawn. Closing the pull request does not by itself show that Git erased its commits."
-caption = "In our run, the earlier change merged and its branch was deleted, and then the dependent pull request closed. GitHub documents automatic retargeting in this situation, so this shows our observed incident, not the general rule."
+alt = "Time chart of our incident with three lanes: the main line of the project, an earlier change, and a waiting change built on top of it. The earlier change merges, its branch is removed, and then the waiting change closes. Its work is still drawn on the chart, because closing it did not by itself erase anything."
+caption = "In our run, the earlier change merged and its branch was removed, and then the waiting change closed. GitHub documents that this situation should be handled automatically, so this shows what we saw, not a general rule."
 +++
 
-I like small pull requests because I can follow what changed without having to keep the whole project in my head. They're easier to review and easier to revert. When an agent is doing the implementation, a small change also gives me a more manageable piece of work to check before it goes onto the default branch.
+The merge log said everything had gone fine. A reviewed change had landed, the tool had tidied up after it, and then the next change in line closed. A real piece of work had to be rebuilt, and the only thing that had happened was a successful merge.
 
-Some changes depend on work that hasn't merged yet. I can still review them separately by stacking their pull requests, with each branch based on the one before it. That introduces a responsibility for the tool that lands them: merging one change shouldn't interrupt review of the change that comes next.
+Think of it as moving house. You hand in the keys, and the old address stops existing. If a friend is still mailing you at that address and you never filed a change of address, the mail comes back. Nothing is wrong with the letters. They just had nowhere to go.
 
-We ran into exactly that problem. A reviewed change merged, the landing tool deleted its branch as cleanup, and the next pull request in the stack closed. A real change had to be rebuilt. The merge had succeeded, but that wasn't enough to tell us whether the rest of the stack was still ready for review.
+Here's the setup. I like small changes, because I can follow what changed without keeping the whole project in my head, and they're easier to review and to undo. Some changes depend on work that hasn't merged yet, so I review them separately by lining them up in a chain. Programmers call a **pull request** a proposed change waiting for review, and a chain like that a stack: each change is built on the one before it, not directly on the project's main line. My AI coding agents run a small tool that merges a reviewed change and cleans up after it. That tool needs to look after the next change in the chain, not only the current one.
 
-**Our fix was to check mergeability, move dependent pull requests onto the default branch before merging, and refuse to merge if that move failed. That makes preserving the next pull request an explicit part of landing the current one, rather than leaving it to branch cleanup.**
+**Before it merges anything, the tool should move every waiting change off the one being merged, and refuse to merge if it can't.**
 
 ![The observed path merges A, removes its head, and closes B. The revised path checks mergeability, retargets B to the default branch before merging, then merges and deletes A's head while B remains open.](/images/posts/landing-closed-the-next-pr-d1-incident-vs-revised-final.png)
 
-*A and B illustrate the dependency. The left path shows what happened in our incident, not a universal GitHub rule. The revised land step retargets dependents before merging and refuses to merge if a retarget fails.*
+*A and B stand in for two changes in a chain. The left path is what happened to us. The right path is the new order: check, move the waiting change to the main line, then merge and clean up. "Retargeting" in the picture means changing what a pull request is built on.*
 
-## In brief
+## How a change goes missing
 
-- A stacked pull request is based on another feature branch while that earlier change is still pending.
-- In our incident, deleting the merged branch closed the pull request based on it. GitHub documents automatic retargeting in this situation, so our observation shouldn't be treated as the general rule.
-- Our land step now checks mergeability, retargets open dependents, then merges and deletes the head. A failed retarget stops the merge.
-- At the time this change was reviewed, an imperfect post-merge status print remained a separate caveat. I'm not claiming that print was fixed by this work.
+Here's a made-up example, not one from the incident. Suppose change A adds a new field to a web service's answers, and change B shows that field on a page. B can't be built without A, so B's author starts from A's work, and B points at A. That lets a reviewer look at the page change on its own, apart from the service change underneath it.
 
-## Words I use
+Now A is approved. My tool merges A into the main line, then deletes A's working branch as part of tidying up. That's the old address disappearing. B was pointed at that branch, and what B should do now is point at the main line, which already contains A's work. Programmers call that move **retargeting**, and it's the change of address.
 
-I'll walk through the branch relationships below, but these are the terms I use throughout the post:
+GitHub's documentation says it files that change of address for you when the branch is deleted. In our case it didn't. The branch went away, and B closed. I never worked out why our run differed from the documentation, so I can't tell you whether it's a quirk of our setup or something else.
 
-- A **pull request** is a proposed change submitted for review and merging.
-- The **default branch** is the main line of the repository, often called `main`, where finished work lands.
-- A pull request's **base branch** is the branch it proposes to merge into. Its **head branch** contains the proposed work.
-- **Stacked pull requests** form a chain in which a later change is based on an earlier change's branch, rather than directly on the default branch.
-- **Land** means merge a reviewed pull request and clean up its branch. Here, agents run a small tool to do that work.
-- **Mergeable** is GitHub's flag for whether the pull request can merge cleanly into its base. It doesn't replace review or the other checks.
-- **Retarget** means change a pull request's base. In this fix, the land step changes dependent pull requests to use the default branch.
+Closing B didn't by itself mean anything had been erased, and I don't know how much of the work could have been recovered. I do know a real change got rebuilt, and that a merge log can look perfectly happy through all of it, because the first change really had merged. That fact told us nothing about the second one.
 
-## The quiet way to lose a change
+## What the tool does now
 
-Here's a hypothetical example to make the dependency easier to follow. Suppose the first change adds a field to an API response, and the second displays that field on a page. I'll call their pull requests A and B. These aren't the actual changes from the incident; they're just a way to explain the branch relationships.
+I want the tool to answer two questions before it touches anything the next change depends on. Can this change merge cleanly? And have the changes waiting on it been moved to the main line?
 
-A proposes to merge into the default branch, which we'll call `main`. A pull request's base is the branch it proposes to merge into, so A's base is `main`. While A is waiting for review, its new field isn't on `main` yet. To work on the page without waiting, the author starts B's branch from A's branch. B then has the API change it needs, and its pull request uses A's branch as its base. That lets the reviewer look at the page change separately from the API change underneath it.
+The first question matters even when every automated test is green. Passing tests don't tell you whether a change conflicts with the thing it's merging into. So the tool asks GitHub directly. If GitHub reports a conflict, the tool stops with its own distinct exit code and tells whoever is running it to update their branch from the main line first. If GitHub hasn't decided yet, the tool waits a moment and asks again, and if the answer is still undecided, it stops. An undecided answer is never treated as a yes.
 
-Now A gets reviewed and approved. The land step merges A into `main`, then deletes A's head branch as cleanup. At this point, the API field is on `main`, so B can continue toward review and merging with `main` as its new base. Changing that base is what I mean by retargeting.
+Only then does it look for open changes built on this one and move each of them to the main line. If any of those moves fails, it refuses to merge. When they all go through, it merges and removes the branch in one step. The order matters, because looking after the waiting changes once their base is already gone would be too late to prevent what we saw.
 
-GitHub's docs say it automatically retargets open pull requests when their base is a merged head branch that gets deleted. Our actual incident differed: after the earlier change merged and its branch was deleted, the dependent pull request closed instead of remaining open for review. I didn't establish why that happened, so I can't explain the gap between the documented behavior and our run.
-
-Closing B didn't by itself mean that Git had erased its commits. I don't know exactly how much of the work could have been recovered. What I do know is that a real change had to be rebuilt, even though the earlier merge appeared to have gone as planned.
-
-The merge log could look successful because the earlier change really had merged. That result alone didn't tell us that the dependent pull request had closed.
-
-## Why stacks are worth protecting
-
-I use stacks because I want to review related work in pieces without making the later piece wait for every earlier review to finish. In the example above, the API field and the page that uses it belong together, but they still raise different review questions. Keeping them in separate pull requests gives each change a clearer scope.
-
-Agents can help maintain several small pull requests and land them after review. That is useful only if the landing process accounts for their dependencies. Otherwise, the author has to watch each merge and manually check whether the next pull request is still open and aimed at the right branch. I'd rather put that responsibility in the same tool that's about to remove the branch.
-
-This is the comparison I want a reviewer of the automation to be able to follow:
-
-| Part of landing | Earlier behavior | Revised behavior |
-|-----------------|------------------|------------------|
-| Mergeability | Discover a merge problem during the merge attempt | Ask GitHub before proceeding |
-| Conflict or undecided state | Fail late in the merge attempt | Stop with a distinct exit on conflict or if the state is still UNKNOWN after a short retry, with a hint to update from the default branch |
-| Dependent pull requests | Rely on cleanup after merging | Retarget open dependents before merging; refuse to merge if a retarget fails |
-| Merge and cleanup | Merge and delete the head | Merge and delete the head only after the earlier checks and retargets succeed |
-| Next pull request | Closed in our observed incident | Retargeted onto the default branch so it can remain open for review |
-
-## The decision
-
-I wanted the land step to answer two questions before it changed anything that the next pull request depended on. Can the current change merge cleanly? And have the open pull requests based on its branch been moved to the default branch?
-
-The first question matters even when the automated checks are green. Those checks don't replace GitHub's assessment of whether the head can merge into its base. If GitHub reports a conflict, the land step stops and tells the operator to update from the default branch. If GitHub hasn't decided yet, the tool gives it a short retry, then stops if the answer is still UNKNOWN.
-
-Only after that check passes does the tool retarget dependents. If any retarget fails, it refuses to merge. Once they succeed, it merges and deletes the head in one step. The order matters because checking the dependent pull requests after deleting their base would be too late to prevent the interruption we saw.
-
-## What we changed in the land step
-
-The implementation starts by reading GitHub's mergeable state. It retries briefly while GitHub is still deciding, but it doesn't interpret an unknown answer as permission to proceed. A conflict or an answer that stays UNKNOWN produces a distinct exit and a message pointing the operator toward updating the branch from the default branch.
-
-Next, the land step finds open pull requests whose base is the head branch of the change being landed. It changes each of those bases to the default branch. If one of those updates fails, the tool stops and refuses to merge the current pull request. If they succeed, it proceeds with the merge and head deletion.
+| Part of landing | Before | Now |
+| :--- | :--- | :--- |
+| Can it merge? | Found out during the merge attempt | Ask GitHub first |
+| Conflict or undecided answer | Failed late | Stop early, with a hint to update from the main line |
+| Waiting changes | Left to cleanup after the merge | Moved to the main line before the merge, and a failed move blocks the merge |
+| Merge and cleanup | Merge, delete the branch | Same, but only after the checks and moves succeed |
+| The next change | Closed in our incident | Stays open for review |
 
 {{< motion-figure gif="/images/posts/landing-closed-the-next-pr-d2-merge-decision.gif" still="/images/posts/landing-closed-the-next-pr-d2-merge-decision-final.png" alt="The land step stops on conflict or if mergeability remains UNKNOWN after a short retry. A mergeable result leads to finding and retargeting dependents. Retarget failure refuses the merge; success proceeds to merge and head deletion." >}}
 
-*UNKNOWN here is the mergeability answer before the merge, not the separate post-merge status-print caveat. Dependents must be retargeted successfully before the land step merges and deletes the head.*
+*The flow in order. The tool stops on a conflict or an answer that stays undecided (the picture calls that UNKNOWN). A waiting change that can't be moved also stops it. Only a clean run reaches the merge. The undecided answer here is the one before the merge, not the separate printing quirk described below.*
 
-Tests cover the retarget path as well. The important result to check is what happens to the dependent pull request: it should still be open and should now use the default branch as its base. A successful return from the merge alone wouldn't demonstrate that this particular problem was fixed.
+The tests cover this path too, and what they check is the waiting change: it should still be open, and it should now point at the main line. A merge that returned successfully wouldn't prove this particular problem was fixed.
 
-## Failure modes I would not skip
+## A separate loose end
 
-The first is relying on branch deletion to take care of dependents. GitHub documents automatic retargeting, but our incident didn't follow that documented behavior, and the cause wasn't established. Explicitly moving the dependents before the merge gives our automation a step it can check and a failure it can act on.
+There's one more thing I'd rather not blur into this fix. When this change was reviewed, the tool could still print an "undecided" message after a merge that had succeeded. A follow-up to re-read the change's state before printing was still outstanding then. That's a separate problem from the one in this post, I'm not claiming this work fixed it, and I haven't rechecked where it stands since.
 
-Another is treating green checks as a substitute for mergeability. A pull request can have passing checks while still conflicting with its base. That's why the land step asks GitHub about the merge itself rather than inferring the answer from the checks.
+The practical lesson is small. If you see an alarming message after an apparent success, look at the change itself on GitHub before deciding the merge failed. A confusing status line and a failed merge are different things, and a team (or an agent) shouldn't learn to treat them as the same.
 
-There was also a separate logging caveat when this change was reviewed. After a merge that succeeded, the land step could still print UNKNOWN. A follow-up to re-read the pull request state before printing was still outstanding at that review. That status-print fix is separate from the retargeting work described here, and I haven't rechecked its later status for this revision.
+## Questions to ask your team
 
-If you see an UNKNOWN message after an apparent success, read the pull request's state on GitHub before concluding that the merge failed. The point is to distinguish an uncertain status print from the result of the merge, rather than teaching an operator or agent to treat them as the same thing.
+If your team lands chains of changes, whether by hand or with automation, these are worth an afternoon:
 
-## Put it into practice
+- When a change merges, what happens to the next change in the chain? Does someone or something check that it's still open?
+- Does the tool trust that cleanup will redirect waiting changes, or does it move them itself and stop if that fails?
+- Does it ask for GitHub's answer on whether a change can merge, or does it infer that from green tests?
+- Does a test check the waiting change, or only the first merge?
 
-If you're maintaining a tool that lands stacked pull requests, I'd start by reading its merge and cleanup steps together. Find where it learns whether the current pull request is mergeable, where it handles dependent pull requests, and when it deletes the head branch. Seeing those operations in order makes it easier to notice whether a check happens too late to prevent a problem.
-
-For the approach described here, check mergeability first. Stop on a conflict or if the state remains UNKNOWN after a short retry. Then find open pull requests based on the head and retarget them to the default branch. Treat a failed retarget as a reason to stop, before merging and deleting anything.
-
-I'd also make the dependent pull request part of the test. Check that it remains open and that its base has changed, rather than only checking that the first pull request merged. Keep the logging test separate so a reassuring status message doesn't stand in for either of those results.
-
-## What changes
-
-I still want small pull requests, including changes that depend on one another. What changes is what I expect the landing tool to verify before it reports success. The current change needs to merge, but the next change also needs a base it can continue to use for review. Moving the dependents before the merge, and refusing to proceed when that move fails, keeps the dependency work in the tool that performs the merge, so the author doesn't have to remember a separate cleanup check every time a change lands.
-
-If your tools land stacked changes, read their merge and cleanup steps together this week and tell me what you find. A companion failure, where the review landed only after the automation had already merged, shows up in [Old is not the same as done](/posts/old-is-not-done/).
+I still want small changes, including ones that depend on each other. What changes is what I expect from the tool that lands them. The current change has to merge, and the next one needs somewhere to go afterwards. Filing the change of address before handing back the keys keeps that job inside the tool, so nobody has to remember a separate check each time. If you read your own landing steps this week, tell me what you find. A companion failure, where the review only arrived after the automation had already merged, is in [Old is not the same as done](/posts/old-is-not-done/).
