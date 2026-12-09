@@ -122,6 +122,9 @@ show_topic_rails = true
 topic_order = ["AI and Agents", "Tech", "Career and Students", "Gaming", "Journalism and Marketing and PR"]
 show_building = true
 # One line under the home title: what the reader gets (plan 0008 / D7).
+# One line above it: who is writing. Wording must come from docs/claim-safe-facts.md
+# (past tense for Xbox / Microsoft). Empty or missing = not shown.
+who_line = "Former senior TPM at Xbox and Microsoft, now an evangelist at Salesforce."
 hero_line = "What breaks when AI agents run real work, and the rules that kept it safe."
 
 # "Start here" row: three posts for a first-time reader, by file name under

@@ -47,6 +47,14 @@
   border: 1px solid var(--border);
   object-fit: cover;
 }
+.ledger-intro-text { min-width: 0; }
+.ledger-who {
+  margin: 0 0 var(--ds-space-1);
+  font: var(--ds-fs-2) ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  color: var(--accent);
+}
 .ledger-lede {
   margin: 0;
   max-width: 38rem;
