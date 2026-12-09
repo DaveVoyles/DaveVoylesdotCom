@@ -108,6 +108,10 @@ msapplication_TileColor = "#0a0f0c"
 featured_count = 1
 recent_count = 5
 show_topic_rails = true
+# Order of the topic chips on the homepage. Buckets named here come first, in
+# this order, so the row leads with what the site is about now; any bucket not
+# named follows by post count.
+topic_order = ["AI and Agents", "Tech", "Career and Students", "Gaming", "Journalism and Marketing and PR"]
 show_building = true
 # One line under the home title: what the reader gets (plan 0008 / D7).
 hero_line = "What breaks when AI agents run real work, and the rules that kept it safe."
@@ -115,12 +119,16 @@ hero_line = "What breaks when AI agents run real work, and the rules that kept i
 # "Start here" row: three posts for a first-time reader, by file name under
 # content/posts/. Titles come from the posts. Does not count toward the
 # featured/recent caps above (ADR 0010).
+# `why` is one plain line under the title: the reason a newcomer should click.
 [[params.home.start_here]]
 page = "agent-production-system"
+why = "The whole system in one walkthrough: who does the work, what checks it, and where I still sign off."
 [[params.home.start_here]]
 page = "the-match-that-came-back-no"
+why = "A safety check found the problem and still reported all clear. One bash setting was the reason."
 [[params.home.start_here]]
 page = "what-i-will-not-automate"
+why = "Where I keep the last say: things I can't undo, stories about people, and talks that need a human."
 
 # "Currently building" strip on the homepage — hand-edited, keep honest.
 [[params.home.building]]

@@ -36,8 +36,9 @@
     <h2 class="ledger-kicker" id="ledger-start">Start here</h2>
     <ol class="ledger-start-list">
       {{- range . }}
+      {{- $pick := . }}
       {{- with site.GetPage (printf "/posts/%s" .page) }}
-      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      <li><a href="{{ .RelPermalink }}"><span class="ledger-start-title">{{ .Title }}</span>{{ with $pick.why }}<span class="ledger-start-why">{{ . }}</span>{{ end }}</a></li>
       {{- end }}
       {{- end }}
     </ol>
@@ -97,9 +98,15 @@
   <section class="ledger-section" aria-labelledby="ledger-topics">
     <h2 class="sr-only" id="ledger-topics">Topics</h2>
     <ul class="ledger-chips">
-      {{- range $topics.ByCount }}
-      {{- $name := .Page.Title }}{{ $weighted := .Pages }}
-      <li><a href="{{ printf "/topics/%s/" ($name | urlize) | relURL }}"><span>{{ $name }}</span><b>{{ len $weighted }}</b></a></li>
+      {{- /* Buckets named in params.home.topic_order lead, in that order; the rest follow by count. */ -}}
+      {{- $order := $home.topic_order | default slice }}
+      {{- $byName := dict }}
+      {{- range $topics.ByCount }}{{ $byName = merge $byName (dict .Page.Title (len .Pages)) }}{{ end }}
+      {{- $names := slice }}
+      {{- range $order }}{{ if isset $byName . }}{{ $names = $names | append . }}{{ end }}{{ end }}
+      {{- range $topics.ByCount }}{{ if not (in $order .Page.Title) }}{{ $names = $names | append .Page.Title }}{{ end }}{{ end }}
+      {{- range $names }}
+      <li><a href="{{ printf "/topics/%s/" (. | urlize) | relURL }}"><span>{{ . }}</span><b>{{ index $byName . }}</b></a></li>
       {{- end }}
     </ul>
   </section>
