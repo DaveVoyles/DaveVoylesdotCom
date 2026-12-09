@@ -104,3 +104,5 @@
 
 - 2026-12-04: PUBLISHED "If I can't watch it, it didn't run" (Dave's direct go in the main chat, voice call ~7:12 PM ET) — PR #256 merged: draft flipped to false, date set to 2026-12-04, 1200x630 social cover generated and wired. Body text exactly as Dave approved; 1,271 words, three figures. Live at https://davevoyles.com/posts/if-i-cant-watch-it-it-didnt-run/ (deploy verified by Rex).
 - 2026-12-08: [Claude MBP-2] Homepage: topic chips follow params.home.topic_order (AI and Agents first); Start-here cards carry a one-line why from config.
+||||||| 374c0a5
+- 2026-12-08: [Claude MBP-2] Site basics: robots.txt on, site feed linked from posts and the sidebar, 1200x630 share image for the homepage and cover-less pages (PR open, not landed).

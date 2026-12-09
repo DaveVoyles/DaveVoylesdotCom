@@ -99,7 +99,7 @@
     <h2 class="sr-only" id="ledger-topics">Topics</h2>
     <ul class="ledger-chips">
       {{- /* Buckets named in params.home.topic_order lead, in that order; the rest follow by count. */ -}}
-      {{- $order := $home.topic_order | default slice }}
+      {{- $order := $home.topic_order | default slice | uniq }}
       {{- $byName := dict }}
       {{- range $topics.ByCount }}{{ $byName = merge $byName (dict .Page.Title (len .Pages)) }}{{ end }}
       {{- $names := slice }}
