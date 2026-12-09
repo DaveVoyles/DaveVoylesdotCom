@@ -6,11 +6,6 @@ author = "Dave Voyles"
 categories = ["Game Dev", "Marketing / PR"]
 tags = ["igsu", "indie games summer uprising", "Journalism", "Resume", "Summer Uprising"]
 topics = ["Gaming", "Career and Students", "Journalism and Marketing and PR"]
-# Unlisted 2026-12-08 (Dave): the page still loads at its address, but it is left out of
-# the home counts, archive, topics, search and feed. Delete this block to list it again.
-[build]
-list = 'never'
-render = 'always'
 +++
 
 [![](http://davidvoyles.files.wordpress.com/2011/07/arsinterview.png "ArsInterview")](http://davidvoyles.files.wordpress.com/2011/07/arsinterview.png)
