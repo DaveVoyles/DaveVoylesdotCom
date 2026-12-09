@@ -68,7 +68,8 @@ agent drafts drift" and "Voice do / don't"). Plan:
 **Voice exemplars.** Read both before drafting:
 `content/posts/advisory-pr-triage.md` and
 `content/posts/per-checkout-isolation.md`. Dave approved them as the sound
-he wants. Do not copy the 2011-2014 Wayback-recovered gaming posts; they are
+he wants. On 2026-12-08 both were brought to the plain-language bar below, on
+Dave's go, as a level pass that kept their voice. Do not copy the 2011-2014 Wayback-recovered gaming posts; they are
 a different era. Do not mine posts that are scheduled but not yet live.
 
 #### How it should sound
@@ -93,7 +94,8 @@ is now **an executive or a PM can follow it without stopping**. The model for
 that level is `content/posts/the-lock-that-outlived-its-owner.md` as rewritten
 on 2026-12-08; read it before drafting, and compare it with its earlier
 version in git history to see what changed. The two voice exemplars named
-above still show the sound; the lock post shows the level. The long form,
+above show the sound, and since their own pass the level too; the lock post
+is the clearest model of the level. The long form,
 with Dave's words, is the vault's `blog-creation-process` (rules 11 to 20).
 
 - One everyday picture carries the whole post (the lock post: an "in use"
