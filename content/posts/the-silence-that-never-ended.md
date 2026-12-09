@@ -3,7 +3,7 @@ date = "2026-11-13T08:00:00-05:00"
 draft = false
 title = 'One render in 25 just stopped talking'
 author = 'Dave Voyles'
-description = 'About one render in 25 just stopped talking: no error, no finish. Bounding one audio filter made the stalls stop. I still cannot tell you why. The real fix was giving every outside tool a finish line.'
+description = "About one render in 25 just stopped talking: no error, no finish. Giving one audio step a length made the stalls stop, though I still can't say why. The real fix was giving every outside tool a deadline."
 categories = ['Programming', 'AI']
 tags = ['Build-log', 'ffmpeg', 'timeouts', 'ops', 'AI agents']
 topics = ['Tech', 'AI and Agents']
@@ -14,86 +14,65 @@ alt = 'A render progress bar stops partway while a flat line labeled silence run
 caption = 'No error and no finish. The render just stopped.'
 +++
 
-Nothing in the log said anything was wrong, and nothing on the screen moved. The render just sat there, forever, like a guest who has finished dinner and decided not to leave.
+One render in about 25 hung during a loop test (running the same job over and over to catch a rare failure), with no error, no message and nothing moving on the screen. It just sat there, and I couldn't tell whether it was thinking hard or had quietly died.
 
-I use a small film and design toolchain to make short product videos, and my coding agents do most of the work on it. Under a loop test, about one render in 25 hung like that. It gave no error and no message, and from the outside I couldn't tell whether it was thinking hard or had quietly died in its chair. The trigger turned out to be an audio filter left without a length, which its manual says will pad silence indefinitely. Give it a length and the stalls stopped. I still don't know why the unbounded version stalled only some of the time. That is the most annoying kind of bug there is. The rule I took from this is: **every call to an outside tool needs a finish line, and when it crosses that line, it should say why.**
+It felt like a phone call where the other end goes silent. You say "hello?" and get nothing back. Maybe they're looking something up, maybe the line dropped, maybe they went to make a sandwich. All three sound identical, so you wait, and the longer you wait the less sure you are. What you want is a rule: if I hear nothing for a while, I say so, hang up, and tell you why I hung up.
+
+That was my situation. I use a small film and design toolchain to make short product videos, and my AI coding assistants do most of the work on it. A "render" is just the step where the finished video gets built from its parts: pictures, narration, music. Under a loop test, about one in 25 of those builds went quiet and stayed that way. The trigger turned out to be one audio step that had been given no length. Give it a length and the stalls stopped. I still don't know why the unlimited version stalled only some of the time. **Every call to an outside tool needs a finish line, and when the call crosses it, it should say why.**
 
 ![A render starts and branches three ways: finished; stopped at a deadline with the tool and wait time named; and the old way, marked with an X, hanging forever with no message.](/images/posts/the-silence-that-never-ended-d1.png)
 
 *A render should end one of two ways: it finishes, or it stops and says why. The old third way was hanging forever with nothing said.*
 
-## Words I use
+## The audio step with no end
 
-- **ffmpeg** is the command-line tool that does almost everything with audio and video: cutting, mixing, gluing, converting. Most video software you have touched leans on it somewhere.
-- **Render** means building the finished video file from its parts: pictures, narration, music.
-- **Filter** is one step inside ffmpeg that changes the sound or picture on its way through.
-- **Graph** (filter graph) is the chain of filters wired together for one job, here: pad, trim, duck the music under the voice, mix.
-- **`apad`** is the filter that pads the end of an audio track with silence, so a short narration lines up with a longer video.
-- **stdin** (standard input) is the program's ear. By default, many command-line tools listen there for typed commands.
-- **Timeout** is a deadline a program gets. Miss it and it is stopped.
-- **Hang** means the program is still running but will never finish on its own.
+The tool doing the heavy lifting is ffmpeg, a program that cuts, mixes and converts nearly all audio and video. Picture the job. The video is five seconds long and the narration is three, so you ask for two seconds of quiet on the end of the narration and both finish together. Padding with silence is a normal, sensible thing to ask for.
 
-## How a reasonable filter stalled the mixer
+The catch is in the tool's own manual. If you don't say how long the padded track should be, it keeps adding silence to the end indefinitely. That's what my mixer did. It padded the narration, music and sound-effect tracks with no length set, then trimmed each one back to the video's length a step later, in the same chain of steps. On paper, the trim is the finish line. In practice, it stalled about 3 or 4 times in 100 under the loop test.
 
-Picture the job. The video is five seconds long. The narration is three seconds. You want the two to end together, so you ask ffmpeg to pad the narration with two seconds of quiet. The filter for that is `apad`, and it is the right tool.
-
-The [ffmpeg filter documentation](https://ffmpeg.org/ffmpeg-filters.html#apad) spells out the catch: if you do not tell `apad` how long to make the track, "the filter will add silence to the end of the input stream indefinitely." Our mixer did exactly that. It padded the narration, music and sound-effect tracks with no length set, then trimmed each one back to the video's length a step later, in the same graph. After that, the graph turned the music down under the voice and mixed everything together. On paper the trim is the finish line. (The manual's own example pairs `apad` with a different finish line, an option that stops at the shortest stream. Our mixer didn't use it.)
-
-That combination, pad without limit and trim later, worked almost every time. Under a loop test it stalled about 3 or 4 times in 100. Swapping in a pad with a set total length, equal to the video's, gave the same audio and 0 stalls in 150 runs. That is what I know: the trigger and the fix. What I can't tell you is the inner cause, what ffmpeg was actually doing inside that graph when it stalled. Nobody traced it, so I'm not going to invent a story for it. I don't know.
+Swapping in padding that asks for a total length equal to the video's gave the same audio and 0 stalls in 150 runs. That's what I actually know: the trigger and the fix. What I can't tell you is what the tool was doing inside that chain of steps when it froze. Nobody traced it, so I'm not going to make up a story. I don't know.
 
 ![Before: pad with no length, trim later, then mix stalled about 3 to 4 times in 100, cause unknown. After: pad to the video length, then mix gave 0 stalls in 150 with the same audio.](/images/posts/the-silence-that-never-ended-d2.png)
 
 *One change to the audio step. Padding with no length stalled about 3 or 4 times in 100. Padding to the video's length gave 0 stalls in 150, with the same audio.*
 
-## The wrong first guess
+## My first guess was wrong
 
-This showed up as a test that hung, not as a broken video somebody watched. The first theory was the input. ffmpeg listens on stdin by default, and the [ffmpeg documentation](https://ffmpeg.org/ffmpeg.html) says interaction on standard input is "on by default" unless you turn it off with `-nostdin`. A program that waits for a keypress inside an automated job will wait a long time, so it was a fair suspect.
+The stall showed up as a test that hung, not as a broken video somebody watched. The first theory was that the tool was waiting for someone to type. Many command-line programs listen for keyboard input by default, and a program waiting for a keypress inside an automated job will wait a very long time. It was a fair suspect.
 
-It was a real trap, but it was not the one biting us. That was tested, not assumed: with stdin closed, the mixer still stalled. Forcing ffmpeg down to a single thread still stalled too. Giving the pad a length made the stalls stop. I keep relearning this lesson. When something stalls one time in 25, loop the exact call until it stalls again and narrow it down before you fix the thing you assumed. A guess that sounds right gets you a fix that also sounds right, and the stall keeps happening.
+It was a real trap, but it wasn't the one biting us. I tested that instead of assuming it: with the keyboard input closed, the render still stalled. Forcing the tool down to a single thread of work still stalled too. Only giving the padding a length made the stalls stop. When something fails one time in 25, loop the exact call until it fails again and narrow it down before you fix the thing you assumed. A guess that sounds right gets you a fix that also sounds right, and the stall keeps happening.
 
-| Theory | What it predicts | What the loop showed |
+| Theory | What it predicted | What the loop showed |
 |---|---|---|
-| Waiting on keyboard input | Hangs whenever input is left open | Ruled out by test: with stdin closed, and with one thread forced, it still stalled. Still worth closing |
-| Pad with no length | Stalls go away when the pad gets a length | Confirmed: bounded pad, same audio, 0 stalls in 150 runs. Inner cause still unknown |
+| Waiting on keyboard input | Hangs whenever input is left open | Ruled out as the cause: with input closed, and with one thread forced, it still stalled. Still worth closing |
+| Padding with no length | Stalls go away once the padding gets a length | Confirmed: same audio, 0 stalls in 150 runs. Inner cause still unknown |
 
-## The fix: give everything a finish line
+## Giving every call a deadline
 
 The fix went in over two changes, and none of it is clever.
 
-1. **Give the silence a length.** Instead of "pad without limit and trim it back later," the filter now asks for a total duration that matches the video. The manual describes the `whole_dur` option as adding silence "until the value is reached." The track now ends on its own.
-2. **Close the ear.** Every ffmpeg call in the render scripts starts with its input closed, so it cannot sit waiting for a keypress.
-3. **Put a deadline on every call.** Each call runs through one small helper with a time limit. Node.js, which runs these scripts, supports that directly. Its [child process documentation](https://nodejs.org/api/child_process.html) describes `timeout` as "the maximum amount of time the process is allowed to run." The default here is generous, measured in minutes, and you can change it.
-4. **Say why.** When the deadline hits, the call is stopped and the error names the tool and how long it waited. "Stalled, no exit after this many seconds, killed" is not a beautiful sentence, but it beats a blank screen by a mile.
-5. **Keep it from coming back.** A test now fails if anyone adds an unbounded `apad` again, and another one fakes a hung ffmpeg to prove the stall message actually shows up.
+1. **Give the silence a length.** The padding now asks for a total that matches the video, so the track ends on its own.
+2. **Stop listening for a keyboard.** Every call in the render scripts starts with keyboard input closed, so nothing can sit waiting for a keypress.
+3. **Put a deadline on every call.** Each call runs through one small helper with a time limit. The default is generous, measured in minutes, and you can change it.
+4. **Say why.** When the deadline hits, the call is stopped and the error names the tool and how long it waited.
+5. **Keep it from coming back.** One test now fails if anyone adds the unlimited padding again, and another fakes a frozen tool to prove the stall message really shows up.
 
-Then the proof. In the mixer, bounding the pad gave the same audio and 0 stalls in 150 runs. A follow-up change bounded the same pattern in the other render scripts and ran each of them 50 times in a loop, with 0 stalls. It also ran the old filter and the new one side by side on short and long tracks: same decoded audio, hash for hash. I care about the "same audio" part as much as the "zero stalls" part, because a fix that changes how the films sound is just a new bug with better manners.
+Then the proof. A follow-up change put the same limit on the padding in the other render scripts and ran each of them 50 times in a loop, with 0 stalls. It also ran the old step and the new one side by side on short and long tracks and got the same decoded audio, hash for hash. I care about the "same audio" part as much as the "zero stalls" part, because a fix that changes how the films sound is just a new bug with better manners.
 
-One footnote: the calls in two scripts that never pad audio were left outside this change. They do not use the filter tied to the hang, but they don't have the deadline either, and "every call" should mean every call.
+One footnote: the calls in two scripts that never pad audio were left out of this change. They don't use the step tied to the hang, but they don't have a deadline either, and "every call" ought to mean every call.
 
-## Failure modes worth stealing
+## Why this matters more with agents
 
-| Pattern | What it looks like | Cheap guard |
-|---|---|---|
-| Default that runs forever | A filter or option that is "unbounded unless set" | Always set the length; add a test that fails on the unbounded form |
-| Unbounded step, trimmed later | Pads without limit, then cuts back to length further down the same graph; sometimes stalled | Bound it where it starts; the later trim was not enough |
-| Tool listening for input in a job | Runs fine by hand, freezes in automation | Close input on every call |
-| No deadline | "Still running" and "dead" look the same | Time limit on every outside call |
-| Silent kill | It stops, but nobody knows why | Error that names the tool and the wait |
+This matters more when AI is writing the code. "Pad, then trim" reads as correct, and the audio comes out right, so nothing in a review flags it. It passed almost every run, and then roughly one in 25 just stopped talking, for reasons nobody has pinned down. That's why the guard is a test that fails on the unlimited form, not a hope that the next author knows.
 
-## Check your own scripts
+A hang is worse than a crash, because a crash at least tells you where to look. When a job that is still running and a job that is dead look the same from outside, you can't choose between waiting and acting.
 
-If you run renders, builds, or anything else that shells out to a command-line tool, this is a short checklist:
+## Signs a call has no finish line
 
-1. Search for options that are unlimited by default and set them on purpose.
-2. Close standard input for anything that runs unattended.
-3. Route every outside call through one helper that owns the deadline and the error message, so nobody forgets on the next script.
-4. Loop the flaky call until it misbehaves before you fix it.
-5. Prove the fix twice: the hang is gone, and the output did not change.
+- Any setting that is unlimited unless someone sets it. Ask who set it on purpose.
+- Anything that runs fine when a person watches it and freezes when nobody does.
+- Outside tools called without a deadline, so "still running" and "dead" look the same.
+- Failures that stop quietly. A stop should name the tool and how long it waited.
+- A fix with proof of only one half. Ask whether the hang is gone and whether the output stayed the same.
 
-This matters more when agents are writing the code. "Pad, then trim" reads as correct and the audio comes out right, so nothing in a review flags it. It passed almost every run, and then roughly one in 25 just stopped talking, for reasons nobody has pinned down. That is why the guard is a test that fails on the unbounded form, not a hope that the next author knows.
-
-## A finish line for every call
-
-A hang is worse than a crash, because a crash at least tells you where to look. Every outside call needs a finish line and a sentence to say when it gets there.
-
-If you have a script that shells out to anything, pick its flakiest call this week, loop it until it misbehaves, and tell me what you find. The guard version of the same lesson, proving a check actually works before you lean on it, is in [Prove the guard before it becomes the floor](/posts/prove-hook-before-floor/).
+If you have a script that calls anything outside itself, pick its flakiest call this week, loop it until it misbehaves, and tell me what you find. The same idea of proving a check works before you lean on it is in [Prove the guard before it becomes the floor](/posts/prove-hook-before-floor/).

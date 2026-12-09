@@ -3,7 +3,7 @@ date = "2026-12-11T08:00:00-05:00"
 draft = false
 title = 'My bargain AI plan ran out in a single night'
 author = 'Dave Voyles'
-description = "I moved my coding agents' helpers onto a cheap model with a weekly token allowance, and one night of work emptied it. Almost all of it was cached re-reads, which barely cost anything but still counted in full. Here's what I measure now."
+description = "I moved my AI coding assistants' helpers onto a cheap model with a weekly allowance, and one night of work used it all up. Almost all of it was text the model had already seen, which barely cost anything but still counted in full. Here's what I measure now."
 categories = ['Programming', 'AI']
 tags = ['AI agents', 'automation', 'agent tooling', 'ops', 'Build-log']
 topics = ['Tech', 'AI and Agents']
@@ -14,7 +14,7 @@ alt = 'A fuel gauge reading empty next to a receipt that shows almost nothing sp
 caption = 'The bill said almost nothing. The gauge said empty.'
 +++
 
-The day after I moved my agents' helpers onto a cheap model, the model started turning them away. Every call came back with the same message, saying I had used 125.2 million of my 125 million weighted input tokens for the rolling week. It was the first full day on the new plan, and the week was already gone.
+The day after I moved my agents' helpers onto a cheap model, the model started turning them away. Every call came back with the same message, saying I had used 125.2 million of my 125 million weighted input tokens (a token is a small chunk of text, roughly a word) for the rolling week. It was the first full day on the new plan, and the week was already gone.
 
 The odd part was the money. The model was cheap, and almost everything I'd sent it was the cheapest kind of token it sells. So how do you use up a week's allowance while barely spending anything?
 
@@ -40,13 +40,13 @@ That sounded like plenty, and on paper it was. Then I looked at a seven-hour ove
 | Of which were cache reads | 122.7 million |
 | Average input per call | about 73,000 |
 
-That's 98 percent of the input coming from the cache. The next day, subagent calls started coming back with an HTTP 429, the "too many requests" error, and a message saying the 7-day input cap was used up.
+That's 98 percent of the input coming from the cache. The next day, subagent calls started coming back with a "too many requests" error and a message saying the 7-day input cap was used up.
 
 ## Why agents re-read so much
 
 A language model doesn't remember anything between calls. Each time an agent takes a turn, it sends the whole conversation again: the instructions, the files it read, the tool output, every earlier step. A long agent session is mostly re-sending, with a thin slice of new text on top.
 
-Providers know this, so they cache it. The model's documentation says its context caching is on by default, and when a new request starts with the same text as an earlier one, that overlapping part is read from the cache and counted as a "cache hit." On the model's price list, a cache hit costs a tiny fraction of a cache miss.
+Providers know this, so they cache it. The model's documentation says its context caching is on by default, and when a new request starts with the same text as an earlier one, that overlapping part is read from the cache and counted as a "cache hit." On the model's price list, a cache hit costs a tiny fraction of a "cache miss," where the text has to be processed from scratch.
 
 On price, that works in your favor. A subagent that has already read about 73,000 tokens of a codebase pays the cache rate to re-read them on its next turn. My mistake was assuming the allowance would follow the price. The relay's plan counts cached input against the cap at full weight, and I hadn't done the multiplication: 73,000 tokens a call, times 1,700 calls.
 
@@ -56,13 +56,13 @@ On price, that works in your favor. A subagent that has already read about 73,00
 
 There were four fixes, and they came in the order you'd expect from someone who just got locked out.
 
-When the cheap model returns that 429, the subagent now moves to a second model, then a third. I didn't want to trust this on paper, so it got tested with the plan actually empty. The log shows the rate-limit error, then the switch to the next model about a hundredth of a second later.
+When the cheap model returns that error, the subagent now moves to a second model, then a third. I didn't want to trust this on paper, so it got tested with the plan actually empty. The log shows the rate-limit error, then the switch to the next model about a hundredth of a second later.
 
-My usage report counts in the cap's unit. A small read-only script prints calls, fresh input, cache reads and output for the last day and the last seven days, and adds fresh input and cache reads together before comparing them to the cap, since that's the sum the cap counts. A second command breaks usage down by provider, model and role, so I can see which kind of subagent is doing the heavy re-reading.
+My usage report counts in the cap's unit. A small report that only reads, never changes anything, prints calls, fresh input, cache reads and output for the last day and the last seven days, and adds fresh input and cache reads together before comparing them to the cap, since that's the sum the cap counts. A second report breaks usage down by provider, model and role, so I can see which kind of subagent is doing the heavy re-reading.
 
-That command can push a notification to my phone at 50 percent and 80 percent of any cap, once per level, and re-arms when usage drops. The caps live in one table in the docs, not in the code, so changing plans means changing one row.
+That second report can push a notification to my phone at 50 percent and 80 percent of any cap, once per level, and resets when usage drops. The caps live in one table in the docs, not in the code, so changing plans means changing one row.
 
-I moved to the relay's next tier, which has five times the weekly input. I also told subagents to compress their conversation sooner, at about 35 percent of the context window, with a target of under 85,000 tokens of input per call on average. I didn't cap how many turns an agent gets. Cutting turns would save tokens by making agents quit halfway through a job, and then I'd pay again to redo it.
+I moved to the relay's next tier, which has five times the weekly input. I also told subagents to compress their conversation sooner, at about 35 percent of the context window (the amount of text the model can hold at once), with a target of under 85,000 tokens of input per call on average. I didn't cap how many turns an agent gets. Cutting turns would save tokens by making agents quit halfway through a job, and then I'd pay again to redo it.
 
 ## What I check before trusting a budget
 
