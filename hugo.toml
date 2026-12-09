@@ -100,6 +100,10 @@ disableThemeToggle = true
 # opt out individually with `ShowToc = false` in its own frontmatter.
 ShowToc = true
 
+# Older / newer links at the foot of each post (layouts/partials/post_nav_links.html).
+# A post can opt out with `ShowPostNavLinks = false` in its front matter.
+ShowPostNavLinks = true
+
 # Manifest / browser chrome — must match --ds-bg dark (web-design-standards).
 [params.assets]
 theme_color = "#0a0f0c"
