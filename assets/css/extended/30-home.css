@@ -91,6 +91,16 @@
   color: var(--secondary);
 }
 .ledger-start-list a:hover, .ledger-start-list a:focus-visible { border-color: var(--accent); color: var(--accent); }
+.ledger-start-title { display: block; }
+.ledger-start-why {
+  display: block;
+  margin-top: var(--ds-space-2);
+  font-weight: 400;
+  font-size: var(--ds-fs-2);
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--secondary);
+}
 
 /* --- Writing index --- */
 .ledger-list { list-style: none; margin: 0; padding: 0; }
