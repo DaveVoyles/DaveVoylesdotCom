@@ -8,7 +8,7 @@ tags = ["C#", "DirectX 11", "XNA"]
 topics = ["Gaming", "Tech"]
 +++
 
-Charles Humprey ([@NemoKrad](https://twitter.com/NemoKrad)) was kind enough to help me get his 2D side scrolling shooter sample working in C++ / DX 11 this morning. [You can find the source code to the project here.](https://randomchaosdx11engine.codeplex.com/SourceControl/latest) He’s a fellow MVP who has been extremely active in the XNA community, and provided numerous samples in the past. You can find [more of his work here.](http://randomchaosdx11adventures.blogspot.co.uk/)
+Charles Humprey ([@NemoKrad](https://web.archive.org/web/20140531173238/https://twitter.com/NemoKrad)) was kind enough to help me get his 2D side scrolling shooter sample working in C++ / DX 11 this morning. [You can find the source code to the project here.](https://web.archive.org/web/20131215145524/https://randomchaosdx11engine.codeplex.com/SourceControl/latest) He’s a fellow MVP who has been extremely active in the XNA community, and provided numerous samples in the past. You can find [more of his work here.](http://randomchaosdx11adventures.blogspot.co.uk/)
 
 **Requirements:**
 
@@ -17,7 +17,7 @@ Charles Humprey ([@NemoKrad](https://twitter.com/NemoKrad)) was kind enough to h
 
 Windows 7 or 8 should work fine. I use Win 8.0 and he uses Windows 7, and the project works fine on both of our machines. I’m not sure if it is compatible with Visual Studio 2012, but I do not believe so. Regardless, the express version of 2013 is free.
 
-1) To get started, download the sample from [CodePlex.](https://randomchaosdx11engine.codeplex.com/SourceControl/latest)
+1) To get started, download the sample from [CodePlex.](https://web.archive.org/web/20131215145524/https://randomchaosdx11engine.codeplex.com/SourceControl/latest)
 
 2) Open the solution in Visual Studio 2013. You’ll see a modal appear about Team Foundation Server — ignore it and just click “OK”.
 

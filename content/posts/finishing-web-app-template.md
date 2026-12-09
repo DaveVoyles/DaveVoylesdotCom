@@ -57,11 +57,11 @@ You my notice that there is an “icon” label in the text above. You can add a
 
 ## Privacy
 
-Every Windows 8 app needs to have a [privacy statement,](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=3&ved=0CD8QFjAC&url=http%3A%2F%2Fjessefreeman.com%2Farticles%2Fwindows-store-privacy-statement%2F&ei=LRF1U6L6KePQsQT86oCACg&usg=AFQjCNGJDv2lAyWvPit-4BEZ_-iMup2G1w&sig2=r8X4fjIaVeU98MfaJHxe0A&bvm=bv.66917471,d.cWc&cad=rja) notifying the users about permissions you will be using (internet connection, location, etc.) and a way to get in touch with you. Usually, you can store the privacy statement within an application, but the WAT does not allow this. Therefore, I had to make a [simple privacy statement](http://phlcollective.azurewebsites.net/privacy.html) page on another site, and just link to it.
+Every Windows 8 app needs to have a [privacy statement,](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=3&ved=0CD8QFjAC&url=http%3A%2F%2Fjessefreeman.com%2Farticles%2Fwindows-store-privacy-statement%2F&ei=LRF1U6L6KePQsQT86oCACg&usg=AFQjCNGJDv2lAyWvPit-4BEZ_-iMup2G1w&sig2=r8X4fjIaVeU98MfaJHxe0A&bvm=bv.66917471,d.cWc&cad=rja) notifying the users about permissions you will be using (internet connection, location, etc.) and a way to get in touch with you. Usually, you can store the privacy statement within an application, but the WAT does not allow this. Therefore, I had to make a [simple privacy statement](https://web.archive.org/web/20140708075302/http://phlcollective.azurewebsites.net/privacy.html) page on another site, and just link to it.
 
 ## Passing Certification
 
-To pass the app certification tests, you’ll need to use images from your app for your splash screen, logo, and start menu. To simplify and speed up the process, I use the [Windows Store Image Generator](http://wat-docs.azurewebsites.net/Tools), and simply give it one image, and it quickly makes all of the images that I need to pass certification. For my logo and tile image, I just grabbed a screen shot of my website. I added all of the images except for the badge, because that seemed to have an error with the WAT.
+To pass the app certification tests, you’ll need to use images from your app for your splash screen, logo, and start menu. To simplify and speed up the process, I use the [Windows Store Image Generator](https://web.archive.org/web/20140508060746/http://wat-docs.azurewebsites.net/Tools), and simply give it one image, and it quickly makes all of the images that I need to pass certification. For my logo and tile image, I just grabbed a screen shot of my website. I added all of the images except for the badge, because that seemed to have an error with the WAT.
 
 Here is what it looks like in the config.js file:
 

@@ -16,7 +16,7 @@ When looking for Unity shmup templates, I came across [this great set of posts](
 
 He’s also gone ahead and created a [template for a 3D shmup done in JavaScript.](http://shmup-dev.com/files/unity_shmup_template.zip)
 
-I’m a fan of JavaScript myself, but I wanted to get back into C# development, so [took the liberty of converting his template to C#](https://onedrive.live.com/redir?resid=51CCFDB424CB429E!73870&authkey=!ACdu-NZFoS6Nlyk&ithint=folder%2c.gitattributes). You can find updates for it on my GutHub, [here.](https://github.com/DaveVoyles/Unity-csharp-shmup-template) I’ve also cleaned it up a bit, by changing some variable names and making it more easy to read.
+I’m a fan of JavaScript myself, but I wanted to get back into C# development, so [took the liberty of converting his template to C#](https://onedrive.live.com/redir?resid=51CCFDB424CB429E!73870&authkey=!ACdu-NZFoS6Nlyk&ithint=folder%2c.gitattributes). You can find updates for it on my GutHub, [here.](https://web.archive.org/web/20150807194131/https://github.com/DaveVoyles/Unity-csharp-shmup-template) I’ve also cleaned it up a bit, by changing some variable names and making it more easy to read.
 
 [JavaScript template](http://shmup-dev.com/files/unity_shmup_template.zip) (monoRAILS)
 

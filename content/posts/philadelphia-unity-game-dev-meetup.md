@@ -14,7 +14,7 @@ I recently put together a new meetup for [Unity game developers in Philadelphia]
 
 This will likely be held at [City CoHo Philly Nexus](http://www.meetup.com/Philly-Unity-Game-Dev-Meetup/events/195670532/), 2401 Walnut St., Suite 102, Philadelphia, PA ([map](http://maps.google.com/maps?f=q&hl=en&q=2401+Walnut+St.%2C+Suite+102%2C+Philadelphia%2C+PA%2C+us)), and on Monday evenings. The location is ideal, as Drexel University and UPenn are right down the block, and public transit is close by. You can either get off at Suburban Station (Comcast Center) or 30th Street (Amtrak) and Coho is right between the two.
 
-Our goal is to build a community around Unity, and help developers reach as many platforms as possible. Software is available for members, through our [BizSpark program](http://wootstudio.ca/startups/bizspark.aspx), which includes:
+Our goal is to build a community around Unity, and help developers reach as many platforms as possible. Software is available for members, through our [BizSpark program](https://web.archive.org/web/20140703120713/http://wootstudio.ca/startups/bizspark.aspx), which includes:
 
 * Windows 8 / Windows Phone developer accounts
 * Visual Studio Ultimate 2013

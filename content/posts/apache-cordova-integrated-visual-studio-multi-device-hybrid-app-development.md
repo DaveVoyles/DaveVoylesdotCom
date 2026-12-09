@@ -27,8 +27,8 @@ Using Multi-Device Hybrid Apps for Visual Studio extension, developers will gain
 * Various open source front-end frameworks such as Angular, Bootstrap, Backbone, Underscore and WinJS
 * Integration with Microsoft services such as Azure Mobile services, Azure AD, Application Insights and Office 365
 
-Web developers have nothing to fear, as many, if not most, of your favorite libraries will work fine. I’ve built several apps using this one flavor of Cordova or another, and I’ve loved it. The phone team has included a number of samples which take advantage of these libraries for you: [Angular](http://go.microsoft.com/fwlink/?LinkID=398516), [Backbone](http://go.microsoft.com/fwlink/?LinkID=398517) and [WinJS](http://go.microsoft.com/fwlink/?LinkID=398518), as well as [a demo app](http://go.microsoft.com/fwlink/?LinkID=398519).
+Web developers have nothing to fear, as many, if not most, of your favorite libraries will work fine. I’ve built several apps using this one flavor of Cordova or another, and I’ve loved it. The phone team has included a number of samples which take advantage of these libraries for you: [Angular](http://go.microsoft.com/fwlink/?LinkID=398516), [Backbone](http://go.microsoft.com/fwlink/?LinkID=398517) and [WinJS](http://go.microsoft.com/fwlink/?LinkID=398518), as well as a demo app.
 
 ### Get it now
 
-The preview release of the Multi-Device Hybrid apps for Visual Studio can be downloaded [here](http://go.microsoft.com/fwlink/?LinkId=397606). You can also learn more about this new feature on [MSDN](http://go.microsoft.com/fwlink/?LinkID=398477). [More info here.](http://msdn.microsoft.com/en-us/vstudio/dn722381)
+The preview release of the Multi-Device Hybrid apps for Visual Studio can be downloaded here. You can also learn more about this new feature on [MSDN](http://go.microsoft.com/fwlink/?LinkID=398477). [More info here.](http://msdn.microsoft.com/en-us/vstudio/dn722381)

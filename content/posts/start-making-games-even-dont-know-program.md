@@ -24,7 +24,7 @@ Moreover, there are tons of resources to take advantage of:
 * [Construct Tutorials](http://www.scirra.com/help/)
 * [Construct Wiki](http://www.scirra.com/help/)
 * [Construct Forums](http://www.scirra.com/forum/)
-* [Construct Demos](http://www.scirra.com/construct/demos.php)
+* [Construct Demos](https://web.archive.org/web/20110606090721/http://www.scirra.com/construct/demos.php)
 
 I’d suggest starting here, though:
 

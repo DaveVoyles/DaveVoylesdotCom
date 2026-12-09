@@ -14,12 +14,12 @@ My goal right now is to build a network for students around Philadelphia to work
 
 Feel free to ask me questions. **I’m here to help!** Want to know how to get started with an HTML5 project, mobile apps, or how to get started in the games industry? **Ask me!**
 
-I met some of you this weekend at the **[Global Game Jam](http://globalgamejam.org/)**, and others at the**[Tri-Co Hackathon](http://hackathon.haverford.edu/details.html).** If you were interested to see what was happening at either event, click on the links above.
+I met some of you this weekend at the **[Global Game Jam](http://globalgamejam.org/)**, and others at the**[Tri-Co Hackathon](https://web.archive.org/web/20140120071142/http://hackathon.haverford.edu/details.html).** If you were interested to see what was happening at either event, click on the links above.
 
 I have a **[podcast where I interview high profile indie game developers](http://indiedevpodcast.wordpress.com/)**around the world. I’d love to do the same for students around Philadelphia. If you think you have something you’d like to talk about or show off, get in touch with me!  
 I’ll be in touch with you over the next few weeks to set up more game jams, hackathons, and networking events, so that you can meet other student engineers and programmers in the Philadelphia area. If know of anyone else would be interested in this as well, have them shoot me an e-mail.  Any questions or have some ideas of your own that you’d like to get out? Shoot me a message, I’d love to hear from you!
 
-Free copy of Visual Studio, Windows, PluralSight, and web space through Azure are all available to you through **[DreamSpark](https://www.dreamspark.com/)**. If, for whatever reason, your school doesn’t offer DreamSpark, get in touch with me and I can get you signed up.
+Free copy of Visual Studio, Windows, PluralSight, and web space through Azure are all available to you through **[DreamSpark](https://web.archive.org/web/20140122213412/https://www.dreamspark.com/)**. If, for whatever reason, your school doesn’t offer DreamSpark, get in touch with me and I can get you signed up.
 
 [**I’ve created a Facebook group for students**](https://www.facebook.com/groups/684625344922484/) in the Philly area to share projects, meet others, and collaborate on ideas as well. Come in and say hello and **show off what you worked on this weekend.**
 
@@ -27,18 +27,18 @@ Free copy of Visual Studio, Windows, PluralSight, and web space through Azure ar
 
 #### **Programming Courses / Tutorials**
 
-* [Microsoft Virtual Academy (free)](http://www.microsoftvirtualacademy.com/)
+* [Microsoft Virtual Academy (free)](https://web.archive.org/web/20140824083252/http://www.microsoftvirtualacademy.com/)
 * [Udacity (free)](https://www.udacity.com/)
 * [Kahn Academy (free)](https://www.khanacademy.org/)
-* [iTunes U (free)](http://www.apple.com/education/ipad/itunes-u/http:/www.apple.com/education/ipad/itunes-u/)
+* iTunes U (free)
 * [Code Academy (free)](http://www.codecademy.com/)
 * [edX (free courses from universities)](https://www.edx.org/)
-* [LearnVisualStudio.net](http://www.learnvisualstudio.net/)
+* [LearnVisualStudio.net](https://web.archive.org/web/20140118094443/http://www.learnvisualstudio.net/?)
 * [PluralSight](http://pluralsight.com/training) (free with DreamSpark)
 
 #### **HTML5 Cross Platform Mobile Frameworks**
 
-* [Icenium](http://www.telerik.com/appbuilder)
+* [Icenium](https://web.archive.org/web/20140127020321/http://www.telerik.com/appbuilder)
 * [PhoneGap (Adobe)](http://phonegap.com/)
 
 **Popular Gaming Frameworks**

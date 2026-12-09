@@ -10,7 +10,7 @@ tags = ["Azure", "BizSpark", "Programming", "Students", "Tutorial"]
 topics = ["Tech", "Career and Students"]
 +++
 
-My Tech Evangelist colleagues, [Joe Raio](http://joeraio.com/) and [Brian Sherwin](http://briansherwin.com/blog/), have create a great set of video tutorials on how to create your own website using Azure. This is part of Microsoft’s *[Choose to Code](https://www.choosetocode.com/)* campaign, which guides your middle and high school students through a series of online tutorials walking them through the process of creating and publishing their own website.
+My Tech Evangelist colleagues, [Joe Raio](http://joeraio.com/) and [Brian Sherwin](https://web.archive.org/web/20160110090837/http://briansherwin.com/blog/?), have create a great set of video tutorials on how to create your own website using Azure. This is part of Microsoft’s *[Choose to Code](https://web.archive.org/web/20151218142033/http://www.choosetocode.com/?)* campaign, which guides your middle and high school students through a series of online tutorials walking them through the process of creating and publishing their own website.
 
 ## If you are using Azure Passes, watch this video
 

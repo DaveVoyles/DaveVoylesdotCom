@@ -10,7 +10,7 @@ topics = ["Gaming", "Career and Students", "Journalism and Marketing and PR"]
 
 [![](http://davidvoyles.files.wordpress.com/2011/07/summeruprising_pressreleasebanner7_5x2.png "SummerUprising_PressReleaseBanner7_5x2")](http://www.indiegames-uprising.com/Default.aspx)
 
-We’ve finally launched the [Indie Games Summer Uprising site!](http://www.indiegames-uprising.com/Default.aspx) Josh Addison, Nathan Smith, and Chris Brousseau have all done an outstanding job with the web design, art work, and initial launch trailer. You can find more of their work at [Blazing Forge Games](http://www.blazingforgegames.com/) and [Game Production Studios](http://www.gameproductionstudios.com/).
+We’ve finally launched the [Indie Games Summer Uprising site!](http://www.indiegames-uprising.com/Default.aspx) Josh Addison, Nathan Smith, and Chris Brousseau have all done an outstanding job with the web design, art work, and initial launch trailer. You can find more of their work at [Blazing Forge Games](http://www.blazingforgegames.com/) and [Game Production Studios](https://web.archive.org/web/20110809122826/http://www.gameproductionstudios.com/).
 
 In addition to the site, we’ve released the [initial launch trailer](https://www.youtube.com/watch?v=4X3rlblR8vw&feature=player_embedded) and [press release](http://davidvoyles.files.wordpress.com/2011/07/summer-uprising-press-release-7-5.pdf) to a number of outlets.
 

@@ -14,7 +14,7 @@ On Venture Capitalist Chris Dixon’s blog, he recently highlighted [the decline
 
 > *“People are spending more time on mobile vs desktop, and more of their mobile time using apps, not the web This is a worrisome trend for the web. Mobile is the future. What wins mobile, wins the Internet. Right now, apps are winning and the web is losing.*
 >
-> *Moreover, there are signs that it will only get worse. Ask any web company and they will tell you that they value app users more than web users. This is why you see so many popups and banners on mobile websites that try to get you to download apps. It is also why so many mobile websites are [broken](http://brokenmobile.tumblr.com/?utm_content=buffer010a0&utm_medium=social&utm_source=twitter.com&utm_campaign=buffer). Resources are going to app development over web development. As the mobile web UX further deteriorates, the momentum toward apps will only increase.”*
+> *Moreover, there are signs that it will only get worse. Ask any web company and they will tell you that they value app users more than web users. This is why you see so many popups and banners on mobile websites that try to get you to download apps. It is also why so many mobile websites are [broken](https://web.archive.org/web/20140410202222/http://brokenmobile.tumblr.com/?utm_content=buffer010a0&utm_medium=social&utm_source=twitter.com&utm_campaign=buffer). Resources are going to app development over web development. As the mobile web UX further deteriorates, the momentum toward apps will only increase.”*
 
 
 
@@ -24,9 +24,9 @@ http://cdixon.org/
 
 http://cdixon.org/
 
-**UPDATE**: *7/18/14 – I’ve recently learned that this also works for [Windows Phone 8 as well,](http://wat.codeplex.com/releases/view/120339%20) with a new version of WAT supporting universal apps coming soon too.*
+**UPDATE**: *7/18/14 – I’ve recently learned that this also works for Windows Phone 8 as well, with a new version of WAT supporting universal apps coming soon too.*
 
-I’ve been an advocate for HTML5 applications for some time now. In the past, I’ve [given talks on cross platform HTML5 development](http://www.slideshare.net/DaveVoyles/building-html5-apps-for-cross-platform-mobile), because I realize how valuable it can be to have your applications working on every platform, and built quickly. With that in mind, I’ve recently started working with Microsoft’s [Web Application Template](http://wat-docs.azurewebsites.net/) which is a “quick easy way to bring web content to native Windows 8 apps.”
+I’ve been an advocate for HTML5 applications for some time now. In the past, I’ve [given talks on cross platform HTML5 development](http://www.slideshare.net/DaveVoyles/building-html5-apps-for-cross-platform-mobile), because I realize how valuable it can be to have your applications working on every platform, and built quickly. With that in mind, I’ve recently started working with Microsoft’s [Web Application Template](https://web.archive.org/web/20140517024326/http://wat-docs.azurewebsites.net/) which is a “quick easy way to bring web content to native Windows 8 apps.”
 
 I started tinkering with it the other night, and immediately saw how valuable it is. By changing one string, I was able to have my entire site, which you are reading now, wrapped inside of a Windows 8 application, with full support for native functionality. I could easily share all of my pages via the charms bar, to social networks like Facebook, Twitter, and Mail.
 
@@ -34,7 +34,7 @@ The beauty behind the Web App Template is that a majority of the appearance for 
 
 ### Getting Started
 
-The template docs include an excellent [getting started page](http://wat-docs.azurewebsites.net/GetStarted), which I recommend as your first stop when building this application.
+The template docs include an excellent [getting started page](https://web.archive.org/web/20140509080757/http://wat-docs.azurewebsites.net/GetStarted), which I recommend as your first stop when building this application.
 
 Once I finished those instructions, I created a new projected called WAT-Sample. In the **config** folder I opened the **config.json** file, and immediately saw *“homeURL:”* at the top of the page. By switching that URL to my own, davevoyles.azurewebsites.net, I was able to have my website wrapped as a Windows 8 app. Press the debug button (F5, or the green triangle that says “Local Machine”) and you can see exactly what it looks like.
 
@@ -75,5 +75,5 @@ Now, when I give a talk at a school, I can point them towards my Windows 8 app, 
 ## Additional Resources
 
 * [Channel 9: Windows 8 apps w/ HTML5 and the Web App Template](http://channel9.msdn.com/Shows/Web+Camps+TV/Building-Windows-8-Applications-with-HTML5-and-Web-App-Template)
-* [CodePlex: Web App Template](http://wat.codeplex.com/)
-* [Web App Template Docs](http://wat-docs.azurewebsites.net/)
+* [CodePlex: Web App Template](https://web.archive.org/web/20140429132118/http://wat.codeplex.com/)
+* [Web App Template Docs](https://web.archive.org/web/20140517024326/http://wat-docs.azurewebsites.net/)

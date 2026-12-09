@@ -12,7 +12,7 @@ topics = ["Gaming"]
 
 **UPDATE:** *My neighbor was nice enough to send me a video take from next door. His house is directly to the left of mine, and you can see my backyard as the camera pans to the right toward the end of the video.*  
   
-Apparently a hurricane came through the east coast while I was in Seattle for PAX Prime. Fellow [Armless Octopus](http://www.armlessoctopus.com) editor [Taylor Bliss](http://www.twitter.com/taylorbliss) and I left Thursday morning, just before the storm was set to arrive, and returned late Monday evening, just as the storm had run its toll. I arrived home this evening to find the area around my home…..slightly displaced.
+Apparently a hurricane came through the east coast while I was in Seattle for PAX Prime. Fellow [Armless Octopus](https://web.archive.org/web/20110902053027/http://www.armlessoctopus.com/) editor [Taylor Bliss](http://www.twitter.com/taylorbliss) and I left Thursday morning, just before the storm was set to arrive, and returned late Monday evening, just as the storm had run its toll. I arrived home this evening to find the area around my home…..slightly displaced.
 
 I live on the south shore of Long Island, and what you’re looking at in the pictures seen here is the small bay which separates Long Island from the Atlantic Ocean. Needless to say, we had it coming.
 

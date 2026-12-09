@@ -17,11 +17,11 @@ This 30 minute show is a casual conversation between a developer and myself, whe
 On the first episode of the Indie Dev Podcast, I interview Samantha Kalaman of Timbre Interactive. Follow along as she illustrates how she got her start by working with Unity in Denmark, before returning to her hometown of Seattle to take a job at Amazon. All the while she kept her dream project alive, and has finally brought *Sentris* to Kickstarter.
 
 [Listen to the show, right here](http://indiedevpodcast.podomatic.com/entry/2013-11-13T17_05_20-08_00)  
-[Download .mp3](http://indiedevpodcast.podomatic.com/enclosure/2013-11-13T17_05_20-08_00.mp3)
+Download .mp3
 
 If there is someone you’d like to know more about, or if you would like to be profiled, then please get in touch with me through one of the many links on the sidebar! It’s currently submitted to iTunes, and should appear in feeds in the next few days.
 
 All music is courtesy of Benjamin Briggs.  
-Intro / Outro: [Diddy Kong Racing – Hi There! (Lobby)](http://benjaminbriggs.bandcamp.com/album/diddy-kong-racing-bootleg-circuit)  
+Intro / Outro: [Diddy Kong Racing – Hi There! (Lobby)](https://web.archive.org/web/20131103030516/http://benjaminbriggs.bandcamp.com/album/diddy-kong-racing-bootleg-circuit)  
 <http://benjaminbriggs.bandcamp.com/>  
 <https://www.facebook.com/bbriggsmusic>
