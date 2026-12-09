@@ -45,7 +45,7 @@ Summer Uprising Coordinators
 
 <http://indiegames-uprising.com/>
 
-For more information or press inquiries, please contact Dave Voyles and Kris Steele at [Dnvoyles@gmail.com](mailto:Dnvoyles@gmail.com) and [Kris@FunInfused.com](mailto:Kris@FunInfused.com)
+For more information or press inquiries, please contact Dave Voyles and Kris Steele ([Kris@FunInfused.com](mailto:Kris@FunInfused.com))
 
 **Download a copy of the launch press release below.**
 
