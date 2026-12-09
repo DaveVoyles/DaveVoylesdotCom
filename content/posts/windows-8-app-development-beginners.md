@@ -13,4 +13,4 @@ list = 'never'
 render = 'always'
 +++
 
-The slides from this talk are on SlideShare: [Windows 8 app development for beginners](https://www.slideshare.net/slideshow/embed_code/34969684).
+The slides from this talk are on SlideShare: [Windows 8 app development for beginners](https://www.slideshare.net/slideshow/windows-8-app-development-for-beginners/34969684).
