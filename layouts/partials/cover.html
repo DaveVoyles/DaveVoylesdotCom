@@ -24,6 +24,11 @@
         {{- $imgdl = $cover.Permalink }}
     {{- end -}}
 
+    {{- /* Site override: size of a cover served from static/, so the space is reserved before it loads.
+           Skipped when cover.mobile swaps in a different shape on phones. */}}
+    {{- $coverSize := dict }}
+    {{- if not .Params.cover.mobile }}{{ $coverSize = partial "static-image-size.html" .Params.cover.image }}{{ end }}
+
     {{- if $addLink }}
         <a href="{{ $imgdl }}" target="_blank" rel="noopener noreferrer">
     {{- end }}
@@ -51,11 +56,11 @@
                 width="{{ $cover.Width }}" height="{{ $cover.Height }}"
                 alt="{{ $alt }}">
         {{- else }}{{/* Unprocessable image or responsive images disabled */}}
-            <img loading="{{ $loading }}" src="{{ $imgdl }}" alt="{{ $alt }}">
+            <img loading="{{ $loading }}" src="{{ $imgdl }}"{{ with $coverSize.Width }} width="{{ . }}" height="{{ $coverSize.Height }}"{{ end }} alt="{{ $alt }}">
         {{- end }}
     {{- else }}
         {{- /* For absolute urls and external links, no img processing here */}}
-        <img loading="{{ $loading }}" src="{{ $imgdl }}" alt="{{ $alt }}">
+        <img loading="{{ $loading }}" src="{{ $imgdl }}"{{ with $coverSize.Width }} width="{{ . }}" height="{{ $coverSize.Height }}"{{ end }} alt="{{ $alt }}">
     {{- end }}
     {{- if $animated }}</picture>{{- end }}
 

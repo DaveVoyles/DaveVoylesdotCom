@@ -1,0 +1,21 @@
+{{- /*
+  Width and height of an image that lives under static/, for a site path such
+  as "/images/posts/x.png". Returns a dict with Width and Height, or an empty
+  dict when the path is remote, missing, or not a format Hugo can measure.
+  Callers print the attributes so the browser can reserve the space before
+  the image loads. Static files are not Hugo resources, so this reads the
+  file header with imageConfig instead of resources.Get.
+*/ -}}
+{{- $out := dict -}}
+{{- $dest := index (split (printf "%s" .) "?") 0 -}}
+{{- if and (hasPrefix $dest "/") (not (hasPrefix $dest "//")) -}}
+  {{- $file := printf "static%s" $dest -}}
+  {{- if and (in (slice ".png" ".jpg" ".jpeg" ".gif" ".webp") (lower (path.Ext $file))) (fileExists $file) -}}
+    {{- with try (imageConfig $file) -}}
+      {{- with .Value -}}
+        {{- if and .Width .Height -}}{{- $out = dict "Width" .Width "Height" .Height -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}
