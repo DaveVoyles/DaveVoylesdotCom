@@ -6,6 +6,11 @@ author = "Dave Voyles"
 categories = ["Game Dev", "Programming", "UDK", "Uncategorized", "UnrealScript"]
 tags = ["Game Dev", "Programming", "UDK", "UnrealScript"]
 topics = ["Gaming", "Tech"]
+# Unlisted 2026-12-08 (Dave): the page still loads at its address, but it is left out of
+# the home counts, archive, topics, search and feed. Delete this block to list it again.
+[build]
+list = 'never'
+render = 'always'
 +++
 
 [![](http://davidvoyles.files.wordpress.com/2011/06/drag-and-drop.png "Drag and drop")](http://davidvoyles.wordpress.com/udk-title/creating-weapon-ammo-vehicle-pickups/)

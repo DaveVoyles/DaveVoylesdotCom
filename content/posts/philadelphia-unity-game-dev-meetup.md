@@ -27,7 +27,7 @@ Our goal is to build a community around Unity, and help developers reach as many
 
 We’ll also have phones and tablets for developers to test on, and I’m also trying to coordinate some sort of giveaways and prizes from Unity.
 
-Any questions? [Feel free to get in touch with me.](mailto:dvoyles@microsoft.com)
+Any questions? Feel free to get in touch with me.
 
 ## Other local game dev meetups
 

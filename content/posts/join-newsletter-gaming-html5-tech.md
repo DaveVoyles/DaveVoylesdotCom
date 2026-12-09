@@ -6,6 +6,11 @@ author = "Dave Voyles"
 categories = ["Uncategorized"]
 tags = ["Gaming"]
 topics = ["Gaming"]
+# Unlisted 2026-12-08 (Dave): the page still loads at its address, but it is left out of
+# the home counts, archive, topics, search and feed. Delete this block to list it again.
+[build]
+list = 'never'
+render = 'always'
 +++
 
 
@@ -26,7 +31,7 @@ HTML5
 
 Misc tech
 
-* [How does Microsoft compare in the Fortune 500? – Fortune](http://davevoyles.azurewebsites.net/microsoft-compare-fortune-500/)
+* [How does Microsoft compare in the Fortune 500? – Fortune](/posts/microsoft-compare-fortune-500/)
 * [13 of the most influential women in technology – Elle](http://www.elle.com/life-love/society-career/most-influential-women-in-technology?utm_content=bufferccd46&utm_medium=social&utm_source=twitter.com&utm_campaign=buffer#slide-1)
 * [Who owns what?](http://www.slideshare.net/webbmedia/who-ownswhat-v100?utm_content=bufferb652a&utm_medium=social&utm_source=twitter.com&utm_campaign=buffer)
 

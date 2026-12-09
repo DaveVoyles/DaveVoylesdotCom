@@ -10,7 +10,7 @@ topics = ["Gaming", "Tech"]
 
 
 
-I’ve been pushing HTML5 cross platform applications for some time now. [I frequently give talks](http://davevoyles.azurewebsites.net/speaking-engagements-power-points/) on how to use tools like Telerik’s App Builder, Adobe’s PhoneGap Cloud, and my personal favorite, Intel’s XDK. [You can find my open sourced Cordova app here.](https://github.com/DaveVoyles/Ska-Studios-Xplatform/tree/master/Ska-Studios)
+I’ve been pushing HTML5 cross platform applications for some time now. I frequently give talks on how to use tools like Telerik’s App Builder, Adobe’s PhoneGap Cloud, and my personal favorite, Intel’s XDK. [You can find my open sourced Cordova app here.](https://github.com/DaveVoyles/Ska-Studios-Xplatform/tree/master/Ska-Studios)
 
 Previously, Cordova was a cumbersome command line tool for building cross platform HTML5 mobile apps. it was not fun, and was incredibly painful to use, due to the constantly outdated documentation. Even worse, even if you did get an HTML5 app running on Windows Phone, you didn’t have a debugger!
 

@@ -14,7 +14,7 @@ topics = ["Gaming", "Tech"]
 
 *With today’s announcements at //BUILD, some of this information will be out of date. I will make changes in the very near future.*  
 Updated, **9/24/15**  
-**TLDR**: *Middleware engines work great and support for Xbox one is continuing to grow within new tools each day. I have a more recent post with more information following Microsoft’s presence at GDC 2015. [Here is the latest.](http://www.davevoyles.com/gdc-xbox-live-and-xbox-one-will-be-open-to-many-more-developers-now/)*
+**TLDR**: *Middleware engines work great and support for Xbox one is continuing to grow within new tools each day. I have a more recent post with more information following Microsoft’s presence at GDC 2015. Here is the latest.*
 
 For developers to focus on building for the UWP. Building UWP apps today is the best way to make sure apps will work on the Xbox when UWP is available on the Xbox. Similarly how different device families have specific APIs (GPIO, Hardware buttons, etc), Xbox will have a set of APIs that developer can use to extend experience to match the Xbox One, and those APIs will be used on top of the core UWP functionality that developers are building today.
 
@@ -58,7 +58,7 @@ Microsoft has partnered with Unity to make the process for going from Windows 8 
 
 Rather than wait for Microsoft to unlock Xbox One units and turn them into dev kits, just get started on making a Windows 8 game in Unity. **Think about it:**Your game is immediately more attractive to Microsoft the moment you use an engine that can be ported to three of their platforms: *Windows 8, Windows Phone*, and *Xbox One*.
 
-Need a hand? [Get in touch with me](mailto:Dvoyles@microsoft.com) — **It’s my job to help!**
+Need a hand? Get in touch with me — **It’s my job to help!**
 
 ### Havok (Vision Engine)
 
@@ -101,15 +101,14 @@ What do you know: I even put together a Power Point presentation that I share wi
 
 ### MonoGame (Open source XNA)
 
-[More info on this here,](http://www.davevoyles.com/monogame-3-4-is-out-has-support-for-windows-10-and-that-will-include-xbox-one/) along with an hour long presentation during //Build 2015, illustrating this in action.
+More info on this here, along with an hour long presentation during //Build 2015, illustrating this in action.
 
-![MonoGame 3-4 release](/images/i1.wp.com_www.davevoyles.com_wp-content_uploads_2015_04_MonoGame-3-4-release.jpg.jpg)
 
-MonoGame 3.4 also wincludes a flurry of updates, but most importantly, support for [Windows 10 Universal Apps](http://blogs.windows.com/buildingapps/2015/03/02/a-first-look-at-the-windows-10-universal-app-platform/) and was timed to coordinate with the [Build 2015 conference going on right now](http://www.buildwindows.com/). I wrote more about [what’s coming to Xbox One and Windows 10 for game developers here,](http://www.davevoyles.com/gdc-xbox-live-and-xbox-one-will-be-open-to-many-more-developers-now/) following GDC.
+MonoGame 3.4 also wincludes a flurry of updates, but most importantly, support for [Windows 10 Universal Apps](http://blogs.windows.com/buildingapps/2015/03/02/a-first-look-at-the-windows-10-universal-app-platform/) and was timed to coordinate with the [Build 2015 conference going on right now](http://www.buildwindows.com/). I wrote more about what’s coming to Xbox One and Windows 10 for game developers here, following GDC.
 
 ## BizSpark
 
-In the mean time, I’d encourage you to look into [Microsoft’s BizSpark program](http://www.davevoyles.com/bizspark-free-software-cloud-services-o/). Feel ree to [reach out to me](mailto:dvoyles@microsoft.com) if you decide to apply, and I may be able to expedite the process.
+In the mean time, I’d encourage you to look into [Microsoft’s BizSpark program](/posts/bizspark-free-software-cloud-services-o/). Feel ree to reach out to me if you decide to apply, and I may be able to expedite the process.
 
 ## Who qualifies?
 
@@ -129,7 +128,7 @@ Microsoft continues to add support for more middleware partners over time, so ch
 
 ### Additional Resources
 
-* [How to write engaging second screen experiences using SmartGlass or Windows 8](http://davevoyles.azurewebsites.net/write-engaging-second-screen-experiences-using-smartglass-win8/)
+* [How to write engaging second screen experiences using SmartGlass or Windows 8](/posts/write-engaging-second-screen-experiences-using-smartglass-win8/)
 * [Hanselminutes podcast](http://hanselminutes.com/410/xbox-one-developer-with-dave-voyles-formerly-of-comcast) –  I talk about Xbox One and SmartGlass development
 * [Wake Up And Code](http://wakeupandcode.com/xb1/) – The most comprehensive list of Xbox One related information out there
 * [ID@Xbox Facebook Group](https://www.facebook.com/groups/XboxOneIndieDevs/) – Unofficial, but the most active conversation around the platform

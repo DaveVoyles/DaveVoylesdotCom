@@ -8,7 +8,7 @@ tags = ["HTML5", "JavaScript", "Programming", "Web Development", "Windows 8", "W
 topics = ["Tech"]
 +++
 
-A few months back, [I wrote a piece on a high level overview of Microsoft’s Web App Template.](http://davevoyles.azurewebsites.net/intro-web-app-template/) I’ve recently learned that it not only works on Windows 8, but is also applicable to Win Phone 8, with Universal support coming soon.
+A few months back, [I wrote a piece on a high level overview of Microsoft’s Web App Template.](/posts/intro-web-app-template/) I’ve recently learned that it not only works on Windows 8, but is also applicable to Win Phone 8, with Universal support coming soon.
 
 So why would anyone ever wrap their site and turn it into an app? Well for one thing, it can quickly and easily net you 300+ 4+ star reviews on the store, and takes no more than an hour to create.
 

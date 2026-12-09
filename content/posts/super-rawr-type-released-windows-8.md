@@ -6,6 +6,11 @@ author = "Dave Voyles"
 categories = ["Game Dev", "Javascript / HTML5", "Programming", "Windows 8"]
 tags = ["Game Development", "Super Rawr-Type", "Windows 8"]
 topics = ["Gaming", "Tech"]
+# Unlisted 2026-12-08 (Dave): the page still loads at its address, but it is left out of
+# the home counts, archive, topics, search and feed. Delete this block to list it again.
+[build]
+list = 'never'
+render = 'always'
 +++
 
 
@@ -16,4 +21,4 @@ Super Rawr-Type, my 2D sidescrolling JavaScript shooter, is finally available fo
 
 The project is open source, and [you can find my GitHub here.](https://github.com/DaveVoyles/Super-Rawr-Type-Windows8)
 
-I’ve also made a number of tutorials for the game, [which can be found here.](http://davevoyles.azurewebsites.net/html5-javascript/)
+I’ve also made a number of tutorials for the game, which can be found here.

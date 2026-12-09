@@ -19,4 +19,4 @@ In partnership with Studica, Unity has discounted costs. [Here’s a link to the
 Adobe has some goodies for you too, including the Creative Cloud ([Photoshop ninjas, look here)](http://www.adobe.com/education/students/how-to-buy-eligibility.edu.html?), because you don’t have to pirate Photoshop CS2 anymore! For $20 / month, you can get their cloud.
 
   
-Anything else I’m missing from these companies (or other similar ones)? Let me know. And as always, [Microsoft offers BizSpark](http://davevoyles.azurewebsites.net/bizspark-free-software-cloud-services-o/) to students, startups, and night time project devs working on their own thing.
+Anything else I’m missing from these companies (or other similar ones)? Let me know. And as always, [Microsoft offers BizSpark](/posts/bizspark-free-software-cloud-services-o/) to students, startups, and night time project devs working on their own thing.

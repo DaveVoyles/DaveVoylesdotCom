@@ -17,7 +17,7 @@ topics = ["Gaming", "Tech"]
 * Video Walkthrough
 * Get this working on Windows Phone
 
-[In part 2 of my tutorial](http://davevoyles.azurewebsites.net/prime31-azure-plugin-win8-wp8-unity-games-part-2/),  I showed you how you how to set up the initial project with prime[31]. Now that we have it built, I’m going to walk you through the code, as well as how it all works.
+[In part 2 of my tutorial](/posts/prime31-azure-plugin-win8-wp8-unity-games-part-2/),  I showed you how you how to set up the initial project with prime[31]. Now that we have it built, I’m going to walk you through the code, as well as how it all works.
 
 ## Insert
 

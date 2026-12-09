@@ -2,6 +2,8 @@
 title = "Tutorials: Creating your first website with Azure"
 date = "2015-12-14T00:00:00"
 draft = false
+# Old address, from the WordPress import; kept so existing links still work.
+aliases = ["/posts/19841-2/"]
 author = "Dave Voyles"
 categories = ["Azure", "BizSpark", "Programming", "Students", "Tutorial"]
 tags = ["Azure", "BizSpark", "Programming", "Students", "Tutorial"]
@@ -21,4 +23,4 @@ My Tech Evangelist colleagues, [Joe Raio](http://joeraio.com/) and [Brian Sherwi
 * *[Making your website interactive using JavaScript](https://channel9.msdn.com/Series/Choose-to-Code/Making-your-website-interactive-using-JavaScript)*
 * *[Learn how to use jQuery to send and receive data](https://channel9.msdn.com/Series/Choose-to-Code/Learn-how-to-use-jQuery-to-send-and-receive-data)*
 
-Still need Azure? [Reach out to me](mailto:Dvoyles@microsoft.com) to inquire about [BizSpark](http://www.davevoyles.com/bizspark-free-software-cloud-services-o/)
+Still need Azure? Reach out to me to inquire about [BizSpark](/posts/bizspark-free-software-cloud-services-o/)

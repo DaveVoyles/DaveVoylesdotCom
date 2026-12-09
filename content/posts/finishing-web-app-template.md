@@ -10,7 +10,7 @@ topics = ["Tech", "Career and Students"]
 
 **[You can download the app from the Windows 8 Store, for free.](http://apps.microsoft.com/windows/en-us/app/dave-voyles-web-app-template/f8afe265-c9e4-4d42-b6b9-8762869380c9)**
 
-[In my last post,](http://davevoyles.azurewebsites.net/intro-web-app-template/) I mentioned that I began using Microsoft’s new Web App Template, to quickly and easily create an app out of my website, while using very little code. Now that my app is finished, I wanted to walk you through the steps, so that you can do the same. In total, it only took me about 2 hours to have my app created from scratch, and in the store!
+[In my last post,](/posts/intro-web-app-template/) I mentioned that I began using Microsoft’s new Web App Template, to quickly and easily create an app out of my website, while using very little code. Now that my app is finished, I wanted to walk you through the steps, so that you can do the same. In total, it only took me about 2 hours to have my app created from scratch, and in the store!
 
 ## Making the App Yours
 

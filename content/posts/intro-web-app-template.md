@@ -8,7 +8,7 @@ tags = ["HTML5", "Web App Template", "Windows 8"]
 topics = ["Tech", "Career and Students"]
 +++
 
-*You can find Part 2 of this tutorial, [here.](http://davevoyles.azurewebsites.net/finishing-web-app-template/) I’ve also compiled a list of [great apps published with the WAT.](http://davevoyles.azurewebsites.net/examples-apps-published-web-app-template/)*
+*You can find Part 2 of this tutorial, [here.](/posts/finishing-web-app-template/) I’ve also compiled a list of [great apps published with the WAT.](/posts/examples-apps-published-web-app-template/)*
 
 On Venture Capitalist Chris Dixon’s blog, he recently highlighted [the decline of the mobile web.](http://cdixon.org/2014/04/07/the-decline-of-the-mobile-web/)
 
