@@ -2,6 +2,8 @@ baseURL = 'https://davevoyles.com/'
 locale = 'en-us'
 title = 'Dave Voyles'
 theme = 'PaperMod'
+# Serve /robots.txt (theme template: allows all in production, names the sitemap).
+enableRobotsTXT = true
 
 [outputs]
 home = ['HTML', 'RSS', 'JSON', 'GraphData']
@@ -83,6 +85,8 @@ privacyEnhanced = true
 author = 'Dave Voyles'
 description = 'Dave Voyles writes about AI, agents, cloud and games: notes from building and running real systems.'
 homeTitle = 'Dave Voyles · AI, agents, cloud and games'
+# Share image (1200x630) for the homepage and any page without its own cover.
+images = ['images/site-social.png']
 
 # Dark is first paint (issue #184). Light stays on the PaperMod toggle (opt-in).
 # When this is "auto", OS dark preference becomes the default.
@@ -190,6 +194,10 @@ url = 'https://www.linkedin.com/in/davevoyles/'
 [[params.socialIcons]]
 name = 'github'
 url = 'https://github.com/davevoyles'
+
+[[params.socialIcons]]
+name = 'rss'
+url = '/index.xml'
 
 [[menu.main]]
 identifier = 'about'
