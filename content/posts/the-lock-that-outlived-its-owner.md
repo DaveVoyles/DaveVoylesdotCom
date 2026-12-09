@@ -3,7 +3,7 @@ date = "2026-12-07T08:00:00-05:00"
 draft = false
 title = 'One stuck lock nearly froze all my work'
 author = 'Dave Voyles'
-description = "A background merge took a plain directory lock, and a reboot at the wrong moment would have left that lock behind forever. Here's how to write a lock that remembers who's holding it, so it can clean up after a crash."
+description = "My merge tool put up an \"in use\" sign and had no way to take it down if it crashed. One restart at the wrong moment would have blocked that change forever. The fix was to write a name on the sign."
 categories = ['Programming', 'AI']
 tags = ['AI agents', 'automation', 'agent tooling', 'ops', 'Pattern']
 topics = ['Tech', 'AI and Agents']
@@ -14,33 +14,37 @@ alt = "A closed lock with a small blank name tag hanging from its shackle, stand
 caption = "A lock that only says \"busy\" can't tell you whether anyone is still busy."
 +++
 
-By the end of this post you'll have a lock for a shell script that cleans up after itself when the process holding it dies. That sounds like a small thing until a reboot leaves one behind and every run after it politely refuses to start.
+Picture a meeting room with a sign on the door that flips to "in use." Now picture someone flipping it, walking in, and later leaving by the back door without flipping it back. The room is empty, the sign says it's taken, and everybody walks past it for the rest of the day.
 
-Here's how I got there. I have a small script my coding agents use to land a pull request, meaning it checks it, merges it, then tidies the branch afterwards. Agents run their shell commands under a time limit of about two minutes. A careful merge can take longer than that, so the script grew a background mode. You start it and it detaches. Later, the agent checks back with a poll command that answers landed, still pending, or failed.
+I had that exact problem in my own tools, and I didn't see it until a reviewer pointed at it. Nothing had broken yet. It would have taken one badly timed restart.
 
-A background job needs a lock, because you don't want two of them merging the same pull request at once. The first version used the oldest trick in the shell book, which is to make a directory and treat "the directory exists" as "someone is busy." It worked fine right up until you asked what happens if the process dies without cleaning up.
+Here's the setup. My AI coding assistants don't merge their own work by hand. They run a small program of mine that checks a change, merges it, and tidies up afterwards. The assistants are only allowed to wait about two minutes on any one command, and a careful merge can take longer than that, so the program learned to work in the background. An assistant starts it, walks away, and checks back later to ask whether the change landed.
 
-**A lock should record who holds it, so the next caller can check whether that holder is still alive.**
+Background work needs an "in use" sign, because you never want two copies merging the same change at once. Programmers call that sign a **lock**. Mine was the simplest kind there is. The program created an empty folder, and any other copy that saw the folder knew to stay out. When the work finished, the program deleted the folder.
 
-> In short: a plain directory lock can't tell a busy holder from a dead one. Put the holder's pid inside it, check that pid with `kill -0`, and clear the lock when nobody answers. One narrow race is still open, and I'll show you where.
+That works until the program dies before it can clean up. If the computer restarts in the middle of a merge, the folder stays behind with nobody working behind it. From then on, every attempt to merge that change would be turned away, politely and forever, by a sign nobody was coming back to flip.
+
+**A lock should say who is holding it, so the next one in line can check whether that someone is still there.**
 
 ![After the holder dies, a plain directory lock stays in place and every later run is refused. A lock with a name tag lets the next run read the pid, find nobody home, clear the lock, and carry on.](/images/posts/the-lock-that-outlived-its-owner-fig1-plain-vs-named.png)
 
-*A lock that only says busy can't tell a live holder from a dead one. Put the holder's pid inside it, and the next run can check.*
+*On the left, the sign stays up after its owner is gone, and every later attempt is refused. On the right, the sign carries a name, so the next attempt can check and carry on. The "pid" in the picture is the ID number a computer gives each running program.*
 
-## Why a directory makes a decent lock
+## Put a name on the sign
 
-Making a directory is a nice lock primitive because the operating system does the hard part for you. The POSIX spec for `mkdir` says it fails with `EEXIST` when the name already exists, so if two processes race to create the same directory, one gets it and the other gets an error. You don't need a lock server, a database row or a library, just a path both sides agree on.
+The fix is small. When the program puts up its sign, it also writes down its own ID number, the one the computer hands to every running program. Think of it as signing the "in use" sheet instead of only ticking a box.
 
-The weakness is that the directory doesn't know anything about who made it. It says "busy" and nothing else. If the script exits normally, a cleanup trap removes the directory and everyone is happy. If the script gets a `SIGKILL`, or the machine reboots partway through a merge, no trap runs, and the directory sits there with nobody behind it.
+Now when another copy finds the sign up, it has something to check. It reads the number and asks the computer a yes or no question: is that program still running? If the answer is yes, it waits its turn, same as before. If the answer is no, it knows the sign is stale. It takes the sign down, makes a note of what it did and whose sign it was, and gets on with the job.
 
-From the outside a held lock and an abandoned one look exactly the same. So every later attempt to land that pull request in the background would be refused, forever, by a lock whose owner was long gone. The reviewer on the first version flagged this as an open gap, and it got its own follow-up change.
+That note matters more than it sounds. On the day something odd happens, I can see that a sign was cleared and why, instead of guessing.
 
-## Give the lock a name tag
+| What's going on | The old sign | The sign with a name |
+| :--- | :--- | :--- |
+| Someone really is working | Wait | Wait, and say who you're waiting for |
+| The worker died, or the computer restarted | Wait forever | See that nobody's there, clear it, carry on |
+| The sign went up but the name never got written | Wait forever | Treat it as abandoned, clear it, carry on |
 
-The fix is to put one small file inside the lock directory: the process ID of whoever holds it. A process ID, or pid, is the number the operating system gives every running program. When a new run finds the lock already taken, it reads that number and asks the system whether a process with that pid still exists.
-
-The shell way to ask is `kill -0`. It sounds alarming, but signal 0 doesn't send anything. The POSIX spec describes it as "error checking is performed but no signal is actually sent," which makes it a cheap "are you there?" Here's the shape of the check, trimmed from the real script:
+For the engineers reading along, this is the heart of it, trimmed from the real script. Everyone else can skip the box.
 
 ```bash
 take_lock() { mkdir "$lock" 2>/dev/null && echo $$ > "$lock/pid"; }
@@ -57,46 +61,35 @@ if ! take_lock; then
 fi
 ```
 
-If the holder is alive, you back off exactly like before. If the check fails, you treat the holder as gone, say so in the log, clear the lock and take it yourself. That log line earns its keep later, because when something odd happens you can see that a lock was cleared and whose it was, instead of guessing.
+## The detail I almost missed
 
-| Lock state | What the old lock did | What the name-tagged lock does |
-| :--- | :--- | :--- |
-| Holder alive | Refuse | Refuse, and name the pid |
-| Holder killed or rebooted away | Refuse, forever | Clear it, log why, take it |
-| Directory exists, no pid file yet | Refuse, forever | Treat as stale, clear it, take it |
+One part of this fooled me at first.
 
-## Two details that are easy to miss
+When the program runs in the background, the copy that puts up the sign isn't the copy that does the work. The first one is a starter. It puts up the sign, kicks off a worker, and leaves straight away, because getting out of the way is the whole point of background work.
 
-The empty lock is the first one, the bottom row of that table. There's a tiny window between creating the directory and writing the pid file. If the process dies in exactly that window, you get a lock with no name tag at all. The follow-up treats a lock with no readable pid as stale, which is the right call, because a lock with no owner is a lock nobody can ever release.
-
-The second one is sneakier, and it's my favorite detail in the change. In background mode, the shell that takes the lock doesn't do the work. It launches a detached worker and exits straight away, because detaching is the whole point. If the lock kept the launching shell's pid, the very next check would find that pid gone and decide the lock was stale while the real worker was still busy merging. So right after launch, the script rewrites the pid file with the detached worker's pid, the one that's actually holding the lock.
+If the sign carried the starter's name, the very next check would look for the starter, find it gone, and decide the sign was abandoned, all while the real worker was still in the middle of a merge. So right after the worker starts, the program crosses out the starter's name and writes in the worker's.
 
 {{< motion-figure gif="/images/posts/the-lock-that-outlived-its-owner-fig2-pid-handoff.webp" still="/images/posts/the-lock-that-outlived-its-owner-fig2-pid-handoff-final.png" width="1600" height="1410" alt="The launcher takes the lock, spawns a worker, and exits. Without a hand-off, a second run sees the launcher's dead pid and barges in while the worker is still busy. With a hand-off, the pid file points at the worker and the second run backs off." >}}
 
-*If the lock still holds the launcher's pid after that shell exits, the next check will think the lock is stale while the worker is still merging. Hand the lock to the worker.*
+*The starter puts up the sign and leaves. Unless the sign is handed over to the worker, the next arrival thinks the room is empty and walks in on a job that's still running.*
 
-## The part that isn't fixed
+## What this doesn't fix
 
-I'd rather tell you this than have you find it. During review, a reviewer found a narrow race: two landers can both look at the same stale lock and both decide it's theirs to clear. It's logged as a follow-up and wasn't fixed in this change. The window is narrow, but if you have lots of callers going after the same lock, this pattern alone isn't enough, and you'd want a real locking tool such as `flock` instead.
+I'd rather tell you than have you find out. While the fix was being reviewed, a reviewer found a smaller gap inside it. If two copies show up at the same moment and both see an abandoned sign, both can decide it's theirs to clear. The window for that is tiny, and it's written down as follow-up work, but it isn't closed. For something that many jobs use at once, I'd reach for a purpose-built locking tool, such as `flock`, instead of a folder with a name in it.
 
-There's a related gap in the empty-lock row of that table. A live run sits in that state too, for a moment: after its `mkdir` and before the `echo $$ > "$lock/pid"` that follows. If a second run arrives in that window, it sees a directory with no pid file, decides the lock is abandoned, clears it and takes it, and now both runs think they hold it. A careful version waits a moment, or checks how old the directory is, before it treats an empty lock as stale.
+There's also an assumption baked in. Every copy of my program runs under the same user account on the same computer. If that weren't true, the "is that program still running?" question could come back with a wrong no, and a second copy would walk in on a job that was still going.
 
-There's a second gap in that same check. `kill -0` also fails when the holder is alive but belongs to a different user, because you aren't allowed to signal it, and the snippet above reads that failure as "gone" and takes the lock. The pattern assumes every caller runs as the same user, which is how my script is meant to run. If yours doesn't, a careful version treats that permission error as "still held" and waits.
+And then there were the tests. The fix came with four of them, and only one covers the normal case where someone really is busy. The other three are about a worker that left a mess behind. One thing I noted at the time: those tests weren't yet part of the checks that run automatically, so they only ran when somebody remembered to run them. That's its own small lesson.
 
-The other honest caveat is general rather than mine. A pid is only a number, and Linux hands them out up to a ceiling and then wraps around, so on a busy machine a dead holder's pid could in principle belong to some unrelated process by the time you check. That fails safe, because the lock looks held and you wait, but it's worth knowing before you trust a pid for anything more serious than "should I wait?"
+## What to ask your own team
 
-## Test the ugly cases on purpose
+You don't need to read a line of script to use this. Any system that does work in the background has "in use" signs somewhere, and the questions are the same.
 
-The follow-up came with tests for the cases that matter: a live holder, a dead pid, an empty lock, and the cleanup afterwards. Notice that only one of the four is the normal busy case. The other three are about a holder that left a mess behind. The happy path, where the script takes the lock and gives it back, was never the problem. One thing I noted at the time was that the lock tests weren't wired into CI yet, so they only ran when someone ran them by hand, which is its own small lesson about tests you have to remember to run.
+1. When a job dies halfway, what takes its sign down?
+2. Does the sign say who put it up, or only that someone did?
+3. Can the next job tell a busy owner from one that's gone?
+4. If a job hands its work to a helper, does the sign follow the work?
+5. When a stale sign gets cleared, is that written down anywhere?
+6. Are the failure cases tested automatically, or only when someone remembers?
 
-## Do this tonight
-
-1. Find every lock in your scripts that's just "a file or directory exists."
-2. Put the holder's pid inside it when you take it.
-3. When the lock is taken, check the holder with `kill -0` before refusing.
-4. Treat a lock with no readable pid as stale.
-5. If your script detaches, hand the lock to the worker's pid, not the launcher's.
-6. Log every time you clear a stale lock, with the pid you found.
-7. Write tests for the dead holder and the empty lock, then make sure CI actually runs them.
-
-A lock that only says "busy" will eventually be lying to you, and the fix costs one small file. Write down who's holding it, and the next run can tell the difference between someone working and someone who left the light on.
+A sign that only says "in use" will eventually be wrong, and the fix costs one small note. Write down who's holding it, and the next one in line can tell the difference between someone working and someone who left the light on.
