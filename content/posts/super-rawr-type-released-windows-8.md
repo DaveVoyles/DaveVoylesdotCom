@@ -6,6 +6,11 @@ author = "Dave Voyles"
 categories = ["Game Dev", "Javascript / HTML5", "Programming", "Windows 8"]
 tags = ["Game Development", "Super Rawr-Type", "Windows 8"]
 topics = ["Gaming", "Tech"]
+# Unlisted 2026-12-08 (Dave): the page still loads at its address, but it is left out of
+# the home counts, archive, topics, search and feed. Delete this block to list it again.
+[build]
+list = 'never'
+render = 'always'
 +++
 
 

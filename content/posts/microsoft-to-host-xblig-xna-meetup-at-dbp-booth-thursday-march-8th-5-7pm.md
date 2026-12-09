@@ -6,6 +6,11 @@ author = "Dave Voyles"
 categories = ["XNA / XBLIG"]
 tags = ["XBLIG", "XNA"]
 topics = ["Gaming"]
+# Unlisted 2026-12-08 (Dave): the page still loads at its address, but it is left out of
+# the home counts, archive, topics, search and feed. Delete this block to list it again.
+[build]
+list = 'never'
+render = 'always'
 +++
 
 

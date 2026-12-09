@@ -101,10 +101,11 @@
       {{- /* Buckets named in params.home.topic_order lead, in that order; the rest follow by count. */ -}}
       {{- $order := $home.topic_order | default slice | uniq }}
       {{- $byName := dict }}
-      {{- range $topics.ByCount }}{{ $byName = merge $byName (dict .Page.Title (len .Pages)) }}{{ end }}
+      {{- /* len .Page.Pages is what the topic page lists; .Pages here would also count unlisted posts. */ -}}
+      {{- range $topics.ByCount }}{{ $n := len .Page.Pages }}{{ if $n }}{{ $byName = merge $byName (dict .Page.Title $n) }}{{ end }}{{ end }}
       {{- $names := slice }}
       {{- range $order }}{{ if isset $byName . }}{{ $names = $names | append . }}{{ end }}{{ end }}
-      {{- range $topics.ByCount }}{{ if not (in $order .Page.Title) }}{{ $names = $names | append .Page.Title }}{{ end }}{{ end }}
+      {{- range $topics.ByCount }}{{ if and (isset $byName .Page.Title) (not (in $order .Page.Title)) }}{{ $names = $names | append .Page.Title }}{{ end }}{{ end }}
       {{- range $names }}
       <li><a href="{{ printf "/topics/%s/" (. | urlize) | relURL }}"><span>{{ . }}</span><b>{{ index $byName . }}</b></a></li>
       {{- end }}

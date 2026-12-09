@@ -6,6 +6,11 @@ author = "Dave Voyles"
 categories = ["Uncategorized"]
 tags = ["Conelle", "Resume", "Web Development"]
 topics = ["Gaming", "Tech", "Career and Students"]
+# Unlisted 2026-12-08 (Dave): the page still loads at its address, but it is left out of
+# the home counts, archive, topics, search and feed. Delete this block to list it again.
+[build]
+list = 'never'
+render = 'always'
 +++
 
 [![](http://davidvoyles.files.wordpress.com/2010/03/conellecg_med.gif "Conellecg_med")](http://davidvoyles.files.wordpress.com/2010/03/conellecg_med.gif)  

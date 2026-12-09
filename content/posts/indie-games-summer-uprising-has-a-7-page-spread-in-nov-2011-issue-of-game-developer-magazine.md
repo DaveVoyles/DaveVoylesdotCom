@@ -6,6 +6,11 @@ author = "Dave Voyles"
 categories = ["XNA / XBLIG"]
 tags = ["igsu", "indie games summer uprising", "post-mortem", "Resume", "XBLIG"]
 topics = ["Gaming", "Career and Students"]
+# Unlisted 2026-12-08 (Dave): the page still loads at its address, but it is left out of
+# the home counts, archive, topics, search and feed. Delete this block to list it again.
+[build]
+list = 'never'
+render = 'always'
 +++
 
 [![](http://davidvoyles.files.wordpress.com/2011/11/igsu-game-dev-mag-1.gif "IGSU-Game-Dev-Mag-1")](http://davidvoyles.files.wordpress.com/2011/11/igsu-game-dev-mag-1.gif)

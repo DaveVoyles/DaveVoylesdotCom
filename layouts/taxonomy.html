@@ -1,0 +1,31 @@
+{{- /* Site override of PaperMod taxonomy.html: counts only listed posts. Otherwise copied from the theme. */ -}}
+{{- define "main" }}
+
+{{- if .Title }}
+<header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{- if .Description }}
+    <div class="post-description">
+        {{ .Description }}
+    </div>
+    {{- end }}
+</header>
+{{- end }}
+
+<ul class="terms-tags">
+    {{- $type := .Type }}
+        {{- range $key, $value := .Data.Terms.Alphabetical }}
+            {{- $name := .Name }}
+            {{- with site.GetPage (printf "/%s/%s" $type $name) }}
+            {{- /* Count what the term page lists, so unlisted posts (build.list = never) are left out; a term with nothing listed is skipped. */ -}}
+            {{- $count := len .Pages }}
+            {{- if $count }}
+            <li>
+                <a href="{{ .Permalink }}">{{ .LinkTitle }} <sup><strong><sup>{{ $count }}</sup></strong></sup> </a>
+            </li>
+            {{- end }}
+        {{- end }}
+    {{- end }}
+</ul>
+
+{{- end }}{{/* end main */ -}}
