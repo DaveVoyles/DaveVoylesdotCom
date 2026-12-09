@@ -8,7 +8,7 @@ tags = ["Game Dev", "ImpactJS", "JavaScript", "Programming"]
 topics = ["Gaming", "Tech"]
 +++
 
-[UPDATE] Clarified that I have two classes for my bullet. One which uses pooling, and [another that does not use pooling](https://github.com/DaveVoyles/SuperRawrType/blob/master/lib/game/entities/bulletNoPooling.js).
+[UPDATE] Clarified that I have two classes for my bullet. One which uses pooling, and [another that does not use pooling](https://github.com/DaveVoyles/SuperRawrType).
 
 So my object pooling optimizations don’t seem to be working.
 
@@ -16,4 +16,4 @@ I thought I would have seen some improvements in terms of my performance, but I�
 
 This is clear when viewing the debug screen within the game. Above, you’ll find a video that I recorded with my performance monitor running. The first clip illustrates the poor performance with pooling, and the second clip is without pooling, where I just instantiate the entities (bullets) and kill them as needed.
 
-You can find my [GitHub account here,](https://github.com/DaveVoyles/SuperRawrType) and the applicable files here are for [“bullet”](https://github.com/DaveVoyles/SuperRawrType/blob/master/lib/game/entities/bullet.js) and “[pool](https://github.com/DaveVoyles/SuperRawrType/blob/master/lib/plugins/pool.js)“.
+You can find my [GitHub account here,](https://github.com/DaveVoyles/SuperRawrType) and the applicable files here are for [“bullet”](https://github.com/DaveVoyles/SuperRawrType/blob/master/lib/game/entities/bullet.js) and “[pool](https://github.com/DaveVoyles/SuperRawrType)“.

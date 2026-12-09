@@ -10,7 +10,7 @@ topics = ["Gaming", "Tech"]
 
 
 
-I’m still at Unite 2014 this week, so I thought I’d deliver a quick recap of the Unite 2014 keynote, courtesy of [Jaime Rodriguez](http://blogs.msdn.com/b/jaimer/), of Microsoft.
+I’m still at Unite 2014 this week, so I thought I’d deliver a quick recap of the Unite 2014 keynote, courtesy of [Jaime Rodriguez](https://web.archive.org/web/20140817165854/http://blogs.msdn.com/b/jaimer/), of Microsoft.
 
 Here was my favorite talk of Unite as well:
 

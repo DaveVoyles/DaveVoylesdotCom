@@ -10,7 +10,7 @@ topics = ["Gaming", "Tech"]
 
 [![UnrealScript HUD](http://davidvoyles.files.wordpress.com/2012/12/556ot_07_08.png)](http://davidvoyles.files.wordpress.com/2012/12/556ot_07_08.png)
 
-Earlier today I completed the final chapter of my book *The Advancaed UnealScript Programming Cookbook*. The book covers a number of topics ranging from creating custom weapons, advanced AI for navigating tight paths and following pawns, drawing a HUD without the use of [ScaleForm](http://gameware.autodesk.com/scaleform), and adjusting crosshairs based on the actor your pawn’s eyes are tracing.
+Earlier today I completed the final chapter of my book *The Advancaed UnealScript Programming Cookbook*. The book covers a number of topics ranging from creating custom weapons, advanced AI for navigating tight paths and following pawns, drawing a HUD without the use of [ScaleForm](https://web.archive.org/web/20121213221037/http://gameware.autodesk.com/scaleform), and adjusting crosshairs based on the actor your pawn’s eyes are tracing.
 
 It was an interesting experience, to say the least. Initially I wasn’t completely confident that I could complete the book within the restrictions of such a tight deadline (less than 3 months), especially when I hadn’t used the language or Unreal Development kit in almost a year. I had previously been focusing my efforts on C#, XNA, and Unity.
 

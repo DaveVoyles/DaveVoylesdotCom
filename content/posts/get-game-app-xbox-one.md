@@ -65,7 +65,7 @@ Need a hand? Get in touch with me — **It’s my job to help!**
 > Havok Vision Engine is a cross-platform game engine that provides a powerful and versatile multi-platform runtime technology ideally suited for all types of games and capable of rendering extremely complex scenes at smooth frame rates. Providing a well-designed, clean and object-oriented C++ API, the technology includes a variety of features to help developers break through technical barriers, opening up a wide range of possibilities for game development.
 >
 > Havok Vision Engine is multi-threaded and optimized for Windows (DX 9, DX 11), Windows 8, Xbox360®, PlayStation®3, Nintendo Wii™, Wii U™, PlayStation Vita®, iOS and Android. It is also an ideal solution for online distribution via XBLA™, PSN™, and WiiWare™.  
-> [– Havok.com](http://www.havok.com/news-and-press/releases/havok%E2%84%A2-announces-support-xbox-one-suite-award-winning-middleware)
+> [– Havok.com](https://web.archive.org/web/20140329075631/http://havok.com/news-and-press/releases/havok%E2%84%A2-announces-support-xbox-one-suite-award-winning-middleware)
 
 ### Unreal Engine 4
 
@@ -96,7 +96,7 @@ Now we’re talking my language! Alternatively, you could use HTML5 for **apps**
 
 ### C++ / DirectX 11
 
-Maybe C++ is your thing. In that case, you can use the C++ / DirectX Stack to get your game on Xbox One. Chuck Walbourn and Shawn Hargreaves have been doing a phenomonal job of updating this code base each week, and you can [download it right now to get started.](https://directxtk.codeplex.com/) This is basically the C++ version of XNA, so if you are familiar with XNA, you’ll find that it’s very similar.  
+Maybe C++ is your thing. In that case, you can use the C++ / DirectX Stack to get your game on Xbox One. Chuck Walbourn and Shawn Hargreaves have been doing a phenomonal job of updating this code base each week, and you can [download it right now to get started.](https://web.archive.org/web/20140206230505/http://directxtk.codeplex.com/) This is basically the C++ version of XNA, so if you are familiar with XNA, you’ll find that it’s very similar.  
 What do you know: I even put together a Power Point presentation that I share with schools, to get students on board as well. Here is a link to that. I update it from time to time as well, so check back on occasion.  [**View the presentation here.**](https://speakerdeck.com/davevoyles/building-indie-games-for-xbox-consoles)
 
 ### MonoGame (Open source XNA)
@@ -132,4 +132,4 @@ Microsoft continues to add support for more middleware partners over time, so ch
 * [Hanselminutes podcast](http://hanselminutes.com/410/xbox-one-developer-with-dave-voyles-formerly-of-comcast) –  I talk about Xbox One and SmartGlass development
 * [Wake Up And Code](http://wakeupandcode.com/xb1/) – The most comprehensive list of Xbox One related information out there
 * [ID@Xbox Facebook Group](https://www.facebook.com/groups/XboxOneIndieDevs/) – Unofficial, but the most active conversation around the platform
-* [Simon Jackson’s ID page](http://darkgenesis.zenithmoon.com/start-building-for-xbox-one-now/) –  Great place to find more info on getting started with Xbox One
+* [Simon Jackson’s ID page](https://web.archive.org/web/20140208182640/http://darkgenesis.zenithmoon.com/start-building-for-xbox-one-now/) –  Great place to find more info on getting started with Xbox One

@@ -52,19 +52,19 @@ WebSockets
 
 For an excellent example of how you could use WebSockets to create a fun second screen experience, [**Google has created a bowling game**](http://thenextweb.com/google/2013/05/28/google-debuts-chrome-games-roll-it-and-racer-to-show-off-the-browsers-cross-platform-syncing-via-websockets/#!uFPCB) that uses your mobile device and talks to your desktop browser to deliver a bowling experience. This is what sparked my interest in web sockets and second screen experiences.
 
-**[Here is a Windows 8.1 sample](http://code.msdn.microsoft.com/windowsapps/Connecting-with-WebSockets-643b10ab)** on how to connect devices via WebSockets. I learned this on my own in two days, without any prior WebSockets knowledge. If I can do it, then you surely can.
+**[Here is a Windows 8.1 sample](https://web.archive.org/web/20140208124416/http://code.msdn.microsoft.com/windowsapps/Connecting-with-WebSockets-643b10ab)** on how to connect devices via WebSockets. I learned this on my own in two days, without any prior WebSockets knowledge. If I can do it, then you surely can.
 
 What it comes down to is this: You want to pass a JSON object back and forth between one device and another. The device that receives the JSON object can then parse it, and extract any information relative to it, whether it is info about a character, a button press, or pointing the second screen towards a URL so that it can play a movie. **I would suggest using the JavaScript sample though, as SmartGlass is written in JavaScript as well.**
 
 ### Practical Example
 
-For a practical example on how to take advantage of a second screen experience, [take a look at how the devs at *in8bit*](http://in8bitblog.wordpress.com/2013/12/06/super-truckin-smartphone-second-screen-gameplay/) integrated a second screen for their upcoming Unity title, *Super Truckin’*.
+For a practical example on how to take advantage of a second screen experience, [take a look at how the devs at *in8bit*](https://web.archive.org/web/20140108143706/http://in8bitblog.wordpress.com/2013/12/06/super-truckin-smartphone-second-screen-gameplay/) integrated a second screen for their upcoming Unity title, *Super Truckin’*.
 
 
 
 ### How to get started
 
-Don’t have any hardware? Not a problem. If you’re in the US, I can pair you up with another Tech Evangelist in your area who can get you hardware (tablets or phones) and perhaps even some software to get you started. [**This site can help pair you up as well**.](http://tech-advisors.msdn.microsoft.com/#fbid=tQs35pNbLLX) Reach out to them!
+Don’t have any hardware? Not a problem. If you’re in the US, I can pair you up with another Tech Evangelist in your area who can get you hardware (tablets or phones) and perhaps even some software to get you started. [**This site can help pair you up as well**.](https://web.archive.org/web/20140207023502/http://tech-advisors.msdn.microsoft.com/) Reach out to them!
 
 Use WebSockets to have your second screen device communicate with your Windows 8 machine. Nearly everything you can do with SmartGlass, you can do on Win8 with WebSockets!
 

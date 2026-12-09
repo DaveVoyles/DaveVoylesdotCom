@@ -43,5 +43,5 @@ If you find some links that you think would be useful, feel free to share! **Yo
 
 ### HTML5
 
-* [PhoneGap Day US 2014, in San Francisco](http://mzl.la/1sa7tu5)
+* PhoneGap Day US 2014, in San Francisco
 * [Apache Cordova 4 released](http://cordova.apache.org/announcements/2014/10/16/cordova-4.html)

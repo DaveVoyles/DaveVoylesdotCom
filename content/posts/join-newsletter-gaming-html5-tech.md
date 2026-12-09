@@ -19,7 +19,7 @@ it was only a matter of time before I created my own weekly newsletter. Rather t
 
 Gaming Dev
 
-* [Gamasutra annual game dev salary survey – Gamasutra](http://www.gamasutra.com/salarysurvey2014.pdf?elq=e7461587712d43ceadb6d18900eff962&elqCampaignId=6431)
+* Gamasutra annual game dev salary survey – Gamasutra
 * [How to use an Xbox One controller on your Windows PC](http://www.hanselman.com/blog/HowToUseAnXboxOneControllerOnYourWindowsPC.aspx)
 * [Resources for HTML5 game developers – Mozilla](https://t.co/Dxdy4YLeOT)
 
@@ -41,7 +41,7 @@ Classic gaming
 
 * Title Screens + Logos from Video Games!
   + [8bit/16bit](http://titlescream.com/)
-  + [NES](http://nestitlescreens.tumblr.com/)
+  + [NES](https://web.archive.org/web/20140703071319/http://nestitlescreens.tumblr.com/)
   + [Everything](http://gamelogos.tumblr.com/)
 
 ## How to subscribe

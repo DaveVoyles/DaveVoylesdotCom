@@ -24,7 +24,7 @@ You can do in Visual Studio 2012 by selecting “**simulator**”from the debug 
 
 #### The Joystick  and Hit-Area Classes
 
-[Jesse Freeman](http://www.twitter.com/jessefreeman) wrote a great Joystick class in his [Windows 8 Boostrap kit for ImpactJS](http://jessefreeman.com/game-dev/the-6-minute-impact-starter-kit-for-windows-8-web/). I highly suggest you look through everything offered in that package, as it greatly streamlines the process of porting your impactJS project and implements a number of great plugins that I continue to use throughout this project.
+[Jesse Freeman](http://www.twitter.com/jessefreeman) wrote a great Joystick class in his [Windows 8 Boostrap kit for ImpactJS](https://web.archive.org/web/20130503162241/http://jessefreeman.com/game-dev/the-6-minute-impact-starter-kit-for-windows-8-web). I highly suggest you look through everything offered in that package, as it greatly streamlines the process of porting your impactJS project and implements a number of great plugins that I continue to use throughout this project.
 
 [The GitHub for the joystick can be found here.](https://github.com/DaveVoyles/SuperRawrType/blob/master/lib/bootstrap/plugins/touch-joystick.js) It’s pretty straight forward, and the way you implement it into your game is what’s really important though. The joystick works by drawing itself beneath where your mouse pointer is clicked, then can be rotated a fixed distance around the circumference of your digital joystick.
 

@@ -17,13 +17,13 @@ This post is part of 3 week series giving current and aspiring game devs the too
 You need an IDE, or Integrated Development Environment, to write code for your games. Visual Studio Community edition is FREE from Microsoft, and allows you to use a multitude of languages.
 
 * **Full-featured** Integrated Development Environment for building Web, Windows Desktop and cross-platform iOS, Android, and Windows apps
-* **Ecosystem** with thousands of extensions to choose from in the [Visual Studio Gallery](https://visualstudiogallery.msdn.microsoft.com/), or [create your own](https://www.visualstudio.com/integrate)
+* **Ecosystem** with thousands of extensions to choose from in the [Visual Studio Gallery](https://web.archive.org/web/20140408075224/http://visualstudiogallery.msdn.microsoft.com/), or [create your own](https://www.visualstudio.com/integrate)
 
-There is even [a plugin that allows you to debug Unity applications](https://visualstudiogallery.msdn.microsoft.com/20b80b8c-659b-45ef-96c1-437828fe7cf2) from within Visual Studio.
+There is even a plugin that allows you to debug Unity applications from within Visual Studio.
 
-MVA – [What’s new in Visual Studio jump start](http://www.microsoftvirtualacademy.com/training-courses/what-s-new-in-visual-studio-2013-jump-start)
+MVA – [What’s new in Visual Studio jump start](https://web.archive.org/web/20140327045609/http://www.microsoftvirtualacademy.com/training-courses/what-s-new-in-visual-studio-2013-jump-start?)
 
-MVA – [Cross platform development with Visual Studio](http://www.microsoftvirtualacademy.com/training-courses/cross-platform-development-with-visual-studio)
+MVA – [Cross platform development with Visual Studio](https://web.archive.org/web/20141115200617/http://www.microsoftvirtualacademy.com/training-courses/cross-platform-development-with-visual-studio)
 
 [![vscommunity-aspnetbreakpointdebug](/images/www.davevoyles.com_wp-content_uploads_2014_03_vscommunity-aspnetbreakpointdebug-1024x576.png.png)](/images/www.davevoyles.com_wp-content_uploads_2014_03_vscommunity-aspnetbreakpointdebug.png.png)
 
@@ -31,19 +31,19 @@ MVA – [Cross platform development with Visual Studio](http://www.microsoftvir
 | --- | --- |
 | [Unity](http://unity3d.com/) | [image](http://unity3d.com/) |
 
-[Unity](http://unity3d.com/)is a game development tool that has been designed to let you focus on creating amazing 3D games. Unity supports three [languages](http://unity3d.com/support/documentation/ScriptReference/index.html)**:** JavaScript (or at least their own version of it), C# ([Mono](http://www.mono-project.com/Main_Page)), and a flavor of Python called Boo. The biggest selling point for Unity is the fact that it works across virtually all modern platforms. Best of all, they’ve recently [switched to completely free model](https://unity3d.com/unity/personal-edition), too. 
+[Unity](http://unity3d.com/)is a game development tool that has been designed to let you focus on creating amazing 3D games. Unity supports three [languages](http://unity3d.com/support/documentation/ScriptReference/index.html)**:** JavaScript (or at least their own version of it), C# ([Mono](http://www.mono-project.com/Main_Page)), and a flavor of Python called Boo. The biggest selling point for Unity is the fact that it works across virtually all modern platforms. Best of all, they’ve recently [switched to completely free model](https://web.archive.org/web/20150304102943/http://unity3d.com/unity/personal-edition), too. 
 
-MVA – [Developing 2D & 3D Games with Unity for Windows Jump Start](http://www.microsoftvirtualacademy.com/training-courses/developing-2d-3d-games-with-unity-for-windows-jump-start)
+MVA – [Developing 2D & 3D Games with Unity for Windows Jump Start](https://web.archive.org/web/20140926074247/http://www.microsoftvirtualacademy.com/training-courses/developing-2d-3d-games-with-unity-for-windows-jump-start)
 
-MVA – [Porting Unity Games to Windows Store and Windows Phone](http://www.microsoftvirtualacademy.com/training-courses/porting-unity-games-to-windows-store-and-windows-phone)
+MVA – [Porting Unity Games to Windows Store and Windows Phone](https://web.archive.org/web/20140928132539/http://www.microsoftvirtualacademy.com/training-courses/porting-unity-games-to-windows-store-and-windows-phone)
 
 [![Unity](/images/www.davevoyles.com_wp-content_uploads_2014_03_Unity.jpg.jpg)](/images/www.davevoyles.com_wp-content_uploads_2014_03_Unity.jpg.jpg)
 
 |  |  |
 | --- | --- |
-| [MonoGame](http://monogame.codeplex.com/) | [image](http://blogs.msdn.com/cfs-file.ashx/__key/communityserver-blogs-components-weblogfiles/00-00-00-46-99-metablogapi/0284.image_5F00_33E0D9A3.png) |
+| [MonoGame](https://web.archive.org/web/20140320081459/http://monogame.codeplex.com/) | image |
 
-[MonoGame](http://monogame.codeplex.com/) is an Open Source implementation of the Microsoft XNA 4 Framework. MonoGame allows XNA . It currently supports [Mac OS](http://en.wikipedia.org/wiki/Mac_OS "Mac OS"), [Linux](http://en.wikipedia.org/wiki/Linux "Linux"), [iOS](http://en.wikipedia.org/wiki/IOS "IOS"), [Android](http://en.wikipedia.org/wiki/Android_(operating_system) "Android (operating system)"), Playstation 4, and the [OUYA](http://en.wikipedia.org/wiki/OUYA "OUYA") console. Two higher profile titles include*[Bastion](http://en.wikipedia.org/wiki/Bastion_(video_game) "Bastion (video game)"), Skulls of the Shogun*, and *[Fez](http://en.wikipedia.org/wiki/Fez_(video_game) "Fez (video game)").* At GDC 2015, Microsoft showed it off on Windows 10.
+[MonoGame](https://web.archive.org/web/20140320081459/http://monogame.codeplex.com/) is an Open Source implementation of the Microsoft XNA 4 Framework. MonoGame allows XNA . It currently supports [Mac OS](http://en.wikipedia.org/wiki/Mac_OS "Mac OS"), [Linux](http://en.wikipedia.org/wiki/Linux "Linux"), [iOS](http://en.wikipedia.org/wiki/IOS "IOS"), [Android](http://en.wikipedia.org/wiki/Android_(operating_system) "Android (operating system)"), Playstation 4, and the [OUYA](http://en.wikipedia.org/wiki/OUYA "OUYA") console. Two higher profile titles include*[Bastion](http://en.wikipedia.org/wiki/Bastion_(video_game) "Bastion (video game)"), Skulls of the Shogun*, and *[Fez](http://en.wikipedia.org/wiki/Fez_(video_game) "Fez (video game)").* At GDC 2015, Microsoft showed it off on Windows 10.
 
 
 
@@ -71,7 +71,7 @@ Who said drag-and-drop was dead? GameMaker proves that you can still make commer
 
 A free version is available, but you’ll need to pony up a few bucks for additional platforms. Keep an eye out on Steam as well, as they frequently have flash sales for the framework. I managed to nap a professional license for $100 not too long ago!
 
-[MVA course – Creating your first 2D Game with GameMaker](http://www.microsoftvirtualacademy.com/training-courses/creating-your-first-2d-game-with-gamemaker)
+[MVA course – Creating your first 2D Game with GameMaker](https://web.archive.org/web/20150111235854/http://www.microsoftvirtualacademy.com/training-courses/creating-your-first-2d-game-with-gamemaker)
 
 [![GameMaker](/images/www.davevoyles.com_wp-content_uploads_2014_03_GameMaker.jpg.jpg)](/images/www.davevoyles.com_wp-content_uploads_2014_03_GameMaker.jpg.jpg)
 
@@ -91,14 +91,14 @@ Moreover, there are tons of resources to take advantage of:
 
 * [Construct Tutorials](http://www.scirra.com/help/)
 * [Construct Wiki](http://www.scirra.com/help/)
-* [Construct Demos](http://www.scirra.com/construct/demos.php)
+* [Construct Demos](https://web.archive.org/web/20110606090721/http://www.scirra.com/construct/demos.php)
 
 I’d suggest starting here, though:
 
 * [Install Construct2](https://www.scirra.com/construct2/releases/r158.2)
 * [[TUTORIAL] How to make a platformer game](https://www.scirra.com/tutorials/253/how-to-make-a-platform-game/page-1#tuttop)
-* MVA – [Construct 2 Advanced Game Development](http://www.microsoftvirtualacademy.com/training-courses/construct-2-advanced-game-development)
-* MVA – [Developing Games with Construct 2](http://www.microsoftvirtualacademy.com/training-courses/developing-games-with-construct-2)
+* MVA – [Construct 2 Advanced Game Development](https://web.archive.org/web/20150405234118/http://www.microsoftvirtualacademy.com/training-courses/construct-2-advanced-game-development)
+* MVA – [Developing Games with Construct 2](https://web.archive.org/web/20141005205244/http://www.microsoftvirtualacademy.com/training-courses/developing-games-with-construct-2)
 
 [![Construct 2](/images/www.davevoyles.com_wp-content_uploads_2014_02_Construct-2-1200x730.jpg.jpg)](/images/www.davevoyles.com_wp-content_uploads_2014_02_Construct-2.jpg.jpg)
 
@@ -130,7 +130,7 @@ WebGL allows your web browser to talk to the GPU on your device, whether it is a
 
 You can easily write JavaScript to create high-powered experiences inside of the browser, or wrap it with a third party tool like Cordova or the Windows 10 UWP to allow it to run as though it were a native application on your device and sell it in the app store of your choice. [Take a look at the playground](http://www.babylonjs-playground.com/) to get a better feel for how it all works. It also supports Oculus Rift, the gamepad API, and you can easily export 3D assets from tools like Blender to have them work in your browser!
 
-MVA – [Introduction to WebGL 3D with HTML5 and Babylon.js](http://www.microsoftvirtualacademy.com/training-courses/introduction-to-webgl-3d-with-html5-and-babylon-js)
+MVA – [Introduction to WebGL 3D with HTML5 and Babylon.js](https://web.archive.org/web/20141111073205/http://www.microsoftvirtualacademy.com/training-courses/introduction-to-webgl-3d-with-html5-and-babylon-js)
 
 [![BabylonJS main screen](/images/www.davevoyles.com_wp-content_uploads_2014_03_BabylonJS-main-screen-1024x670.jpg.jpg)](/images/www.davevoyles.com_wp-content_uploads_2014_03_BabylonJS-main-screen.jpg.jpg)
 
@@ -140,7 +140,7 @@ MVA – [Introduction to WebGL 3D with HTML5 and Babylon.js](http://www.microso
 
 Not to be out done by Epic at GDC, Crytek announced that their latest engine is no available to everyone for a measly $10 / month. This engine has powered some of the most beautiful games on the market, including the *Crysis* series, and *Ryse: Son of Rome* on Xbox One.
 
-A bevvy of new features recently announced include Physically Based Shading, Geometry Cache and Image Based Lighting. All programmig is done in C++ and Lua for scripting. However, there is currently a tool in the works for C# developers, [called CryMono.](http://www.crydev.net/viewtopic.php?f=314&t=85835)
+A bevvy of new features recently announced include Physically Based Shading, Geometry Cache and Image Based Lighting. All programmig is done in C++ and Lua for scripting. However, there is currently a tool in the works for C# developers, [called CryMono.](https://web.archive.org/web/20140708195357/http://www.crydev.net/viewtopic.php?f=314&t=85835)
 
 [![CryEngine](/images/www.davevoyles.com_wp-content_uploads_2014_03_CryEngine-1200x734.jpg.jpg)](/images/www.davevoyles.com_wp-content_uploads_2014_03_CryEngine-1200x734.jpg.jpg)
 

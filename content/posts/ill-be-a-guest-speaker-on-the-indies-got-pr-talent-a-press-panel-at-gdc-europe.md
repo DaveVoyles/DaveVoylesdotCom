@@ -14,6 +14,6 @@ Headed to GDC Europe? Why not come take a gander at the panel I’ve been invite
 
 Taken straight from his page:
 
-I’ll be hosting the [Indies’ Got PR Talent](http://schedule.gdceurope.com/session/5835/Indie%27s_Got_PR_Talent_-_A_Press_Panel) panel at GDC Europe on Monday 15th August, 12:40pm. I’ll be joined by games press veterans [Mike Rose](http://twitter.com/#%21/RaveofRavendale), [Christian Nutt](http://twitter.com/#%21/ferricide) and [Keith Stuart](http://twitter.com/#%21/keefstuart)err, someone else who’s yet to be officially confirmed (That’s me!).
+I’ll be hosting the [Indies’ Got PR Talent](https://web.archive.org/web/20110928071024/http://schedule.gdceurope.com/session/5835/Indie%27s_Got_PR_Talent_-_A_Press_Panel) panel at GDC Europe on Monday 15th August, 12:40pm. I’ll be joined by games press veterans [Mike Rose](http://twitter.com/#%21/RaveofRavendale), [Christian Nutt](http://twitter.com/#%21/ferricide) and [Keith Stuart](http://twitter.com/#%21/keefstuart)err, someone else who’s yet to be officially confirmed (That’s me!).
 
 We’ll be going through various indie press releases, screenshots and videos, highlighting the best and worse examples. All in the format of the *[INSERT COUNTRY HERE]’s Got Talent* gameshow, which should add extra mirth into the mix. After dissecting each, the panel will be giving their expert opinion on how indie developers can make a better impact with their PR activities.

@@ -29,7 +29,7 @@ At AT&T, I told them that I wanted to keep the identical plan that I had at Veri
 
 ## Transferring Contacts
 
-A big hang-up for many people when switching devices is the transferring of contacts and data. Fortunately, Nokia has this handled. I downloaded the [Transfer My Data](http://www.windowsphone.com/en-us/store/app/transfer-my-data/dc08943b-7b3d-4ee5-aa3c-30f1a826af02) app, and I was all set in about 8 minutes.
+A big hang-up for many people when switching devices is the transferring of contacts and data. Fortunately, Nokia has this handled. I downloaded the [Transfer My Data](https://web.archive.org/web/20140714012711/http://www.windowsphone.com/en-us/store/app/transfer-my-data/dc08943b-7b3d-4ee5-aa3c-30f1a826af02) app, and I was all set in about 8 minutes.
 
 Description from the app:
 

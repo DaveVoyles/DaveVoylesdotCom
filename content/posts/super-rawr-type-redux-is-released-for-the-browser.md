@@ -10,7 +10,7 @@ topics = ["Gaming", "Tech"]
 
 
 
-#### **[Click here to play Super Rawr-Type Redux](http://super-rawr-type.azurewebsites.net)**
+#### **[Click here to play Super Rawr-Type Redux](https://web.archive.org/web/20140708013541/http://super-rawr-type.azurewebsites.net/)**
 
 ****Source Code:**  <https://github.com/DaveVoyles/Super-Rawr-Type-Redux>**
 
@@ -24,7 +24,7 @@ You can play the game from here. There are a few occasional bugs that I’m awar
 
 Although the game retains much of the difficulty I  loved from arcade shooters of the 80s and 90s, I’ve found that using all of the tools you have at your disposal greatly help lower the difficulty curve. There are homing missiles, slow motion, and turrets for a reason. Use them!  My goal was to make a game which is initially difficult, but can be mastered without requiring trial-and-error playthroughs.
 
-[As always, the source code for *Super Rawr-Type Redux* is open source,](https://github.com/DaveVoyles/Super-Rawr-Type-Redux) so feel free to make use of it as you see fit. If you did happen to find something of use in there, let me know! I’d love to understand how it helped you out. The music is done in the 8-bit style of the older Mega Man games, and belongs to Kevin Phetsomphou. You can find more of his excellent work on [his youtube channel here.](http://www.youtube.com/user/Kevvviiinnn?feature=watch)
+[As always, the source code for *Super Rawr-Type Redux* is open source,](https://github.com/DaveVoyles/Super-Rawr-Type-Redux) so feel free to make use of it as you see fit. If you did happen to find something of use in there, let me know! I’d love to understand how it helped you out. The music is done in the 8-bit style of the older Mega Man games, and belongs to Kevin Phetsomphou. You can find more of his excellent work on [his youtube channel here.](https://web.archive.org/web/20140116104115/http://www.youtube.com/user/Kevvviiinnn?feature=watch)
 
 I enjoy working on smaller, 1-3 month projects, and for a number of reasons.  It affords me the following opportunities:
 

@@ -70,7 +70,7 @@ This is the one that took me the longest to figure out, as there wasn’t much c
 
 Sadly, the method listed above is not the silver bullet for Windows 8 and jQuery. Alas, not all is lost. You can hack apart jQuery in some spots (namely wherever *.append* or *.appendChild* is called).
 
-[I’ve modified jQuery myself, and you can find a version of it here](https://dl.dropboxusercontent.com/u/3152642/jquery-2.0.2.js). It’s a modified version of 2.0.3.
+I’ve modified jQuery myself, and you can find a version of it here. It’s a modified version of 2.0.3.
 
 With these two work arounds I’ve managed to get all of my HTML5 and jQuery code to work without error on various Windows 8 devices. I’d love to hear about what you think!
 
