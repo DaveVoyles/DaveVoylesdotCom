@@ -26,7 +26,12 @@
         {{- with site.Params.homeInfoParams.Avatar }}
         <img class="ledger-avatar" width="64" height="64" src="{{ . | absURL }}" alt="{{ site.Params.homeInfoParams.AvatarAlt | default site.Title }}" decoding="async">
         {{- end }}
-        <p class="ledger-lede">{{ $home.hero_line | default site.Params.homeInfoParams.Content }}</p>
+        <div class="ledger-intro-text">
+          {{- with $home.who_line }}
+          <p class="ledger-who">{{ . }}</p>
+          {{- end }}
+          <p class="ledger-lede">{{ $home.hero_line | default site.Params.homeInfoParams.Content }}</p>
+        </div>
       </div>
     </div>
   </header>
