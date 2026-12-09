@@ -24,7 +24,9 @@
     <img src="{{ $w.RelPermalink }}" alt="{{ $alt }}" width="{{ $w.Width }}" height="{{ $w.Height }}" loading="lazy" decoding="async"
       {{- with $title }} title="{{ . }}"{{ end -}} />
     {{- else -}}
-    <img src="{{ $u }}" alt="{{ $alt }}" loading="lazy" decoding="async"
+    {{- /* Not a Hugo resource (images live under static/): read the size from the file so the page does not jump as it loads. */ -}}
+    {{- $size := partial "static-image-size.html" .Destination -}}
+    <img src="{{ $u }}" alt="{{ $alt }}"{{ with $size.Width }} width="{{ . }}" height="{{ $size.Height }}"{{ end }} loading="lazy" decoding="async"
       {{- with $title }} title="{{ . }}"{{ end -}} />
     {{- end -}}
   </a>
