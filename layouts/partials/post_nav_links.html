@@ -1,0 +1,28 @@
+{{- /*
+  Site override of PaperMod's post_nav_links.html. Same pool of pages as the
+  theme (listed posts in the main section, so unlisted posts are skipped and
+  get no links themselves), but labelled by time: the older post sits on the
+  left, the newer one on the right. The theme calls the newer post "Prev",
+  which reads backwards on a dated blog. Styles: custom.css, "Older / newer".
+*/ -}}
+{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- if and (gt (len $pages) 1) (in $pages .) }}
+{{- $older := $pages.Prev . }}
+{{- $newer := $pages.Next . }}
+{{- if or $older $newer }}
+<nav class="paginav" aria-label="Older and newer posts">
+  {{- with $older }}
+  <a class="paginav-older" href="{{ .RelPermalink }}" rel="prev">
+    <span class="title">← Older</span>
+    <span class="paginav-name">{{ .LinkTitle }}</span>
+  </a>
+  {{- end }}
+  {{- with $newer }}
+  <a class="paginav-newer" href="{{ .RelPermalink }}" rel="next">
+    <span class="title">Newer →</span>
+    <span class="paginav-name">{{ .LinkTitle }}</span>
+  </a>
+  {{- end }}
+</nav>
+{{- end }}
+{{- end }}

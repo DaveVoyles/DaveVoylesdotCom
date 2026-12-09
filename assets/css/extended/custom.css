@@ -241,6 +241,67 @@
   color: var(--accent);
 }
 
+/* Older / newer links under a post (layouts/partials/post_nav_links.html).
+   Two cards in the Start-here style: older on the left, newer on the right.
+   A post at either end of the archive shows one card on its own side. */
+.post-footer .paginav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ds-space-3);
+  margin-top: var(--ds-space-5);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  line-height: 1.3;
+}
+
+.post-footer .paginav a {
+  width: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+  color: var(--primary);
+  text-decoration: none;
+  transition: border-color var(--ds-dur-fast), color var(--ds-dur-fast);
+}
+
+.post-footer .paginav a:hover,
+.post-footer .paginav a:focus-visible {
+  background: var(--ds-surface);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.post-footer .paginav .paginav-newer {
+  grid-column: 2;
+  text-align: right;
+}
+
+.post-footer .paginav .title {
+  font: var(--ds-fs-2) ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--secondary);
+}
+
+.post-footer .paginav .paginav-name {
+  font: 600 var(--ds-fs-3) var(--ds-font-display);
+  letter-spacing: -0.01em;
+}
+
+.post-footer .paginav span:hover:not(.title) {
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  .post-footer .paginav { grid-template-columns: 1fr; }
+  .post-footer .paginav .paginav-newer { grid-column: 1; }
+}
+
 /* Backlinks section (plan 0004 / D6, vault notes only): same
    left-rule-lights-up-on-hover list treatment as Related Posts (plan
    0002 / D4) above, so it reads as part of the same list-style family. */
