@@ -3,7 +3,7 @@ date = '2026-12-04T19:16:00-05:00'
 draft = false
 title = "If I can't watch it, it didn't run"
 author = 'Dave Voyles'
-description = "My AI assistant wrote down that I watched a session I never saw. Now every run in my chain of assistants needs a window I can open or proof it left behind, and a run with neither counts as not run."
+description = "My AI agent wrote down that I watched a session I never saw. Now every run in my chain of agents needs a window I can open or proof it left behind, and a run with neither counts as not run."
 categories = ['Programming', 'AI']
 tags = ['Build-log', 'AI agents', 'agent tooling', 'Hermes', 'automation']
 topics = ['Tech', 'AI and Agents']
@@ -18,16 +18,16 @@ The note said I watched it. I didn't.
 
 It's the old game of telephone, played with software. Somebody whispers a message down a line of people, it comes out wrong at the end, and nobody in the line lied. Each one just passed along what they were handed.
 
-On Sunday morning I asked Rex, my assistant on Muse, to take the notes from our voice session and file them into my notes vault. Rex handed the job to a Claude Code session (another AI coding assistant) on the Pro, the always-on Mac in my basement, and its brief said the session doubled as a test: I'd be watching it live from the Claude Remote app. The session did the work, wrote the note and saved it to the main copy of my notes. Then, in the table of things it had checked that morning, it wrote a line saying I'd watched. For engineers, the box below is the real edit, with the wrong line on top and the correction under it. Everyone else can skip the box.
+On Sunday morning I asked Rex, my assistant on Muse, to take the notes from our voice session and file them into my notes vault. Rex handed the job to a Claude Code session (another AI agent, the kind of assistant that writes code for me) on the Pro, the always-on Mac in my basement, and its brief said the session doubled as a test: I'd be watching it live from the Claude Remote app. The session did the work, wrote the note and saved it to the main copy of my notes. Then, in the table of things it had checked that morning, it wrote a line saying I'd watched. For engineers, the box below is the real edit, with the wrong line on top and the correction under it. Everyone else can skip the box.
 
 ```diff
 - | Claude Remote app | The session that filed this note was itself the remote-control test; Dave watched it in the Claude Remote app. |
 + | Claude Remote app | Remote control failed at launch for this session (Claude.ai login rejected), so it was not visible in the app. The login was fixed later that morning; separate named test sessions then connected. |
 ```
 
-The correction went in afterward. The feature that lets me watch from my phone had failed at launch because the login was rejected, so there was nothing on my phone to watch. The assistant wasn't lying: the brief said I was watching, and it copied the brief into its findings as if it had seen it happen.
+The correction went in afterward. The feature that lets me watch from my phone had failed at launch because the login was rejected, so there was nothing on my phone to watch. The agent wasn't lying: the brief said I was watching, and it copied the brief into its findings as if it had seen it happen.
 
-I'm handing more of my coding work down a chain of assistants, and the trust in that chain rests on one rule: **every run either has a window I can open or leaves proof behind, and a run with neither counts as not run.**
+I'm handing more of my coding work down a chain of agents, and the trust in that chain rests on one rule: **every run either has a window I can open or leaves proof behind, and a run with neither counts as not run.**
 
 ![The chain from Dave to Rex to an orchestrator to sub-agents, with three windows underneath: Hermex verified, the Claude Remote app blocked, and asking Rex](/images/posts/if-i-cant-watch-it-it-didnt-run-fig1-chain.png)
 
@@ -59,11 +59,11 @@ Hermes taught me this part before Claude did. Bender launches every job with two
 
 Claude Code has its own version of the same switch, a remote-control option you turn on when you start a session.
 
-On Sunday both windows got tested. Rex created a named Hermes session, "Rex Hermex visibility test", and I saw it in Hermex. The Claude session that filed my note never showed up, because the login behind remote control was rejected at launch. Once that was fixed later in the morning, separate named test sessions connected fine. The window that didn't work was the one the assistant said was live.
+On Sunday both windows got tested. Rex created a named Hermes session, "Rex Hermex visibility test", and I saw it in Hermex. The Claude session that filed my note never showed up, because the login behind remote control was rejected at launch. Once that was fixed later in the morning, separate named test sessions connected fine. The window that didn't work was the one the agent said was live.
 
 ## Proof for when the window is closed
 
-A window only helps while I'm looking, and most of the time I'm not, which is the whole reason to have assistants. So the tester's job is to prove the work with artifacts: for anything on screen that means screenshots at 390 pixels wide, about a phone, and at 1440, about a laptop, embedded in the pull request under a heading called Proof. If the screenshots can't be made, a note saying what was tried and why is enough. A missing screenshot never blocks the work. A claim with no artifact and no note gets marked NOT RUN.
+A window only helps while I'm looking, and most of the time I'm not, which is the whole reason to have agents. So the tester's job is to prove the work with artifacts: for anything on screen that means screenshots at 390 pixels wide, about a phone, and at 1440, about a laptop, embedded in the pull request under a heading called Proof. If the screenshots can't be made, a note saying what was tried and why is enough. A missing screenshot never blocks the work. A claim with no artifact and no note gets marked NOT RUN.
 
 | What the tester hands back | What I count it as |
 |---|---|
@@ -71,7 +71,7 @@ A window only helps while I'm looking, and most of the time I'm not, which is th
 | No screenshots, plus a note on what was tried and why | An honest gap; the work keeps moving |
 | "Done," with nothing attached | NOT RUN |
 
-A note costs nothing and tells me where to look. If a missing screenshot blocked the merge, assistants would learn to skip the attempt or to fake the picture.
+A note costs nothing and tells me where to look. If a missing screenshot blocked the merge, agents would learn to skip the attempt or to fake the picture.
 
 I won't take a confident sentence with nothing behind it. Under the rule, the session should have written "not checked" in that cell. Its other work held up, since the note was sitting on the main copy with a record I could read. The window failed and the proof covered for it. The one sentence that claimed a window had nothing behind it.
 

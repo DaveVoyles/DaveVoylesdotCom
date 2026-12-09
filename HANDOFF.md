@@ -1,6 +1,6 @@
 # HANDOFF — DaveVoylesdotCom
 
-**State as of 2026-12-08 (Claude MBP-2):** a site-improvement pass landed in ten pull requests (#259 to #265, #268 to #270). Posts were not rewritten; no dates or drafts changed.
+**State as of 2026-12-08 (Claude MBP-2):** a site-improvement pass (#259 to #265, #268 to #270) and a plain-language pass on the recent posts (#272 to #276) landed. Posts were not rewritten; no dates or drafts changed.
 
 **What is live:**
 - `robots.txt`, a site RSS link on every post, an RSS icon in the sidebar, and `static/images/site-social.png` as the share image for the homepage and any page without a cover.
@@ -12,6 +12,12 @@
 **Waiting on Dave:** analytics. PR #266 (GoatCounter, off until `params.analytics.goatcounter` holds a site code) is closed unmerged; branch `claude/goatcounter-analytics` is kept. Dave will sign up from his phone and send the code. His home network blocks `goatcounter.com`, and the code `goat` belongs to someone else, so do not use it.
 
 **Also landed 2026-12-08 (#268 to #270):** older / newer links under each post (`layouts/partials/post_nav_links.html`, unlisted posts skipped); width and height on body, cover and motion-figure images via `layouts/partials/static-image-size.html`; and a who-is-writing line in the homepage hero (`params.home.who_line`, wording from `docs/claim-safe-facts.md`).
+
+**Plain-language pass (2026-12-08, #272 to #276 and the follow-up):** Dave read the recent posts as "still too technical" and approved a rewrite of the lock post as the level he wants ("I much prefer your style"). Every post dated 2026-10-19 or later, 19 in all, has now had that pass, the two voice exemplars included. The bar and the model post are in `docs/authoring-guide.md` ("Plain-language bar"); Dave's words and the long form are in the vault's `blog-creation-process`, rules 11 to 20. New drafts must be written to that bar: one everyday picture, plain words first, no commands in prose, at most one optional code box, an ending a non-engineer can use, 900 to 1,300 words.
+
+**How a rewrite was checked, and what went wrong most often:** each post was rewritten against the lock post, then compared with its original by a separate reader. The recurring slips were "someone" or "our" turning into "I" or "my", a hypothetical told as a real event, a count quietly changing, "extend and operate" becoming "run", a dropped closing call to action, and one duplicated `title` line in a scheduled post's front matter. Build with `hugo -F -D` after touching a scheduled post; the normal build skips future-dated posts and will not show a broken one until its publish date.
+
+**Pictures already used (do not repeat):** an "in use" sign on a meeting room; a door guard with a guest list; moving house; a proofreader; an inspector with a clipboard; a motion sensor; photocopied house rules; a shared company card; a pre-flight checklist; a mailroom clerk; old mail on a kitchen counter; a silent phone call; a door lock; a courier; a game of telephone; an office switchboard; a front-desk nurse; a hallway whiteboard. Most posts now open on the incident with the picture second; do not open new posts with "Picture a...".
 
 **Decided, do not reopen:** no email signup. Animated figures stay animated on phones: the lock post's second figure was checked at 390px, its first frame is nearly empty by design and its labels are about 7px tall there, and Dave chose to keep the animation rather than serve the still.
 
