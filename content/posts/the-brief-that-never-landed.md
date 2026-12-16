@@ -1,5 +1,5 @@
 +++
-date = "2026-12-27T08:00:00-05:00"
+date = "2026-12-27T00:05:00-05:00"
 draft = false
 title = 'My AI waited 27 minutes for a message I never sent'
 author = 'Dave Voyles'

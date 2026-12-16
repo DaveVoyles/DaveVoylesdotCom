@@ -282,7 +282,9 @@ git push
 ### Scheduled (auto-publish)
 
 Set `draft = false` and a **future** `date` (ISO with timezone, e.g.
-`2026-07-31T09:00:00-04:00`). Push to `main` whenever the content is
+`2026-07-31T00:05:00-04:00`). Use just after midnight ET: GitHub
+starts the daily build hours early or late, and a build that runs before
+the post's time leaves it for the next day. Push to `main` whenever the content is
 ready. Hugo excludes future content on build; the deploy workflow also
 runs **daily** (`cron: 0 14 * * *` ≈ 10:00 ET) so the post goes live on
 the first rebuild after its `date` without another push.

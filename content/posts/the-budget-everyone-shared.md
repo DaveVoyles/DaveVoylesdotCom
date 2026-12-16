@@ -1,6 +1,6 @@
 +++
 title = "All my AI assistants were spending from the same wallet"
-date = "2026-12-23T08:00:00-05:00"
+date = "2026-12-23T00:05:00-05:00"
 draft = false
 author = "Dave Voyles"
 description = "On the Tuesday before Thanksgiving, none of my coding assistants could merge anything, and the tests were fine. They all spend from one hourly allowance on my GitHub account, and a big job had used it up. Here is what I moved off that allowance, and the rule that keeps it off."

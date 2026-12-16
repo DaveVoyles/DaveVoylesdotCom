@@ -1,6 +1,8 @@
 # HANDOFF — DaveVoylesdotCom
 
-**State as of 2026-12-08 (Claude MBP-2):** a site-improvement pass (#259 to #265, #268 to #270) and a plain-language pass on the recent posts (#272 to #276) landed. Posts were not rewritten; no dates or drafts changed.
+**State as of 2026-12-15 (Rex):** the Dec 15 post went live by a hand-started build, because that day's daily build ran at 6:18 AM ET, before its 8:00 AM time. The four posts still scheduled now carry 12:05 AM ET, same days.
+
+**Before that, 2026-12-08 (Claude MBP-2):** a site-improvement pass (#259 to #265, #268 to #270) and a plain-language pass on the recent posts (#272 to #276) landed. Posts were not rewritten; no dates or drafts changed.
 
 **What is live:**
 - `robots.txt`, a site RSS link on every post, an RSS icon in the sidebar, and `static/images/site-social.png` as the share image for the homepage and any page without a cover.
@@ -23,7 +25,7 @@
 
 **Not done:** 44 hotlinked wordpress.com images in 2011-2012 posts have no width or height (remote files). Two covers with `cover.mobile` are unsized on purpose. CI builds with an older Hugo than 0.171; a reviewer reported an error from `series-schedule.html` on 0.171 that nobody has confirmed, so check it before upgrading CI.
 
-**Next scheduled:** Dec 11, 15, 19, 23, 27 and 31 are on main with `draft = false` and future dates; the daily rebuild publishes them. Draft PR #258 ("The timeout that left a sleep behind") is still open and untouched. No action needed unless Dave changes a date.
+**Next scheduled:** Dec 19, 23, 27 and 31 are on main with `draft = false`, each at 12:05 AM ET; the daily rebuild publishes them. Draft PR #258 ("The timeout that left a sleep behind") is still open and untouched. No action needed unless Dave changes a date.
 
 **November archive:** all seven November posts reviewed against MainVault's blog-creation-process (social covers, internal links, closing CTAs), done Dec 1 by Rex. October and earlier not yet reviewed.
 
