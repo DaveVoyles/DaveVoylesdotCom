@@ -1,6 +1,6 @@
 +++
 draft = false
-date = 2026-12-19T08:00:00-05:00
+date = 2026-12-19T00:05:00-05:00
 title = 'My merge tools had eight copies of one rule, and they disagreed eleven ways'
 author = 'Dave Voyles'
 description = "One rule, whose approval counts before a change can merge, had been copied into eight files across my tools, and the copies disagreed in eleven places. I replaced them with one place to ask, then let real changes try to break it, and they found four more holes the same day."

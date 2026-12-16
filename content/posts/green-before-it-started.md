@@ -1,6 +1,6 @@
 +++
 draft = false
-date = "2026-12-31T08:00:00-05:00"
+date = "2026-12-31T00:05:00-05:00"
 title = 'My pull request was green before its tests had started'
 author = 'Dave Voyles'
 description = "Over two days my tools called a pull request \"green\" the wrong way three times. An old failed run blocked a good change, a check that hadn't started counted as a pass, and a test that caught a real problem had no power to stop the merge. Here's the one rule I use now."
