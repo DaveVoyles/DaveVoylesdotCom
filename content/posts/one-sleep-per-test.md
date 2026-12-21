@@ -1,5 +1,6 @@
 +++
-draft = true
+date = '2026-12-21T17:05:00-05:00'
+draft = false
 title = 'The timeout that left a sleep behind'
 author = 'Dave Voyles'
 description = "A per-test timeout fixed a CI job on my home server that kept hanging for up to six hours. A week later the same timeout left one sleeping process behind for every test, about 1,800 per run, and two runs started six minutes apart used up the machine's process limit. Here's what happened and what I'd check on any self-hosted runner."
