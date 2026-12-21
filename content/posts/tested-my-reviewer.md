@@ -11,7 +11,7 @@ topics = ['Tech']
 image = '/images/posts/tested-my-reviewer-cover.png'
 social = '/images/posts/tested-my-reviewer-cover-social.png'
 alt = 'A cheerful little robot teacher holding up a graded exam paper covered in check marks, with a tall stack of old exam papers beside it in bright sunshine'
-caption = 'Last year\'s exam, this year\'s reviewer. The answer key was never in doubt.'
+caption = "Last year's exam, this year's reviewer. The answer key was never in doubt."
 +++
 
 My AI reviewer reads every change my assistants make before it lands. On Tuesday, December 15, I finally marked its work properly: I gave it 19 old changes with real bugs in them, 23 things a good reviewer should have caught, and it found 13.
