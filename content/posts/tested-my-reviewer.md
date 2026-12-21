@@ -1,5 +1,6 @@
 +++
-draft = true
+date = '2026-12-21T17:07:00-05:00'
+draft = false
 title = 'I tested my AI reviewer on mistakes I already made'
 author = 'Dave Voyles'
 description = "My AI reviewer reads every change my assistants make, and for months my only check on it was whether its comments felt useful. So I built it an exam out of my own history: 19 past changes with real bugs in them and 23 things it should have caught. It found 13. Here is the score, the cost, its weakest subject, and how to build the same exam from your own past bugs."
