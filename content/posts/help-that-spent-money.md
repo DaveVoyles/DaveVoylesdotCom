@@ -1,5 +1,6 @@
 +++
-draft = true
+date = '2026-12-21T17:06:00-05:00'
+draft = false
 title = 'I asked my software for help and it nearly started spending money'
 author = 'Dave Voyles'
 description = "Asking a tool how it works should be the safest step my AI assistants take. In December, twelve of my own tools answered that question by running, crashing, or erroring, and the worst one could start a paid voice, music and sound job. Here is what we found and what I would check on your setup."
