@@ -1,7 +1,7 @@
 +++
 date = '2026-11-01T08:00:00-05:00'
 draft = false
-title = 'Two agents, one /tmp, and a receipt that lied'
+title = 'Two agents, one /tmp, and a receipt that lied: why AI helpers working at the same time need separate workspaces'
 author = 'Dave Voyles'
 description = "Two AI coding assistants wrote their proof of work to the same shared scratch folder and overwrote each other. The fix was to give every working copy of a project its own folder."
 categories = ['Programming', 'AI']

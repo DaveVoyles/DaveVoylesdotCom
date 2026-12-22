@@ -1,5 +1,5 @@
 +++
-title = "Claim safety: evidence before metrics"
+title = "Claim safety: why I only publish numbers I can prove"
 date = "2026-08-11T09:00:00-04:00"
 draft = false
 author = "Dave Voyles"

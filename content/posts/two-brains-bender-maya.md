@@ -1,7 +1,7 @@
 +++
 date = "2026-09-26T20:17:41-04:00"
 draft = false
-title = 'Two brains, two jobs: Bender engineers, Maya assists'
+title = 'Two brains, two jobs: why I split my AI helpers into an engineer and an assistant'
 author = 'Dave Voyles'
 description = 'One mega-agent blurs coding and calendar work — split the roles, give each brain its own door, and prove both still answer with a one-time check code.'
 categories = ['Programming', 'AI']

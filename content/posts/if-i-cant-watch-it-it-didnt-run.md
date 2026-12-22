@@ -1,7 +1,7 @@
 +++
 date = '2026-12-04T19:16:00-05:00'
 draft = false
-title = "If I can't watch it, it didn't run"
+title = "If I can't watch it, it didn't run: why I only trust AI work I can watch happen, or replay"
 author = 'Dave Voyles'
 description = "My AI agent wrote down that I watched a session I never saw. Now every run in my chain of agents needs a window I can open or proof it left behind, and a run with neither counts as not run."
 categories = ['Programming', 'AI']

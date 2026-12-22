@@ -1,5 +1,5 @@
 +++
-title = "The last click is still yours"
+title = "The last click is still yours: why a person, not a program, gives the final approval"
 date = "2026-08-21T09:00:00-04:00"
 draft = false
 author = "Dave Voyles"

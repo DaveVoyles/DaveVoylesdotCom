@@ -1,5 +1,5 @@
 +++
-title = "Prove the guard before it becomes the floor"
+title = "Prove the guard before it becomes the floor: test the safety check itself before you rely on it"
 date = "2026-10-25T19:24:00-04:00"
 draft = false
 author = "Dave Voyles"

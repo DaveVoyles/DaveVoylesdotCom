@@ -1,5 +1,5 @@
 +++
-title = "Eval gates are not optional theater"
+title = "Eval gates are not optional theater: how I check an AI's work before I trust it"
 date = "2026-07-28T09:00:00-04:00"
 draft = false
 author = "Dave Voyles"

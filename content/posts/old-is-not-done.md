@@ -1,7 +1,7 @@
 +++
 date = "2026-11-18T08:00:00-05:00"
 draft = false
-title = 'Old is not the same as done'
+title = 'Old is not the same as done: how old dashboards and alerts fool you into thinking work is finished'
 author = 'Dave Voyles'
 description = 'My dashboard was crying wolf about two old alarms and one idle change, so we told it to hide anything old. That also hid a live change that was blocked and still needed me. How old something is tells you nothing about whether it is finished.'
 categories = ['Programming', 'AI']

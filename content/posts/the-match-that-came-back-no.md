@@ -1,7 +1,7 @@
 +++
 date = "2026-10-22T10:00:00-04:00"
 draft = false
-title = 'The match that came back as no'
+title = 'The match that came back as no: a tiny yes-or-no check that quietly gave the wrong answer'
 author = 'Dave Voyles'
 description = 'A safety check found the problem and still reported all clear. One bash setting turned a correct search into a quiet "no", and the check could have let through the very merge it was built to stop.'
 categories = ['Programming', 'AI']
