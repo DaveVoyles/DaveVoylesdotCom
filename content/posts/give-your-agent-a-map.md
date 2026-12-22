@@ -37,6 +37,9 @@ name, CLAUDE.md. It doesn't read AGENTS.md directly, though an import lets
 the two coexist. The format is stewarded as an open standard, so this isn't
 one vendor's trick.
 
+![One AGENTS.md file, read natively by most agent tools, with a one-line import bridge carrying it into Claude Code](/images/posts/give-your-agent-a-map-fig2-bridge.png)
+*One file, every tool. Most read it natively; Claude Code arrives by a one-line bridge.*
+
 ## The part most people miss: it layers
 
 One file helps. The layering is where it gets powerful.
@@ -107,6 +110,9 @@ cannot break, enforce it with tooling (permissions, hooks, sandboxes), not
 prose. AGENTS.md doesn't make an agent perfect. It makes the agent
 *oriented*. And oriented agents guess less, ask better questions, and waste
 fewer of your tokens wandering around.
+
+![A three-step loop: the same mistake twice earns one line in the file, the next run reads it and the mistake stops, and stale lines get pruned](/images/posts/give-your-agent-a-map-fig3-failures.png)
+*The file grows from failures, one earned line at a time, and gets pruned as it grows.*
 
 ## Steal this
 
