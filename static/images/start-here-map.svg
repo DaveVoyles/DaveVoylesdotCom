@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 620" role="img" aria-label="Map of the guide: Start Here leads to Agents at Work, then Stay in Control, Check the Work, and When It Breaks. Make Things and Remember Everything branch off Agents at Work.">
+  <rect x="0" y="0" width="1240" height="620" rx="18" fill="#0a0f0c"/>
+  <text x="48" y="64" font-family="Verdana, Geneva, sans-serif" font-size="30" font-weight="bold" fill="#e8f1ea">The map: agents, in plain English</text>
+  <text x="48" y="96" font-family="Verdana, Geneva, sans-serif" font-size="17" fill="#93a69a">Read left to right. The number is the neighbourhood, the name is what it covers.</text>
+
+  <!-- main path arrows -->
+  <g stroke="#7fd39a" stroke-width="3" fill="none">
+    <path d="M 268 190 L 292 190" marker-end="url(#arrow)"/>
+    <path d="M 508 190 L 532 190" marker-end="url(#arrow)"/>
+    <path d="M 748 190 L 772 190" marker-end="url(#arrow)"/>
+    <path d="M 988 190 L 1012 190" marker-end="url(#arrow)"/>
+  </g>
+  <!-- branch arrows -->
+  <g stroke="#93a69a" stroke-width="3" fill="none" stroke-dasharray="7 6">
+    <path d="M 400 268 L 400 330 L 292 330 L 292 356" marker-end="url(#arrowMuted)"/>
+    <path d="M 430 268 L 430 396 L 532 396 L 532 422" marker-end="url(#arrowMuted)"/>
+  </g>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7fd39a"/>
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#93a69a"/>
+    </marker>
+  </defs>
+
+  <!-- 00 -->
+  <g>
+    <rect x="48" y="130" width="220" height="138" rx="12" fill="#101813" stroke="#7fd39a" stroke-width="2.5"/>
+    <text x="72" y="172" font-family="Verdana, Geneva, sans-serif" font-size="26" font-weight="bold" fill="#7fd39a">00</text>
+    <text x="72" y="206" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">Start Here</text>
+    <text x="72" y="234" font-family="Verdana, Geneva, sans-serif" font-size="14.5" fill="#93a69a">Plain-English foundations</text>
+  </g>
+  <!-- 10 -->
+  <g>
+    <rect x="292" y="130" width="216" height="138" rx="12" fill="#101813" stroke="#1f2f25" stroke-width="2"/>
+    <text x="316" y="172" font-family="Verdana, Geneva, sans-serif" font-size="26" font-weight="bold" fill="#b094dc">10</text>
+    <text x="316" y="206" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">Agents at Work</text>
+    <text x="316" y="234" font-family="Verdana, Geneva, sans-serif" font-size="14.5" fill="#93a69a">What agents do all day</text>
+  </g>
+  <!-- 20 -->
+  <g>
+    <rect x="532" y="130" width="216" height="138" rx="12" fill="#101813" stroke="#1f2f25" stroke-width="2"/>
+    <text x="556" y="172" font-family="Verdana, Geneva, sans-serif" font-size="26" font-weight="bold" fill="#6ea8e6">20</text>
+    <text x="556" y="206" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">Stay in Control</text>
+    <text x="556" y="234" font-family="Verdana, Geneva, sans-serif" font-size="14.5" fill="#93a69a">Approvals, limits, cost</text>
+  </g>
+  <!-- 30 -->
+  <g>
+    <rect x="772" y="130" width="216" height="138" rx="12" fill="#101813" stroke="#1f2f25" stroke-width="2"/>
+    <text x="796" y="172" font-family="Verdana, Geneva, sans-serif" font-size="26" font-weight="bold" fill="#50c4b8">30</text>
+    <text x="796" y="206" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">Check the Work</text>
+    <text x="796" y="234" font-family="Verdana, Geneva, sans-serif" font-size="14.5" fill="#93a69a">Tests, checks, evidence</text>
+  </g>
+  <!-- 40 -->
+  <g>
+    <rect x="1012" y="130" width="180" height="138" rx="12" fill="#101813" stroke="#1f2f25" stroke-width="2"/>
+    <text x="1036" y="172" font-family="Verdana, Geneva, sans-serif" font-size="26" font-weight="bold" fill="#e87870">40</text>
+    <text x="1036" y="206" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">When It Breaks</text>
+    <text x="1036" y="234" font-family="Verdana, Geneva, sans-serif" font-size="14.5" fill="#93a69a">True failure stories</text>
+  </g>
+
+  <text x="48" y="330" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#93a69a">Two branches off Agents at Work:</text>
+
+  <!-- 50 -->
+  <g>
+    <rect x="48" y="356" width="244" height="138" rx="12" fill="#101813" stroke="#e8b050" stroke-width="2.5" stroke-dasharray="8 5"/>
+    <text x="72" y="398" font-family="Verdana, Geneva, sans-serif" font-size="26" font-weight="bold" fill="#e8b050">50</text>
+    <text x="72" y="432" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">Make Things</text>
+    <text x="72" y="460" font-family="Verdana, Geneva, sans-serif" font-size="14.5" fill="#93a69a">Video and creative work</text>
+    <text x="72" y="482" font-family="Verdana, Geneva, sans-serif" font-size="14.5" fill="#e8b050">New: first posts coming</text>
+  </g>
+  <!-- 60 -->
+  <g>
+    <rect x="532" y="422" width="244" height="138" rx="12" fill="#101813" stroke="#1f2f25" stroke-width="2"/>
+    <text x="556" y="464" font-family="Verdana, Geneva, sans-serif" font-size="26" font-weight="bold" fill="#7fd39a">60</text>
+    <text x="556" y="498" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">Remember Everything</text>
+    <text x="556" y="526" font-family="Verdana, Geneva, sans-serif" font-size="14.5" fill="#93a69a">Notes, vaults and maps</text>
+  </g>
+
+  <text x="48" y="586" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#93a69a">New to all of this? Start at 00, then read 20.1 and 10.1. Everything else can wait until you need it.</text>
+</svg>
