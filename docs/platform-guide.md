@@ -18,7 +18,7 @@ happens when you do:
 |---|---|
 | "Draft a post about X" | Agent writes `content/posts/<slug>.md`, pushes to a **branch** (not `main`), opens it for your review. Nothing is live until you approve and it's merged. Detail: [`authoring-guide.md`](authoring-guide.md). |
 | "Propose some blog ideas" | Agent follows [`idea-playbook.md`](idea-playbook.md): Chat-Agents mission dashboard → recent `docs/` → existing series slugs. You get a title + one-line-angle list. **No full posts** in that pass. |
-| "Add an image to this post" / "give it a cover image" | Agent follows [`image-playbook.md`](image-playbook.md): Blog posts **3 design variants** in **Engineering**; Engineer+Roberto pick; Blog wires the winner (you can override). Compress under 1MB into `static/images/posts/`. Unique cover — never also a body image. Labeled architecture stays Archify/HTML/SVG, not image-gen. |
+| "Add an image to this post" / "give it a cover image" | Agent follows [`image-playbook.md`](image-playbook.md): Blog posts **3 design variants** in **Engineering**; Engineer+Roberto pick; Blog wires the winner (you can override). Compress under 2MB into `static/images/posts/`. Unique cover — never also a body image. Labeled architecture stays Archify/HTML/SVG, not image-gen. |
 | "Make a video for this post" | **Opt-in, never automatic.** Agent runs a preview step that drafts narration + renders an MP4, then **stops** — you watch it before anything uploads. Detail: [`video-guide.md`](video-guide.md). |
 
 ## 🏗️ What this actually is
