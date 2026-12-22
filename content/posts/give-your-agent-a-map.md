@@ -6,6 +6,11 @@ description = "Why my agents guess less than most: one plain Markdown file that 
 categories = ['Programming']
 tags = ['Build-log', 'AI agents', 'automation']
 topics = ['Tech']
+[cover]
+image = '/images/posts/give-your-agent-a-map-cover.png'
+social = '/images/posts/give-your-agent-a-map-cover-social.png'
+alt = 'A cheerful little robot holding up a big paper map with a dotted route, standing in bright sunshine in front of a three-story building shown in cutaway, each floor busy with people working'
+caption = "The tour, in one picture: a map up front, and every floor of the building behind it."
 +++
 
 People keep asking why my agents don't make stuff up as often as theirs do.
@@ -16,19 +21,19 @@ It's one boring little file.
 ## Your agent starts every session as a new hire
 
 Every time an agent opens your project, it's a talented new employee on their
-first morning. They can write code, reason, use tools — but nobody gave them
+first morning. They can write code, reason, use tools, but nobody gave them
 the tour. They don't know where anything lives, which commands are safe, or
 that the folder named `final-v2` is a trap.
 
 So they do what any smart person does when they're missing information. They
 guess. Confidently.
 
-AGENTS.md is the tour. It's a plain Markdown file — a README written for
-agents instead of humans — that sits in the folder your agents work in. When
+AGENTS.md is the tour. It's a plain Markdown file (a README written for
+agents instead of humans) that sits in the folder your agents work in. When
 an agent starts a task there, it reads the file first: what this place is,
 what's where, and what the rules are. Codex, Cursor, Aider, and a growing list
 of other tools read it natively. Claude Code runs the same play under its own
-name, CLAUDE.md — it doesn't read AGENTS.md directly, though an import lets
+name, CLAUDE.md. It doesn't read AGENTS.md directly, though an import lets
 the two coexist. The format is stewarded as an open standard, so this isn't
 one vendor's trick.
 
@@ -36,9 +41,9 @@ one vendor's trick.
 
 One file helps. The layering is where it gets powerful.
 
-You can have a **global** AGENTS.md that follows you everywhere — your
+You can have a **global** AGENTS.md that follows you everywhere: your
 standing preferences, your voice, how you like work done. A **project** file
-at the root of a repo or folder — what this project is, how it's built, how
+at the root of a repo or folder: what this project is, how it's built, how
 it's tested. And **nested** files in subfolders, for the parts of the project
 with their own local rules.
 
@@ -46,11 +51,15 @@ When an agent works on a file, the instructions closest to that file win when
 they disagree with the ones above. Think of it like walking into a building:
 the house rules apply everywhere, the floor has its own rules, and the room
 you're standing in has the final say. How the layers combine depends on the
-tool — some load every layer at once and let the closer ones override, others
-load only the nearest file — but the principle holds either way: *near beats
+tool (some load every layer at once and let the closer ones override, others
+load only the nearest file), but the principle holds either way: *near beats
 far.* My agents behave consistently across
-tools and sessions mostly because of this — every agent, everywhere, starts
+tools and sessions mostly because of this: every agent, everywhere, starts
 from the same map, with the local detail layered on top.
+
+![Three stacked layers of AGENTS.md files. Top: Global, which follows you everywhere, holding your voice, your preferences, and how you like work done. Middle: Project, one at the root of each repo or folder, holding what the project is, how it builds, and how it tests. Bottom: Nested, inside subfolders with their own rules, holding the local detail for that corner of the project. A rail down the side reads Near beats far](/images/posts/give-your-agent-a-map-fig1-layers.png)
+
+*Three layers: global at the top, then the project, then the nested file in the folder you are working in. Every layer applies, and the closest one wins.*
 
 A detail worth knowing: tools implement this slightly differently. Codex, for
 example, stacks the files from the top down and lets the closer ones override,
@@ -60,7 +69,7 @@ implementation I've seen: *near beats far.*
 ## The discipline: it's a map, not an encyclopedia
 
 Here's where people ruin it. They hear "instructions for agents" and write a
-novel — every convention, every edge case, the company's entire history. The
+novel: every convention, every edge case, the company's entire history. The
 agent now has to dig through your novel to find the three things that matter,
 and the important rules get lost in the pile.
 
@@ -68,7 +77,7 @@ A map doesn't describe the territory. It shows you how to get around it.
 
 GitHub's own analysis of more than 2,500 repos backs the shape of this: the
 files that work cover commands, testing, project structure, code style,
-workflow, and boundaries — with the commands early, where an agent hits them
+workflow, and boundaries, with the commands early, where an agent hits them
 first.
 
 So the rules I run by:
@@ -76,7 +85,7 @@ So the rules I run by:
 - **Keep it short.** Start around 30–50 lines. A one-line description of the
   project, the non-obvious build and test commands, and the constraints an
   agent can't see by looking at the code. That's a real AGENTS.md.
-- **Point, don't paste.** If the detail lives in a doc, link to the doc —
+- **Point, don't paste.** If the detail lives in a doc, link to the doc,
   ideally with a when: "for schema changes, read `database.md`." The agent
   pulls the detail when it's relevant instead of carrying it everywhere.
 - **Write only what can't be inferred.** An agent can see your folder
@@ -88,15 +97,15 @@ So the rules I run by:
   a manual you don't.
 - **Write it yourself.** This one has data behind it: in one study,
   auto-generated context files *raised* cost and *lowered* performance, while
-  developer-written ones helped — modestly. It makes sense — a generated file
+  developer-written ones helped, modestly. It makes sense. A generated file
   restates the obvious, and the obvious is exactly what the agent didn't need.
 
 One honest caveat: a map is not magic. One study found a stated rule broken
 in about 38% of runs when it lived in the file, versus under 2% when the same
-rule was repeated right before the task — so for a rule that absolutely
+rule was repeated right before the task, so for a rule that absolutely
 cannot break, enforce it with tooling (permissions, hooks, sandboxes), not
 prose. AGENTS.md doesn't make an agent perfect. It makes the agent
-*oriented* — and oriented agents guess less, ask better questions, and waste
+*oriented*. And oriented agents guess less, ask better questions, and waste
 fewer of your tokens wandering around.
 
 ## Steal this
@@ -131,13 +140,13 @@ Three lines filled in beats a perfect system nobody starts.
 ## The takeaway
 
 Your agent's problem usually isn't intelligence. It's orientation. Models
-will keep getting better, but a smarter new hire still needs the tour — and
+will keep getting better, but a smarter new hire still needs the tour, and
 the tour takes you five minutes, once, and pays off on every run after.
 
 Put a map in one folder today. Then, when it works, layer the next one.
 
 ---
 
-*Next in this series: the vault my agents read and write — how long-term
+*Next in this series: the vault my agents read and write: how long-term
 context changes everything, and why you don't need Obsidian (or anyone's
 "second brain" system) to get it.*
