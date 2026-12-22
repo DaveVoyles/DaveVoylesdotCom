@@ -9,8 +9,8 @@ topics = ['Tech']
 [cover]
 image = '/images/posts/give-your-agent-a-map-cover.png'
 social = '/images/posts/give-your-agent-a-map-cover-social.png'
-alt = 'A cheerful little robot holding up a big paper map with a dotted route, standing in bright sunshine in front of a three-story building shown in cutaway, each floor busy with people working'
-caption = "The tour, in one picture: a map up front, and every floor of the building behind it."
+alt = 'A paper map spread on a wooden desk in warm sunlight, its dotted route running beneath three translucent layered sheets in amber, teal, and coral, each etched with a floor plan'
+caption = "One map, three layers. The sheet closest to the work is the one that counts."
 +++
 
 People keep asking why my agents don't make stuff up as often as theirs do.
