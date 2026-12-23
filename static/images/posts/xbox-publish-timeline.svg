@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" role="img" aria-label="Publishing a game, before and after. Before: twelve hours from ready to live, with handoffs between teams. After: a thirty-minute target for the same trip, with every real check automatic or owned by a person.">
+  <rect width="400" height="560" rx="16" fill="#0a0f0c"/>
+  <text x="24" y="40" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">Publishing a game</text>
+  <text x="24" y="66" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#93a69a">The same trip. A much shorter target.</text>
+
+  <rect x="24" y="92" width="352" height="176" rx="12" fill="#101813" stroke="#e8b050" stroke-width="2"/>
+  <text x="44" y="122" font-family="Verdana, Geneva, sans-serif" font-size="13" font-weight="bold" fill="#e8b050">BEFORE</text>
+  <text x="44" y="158" font-family="Verdana, Geneva, sans-serif" font-size="28" font-weight="bold" fill="#e8f1ea">12 hours</text>
+  <text x="44" y="190" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#e8f1ea">Ready, then live</text>
+  <text x="44" y="218" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#93a69a">Handoffs between teams.</text>
+  <text x="44" y="240" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#93a69a">A long tail at the end.</text>
+
+  <path d="M200 284 L200 308" stroke="#7fd39a" stroke-width="3" fill="none"/>
+  <path d="M192 304 L200 316 L208 304" stroke="#7fd39a" stroke-width="3" fill="none"/>
+
+  <rect x="24" y="328" width="352" height="196" rx="12" fill="#101813" stroke="#7fd39a" stroke-width="2.5"/>
+  <text x="44" y="358" font-family="Verdana, Geneva, sans-serif" font-size="13" font-weight="bold" fill="#7fd39a">TARGET</text>
+  <text x="44" y="396" font-family="Verdana, Geneva, sans-serif" font-size="28" font-weight="bold" fill="#e8f1ea">30 minutes</text>
+  <text x="44" y="428" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#e8f1ea">The same trip</text>
+  <text x="44" y="456" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#93a69a">Every real check is automatic,</text>
+  <text x="44" y="478" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#93a69a">or a person owns it.</text>
+  <text x="44" y="502" font-family="Verdana, Geneva, sans-serif" font-size="14" fill="#6ea8e6">Steps that are not real checks go.</text>
+</svg>

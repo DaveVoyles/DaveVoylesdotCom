@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 700" role="img" aria-label="Two machines in the house. The small computer, a Mac Mini, does the thinking: movie night, the AI helpers, and the boxed programs. The storage box, a Synology, holds the files, the front door, and downloads that stay in a private tunnel.">
+  <rect width="400" height="700" rx="16" fill="#0a0f0c"/>
+  <text x="24" y="40" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">Two machines, two jobs</text>
+  <text x="24" y="66" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#93a69a">One house. The helpers need both.</text>
+
+  <rect x="24" y="92" width="352" height="250" rx="12" fill="#101813" stroke="#b094dc" stroke-width="2.5"/>
+  <text x="44" y="122" font-family="Verdana, Geneva, sans-serif" font-size="13" font-weight="bold" fill="#b094dc">SMALL COMPUTER</text>
+  <text x="44" y="156" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">Does the thinking</text>
+  <text x="44" y="182" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#93a69a">Mac Mini</text>
+  <text x="44" y="220" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#e8f1ea">Movie night</text>
+  <text x="44" y="248" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#e8f1ea">The AI helpers</text>
+  <text x="44" y="276" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#e8f1ea">The heavier programs</text>
+  <text x="44" y="312" font-family="Verdana, Geneva, sans-serif" font-size="14" fill="#93a69a">Boxed apps, run the same way</text>
+
+  <rect x="24" y="366" width="352" height="278" rx="12" fill="#101813" stroke="#50c4b8" stroke-width="2.5"/>
+  <text x="44" y="396" font-family="Verdana, Geneva, sans-serif" font-size="13" font-weight="bold" fill="#50c4b8">STORAGE BOX</text>
+  <text x="44" y="430" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">Holds the files</text>
+  <text x="44" y="458" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">and the front door</text>
+  <text x="44" y="486" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#93a69a">Synology</text>
+  <text x="44" y="524" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#e8f1ea">The household files</text>
+  <text x="44" y="552" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#e8f1ea">One front door</text>
+  <text x="44" y="580" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#e8f1ea">Downloads in a tunnel</text>
+  <text x="44" y="616" font-family="Verdana, Geneva, sans-serif" font-size="14" fill="#93a69a">If the tunnel drops, downloads stop</text>
+
+  <text x="24" y="674" font-family="Verdana, Geneva, sans-serif" font-size="14" fill="#93a69a">A failure on one side stays on that side.</text>
+</svg>
