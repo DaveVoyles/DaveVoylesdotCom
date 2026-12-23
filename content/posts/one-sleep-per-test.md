@@ -60,7 +60,7 @@ One run stayed roughly 400 short of 2,666, and the same jump showed up at 2:01, 
 
 *One run was fine. The second run met the first run's leftovers.*
 
-The turn-taking group was keyed on one line of work, the way GitHub's own examples write it, so a run on the main line and a run on a proposed change did not share a group. They started at 3:24 and 3:30. The first finished less than a minute before the second, so they never ran side by side, but the first run's sleeps were still alive, about 2,270 and rising. The user hit 2,666 processes at 3:32:30.
+The turn-taking group was keyed on one line of work, the way GitHub's own examples write it, so a run on the main line and a run on a proposed change did not share a group. They started at 3:24 and 3:30. The main line's test job finished less than a minute before the proposed-change run began, so the two never ran side by side, but the first run's sleeps were still alive, about 2,270 and rising. The user hit 2,666 processes at 3:32:30.
 
 ## A queue, and a cleanup it owns
 

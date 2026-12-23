@@ -29,7 +29,7 @@ Without an owned notebook, three failures show up fast.
 | A standing rule sits beside a one-off | One rule gets its own page |
 | What one product remembers stays there | Any tool can read the notes |
 
-A fresh helper does not know I preview drafts on the MacBook, or that cover images must stay unique, unless that lived outside the last chat. "Prefer lighter covers" is a standing rule, and "try cover B for this one post" is a one-off. Next week's agent cannot tell which still applies. The Muse bake-off made the third failure obvious. Claude on one job, Grok Bot on another, and a coding agent on a third, each remembering only inside its own silo, is two amnesias with different names.
+A fresh helper does not know I preview drafts on the MacBook, or that cover images must stay unique, unless that lived outside the last chat. "Prefer lighter covers" is a standing rule, and "try cover B for this one post" is a one-off. Next week's agent cannot tell which still applies. Vendor memory does not travel when I want Claude on one job, Grok Bot on another, and a coding agent on a third. The Muse bake-off made that obvious: if each product only remembers inside its own silo, I am comparing two amnesias with different names.
 
 When something should still be true next month, it gets a page.
 
