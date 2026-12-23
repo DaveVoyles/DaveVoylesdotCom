@@ -3,68 +3,64 @@ date = "2026-09-26T20:17:41-04:00"
 draft = false
 title = 'Two brains, two jobs: why I split my AI helpers into an engineer and an assistant'
 author = 'Dave Voyles'
-description = 'One helper that does the code and the calendar blurs both jobs. I split them, give each its own door, and prove both still answer with a one-time code.'
-aliases = ['/posts/two-brains-bender-maya/']
+description = 'One helper that does everything blurs coding and calendar work. Split the jobs, give each its own door, and prove both still answer with a one-time check code.'
 categories = ['Programming', 'AI']
 tags = ['Pattern', 'Build-log', 'agents', 'role-split', 'Hermes', 'OpenClaw', 'CI', 'smoke-tests']
 topics = ['Tech', 'AI and Agents']
+aliases = ['/posts/two-brains-bender-maya/']
 [cover]
-image = '/images/posts/two-brains-bender-maya-cover.png'
-alt = 'Two separate computer desks, a coding laptop and a personal-assistant planner, each with its own door and a shared one-time check stamp'
-caption = 'Two jobs, two doors. One brain that does everything is a coordination problem dressed as convenience.'
+image = "/images/posts/two-brains-bender-maya-cover.png"
+alt = 'Two separate desks, one for coding and one for a personal planner, each with its own door and a shared one-time check stamp'
+caption = 'Two jobs, two doors. One helper that does everything is a coordination problem dressed as convenience.'
 +++
 
-I used to want one helper that could do everything.
+I used to want one AI helper that could do everything.
 
-Write the proposed change (engineers call that a pull request, then just "the change"), tidy the calendar, answer Slack, review the line-by-line code difference, remind me about lacrosse pickup. One chat, one brain, one place to yell. It felt efficient until the failures started rhyming. Coding work leaned on personal-assistant shortcuts. Calendar noise interrupted engineering focus. A front door that looked helpful became a noisy hallway where every request sounded the same. "The helper is up," meaning the process is running and the light is on, stopped meaning either job was actually done.
+Write the proposed change, tidy the calendar, answer Slack, review what changed, and remind me about lacrosse pickup. A proposed change is a suggested edit someone else can accept or send back. One chat, one brain, one place to yell when something was wrong. It felt efficient until the failures started rhyming.
 
-**Two helpers, one job each.** One does the engineering. One does the personal assistant work. Different computers when what breaks if this breaks is different. Each job gets its own door, not one shared hallway. And each door has to prove it answered today.
+Coding work leaned on personal-assistant shortcuts. Calendar noise interrupted the engineering. A front door that looked helpful became a noisy hallway, where every request sounded the same. And "the helper is up," which only means the program is running and the light is on, stopped meaning either job was actually done.
+
+The useful move is not a bigger model. It is **two helpers, one job each**. One does the engineering. One is the personal assistant. They sit on different computers, because what breaks if one breaks is not what breaks if the other breaks. Each has its own door, instead of one shared lobby that answers in a single voice. A longer set of instructions for the same helper does not make that split. And each door gets a short live check: I send a fresh code word, and that helper has to say it back.
 
 | One helper that does everything | Two helpers, one job each |
-| --- | --- |
-| The calendar, reminders, and the code change share one chat | The calendar and reminders stay on one helper. The code change stays on the other |
-| A reminder can interrupt the review | Calendar noise stays on the other helper |
-| "It is running" counts as done | A fresh code word, said back, counts as done |
-| One door for every request | Each job has its own door |
+|---|---|
+| The same chat writes code and reminds me about lacrosse pickup | One helper writes and reviews code. The other keeps the calendar |
+| Coding leans on the assistant's shortcuts, and calendar noise interrupts the engineering | Each job stays on its own computer, so one kind of noise does not drown the other |
+| "The program is running" is the only status | Each door says today's code back, or the check fails |
+| The same identity can review a change and also ship it | The reviewer can say yes. A separate step is what ships the change |
 
-The code word is a nonce, said "nonse." Think of the restaurant buzzer that only buzzes for your table, or whispering a fresh word through a closed door and needing the person inside to repeat it. Yesterday's word does not count. A process that is merely running can still ignore you. A correct echo proves this door answered today.
+That code word is the whole proof. Think of the restaurant buzzer that only buzzes for your table, or a fresh word whispered through a closed door that the person inside has to repeat. Yesterday's word does not count. A program that is merely running can still ignore you. A correct answer proves this door answered today.
 
-## The two jobs have names
+In my house the two jobs have names. **Bender** is the engineering helper. **Maya** is the personal assistant. The software under Bender is called Hermes, and the software under Maya is called OpenClaw. I did not build either platform. I extend and operate them, and I will not let one name pretend it owns both jobs. Bender is my name for the engineering job, after the robot in Futurama.
 
-**Bender** is the engineering helper. The platform under it is Hermes, which I extend and operate. I did not build Hermes. Bender runs on one of two separate computers. I named it after the Futurama robot people already recognize. The name and the job are mine.
+Bender runs on one computer at home, the one I call the Mini. Maya runs on a different computer at home, the one I call the Pro. Both sit in roughly the same home setup of 20-plus containers I write about elsewhere. A container is a small program in its own box. I parked the shared front desks. A front desk is useful until every request leaves in one voice, and then the desk has become the product. Each helper has a direct door now. A silent door fails the check. A calendar request that hits the engineering door, or engineering work that hits the assistant, stops rather than guesses.
 
-**Maya** is the personal assistant. The platform under it is OpenClaw, also not mine to claim as an author. Maya runs on the other computer. Calendar, reminders, life logistics. No authority to merge a change.
+![Two jobs, two doors: Bender on the Mini writes and reviews code, Maya on the Pro keeps the calendar, and each door has to say today's code back](/images/posts/two-helpers-two-jobs.svg)
 
-![Bender, the engineering helper's name, after the Futurama robot](/images/posts/two-brains-bender-maya-bender.png "sm")
+*Bender engineers, on the Mini. Maya assists, on the Pro. Each door has to answer with today's code, and the person still decides what ships.*
 
-*Bender, my engineering helper's name, after the Futurama robot. Character art used under Dave's draft override; not a licensed still.*
+The engineering helper has one more limit, and it is the one a single chat blurs. Review of a proposed change runs on its own machine, set aside for that job. If the review is aimed at a machine that is not really there, the work just waits, and the wait looks like slowness instead of a broken setup.
 
-If you get this wrong, you buy one helper that is busy and still incoherent. People hear "we have helpers." What they inherit is one process that cannot stop on the right job, because nobody agreed which job it was.
+The automatic checks, which run without anyone clicking, go red when the review login is missing. A missing password and a real pass must never look the same. A named exception can skip, and the skip has to say why. Silence is a choice, not a pass.
 
-![One helper at a laptop, versus a coding desk and a calendar desk, each with its own door and a one-time code said back](/images/posts/two-brains-bender-maya-two-doors.png)
+The reviewer never ships the change. Approval is a signal. A separate, narrower step lands the work that was approved. A failed review does not take the reminders down with it, and a clean calendar check says nothing about whether the engineering door answered.
 
-*Left is the hallway. Right is two doors.*
+![Bender, the name of my engineering helper, after the robot in Futurama](/images/posts/two-brains-bender-maya-bender.png "sm")
 
-## What I actually changed
+*Bender, my engineering helper's name, after the robot in Futurama. The character art is here under my draft override. It is not a licensed still.*
 
-I extend and operate a small fleet on a homelab, roughly the same 20-plus container world I write about elsewhere, plus coding helpers and an assistant. The temptation was one stack, one identity, one place to configure tools. Docs drifted. Names drifted. "Hermes" meant engineering on one machine and something softer on another. Review jobs borrowed runner labels that belonged to nobody. A convenience hallway started answering for both jobs badly.
+People hear "we have helpers" and picture one busy chat that covers the week. What they inherit, when the jobs were never split, is one process that cannot stop on the right job, because nobody agreed which job it was. Busy is not the same as being on the path that matters.
 
-The settling move was boring on purpose. Bender is the engineering coordinator on one computer. Maya is the assistant on the other. I parked the noisy shared hallways. Each brain got a direct door. A short live check, a smoke, pings both with a fresh code word and requires the echo.
+I do not put private computer names, private network addresses, or passwords in a public post. This is the layer about splitting jobs and doors. It sits beside two other habits, honest checks and proving a rule before it becomes a requirement. It is not a status dashboard, and it is not a home screen for the whole system.
 
-On the engineering side, unattended review of a proposed change runs on its own runner, a machine labeled for that job and no other. A label that matches nothing does not fail fast. It sits in a queue and looks merely slow. The automatic checks fail out loud when the review credential is missing, so "no secret" and "review passed" never look the same. A named exception is allowed only when it is named. Silence is a choice. The reviewer never merges. I keep the authority to merge. A separate, narrower run lands work that was already approved.
+If you only take one sentence: name the engineering helper and the assistant, give each its own door, and make each one prove it answered today.
 
-No private hostnames, private network addresses, or credential values on a public post. The pattern is the point: split the roles, separate the doors, prove each one answered, and fail loudly on review without giving it the merge.
+Before I would trust one helper with both jobs, I would want answers to a few questions.
 
-![Two jobs, coding and the rest of the day, each with its own door and its own one-time check](/images/posts/two-brains-bender-maya-decision.png)
+- If the engineering helper is down, do the reminders still work, and the reverse?
+- What happens when a calendar request hits the engineering door?
+- Does "running" mean someone answered, or only that a light is on?
+- If the review login is missing, does the check fail in the open, or does it look like a pass?
+- Can the helper that reviews a change also ship it?
 
-*Coding and the rest of the day do not share a door.*
-
-## Where this goes wrong
-
-Three misses cover the rest.
-
-1. A longer prompt on one helper is the same blur. Two names and two doors are the fix.
-2. "The process is running" is not "the right brain answered." A fresh code word from the door you meant is the fix. Silence, or the wrong echo, fails the check.
-3. A missing review secret that looks like a pass, or a reviewer that also ships the change, both lie. Fail out loud when the credential is missing. Approval is a signal. A narrower run lands the change. If a calendar request hits the engineering door, that is a visible fail, not a clever recovery.
-
-**Bottom line:** Bender engineers, Maya assists, each through its own door, each proven with a code word from today, and the reviewer can fail loudly without ever owning the merge.
+Two helpers, two jobs. Bender engineers and Maya assists, each through its own door, and the review can fail in the open without ever shipping the change.

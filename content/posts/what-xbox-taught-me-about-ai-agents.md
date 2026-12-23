@@ -12,7 +12,7 @@ series = ["Agent production system"]
 series_weight = 4
 [cover]
 image = "/images/posts/xbox-monolithic-slas-to-agent-fleets.jpg"
-alt = "A pale two-column chart. The left half shows a lock and a flat line above a jagged red line. The right half shows a ring of small icons and a line that follows the red line."
+alt = "Fixed capacity held for the deadline promise, beside helpers sized to the work."
 caption = "Same pressure, different nouns: a fixed deadline promise versus gated, right-sized work."
 +++
 
@@ -20,9 +20,9 @@ I used to run platform programs at Xbox, including the pipeline that publishes a
 
 The publishing pipeline had a deadline promise. A **service-level agreement** is the deadline or uptime promise. I am a **former** Senior Technical Program Manager at Xbox and Microsoft. The past tense is on purpose. It still explains how I design systems of AI helpers.
 
-A clever model can write a patch in thirty seconds. It cannot, by itself, own the decision of whether that patch is allowed to touch production, and it should not be asked to. Helper fleets inherit that muscle. They do not replace it.
+A clever model can write a change in thirty seconds. It cannot, by itself, own the decision of whether that change is allowed to touch production, and it should not be asked to. The helpers inherit that muscle. They do not replace it.
 
-![How a careful fleet is shaped: work comes in, a coordinator applies the guardrails, the work runs, then someone can see what happened and a human can audit it](/images/posts/xbox-governance-first-agent-fleet.jpg "Governance sits above the conveyor: intake, coordinate, run, audit")
+![How the careful setup is shaped: work comes in, a coordinator applies the guardrails, the work runs, then someone can see what happened and a human can audit it](/images/posts/xbox-governance-first-agent-fleet.jpg "Governance sits above the conveyor: intake, coordinate, run, audit")
 
 ## The numbers I will stand behind
 
@@ -30,7 +30,7 @@ These are from programs I led, and they are on [About](/about/). They are not he
 
 - Retiring an old commerce path that still carried roughly $50M a year, with zero downtime
 - A publishing pipeline rebuilt from 12 hours to a 30-minute target
-- 10+ years at Microsoft, across Xbox and other teams
+- 10+ years across Xbox, CSE, DX/DPE, and Reactor, the other groups listed with Xbox on the About page
 - Delivery across 12+ engineering groups on high-stakes platform work
 
 The commerce program is the clearest example. Retiring a path that still carried real revenue is not a "migrate when convenient" story. Every cutover step either had a hard pass-or-fail check, or it stopped and waited for a human with the authority to say go. Nobody shipped on "looks fine to me." The deadline promise was the scoreboard. The gates were the product.
@@ -63,7 +63,7 @@ On a day with AI helpers, the nouns change and the shape does not:
 2. A coordinator that holds the path until the checks pass.
 3. A planner and specialists with clear contracts, instead of one giant prompt that does everything badly.
 4. Automatic checks for what a machine can judge, and a human for anything you cannot undo.
-5. When something burns (a rate limit, a collision, a bad merge that almost shipped), the fix goes into policy, not into memory.
+5. When something burns (a rate limit, a collision, a bad change that almost shipped), the fix goes into policy, not into memory.
 
 If you only copy the tools and not the governance, you get a demo that will not survive a bad Tuesday.
 
@@ -82,9 +82,9 @@ Read the left column as habits from shipping platform software under pressure. R
 
 ## Builder hands, or it goes abstract
 
-I still build: a homelab, helpers, sports tech, coaching tools. Program craft without builder hands goes abstract, process for its own sake that engineers correctly ignore. Builder hands without program craft go fragile, clever systems that cannot survive a bad Tuesday.
+I still build: the 20+ container host, helpers, sports tech, coaching tools. Program craft without builder hands goes abstract, process for its own sake that engineers correctly ignore. Builder hands without program craft go fragile, clever systems that cannot survive a bad Tuesday.
 
-The 20+ container host from [part 3](/posts/where-my-agents-live/) is not a side hobby bolted onto a résumé. It is where those defaults meet a real machine: isolation, repeatability, least privilege, and a place for helpers to live that is not "my laptop and a prayer." Cloud pipelines are the same idea at a larger scale. Delivery has to finish under something that feels like a deadline promise, not a demo clock.
+The 20+ container host from [part 3](/posts/where-my-agents-live/) is not a side hobby bolted onto a résumé. It is where those defaults meet a real machine: isolation, repeatability, only the access each job needs, and a place for helpers to live that is not "my laptop and a prayer." Cloud pipelines are the same idea at a larger scale. Delivery has to finish under something that feels like a deadline promise, not a demo clock.
 
 > Helpers move work. Controls, and someone who owns the path to done, keep it real. Same as shipping platform systems at scale.
 
