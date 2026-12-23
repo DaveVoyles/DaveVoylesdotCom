@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Two computers at home. The small computer, a Mac Mini, does the thinking: movie night, the helpers, and the work that needs a brain. The storage box, a NAS, holds the files, downloads that stay on a private tunnel, and the one front door.">
+  <rect width="800" height="520" fill="#0a0f0c"/>
+  <text x="36" y="48" font-family="Verdana, Geneva, sans-serif" font-size="26" font-weight="bold" fill="#e8f1ea">Where the helpers live</text>
+  <text x="36" y="80" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#93a69a">Two computers. Two jobs. Ordinary nights first.</text>
+
+  <rect x="36" y="112" width="348" height="360" rx="14" fill="#101813" stroke="#b094dc" stroke-width="2"/>
+  <text x="56" y="152" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#b094dc">SMALL COMPUTER</text>
+  <text x="56" y="190" font-family="Verdana, Geneva, sans-serif" font-size="24" font-weight="bold" fill="#e8f1ea">Does the thinking</text>
+  <text x="56" y="250" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">Movie night</text>
+  <text x="56" y="286" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">The helpers</text>
+  <text x="56" y="322" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">Work that needs a brain</text>
+  <text x="56" y="420" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#93a69a">Mac Mini. Boxed-up apps.</text>
+
+  <rect x="416" y="112" width="348" height="360" rx="14" fill="#101813" stroke="#6ea8e6" stroke-width="2"/>
+  <text x="436" y="152" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#6ea8e6">STORAGE BOX</text>
+  <text x="436" y="190" font-family="Verdana, Geneva, sans-serif" font-size="24" font-weight="bold" fill="#e8f1ea">Files and the door</text>
+  <text x="436" y="250" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">The bulk of the files</text>
+  <text x="436" y="286" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">Downloads on a tunnel</text>
+  <text x="436" y="322" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">One front door</text>
+  <text x="436" y="420" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#93a69a">NAS. Storage, tunnel, door.</text>
+</svg>

@@ -18,8 +18,8 @@ parts:
     date: "2026-07-31T09:00:00-04:00"
     draft: false
   - weight: 3
-    slug: docker-homelab-agent-ops
-    title: "Twenty-plus containers and agent-operated ops"
+    slug: where-my-agents-live
+    title: "Twenty-plus containers and agent-operated ops: the computers at home where my AI helpers actually run"
     date: "2026-08-04T09:00:00-04:00"
     draft: false
   - weight: 4

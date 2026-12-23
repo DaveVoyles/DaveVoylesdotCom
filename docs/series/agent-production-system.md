@@ -15,7 +15,7 @@ forward compresses the remaining backlog into half the calendar time.
 | 0 | 2026-07-24 | Fri | `agent-production-system` |
 | 1 | 2026-07-28 | Tue | `eval-gates-not-theater` |
 | 2 | 2026-07-31 | Fri | `human-approval-merge-button` |
-| 3 | 2026-08-04 | Tue | `docker-homelab-agent-ops` |
+| 3 | 2026-08-04 | Tue | `where-my-agents-live` |
 | 4 | 2026-08-07 | Fri | `what-xbox-taught-me-about-ai-agents` |
 | 5 | 2026-08-11 | Tue | `claim-safety-evidence-before-metrics` |
 | 6 | 2026-08-14 | Fri | `what-i-will-not-automate` |

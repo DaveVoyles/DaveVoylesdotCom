@@ -45,7 +45,7 @@ Publishing had the same shape at a different speed. Getting a game package from 
 
 Helpers make the typing cheap. They do not make the judgment free.
 
-This is part 4 of the [Agent production system](/posts/agent-production-system/) series. The previous part is [where the helpers live](/posts/docker-homelab-agent-ops/). The map is the [agent production cluster](/about/?cluster=agents), especially the [coordinator](/about/?node=orchestrator), the [checks](/about/?node=eval), and [human approval](/about/?node=human).
+This is part 4 of the [Agent production system](/posts/agent-production-system/) series. The previous part is [where the helpers live](/posts/where-my-agents-live/). The map is the [agent production cluster](/about/?cluster=agents), especially the [coordinator](/about/?node=orchestrator), the [checks](/about/?node=eval), and [human approval](/about/?node=human).
 
 ## Same day, two systems
 
@@ -84,7 +84,7 @@ Read the left column as habits from shipping platform software under pressure. R
 
 I still build: a homelab, helpers, sports tech, coaching tools. Program craft without builder hands goes abstract, process for its own sake that engineers correctly ignore. Builder hands without program craft go fragile, clever systems that cannot survive a bad Tuesday.
 
-The 20+ container host from [part 3](/posts/docker-homelab-agent-ops/) is not a side hobby bolted onto a résumé. It is where those defaults meet a real machine: isolation, repeatability, least privilege, and a place for helpers to live that is not "my laptop and a prayer." Cloud pipelines are the same idea at a larger scale. Delivery has to finish under something that feels like a deadline promise, not a demo clock.
+The 20+ container host from [part 3](/posts/where-my-agents-live/) is not a side hobby bolted onto a résumé. It is where those defaults meet a real machine: isolation, repeatability, least privilege, and a place for helpers to live that is not "my laptop and a prayer." Cloud pipelines are the same idea at a larger scale. Delivery has to finish under something that feels like a deadline promise, not a demo clock.
 
 > Helpers move work. Controls, and someone who owns the path to done, keep it real. Same as shipping platform systems at scale.
 
