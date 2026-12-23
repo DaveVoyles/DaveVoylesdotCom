@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="520" viewBox="0 0 400 520" role="img" aria-label="Can the check tell which working copy this is? If the receipt names it, proceed. If not, stop and do not go looking for a leftover.">
+  <rect width="400" height="520" rx="16" fill="#0a0f0c"/>
+  <text x="24" y="40" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="700" fill="#e8f1ea">Can the check tell?</text>
+  <text x="24" y="68" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#93a69a">Which working copy this is.</text>
+
+  <rect x="24" y="92" width="352" height="108" rx="12" fill="#101813" stroke="#e8b050" stroke-width="2"/>
+  <text x="44" y="136" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">Can the check tell which</text>
+  <text x="44" y="164" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">working copy this is?</text>
+
+  <line x1="112" y1="200" x2="112" y2="222" stroke="#50c4b8" stroke-width="3"/>
+  <polygon points="100,222 124,222 112,236" fill="#50c4b8"/>
+  <line x1="288" y1="200" x2="288" y2="222" stroke="#e87870" stroke-width="3"/>
+  <polygon points="276,222 300,222 288,236" fill="#e87870"/>
+
+  <rect x="24" y="236" width="168" height="248" rx="12" fill="#101813" stroke="#50c4b8" stroke-width="2"/>
+  <text x="40" y="272" font-family="Verdana, Geneva, sans-serif" font-size="16" font-weight="700" fill="#50c4b8">YES</text>
+  <text x="40" y="312" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">The receipt</text>
+  <text x="40" y="340" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">names this</text>
+  <text x="40" y="368" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">working copy.</text>
+  <text x="40" y="430" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="700" fill="#50c4b8">Proceed</text>
+
+  <rect x="208" y="236" width="168" height="248" rx="12" fill="#101813" stroke="#e87870" stroke-width="2"/>
+  <text x="224" y="272" font-family="Verdana, Geneva, sans-serif" font-size="16" font-weight="700" fill="#e87870">NO</text>
+  <text x="224" y="312" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">Stop.</text>
+  <text x="224" y="352" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">Do not go</text>
+  <text x="224" y="380" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">looking for</text>
+  <text x="224" y="408" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">a leftover.</text>
+</svg>

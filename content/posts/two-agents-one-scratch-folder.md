@@ -1,12 +1,13 @@
 +++
 date = '2026-11-01T08:00:00-05:00'
 draft = false
-title = 'Two agents, one /tmp, and a receipt that lied: why AI helpers working at the same time need separate workspaces'
+title = 'Two agents, one shared scratch folder, and a receipt that lied: why AI helpers working at the same time need separate workspaces'
 author = 'Dave Voyles'
 description = "Two AI coding assistants wrote their proof of work to the same shared scratch folder and overwrote each other. The fix was to give every working copy of a project its own folder."
 categories = ['Programming', 'AI']
 tags = ['AI agents', 'isolation', 'worktrees', 'agent tooling', 'ops', 'Pattern']
 topics = ['Tech', 'AI and Agents']
+aliases = ['/posts/per-checkout-isolation/']
 [cover]
 image = "/images/posts/per-checkout-isolation-cover.png"
 social = "/images/posts/per-checkout-isolation-cover-social.png"
@@ -14,19 +15,19 @@ alt = 'One receipt card sitting in its own teal tray with a check mark beside it
 caption = 'Give each working copy its own scratch space. A shared folder is where two assistants overwrite each other.'
 +++
 
-Agent A, an AI coding assistant, saves a receipt under a fixed filename. Agent B, working on a related problem the same afternoon, overwrites it. Then a checkpoint before a push reads the leftover and smiles. A receipt is a small record that says a check ran and what happened, and in this story both receipts go into `/tmp`, the shared scratch folder that every program on a computer is allowed to write to.
+Agent A, an AI coding assistant, saves a receipt under a fixed filename. Agent B, working on a related problem the same afternoon, overwrites it. Then a checkpoint before a push reads the leftover and smiles. A receipt is a small record that says a check ran and what happened, and in this story both receipts go into the shared scratch folder that every program on a computer is allowed to write to.
 
 Think of a whiteboard in a shared hallway where two teams are told to post their test results. Team A writes "all passing" and goes to lunch. Team B, working on a related problem, wipes a corner and writes its own result. Anyone who walks past afterward reads whichever note is up and trusts it. Every note went up in good faith, and the board still told the wrong story.
 
-That's how I learned the boring way that two agents on the same machine will happily invent the same filenames and then argue about whose receipt is whose. I launched parallel work and watched tests and push checkpoints read shared or fixed scratch space. "Green" was sometimes just whoever finished last painting over `/tmp`.
+That's how I learned the boring way that two agents on the same machine will happily invent the same filenames and then argue about whose receipt is whose. I launched parallel work and watched tests and push checkpoints read shared or fixed scratch space. What looked like a pass was sometimes just whoever finished last painting over the shared folder.
 
 I had picked the wrong thing to fence off. People reach for product names, container names, even the display names of agents, anything that sounds like a boundary. The boundary that worked was smaller and duller: **the checkout**, meaning one working copy of a project, a real folder on disk. Programmers also call an extra copy of the same project a worktree. **Each checkout gets its own scratch space**, receipts say which checkout they came from, and tests refuse to share a fixed path.
 
 When this goes wrong, parallel agents contaminate each other's evidence. A receipt that can't say which checkout it came from isn't worth much, and a checkpoint that falls back to whatever is lying around will approve the wrong thing. After that, the paper trail the agents exist to produce stops being something you can believe.
 
-![Shared fixed /tmp vs per-checkout isolation](/images/posts/per-checkout-isolation-shared-vs-checkout.png)
+![Two agents share one scratch folder, versus each working copy with its own space](/images/posts/per-checkout-isolation-shared-vs-checkout.png)
 
-*Left: two agents share one scratch folder, so receipts get overwritten and tests turn flaky. Right: each checkout gets its own scratch space, so checkpoints read receipts they can trace back to that checkout.*
+*Left: two agents share one scratch folder, so receipts get overwritten and tests fail for no clear reason. Right: each checkout gets its own scratch space, so checkpoints read receipts they can trace back to that checkout.*
 
 ## Where it hurt
 
@@ -38,19 +39,19 @@ The fixes that mattered were dull plumbing, and none of them added agents. Every
 
 On a slide, "multi-agent" means more work at once. On my machine it meant two programs fighting over the same scratch file.
 
-Once you treat product names as the boundary, you keep finding shared places that never learned the product name: the scratch folder, CI caches, a default receipt folder, the helpful fallback that made a demo look smooth. What's at stake is trust. If a receipt can lie about which checkout produced it, every checkpoint downstream is reading fiction.
+Once you treat product names as the boundary, you keep finding shared places that never learned the product name: the scratch folder, the automatic-check caches, a default receipt folder, the helpful fallback that made a demo look smooth. What's at stake is trust. If a receipt can lie about which checkout produced it, every checkpoint downstream is reading fiction.
 
 | Approach | What it optimizes | What breaks |
 | :--- | :--- | :--- |
-| One shared scratch folder | Demo speed; fewer path arguments | Parallel overwrites; the wrong receipt wins; flaky tests |
+| One shared scratch folder | Demo speed; fewer folders to name | Parallel overwrites; the wrong receipt wins; tests that fail for no clear reason |
 | Separate by product or agent name | Branding clarity | Places that never heard the brand; two checkouts of the same product still collide |
 | Each checkout gets its own space | Honest parallel work; receipts that mean something | Slightly more care with paths up front, which is worth it |
 
 The middle row is the trap. A product name sounds like a boundary, but nothing on disk enforces it. The line sits wherever the agent can really write.
 
-![Checkout owns every artifact class](/images/posts/per-checkout-isolation-artifact-classes.png)
+![One checkout owns every kind of file it produces](/images/posts/per-checkout-isolation-artifact-classes.png)
 
-*One checkout owns every kind of file ("artifact class" in the picture): receipts, temp, ledger and tests, each scoped to that checkout.*
+*One checkout owns every kind of file (the picture calls these file types): receipts, temp, ledger and tests, each scoped to that checkout.*
 
 ## Who touches what
 
@@ -58,7 +59,11 @@ A human opens or assigns a checkout, which is a real folder and not a vibe. The 
 
 The checkpoint before a push reads receipts that name the checkout. If it can't tell which checkout it's looking at, it blocks. It doesn't go hunting for a friendly leftover. The session ledger sits beside all this as a camera and not a judge. It records what the session did, and it doesn't get a vote that overrides a failed check.
 
-![Receipts follow the environment: an unbound fallback blesses the wrong leftover, while fail closed names the checkout or blocks](/images/posts/per-checkout-isolation-receipts-follow-env.png)
+![Can the check tell which working copy this is? Yes, the receipt names it and the check proceeds. No, and it stops without looking for a leftover.](/images/posts/two-agents-one-scratch-folder-which-copy.svg)
+
+*If the receipt names this working copy, the check proceeds. If it cannot tell, it stops, and it does not go looking for a leftover.*
+
+![Receipts follow the environment: an unbound fallback blesses the wrong leftover, while stopping rather than guessing names the checkout or blocks](/images/posts/per-checkout-isolation-receipts-follow-env.png)
 
 *Left: the agent can't find its own receipt, reads an old shared folder, and approves the wrong leftover. Right: the receipt names checkout A, and the checkpoint proceeds, or blocks if it can't tell.*
 
@@ -66,7 +71,7 @@ The checkpoint before a push reads receipts that name the checkout. If it can't 
 
 I want these named before someone "simplifies" the paths again.
 
-**Shared scratch friendship.** Two agents, one predictable temp filename, last writer wins. Tests flake in a way that looks like bad timing and checkpoints look haunted. The fix is a temp folder per checkout.
+**Shared scratch friendship.** Two agents, one predictable temp filename, last writer wins. Tests fail in a way that looks like bad timing, and the check before a push looks haunted. The fix is a temp folder per checkout.
 
 **A fallback that "just works".** A push checkpoint can't find this checkout's receipt, so it reads an old global file and carries on. The demo passes and production inherits a wrong receipt. The fix is to block, delete the fallback and repair whatever was calling it.
 
