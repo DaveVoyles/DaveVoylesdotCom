@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 900" role="img">
+  <title>Three answers from a search, and two ways a check can sort them</title>
+  <desc>A search can say found, read it all and found nothing, or broke. Today's check drops broke into not found, and not found allows the change. The next step, not running yet, listens to all three and blocks when the search breaks.</desc>
+  <style>
+    svg {
+      --ds-canvas: rgb(10, 15, 12);
+      --ds-surface: rgb(16, 24, 19);
+      --ds-ink: rgb(232, 241, 234);
+      --ds-text-muted: rgb(147, 166, 154);
+      --ds-content: rgb(195, 211, 200);
+      --ds-verified: rgb(80, 196, 184);
+      --ds-blocked: rgb(232, 120, 112);
+      --ds-infra: rgb(160, 168, 176);
+      --ds-review: rgb(232, 176, 80);
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  </style>
+  <rect width="640" height="900" fill="var(--ds-canvas)"/>
+  <text x="32" y="48" fill="var(--ds-ink)" font-size="32" font-weight="700">Broke is not "not found"</text>
+  <text x="32" y="86" fill="var(--ds-text-muted)" font-size="24">The search has three answers.</text>
+
+  <rect x="32" y="110" width="576" height="78" rx="8" fill="var(--ds-surface)" stroke="var(--ds-verified)" stroke-width="3"/>
+  <text x="52" y="158" fill="var(--ds-ink)" font-size="28" font-weight="700">Found a match</text>
+
+  <rect x="32" y="200" width="576" height="78" rx="8" fill="var(--ds-surface)" stroke="var(--ds-infra)" stroke-width="3"/>
+  <text x="52" y="248" fill="var(--ds-ink)" font-size="28" font-weight="700">Read it all, found nothing</text>
+
+  <rect x="32" y="290" width="576" height="78" rx="8" fill="var(--ds-surface)" stroke="var(--ds-blocked)" stroke-width="3"/>
+  <text x="52" y="338" fill="var(--ds-ink)" font-size="28" font-weight="700">Broke</text>
+
+  <text x="32" y="408" fill="var(--ds-review)" font-size="26" font-weight="700">Today · broke falls into "not found"</text>
+  <rect x="32" y="424" width="576" height="150" rx="8" fill="var(--ds-surface)" stroke="var(--ds-review)" stroke-width="3"/>
+  <text x="52" y="474" fill="var(--ds-ink)" font-size="28" font-weight="700">Not found means allow</text>
+  <text x="52" y="518" fill="var(--ds-content)" font-size="26">A broken search is waved through</text>
+  <text x="52" y="552" fill="var(--ds-content)" font-size="26">This is what the check does now</text>
+
+  <text x="32" y="620" fill="var(--ds-blocked)" font-size="26" font-weight="700">Next step · not running yet</text>
+  <rect x="32" y="636" width="576" height="150" rx="8" fill="var(--ds-surface)" stroke="var(--ds-blocked)" stroke-width="3"/>
+  <text x="52" y="686" fill="var(--ds-ink)" font-size="28" font-weight="700">Listen to all three</text>
+  <text x="52" y="730" fill="var(--ds-content)" font-size="26">Block when the search breaks</text>
+  <text x="52" y="764" fill="var(--ds-content)" font-size="26">Not something the checks do today</text>
+
+  <text x="32" y="860" fill="var(--ds-text-muted)" font-size="24">When it cannot tell, it should say no.</text>
+</svg>

@@ -14,7 +14,7 @@ alt = "Three purple chips joined by a line stop at a coral bar, short of a dashe
 caption = "Advisory triage stops before the ship button; a confidence floor that eats every typed answer is worse than a quiet bot."
 +++
 
-The first time my triage bot ran for real, it did everything except the triage. It left its comment. It set its label. The checks looked calm enough that nobody panicked. Behind that, every answer the classifier had produced (a real category with a score, not just free text) had been thrown away by a confidence cutoff borrowed from another classifier, so the public result read unknown.
+The first time my triage bot ran for real, it did everything except the triage. It left its comment. It set its label. The checks looked calm enough that nobody panicked. Behind that, every answer the part of the bot that sorts changes into categories had produced (a real category with a score, not just free text) had been thrown away by a confidence cutoff borrowed from another sorter, so the public result read unknown.
 
 The bot was busy and the triage was empty. That is worse than a loud red check. People read “the bot reviewed it” and trusted it.
 
@@ -30,56 +30,60 @@ You can get this wrong in two ways. One is a comment that feels like a decision 
 
 ## What the bot is allowed to do
 
-I extend and operate the agent and CI paths (CI is the set of automated checks that run on a proposed change) where bots help people triage pull requests in public. A pull request is a proposed change waiting for review before it joins the main codebase, and merging it is the ship button.
+I extend and operate the agent paths and the automatic checks that run on a proposed change, where bots help people triage pull requests in public. A pull request is a proposed change waiting for review before it joins the main codebase, and merging it is the ship button.
 
-So the advisory path is thin on purpose. It has a few checks and a short feed note, plus one comment that carries a marker so people can find it and one label from a single "triage" family. That is the whole public surface, and nothing that dispatches work or lands a change reads those signals. The bot may help in the thread. It must not become the merge button by accident.
+So the advisory path is thin on purpose. It has a few checks and a short feed note, plus one comment that carries a marker so people can find it and one label from a single "triage" family. That is everything the bot shows in public, and nothing that starts work or merges a change reads those signals. The bot may help in the thread. It must not become the merge button by accident.
 
-The classifier is also built to fail open in this first phase. When it doesn't know, it says so and carries on without pretending it decided. A weak model should never turn into a silent veto.
+![Two columns. The bot may leave a comment, set a label and post a feed note. It must never start a job or merge a change.](/images/posts/advisory-pr-triage-may-never.svg)
 
-The cutoff was the surprise. It sat underneath the classifier's outputs, and every category and every score fell below the line and vanished. I didn't "raise the cutoff until it feels safer." I stopped discarding answers under it: keep the answer and show the low confidence. People can argue with a weak guess. They can't argue with an empty result that arrived looking like a review.
+*The bot may leave a comment, a label and a note. It must never start a job or merge a change.*
+
+The part that sorts changes is also built to say "I don't know" and carry on, rather than block, in this first phase. A weak model should never turn into a silent veto.
+
+The cutoff was the surprise. It sat underneath those answers, and every category and every score fell below the line and vanished. I didn't "raise the cutoff until it feels safer." I stopped discarding answers under it: keep the answer and show the low confidence. People can argue with a weak guess. They can't argue with an empty result that arrived looking like a review.
 
 ## Why a quiet bot is easy to miss
 
-"The bot triaged the PR" sounds like more hands on the work. What actually happened may be only that a comment and a label appeared, which is narrower and sometimes emptier.
+"The bot triaged the proposed change" sounds like more hands on the work. What actually happened may be only that a comment and a label appeared, which is narrower and sometimes emptier.
 
-A reusable workflow makes it cheap to put a bot on every pull request, and a bot that cheap tends to drift one of two ways. One is authority creep, where someone wires the advisory label into the job that lands changes "just for now." The other is confident silence, where a cutoff eats every answer so the bot never risks being wrong and never helps either. Meanwhile the dashboards look healthy and humans still do all the triage.
+A shared job other projects can call makes it cheap to put a bot on every pull request, and a bot that cheap tends to drift one of two ways. One is authority creep, where someone wires the advisory label into the job that merges changes "just for now." The other is confident silence, where a cutoff eats every answer so the bot never risks being wrong and never helps either. Meanwhile the dashboards look healthy and humans still do all the triage.
 
 ## The choice I made
 
-I prefer advice-only triage with a clear public surface, a classifier that fails open, and a hard rule that answers survive the cutoff. Merge authority stays human, or sits on a separate path with a named owner. I also offer the triage job as a reusable workflow that other repos can call, with the same contract and no private wiring needed to copy it.
+I prefer advice-only triage that is clear about everything it shows in public, a sorter that says "I don't know" and carries on, and a hard rule that answers survive the cutoff. Merge authority stays human, or sits on a separate path with a named owner. I also offer the triage job as that same shared job, with the same contract and no private wiring needed to copy it.
 
 | Approach | What it optimizes | What breaks |
 | :--- | :--- | :--- |
 | Bot comment that also gates merge | "One system" | The comment becomes ship authority by accident |
 | Free-text triage only | Fast demos | No contract; hard to test; hard to reuse |
-| Fail closed on every doubt | Looks careful | A weak model becomes a silent veto |
+| Stops on every doubt | Looks careful | A weak model becomes a silent veto |
 | Cutoff discards all answers | Never being loudly wrong | Unknown forever; the bot looks alive while empty |
-| Advice only, fail open, answers kept under the cutoff | Helpful signal without false authority | Slightly more honesty about low confidence, which is worth it |
+| Advice only, says "I don't know" and carries on, answers kept | Helpful signal without false authority | Slightly more honesty about low confidence, which is worth it |
 
 ![Advisory comment, label, and feed stop before the human merge button, versus a false path where those signals land the change](/images/posts/advisory-pr-triage-advisory-vs-authority.png)
 
-*A comment on a PR is not merge authority. Look for the arrow that is missing.*
+*A comment on a proposed change is not merge authority. Look for the arrow that is missing.*
 
 ## The arrow that is missing
 
-A human owns the merge button and reads the advisory signal as advice. The triage job runs its checks, writes its comment, sets its label and posts the note. Because the classifier fails open, "unknown" is a real answer and not a discarded one. The cutoff may annotate low confidence, but it must not delete answers. The path that lands changes doesn't subscribe to any of those three signals. And the reusable workflow packages the same job, so other repos get the contract without copying my habits.
+A human owns the merge button and reads the advisory signal as advice. The triage job runs its checks, writes its comment, sets its label and posts the note. Because it says "I don't know" and carries on, "unknown" is a real answer and not a discarded one. The cutoff may annotate low confidence, but it must not delete answers. The path that merges changes doesn't subscribe to any of those three signals. And that shared job carries the same contract, so other projects get it without copying my habits.
 
-Look at the diagram for the one arrow that's absent. Nothing runs from the advisory surface to the merge. If you draw that arrow "temporarily," you no longer have advisory triage. You have a soft merge button.
+Look at the diagram for the one arrow that's absent. Nothing runs from that advice to the merge. If you draw that arrow "temporarily," you no longer have advisory triage. You have a soft merge button.
 
 ## What to watch for
 
 These are the ways I'd expect this to go wrong, and what to do about each.
 
-1. **Authority creep.** The advisory label becomes a required check for merging. Keep landing on a separate path and write down the missing arrow.
+1. **Authority creep.** The advisory label becomes a required check for merging. Keep merging on a separate path and write down the missing arrow.
 2. **Unknown forever.** The cutoff discards every answer and the bot cheerfully posts "unknown." Keep the answers and show low confidence.
 3. **Comment spam.** Five bot voices on one pull request. Hold to one marker comment.
-4. **Failing closed.** A weak model vetoes by silence or by blocking. Fail open to "unknown" instead.
+4. **Stops on every doubt.** A weak model vetoes by silence or by blocking. Say "I don't know" and carry on instead.
 5. **Vibes instead of answers.** Free text only, so nothing can be tested or reused. Make a category and a score the unit of triage.
-6. **A reusable job that secretly owns merge.** A shared workflow that lands a change when a label appears. Give callers triage only and keep landing elsewhere.
+6. **A shared job that secretly owns the merge.** It merges a change when a label appears. Give callers triage only and keep merging elsewhere.
 
 ## Try it this week
 
-Sketch the public surface on one page and write "nothing lands from this" on it. Plant a case where the classifier gives a real category that falls under the cutoff, and check that the answer still shows up. Search your workflows for any job that reads the triage label or the marker comment in order to merge, and delete that link. If you want other repos to use the bot, publish the job as a reusable workflow with a contract a stranger could follow.
+Sketch everything the bot shows in public on one page and write "nothing merges from this" on it. Plant a case where the sorter gives a real category that falls under the cutoff, and check that the answer still shows up. Search the jobs for one that reads the triage label or the marker comment in order to merge, and delete that link. If you want other projects to use the bot, publish that shared job with a contract a stranger could follow.
 
 Then teach one sentence upstairs: the bot advises, humans merge.
 

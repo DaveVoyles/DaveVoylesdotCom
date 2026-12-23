@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 820" role="img">
+  <title>Prove the guard, then promote it</title>
+  <desc>A new guard faces a short self-test it cannot fake. If that test passes, the new copy becomes the floor. If it fails or times out, the old copy stays.</desc>
+  <style>
+    svg {
+      --ds-canvas: rgb(10, 15, 12);
+      --ds-surface: rgb(16, 24, 19);
+      --ds-ink: rgb(232, 241, 234);
+      --ds-text-muted: rgb(147, 166, 154);
+      --ds-content: rgb(195, 211, 200);
+      --ds-verified: rgb(80, 196, 184);
+      --ds-review: rgb(232, 176, 80);
+      --ds-blocked: rgb(232, 120, 112);
+      --ds-agent: rgb(176, 148, 220);
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  </style>
+  <rect width="640" height="820" fill="var(--ds-canvas)"/>
+  <text x="32" y="52" fill="var(--ds-ink)" font-size="34" font-weight="700">Prove the guard, then promote it</text>
+  <text x="32" y="90" fill="var(--ds-text-muted)" font-size="26">A failed test keeps the old copy.</text>
+
+  <rect x="32" y="118" width="576" height="112" rx="8" fill="var(--ds-surface)" stroke="var(--ds-agent)" stroke-width="3"/>
+  <text x="52" y="158" fill="var(--ds-agent)" font-size="26" font-weight="700">Agent</text>
+  <text x="52" y="198" fill="var(--ds-ink)" font-size="30" font-weight="700">New guard</text>
+
+  <text x="320" y="262" text-anchor="middle" fill="var(--ds-text-muted)" font-size="28">↓</text>
+
+  <rect x="32" y="278" width="576" height="148" rx="8" fill="var(--ds-surface)" stroke="var(--ds-review)" stroke-width="3"/>
+  <text x="52" y="318" fill="var(--ds-review)" font-size="26" font-weight="700">Review</text>
+  <text x="52" y="358" fill="var(--ds-ink)" font-size="30" font-weight="700">Short self-test</text>
+  <text x="52" y="396" fill="var(--ds-content)" font-size="26">The guard cannot fake it</text>
+
+  <text x="320" y="458" text-anchor="middle" fill="var(--ds-text-muted)" font-size="28">↓ two ways out</text>
+
+  <rect x="32" y="478" width="576" height="132" rx="8" fill="var(--ds-surface)" stroke="var(--ds-verified)" stroke-width="3"/>
+  <text x="52" y="518" fill="var(--ds-verified)" font-size="26" font-weight="700">Verified · passed</text>
+  <text x="52" y="558" fill="var(--ds-ink)" font-size="28" font-weight="700">New copy becomes the floor</text>
+  <text x="52" y="592" fill="var(--ds-content)" font-size="26">This is the copy that runs</text>
+
+  <rect x="32" y="626" width="576" height="132" rx="8" fill="var(--ds-surface)" stroke="var(--ds-blocked)" stroke-width="3"/>
+  <text x="52" y="666" fill="var(--ds-blocked)" font-size="26" font-weight="700">Blocked · failed or timed out</text>
+  <text x="52" y="706" fill="var(--ds-ink)" font-size="28" font-weight="700">Old copy stays</text>
+  <text x="52" y="740" fill="var(--ds-content)" font-size="26">The install is refused</text>
+</svg>
