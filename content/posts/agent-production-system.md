@@ -30,7 +30,7 @@ Think **factory floor**, not chatbot:
 5. **Human approval**: anything that cannot be undone, or could break a lot if it went wrong, stops for my yes.
 6. Computers at home and in the cloud run the whole thing; **dashboards** show what is happening.
 
-![The factory line in six steps: work arrives, the coordinator assigns it, agents do the work, checks test it, a human stops anything that could break a lot or that you cannot undo, and then it ships](/images/posts/agent-system-flow.svg)
+![The factory line in six steps: work arrives, the coordinator assigns it, agents do the work, checks test it, a human stops anything that could break a lot or that you cannot undo, and the computers run it while the pages show status](/images/posts/agent-system-flow.svg)
 *Anything that could break a lot, or that you cannot undo, stops for a human.*
 
 That whole setup is drawn as an interactive map on my [About page](/about/?cluster=agents). Click any part of it for a plain-English explanation of what that part does.
@@ -63,8 +63,8 @@ This is the program-manager muscle I brought from Xbox: knowing the critical pat
 
 ### The computers, and the pages that show status
 
-- **The home computer**: 20+ small programs (containers, running under Docker) on a machine at home that I operate, including the agents themselves and the services that support them, all with cautious default settings.
-- **The cloud (Azure)**: the other half of the running surface, where work meets real deadlines and real promises to customers.
+- **The home computer**: 20+ small programs (containers, running under Docker) across the computers at home that I operate, including the agents themselves and the services that support them, all with cautious default settings.
+- **The cloud (Azure)**: the other half of the running surface, where work meets real deadlines and uptime promises.
 - **Dashboards**: web pages that show the system’s status at a glance. They support the system; they are not the point of it.
 
 ## Practices that matter more than model choice

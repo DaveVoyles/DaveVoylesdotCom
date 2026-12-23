@@ -45,7 +45,7 @@ I am using it heavily. I have not paid a dollar yet. The free tier is a real on-
 | | **Grok Bot** | **Muse** |
 | :--- | :--- | :--- |
 | Shape | Many named helpers, handing work to each other | One teammate you message |
-| Computer | A cloud computer, plus your own machine or server when you allow it | A locked-down computer Meta runs for you |
+| Computer | A cloud computer, plus your own machine or server when you allow it | A secure computer Meta runs for you |
 | On-ramp | More setup; deeper once wired | Faster to a first useful day; free tier |
 | Depth | Your own machine, your browser, and other coding helpers it can direct | A simpler personal surface |
 | My use | The ops roster, routines, site drafts, research digests | Daily heavy use while I evaluate |
