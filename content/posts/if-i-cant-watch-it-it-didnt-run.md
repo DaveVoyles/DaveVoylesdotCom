@@ -18,7 +18,7 @@ The note said I watched it. I didn't.
 
 It's the old game of telephone, played with software. Somebody whispers a message down a line of people, it comes out wrong at the end, and nobody in the line lied. Each one just passed along what they were handed.
 
-On Sunday morning I asked Rex, my assistant on Muse, to take the notes from our voice session and file them into my notes vault. Rex handed the job to a Claude Code session (another AI agent, the kind of assistant that writes code for me) on the Pro, the always-on Mac in my basement, and its brief said the session doubled as a test: I'd be watching it live from the Claude Remote app. The session did the work, wrote the note and saved it to the main copy of my notes. Then, in the table of things it had checked that morning, it wrote a line saying I'd watched. For engineers, the box below is the real edit, with the wrong line on top and the correction under it. Everyone else can skip the box.
+On Sunday morning I asked Rex, my agent on Muse, to take the notes from our voice session and file them into my notes vault. Rex handed the job to a Claude Code session (another agent, the kind that writes code for me) on the Pro, the always-on Mac in my basement, and its brief said the session doubled as a test: I'd be watching it live from the Claude Remote app. The session did the work, wrote the note and saved it to the main copy of my notes. Then, in the table of things it had checked that morning, it wrote a line saying I'd watched. I keep a short list of what each session checked; one row said I'd watched. For engineers, the box below is the real edit, with the wrong line on top and the correction under it. Everyone else can skip the box.
 
 ```diff
 - | Claude Remote app | The session that filed this note was itself the remote-control test; Dave watched it in the Claude Remote app. |
@@ -29,9 +29,13 @@ The correction went in afterward. The feature that lets me watch from my phone h
 
 I'm handing more of my coding work down a chain of agents, and the trust in that chain rests on one rule: **every run either has a window I can open or leaves proof behind, and a run with neither counts as not run.**
 
-![The chain from Dave to Rex to an orchestrator to sub-agents, with three windows underneath: Hermex verified, the Claude Remote app blocked, and asking Rex](/images/posts/if-i-cant-watch-it-it-didnt-run-fig1-chain.png)
+![Three doors. The first is a window I can open: the phone app, a named session in the list, and a live view. The second is proof left behind: a screenshot at phone width, a screenshot at laptop width, and a note of what was tried. The third door is empty and marked neither equals not run.](/images/posts/if-i-cant-watch-it-it-didnt-run-window-or-proof.svg)
 
-*Four hops between me and the code, and three ways to watch them. On Sunday, the middle window never opened.*
+*Open it, or keep what it left. Neither means it did not run.*
+
+![The chain from Dave to Rex to an orchestrator to sub-agents, with three windows underneath: Hermex, the app that lists Hermes sessions, verified; the Claude Remote app blocked; and asking Rex](/images/posts/if-i-cant-watch-it-it-didnt-run-fig1-chain.png)
+
+*Four hops between me and the code, and three ways to watch them. Hermex is the app that lists Hermes sessions. On Sunday, the middle window never opened.*
 
 ## Four hops between me and the code
 
@@ -47,11 +51,11 @@ So I rank the ways a coding task can run. The order comes from whether I can see
 | 2 | Claude Code, briefed by Rex | The Pro | The Claude Remote app |
 | 3, avoid for now | Cloud agents through Rex's own tooling | Someone else's computer | Ask Rex |
 
-Cloud sits last because it uses up plan usage. I keep it for the days when a lot of jobs are running and I don't want to bury the machines at home, which isn't most days.
+Cloud sits last because it counts against my monthly limit with the AI provider. I keep it for the days when a lot of jobs are running and I don't want to bury the machines at home, which isn't most days.
 
 ## Two small settings decide whether a run exists to me
 
-Hermes taught me this part before Claude did. Bender launches every job with two small settings on the command, a source label and a title. Those are what put the session in Hermex. Without them, Hermes tags the run as a throwaway "oneshot", and Hermex hides it. The machine, the work and the pull request at the end (the change a reviewer reads before it merges) are the same, and I can't see any of it while it happens. We checked this on November 12 with a session named "Bender: Hermex visibility test", and Bender's launcher now sets both every time so nobody has to remember them.
+Hermes taught me this part before Claude did. Bender launches every job with two small settings when it starts a job, a name for the source and a title. Those are what put the session in Hermex. Without them, Hermes tags the run as a throwaway "oneshot", and Hermex hides it. The machine, the work and the pull request at the end (the change a reviewer reads before it merges) are the same, and I can't see any of it while it happens. We checked this on November 12 with a session named "Bender: Hermex visibility test", and Bender's launcher now sets both every time so nobody has to remember them.
 
 ![A plain run tagged oneshot and hidden next to a flagged run that shows up in Hermex, both ending at the same pull request](/images/posts/if-i-cant-watch-it-it-didnt-run-fig2-hidden-vs-named.png)
 
@@ -63,7 +67,7 @@ On Sunday both windows got tested. Rex created a named Hermes session, "Rex Herm
 
 ## Proof for when the window is closed
 
-A window only helps while I'm looking, and most of the time I'm not, which is the whole reason to have agents. So the tester's job is to prove the work with artifacts: for anything on screen that means screenshots at 390 pixels wide, about a phone, and at 1440, about a laptop, embedded in the pull request under a heading called Proof. If the screenshots can't be made, a note saying what was tried and why is enough. A missing screenshot never blocks the work. A claim with no artifact and no note gets marked NOT RUN.
+A window only helps while I'm looking, and most of the time I'm not, which is the whole reason to have agents. So the tester's job is to prove the work with artifacts: for anything on screen that means screenshots at 390 pixels wide, about a phone, and at 1440, about a laptop, in the proposed change, under a heading called Proof. If the screenshots can't be made, a note saying what was tried and why is enough. A missing screenshot never blocks the work. A claim with no artifact and no note gets marked NOT RUN.
 
 | What the tester hands back | What I count it as |
 |---|---|

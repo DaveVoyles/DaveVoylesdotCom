@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640" overflow="hidden" role="img">
+  <title>A window, proof left behind, or not run</title>
+  <style>
+    :root {
+      --ds-canvas: rgb(10, 15, 12);
+      --ds-surface: rgb(16, 24, 19);
+      --ds-ink: rgb(232, 241, 234);
+      --ds-text-muted: rgb(147, 166, 154);
+      --ds-border: rgb(31, 47, 37);
+      --ds-verified: rgb(80, 196, 184);
+      --ds-blocked: rgb(232, 120, 112);
+    }
+    text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  </style>
+  <rect width="360" height="640" fill="var(--ds-canvas)"/>
+  <text x="20" y="36" fill="var(--ds-ink)" font-size="20">Window or proof</text>
+  <text x="20" y="60" fill="var(--ds-text-muted)" font-size="14">One of these, or it did not run.</text>
+
+  <rect x="16" y="80" width="328" height="168" rx="12" fill="var(--ds-surface)" stroke="var(--ds-verified)" stroke-width="2"/>
+  <text x="32" y="112" fill="var(--ds-verified)" font-size="18">I can open it</text>
+  <text x="32" y="146" fill="var(--ds-ink)" font-size="16">Phone app</text>
+  <text x="32" y="174" fill="var(--ds-ink)" font-size="16">Named session in the list</text>
+  <text x="32" y="202" fill="var(--ds-ink)" font-size="16">Live view</text>
+
+  <rect x="16" y="264" width="328" height="168" rx="12" fill="var(--ds-surface)" stroke="var(--ds-verified)" stroke-width="2"/>
+  <text x="32" y="296" fill="var(--ds-verified)" font-size="18">I can check what it left</text>
+  <text x="32" y="330" fill="var(--ds-ink)" font-size="16">Screenshot at phone width</text>
+  <text x="32" y="358" fill="var(--ds-ink)" font-size="16">Screenshot at laptop width</text>
+  <text x="32" y="386" fill="var(--ds-ink)" font-size="16">A note of what was tried</text>
+
+  <rect x="16" y="448" width="328" height="168" rx="12" fill="var(--ds-canvas)" stroke="var(--ds-blocked)" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="32" y="480" fill="var(--ds-text-muted)" font-size="16">Empty</text>
+  <rect x="32" y="508" width="248" height="44" rx="8" fill="var(--ds-blocked)"/>
+  <text x="156" y="537" text-anchor="middle" fill="var(--ds-canvas)" font-size="16">neither = NOT RUN</text>
+</svg>
