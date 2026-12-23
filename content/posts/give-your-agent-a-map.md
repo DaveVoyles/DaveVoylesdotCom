@@ -1,5 +1,6 @@
 +++
-draft = true
+date = "2026-12-23T09:00:00-05:00"
+draft = false
 title = 'Give Your Agent a Map: the simple instruction file that stops your AI helper guessing'
 author = 'Dave Voyles'
 description = "Why my agents guess less than most: one plain Markdown file that gives them the tour, layered from global to project to folder so the closest rules win. What belongs in it, what ruins it, and a template you can steal."
