@@ -22,7 +22,7 @@ Write the proposed change (engineers call that a pull request, then just "the ch
 
 | One helper that does everything | Two helpers, one job each |
 | --- | --- |
-| Mail, the calendar, and the code change share one chat | Mail and the calendar stay on one helper. The code change stays on the other |
+| The calendar, reminders, and the code change share one chat | The calendar and reminders stay on one helper. The code change stays on the other |
 | A reminder can interrupt the review | The reminder cannot reach the review |
 | "It is running" counts as done | A fresh code word, said back, counts as done |
 | One door for every request | Each job has its own door |
@@ -51,9 +51,9 @@ I extend and operate a small fleet on a homelab, roughly the same 20-plus contai
 
 The settling move was boring on purpose. Bender is the engineering coordinator on the smaller computer. Maya is the assistant on the larger one. I parked the noisy shared hallways. Each brain got a direct door. A short live check, a smoke, pings both with a fresh code word and requires the echo.
 
-On the engineering side, unattended review of a proposed change runs on its own runner, a machine labeled for that job and no other. A label that matches nothing does not fail fast. It sits in a queue and looks merely slow. The automatic checks fail out loud when the review credential is missing, so "no secret" and "review passed" never look the same. A named exception is allowed only when it is named. Silence is a choice. The reviewer never merges. A separate, narrower run lands work that was already approved.
+On the engineering side, unattended review of a proposed change runs on its own runner, a machine labeled for that job and no other. A label that matches nothing does not fail fast. It sits in a queue and looks merely slow. The automatic checks fail out loud when the review credential is missing, so "no secret" and "review passed" never look the same. A named exception is allowed only when it is named. Silence is a choice. The reviewer never merges. I keep the authority to merge. A separate, narrower run lands work that was already approved.
 
-No private hostnames, Tailscale addresses, or credential values on a public post. The pattern is the point: split the roles, separate the doors, prove each one answered, and fail loudly on review without giving it the merge.
+No private hostnames, private network addresses, or credential values on a public post. The pattern is the point: split the roles, separate the doors, prove each one answered, and fail loudly on review without giving it the merge.
 
 ![Two jobs, coding and the rest of the day, each with its own door and its own one-time check](/images/posts/two-brains-bender-maya-decision.png)
 

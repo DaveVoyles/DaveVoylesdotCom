@@ -1,6 +1,6 @@
 # HANDOFF — davevoyles.com
 
-**State (2026-12-22, Hermes):** Blog revamp Batch 1 edits are on branch `rex/blog-batch1-revamp` and are **not merged and not live**. A draft pull request is the next step. Do not merge it. Dave approves and merges. Merging to `main` publishes the site.
+**State (2026-12-22, Hermes):** Blog revamp Batch 1 is on draft pull request #284, branch `rex/blog-batch1-revamp`. It is **not merged and not live**. Do not merge it. Dave approves and merges. Merging to `main` publishes the site.
 
 **On the branch, after the two Rex passes already there:** plain-language passes for the Muse/Grok Bot post, the 27-minute brief, the Xbox deadline post, the two-helpers post, and the homelab post. Four slugs changed, each with a Hugo alias. Series schedule data was regenerated with `make series-schedule` (there is no `make series-data` target). Dates and draft flags were not changed.
 

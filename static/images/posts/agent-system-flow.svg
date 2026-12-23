@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 300" role="img" aria-label="The factory line in six steps: work arrives, the coordinator assigns it, agents do the work, checks test it, a human approves it, and only then does it ship.">
-  <rect x="0" y="0" width="1240" height="300" rx="18" fill="#0a0f0c"/>
-  <text x="48" y="58" font-family="Verdana, Geneva, sans-serif" font-size="26" font-weight="bold" fill="#e8f1ea">The factory line, in six steps</text>
-  <text x="48" y="88" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#93a69a">Every job my agents touch travels the same line. Nothing skips a step.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-label="The factory line in six steps: work arrives, the coordinator assigns it, agents do the work, checks test it, a human approves anything you cannot undo, and then it ships. Every job travels the line. Anything you cannot undo stops for a human.">
+  <rect x="0" y="0" width="1280" height="340" rx="18" fill="#0a0f0c"/>
+  <text x="40" y="48" font-family="Verdana, Geneva, sans-serif" font-size="26" font-weight="bold" fill="#e8f1ea">The factory line, in six steps</text>
+  <text x="40" y="80" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#93a69a">Every job travels the line. Anything you cannot undo stops for a human.</text>
 
   <g stroke="#7fd39a" stroke-width="3" fill="none">
-    <path d="M 224 178 L 240 178" marker-end="url(#a)"/>
-    <path d="M 408 178 L 424 178" marker-end="url(#a)"/>
-    <path d="M 592 178 L 608 178" marker-end="url(#a)"/>
-    <path d="M 776 178 L 792 178" marker-end="url(#a)"/>
-    <path d="M 960 178 L 976 178" marker-end="url(#a)"/>
+    <path d="M 202 190 L 218 190" marker-end="url(#a)"/>
+    <path d="M 398 190 L 414 190" marker-end="url(#a)"/>
+    <path d="M 584 190 L 600 190" marker-end="url(#a)"/>
+    <path d="M 760 190 L 776 190" marker-end="url(#a)"/>
+    <path d="M 1026 190 L 1042 190" marker-end="url(#a)"/>
   </g>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -17,36 +17,37 @@
   </defs>
 
   <g font-family="Verdana, Geneva, sans-serif">
-    <rect x="48" y="118" width="176" height="118" rx="12" fill="#101813" stroke="#1f2f25" stroke-width="2"/>
-    <text x="68" y="152" font-size="15" fill="#93a69a">STEP 1</text>
-    <text x="68" y="184" font-size="19" font-weight="bold" fill="#e8f1ea">Work</text>
-    <text x="68" y="208" font-size="19" font-weight="bold" fill="#e8f1ea">arrives</text>
+    <rect x="32" y="112" width="170" height="150" rx="12" fill="#101813" stroke="#1f2f25" stroke-width="2"/>
+    <text x="48" y="148" font-size="15" fill="#93a69a">STEP 1</text>
+    <text x="48" y="186" font-size="19" font-weight="bold" fill="#e8f1ea">Work</text>
+    <text x="48" y="212" font-size="19" font-weight="bold" fill="#e8f1ea">arrives</text>
 
-    <rect x="240" y="118" width="168" height="118" rx="12" fill="#101813" stroke="#b094dc" stroke-width="2"/>
-    <text x="260" y="152" font-size="15" fill="#93a69a">STEP 2</text>
-    <text x="260" y="184" font-size="19" font-weight="bold" fill="#e8f1ea">Coordinator</text>
-    <text x="260" y="208" font-size="19" font-weight="bold" fill="#e8f1ea">assigns it</text>
+    <rect x="218" y="112" width="180" height="150" rx="12" fill="#101813" stroke="#b094dc" stroke-width="2"/>
+    <text x="234" y="148" font-size="15" fill="#93a69a">STEP 2</text>
+    <text x="234" y="186" font-size="19" font-weight="bold" fill="#e8f1ea">Coordinator</text>
+    <text x="234" y="212" font-size="19" font-weight="bold" fill="#e8f1ea">assigns it</text>
 
-    <rect x="424" y="118" width="168" height="118" rx="12" fill="#101813" stroke="#b094dc" stroke-width="2"/>
-    <text x="444" y="152" font-size="15" fill="#93a69a">STEP 3</text>
-    <text x="444" y="184" font-size="19" font-weight="bold" fill="#e8f1ea">Agents do</text>
-    <text x="444" y="208" font-size="19" font-weight="bold" fill="#e8f1ea">the work</text>
+    <rect x="414" y="112" width="170" height="150" rx="12" fill="#101813" stroke="#b094dc" stroke-width="2"/>
+    <text x="430" y="148" font-size="15" fill="#93a69a">STEP 3</text>
+    <text x="430" y="186" font-size="19" font-weight="bold" fill="#e8f1ea">Agents do</text>
+    <text x="430" y="212" font-size="19" font-weight="bold" fill="#e8f1ea">the work</text>
 
-    <rect x="608" y="118" width="168" height="118" rx="12" fill="#101813" stroke="#50c4b8" stroke-width="2"/>
-    <text x="628" y="152" font-size="15" fill="#93a69a">STEP 4</text>
-    <text x="628" y="184" font-size="19" font-weight="bold" fill="#e8f1ea">Checks</text>
-    <text x="628" y="208" font-size="19" font-weight="bold" fill="#e8f1ea">test it</text>
+    <rect x="600" y="112" width="160" height="150" rx="12" fill="#101813" stroke="#50c4b8" stroke-width="2"/>
+    <text x="616" y="148" font-size="15" fill="#93a69a">STEP 4</text>
+    <text x="616" y="186" font-size="19" font-weight="bold" fill="#e8f1ea">Checks</text>
+    <text x="616" y="212" font-size="19" font-weight="bold" fill="#e8f1ea">test it</text>
 
-    <rect x="792" y="118" width="168" height="118" rx="12" fill="#101813" stroke="#6ea8e6" stroke-width="2.5"/>
-    <text x="812" y="152" font-size="15" fill="#93a69a">STEP 5</text>
-    <text x="812" y="184" font-size="19" font-weight="bold" fill="#e8f1ea">A human</text>
-    <text x="812" y="208" font-size="19" font-weight="bold" fill="#e8f1ea">approves it</text>
+    <rect x="776" y="112" width="250" height="150" rx="12" fill="#101813" stroke="#6ea8e6" stroke-width="2.5"/>
+    <text x="792" y="148" font-size="15" fill="#93a69a">STEP 5</text>
+    <text x="792" y="180" font-size="18" font-weight="bold" fill="#e8f1ea">A human</text>
+    <text x="792" y="204" font-size="18" font-weight="bold" fill="#e8f1ea">approves what</text>
+    <text x="792" y="228" font-size="18" font-weight="bold" fill="#e8f1ea">you cannot undo</text>
 
-    <rect x="976" y="118" width="216" height="118" rx="12" fill="#101813" stroke="#7fd39a" stroke-width="2.5"/>
-    <text x="996" y="152" font-size="15" fill="#93a69a">STEP 6</text>
-    <text x="996" y="184" font-size="19" font-weight="bold" fill="#e8f1ea">Only then</text>
-    <text x="996" y="208" font-size="19" font-weight="bold" fill="#e8f1ea">does it ship</text>
+    <rect x="1042" y="112" width="206" height="150" rx="12" fill="#101813" stroke="#7fd39a" stroke-width="2.5"/>
+    <text x="1058" y="148" font-size="15" fill="#93a69a">STEP 6</text>
+    <text x="1058" y="190" font-size="19" font-weight="bold" fill="#e8f1ea">Then it</text>
+    <text x="1058" y="216" font-size="19" font-weight="bold" fill="#e8f1ea">ships</text>
   </g>
 
-  <text x="48" y="272" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#93a69a">If a check cannot decide, the line stops. It never guesses its way through.</text>
+  <text x="40" y="308" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#93a69a">If a check cannot decide, the line stops. It never guesses its way through.</text>
 </svg>

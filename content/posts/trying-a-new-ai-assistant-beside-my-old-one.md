@@ -14,13 +14,13 @@ alt = "Second brain hub across Grok Bot and Muse"
 caption = "One vault you own; two agents that read from it."
 +++
 
-I am running two personal helpers at once: **Grok Bot**, the desk I already trust, and **Muse**, Meta's newer one.
+I am running two personal helpers at once: **Grok Bot**, the desk I already run, and **Muse**, Meta's newer one.
 
 A personal helper here means software that can take multi-step work off your plate in real apps, such as mail, a browser, and files, not only answer questions. This is a bake-off with an honest mismatch. Muse is new and simple. Grok Bot is a roster I have already wired. I want to feel where each one wins on its own terms before I pretend there is a single winner.
 
 The pattern I am forcing into both is a **second brain** I own: long-term notes about habits, preferences, and how my work actually runs, that either helper can read and update. Mine lives in MainVault on GitHub. Chat memory is rented. A notebook I control is not.
 
-Official write-ups, if you want the vendor versions first: Meta's Muse intro on [about.fb.com](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/), Muse on the web at [muse.ai](https://muse.ai), and Grok Bot's overview in the [xAI docs](https://docs.x.ai/grok-bot/overview) plus Cursor's [getting started](https://cursor.com/help/grok-bot/getting-started.md) page.
+Vendor write-ups: Meta's Muse intro on [about.fb.com](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/), Muse on the web at [muse.ai](https://muse.ai), and Grok Bot's overview in the [xAI docs](https://docs.x.ai/grok-bot/overview) plus Cursor's [getting started](https://cursor.com/help/grok-bot/getting-started.md) page.
 
 Screenshots of both apps will land in a later pass. I am still collecting clean captures.
 
@@ -53,9 +53,9 @@ I am using it heavily. I have not paid a dollar yet. The free tier is a real on-
 
 ## Where the extra depth actually is
 
-Grok Bot can go further because it can run on your computer or server. I can have it drive my machine, and manage Claude, Grok Build, and ChatGPT while they do the work, with usage kept on those meters. My own browser also means I can allow more than a sealed personal computer usually invites.
+Grok Bot can go further, mostly because it can run on your computer or server. I can have it drive my machine, and manage Claude, Grok Build, and ChatGPT while they do the work, with usage kept on those meters. My own browser also means I can allow more than a sealed personal computer usually invites.
 
-The tradeoff, once: Muse is simpler and faster to start, so it is a strong pilot. Grok Bot offers more once you wire the deeper access, so my mature desk still lives there. Easier setup is not a dunk on Grok Bot. Dad chose the first half. My desk still needs the second.
+The tradeoff, once: Muse is simpler and faster to start, so it is a strong pilot. Grok Bot offers more once you wire the deeper access, so my mature desk still lives there. I am not pretending they are the same product at the same maturity. Easier setup is not a dunk on Grok Bot. Dad chose the first half. My desk still needs the second.
 
 ![Muse wins the easy front door. Grok Bot wins the workshop: local computer, browser depth, and directing other coding helpers.](/images/posts/muse-simplicity-vs-functionality.png)
 

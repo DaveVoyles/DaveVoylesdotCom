@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" role="img" aria-label="Timeline of one startup. The prompt is drawn at about 0.6 seconds. The ready check fires at about 0.8 seconds. Pastes at 1 and 2.5 seconds are dropped. The app starts listening between about 3.6 and 6 seconds. Pastes at 4, 5.5, and 8 seconds land.">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="640" viewBox="0 0 800 640" role="img" aria-label="Timeline of one startup. The prompt is drawn at about 0.6 seconds. The ready check fires at about 0.8 seconds. Pastes at 1 and 2.5 seconds are dropped. The app starts listening between about 3.6 and 6 seconds. Pastes at 4, 5.5, and 8 seconds land.">
   <rect width="800" height="640" fill="#0a0f0c"/>
   <text x="40" y="48" font-family="Verdana, Geneva, sans-serif" font-size="28" font-weight="bold" fill="#e8f1ea">The paste was early</text>
   <text x="40" y="80" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#93a69a">Same startup. Early pastes fell through. Later ones landed.</text>

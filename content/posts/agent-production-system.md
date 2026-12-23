@@ -30,8 +30,8 @@ Think **factory floor**, not chatbot:
 5. **Human approval**: anything that cannot be undone, or could break a lot if it went wrong, stops for my yes.
 6. Computers at home and in the cloud run the whole thing; **dashboards** show what is happening.
 
-![The factory line in six steps: work arrives, the coordinator assigns it, agents do the work, checks test it, a human approves it, and only then does it ship](/images/posts/agent-system-flow.svg)
-*The same six steps, as a picture. Every job travels the whole line.*
+![The factory line in six steps: work arrives, the coordinator assigns it, agents do the work, checks test it, a human approves anything you cannot undo, and then it ships](/images/posts/agent-system-flow.svg)
+*Every job travels the line. Anything you cannot undo stops for a human.*
 
 That whole setup is drawn as an interactive map on my [About page](/about/?cluster=agents). Click any part of it for a plain-English explanation of what that part does.
 
@@ -83,7 +83,7 @@ The same execution rigor shows up in platform programs I led at Xbox/Microsoft:
 
 - Legacy commerce retirement protecting roughly **$50M** annual revenue, zero downtime.
 - Publishing pipeline re-architecture from **12 hours → 30-minute** target.
-- **10+ years** across Xbox, CSE, DX/DPE, and Reactor.
+- **10+ years** at Microsoft, across Xbox and other teams.
 
 Agent fleets don’t replace that background; they inherit it. Shipping work across many teams under deadline pressure is the same muscle as shipping agent-made changes that have to pass checks and a human approval.
 

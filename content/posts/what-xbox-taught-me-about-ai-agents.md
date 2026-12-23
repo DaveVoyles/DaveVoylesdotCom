@@ -12,13 +12,13 @@ series = ["Agent production system"]
 series_weight = 4
 [cover]
 image = "/images/posts/xbox-monolithic-slas-to-agent-fleets.jpg"
-alt = "Diagram comparing static monolithic SLA provisioning to demand-driven dynamic agent fleets"
+alt = "A pale two-column chart. The left half shows a lock and a flat line above a jagged red line. The right half shows a ring of small icons and a line that follows the red line."
 caption = "Same pressure, different nouns: a fixed deadline promise versus gated, right-sized work."
 +++
 
-I used to ship games at Xbox under a deadline the company had already promised. The title was senior technical program manager. People hear that and picture a calendar full of status meetings. At its best the job was the opposite: know what is actually on the path to done, what can kill the ship window, which teams are blocked on which contract, and when a green dashboard is lying.
+I used to run platform programs at Xbox, including the pipeline that publishes a game package. The title was senior technical program manager. People hear that and picture a calendar full of status meetings. At its best the job was the opposite: know what is actually on the path to done, what can kill the ship window, which teams are blocked on which contract, and when a green dashboard is lying.
 
-That deadline had a formal name. A **service-level agreement** is the deadline or uptime promise. I am a **former** Senior Technical Program Manager at Xbox and Microsoft. The past tense is on purpose. It still explains how I design systems of AI helpers.
+The publishing pipeline had a deadline promise. A **service-level agreement** is the deadline or uptime promise. I am a **former** Senior Technical Program Manager at Xbox and Microsoft. The past tense is on purpose. It still explains how I design systems of AI helpers.
 
 A clever model can write a patch in thirty seconds. It cannot, by itself, own the decision of whether that patch is allowed to touch production, and it should not be asked to. Helper fleets inherit that muscle. They do not replace it.
 
@@ -30,7 +30,7 @@ These are from programs I led, and they are on [About](/about/). They are not he
 
 - Retiring an old commerce path that still carried roughly $50M a year, with zero downtime
 - A publishing pipeline rebuilt from 12 hours toward a 30-minute deadline promise
-- 10+ years across Xbox, CSE, DX/DPE, and Reactor
+- 10+ years at Microsoft, across Xbox and other teams
 - Delivery across 12+ engineering groups on high-stakes platform work
 
 The commerce program is the clearest example. Retiring a path that still carried real revenue is not a "migrate when convenient" story. Every cutover step either had a hard pass-or-fail check, or it stopped and waited for a human with the authority to say go. Nobody shipped on "looks fine to me." The deadline promise was the scoreboard. The gates were the product.
@@ -103,4 +103,4 @@ Tighten the claim, do not inflate it:
 
 If a sentence makes the system sound more impressive than the evidence, it does not ship. That is the same rule that kept the About metrics honest, and it is the subject of the next post.
 
-**Bottom line:** if you want helper systems that survive contact with production, hire or become someone who has already shipped under a deadline promise. The models will change. The need for a path to done, and for a line that stops rather than guesses, will not.
+**Bottom line:** the transfer is about discipline, not making a résumé sound bigger. The models will change. The need for a path to done, and for a line that stops rather than guesses, will not.

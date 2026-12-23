@@ -42,8 +42,8 @@ Twenty-plus is an abstract number until you know what it does on an ordinary nig
 | --- | --- |
 | Plex | Movie and TV night |
 | The game archive, filed by platform and year | A game I bought in 2009, found in a couple of clicks |
-| Sonarr, Radarr, and Prowlarr | The movie library stays organized without me babysitting it |
-| Recyclarr | Quality settings stay in sync, so I am not hand-tuning three apps |
+| Three small programs that keep the movie library organized | The movie library stays organized without me babysitting it |
+| A program that copies shared quality settings | Quality settings stay in sync, so I am not hand-tuning those three |
 | One front door and a health board | A glance, instead of signing in to two machines |
 | Watchtower, nightly, and only if I opted that service in | Updates that cannot silently move a service I wanted left alone |
 | A private tunnel for downloads | If the tunnel drops, those downloads stop instead of spilling out the front door |
@@ -52,7 +52,7 @@ Twenty-plus is an abstract number until you know what it does on an ordinary nig
 
 *Proof of life, not a product shot. The computers earn their keep on ordinary nights before they do anything with helpers.*
 
-Recyclarr copies community-maintained quality profiles into those three library apps. Watchtower updates on a fixed nightly schedule, and only a service I have labeled as allowed to change.
+A small program copies community-maintained quality settings into those three. Watchtower updates on a fixed nightly schedule, and only a service I have labeled as allowed to change.
 
 ## The boring half, on purpose
 
@@ -60,7 +60,7 @@ I care less about clever tricks than about defaults that assume a mistake:
 
 - Take away powers the app does not need.
 - Networks are scoped on purpose, not one flat room where everything can see everything.
-- When the workload allows, the app can read its files but cannot rewrite the machine underneath.
+- When the workload allows, the app can read its files but cannot rewrite the system files inside its own box.
 - Secrets live in per-service files, not one shared blob every box can read.
 
 The download clients, the pieces most exposed to untrusted traffic, talk through a gateway container that holds them inside the private tunnel. If the tunnel drops, the download traffic drops with it. Helpers that can operate these boxes should inherit the same care I would give a new on-call engineer on day one. Least privilege first, not "we will lock it down after something goes wrong."
