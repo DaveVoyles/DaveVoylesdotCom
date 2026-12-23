@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-label="Publishing a game package. Before: ready, then long handoffs, then about 12 hours, then live. After: ready, then only real checks, then a 30-minute target, then live.">
+  <rect width="800" height="460" fill="#0a0f0c"/>
+  <text x="36" y="48" font-family="Verdana, Geneva, sans-serif" font-size="26" font-weight="bold" fill="#e8f1ea">Ready to live, before and after</text>
+  <text x="36" y="78" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#93a69a">A game package. The window did not care how confident anyone felt.</text>
+
+  <rect x="36" y="108" width="348" height="316" rx="14" fill="#101813" stroke="#e87870" stroke-width="2"/>
+  <text x="56" y="146" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#e87870">BEFORE</text>
+  <text x="56" y="190" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">Ready</text>
+  <text x="56" y="230" font-family="Verdana, Geneva, sans-serif" font-size="22" fill="#e8f1ea">Long handoffs</text>
+  <text x="56" y="270" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8b050">About 12 hours</text>
+  <text x="56" y="320" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">Live</text>
+  <text x="56" y="380" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#93a69a">Long tails across teams.</text>
+
+  <rect x="416" y="108" width="348" height="316" rx="14" fill="#101813" stroke="#7fd39a" stroke-width="2"/>
+  <text x="436" y="146" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#7fd39a">AFTER</text>
+  <text x="436" y="190" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">Ready</text>
+  <text x="436" y="230" font-family="Verdana, Geneva, sans-serif" font-size="22" fill="#e8f1ea">Only real checks</text>
+  <text x="436" y="270" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#50c4b8">30-minute target</text>
+  <text x="436" y="320" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">Live</text>
+  <text x="436" y="380" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#93a69a">Automatic, or a named owner.</text>
+</svg>
