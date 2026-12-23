@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 760" width="360" height="760" role="img">
+  <title>What happened, in order</title>
+  <style>
+    :root {
+      --ds-canvas: rgb(10, 15, 12);
+      --ds-surface: rgb(16, 24, 19);
+      --ds-ink: rgb(232, 241, 234);
+      --ds-text-muted: rgb(147, 166, 154);
+      --ds-border: rgb(31, 47, 37);
+      --ds-blocked: rgb(232, 120, 112);
+      --ds-review: rgb(232, 176, 80);
+      --ds-verified: rgb(80, 196, 184);
+      --ds-human: rgb(110, 168, 230);
+      --ds-infra: rgb(160, 168, 176);
+    }
+    text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  </style>
+  <rect width="360" height="760" fill="var(--ds-canvas)"/>
+  <text x="16" y="34" fill="var(--ds-ink)" font-size="20">What happened, in order</text>
+  <text x="16" y="58" fill="var(--ds-text-muted)" font-size="14">The fast check never saw the break.</text>
+
+  <rect x="16" y="76" width="328" height="96" rx="8" fill="var(--ds-surface)" stroke="var(--ds-border)"/>
+  <rect x="28" y="88" width="52" height="22" rx="11" fill="var(--ds-infra)"/>
+  <text x="54" y="104" text-anchor="middle" fill="var(--ds-canvas)" font-size="13">Infra</text>
+  <text x="92" y="104" fill="var(--ds-ink)" font-size="16">1. Files added</text>
+  <text x="28" y="146" fill="var(--ds-text-muted)" font-size="15">Two new library files, wired in.</text>
+
+  <rect x="16" y="184" width="328" height="96" rx="8" fill="var(--ds-surface)" stroke="var(--ds-border)"/>
+  <rect x="28" y="196" width="64" height="22" rx="11" fill="var(--ds-review)"/>
+  <text x="60" y="212" text-anchor="middle" fill="var(--ds-canvas)" font-size="13">Review</text>
+  <text x="104" y="212" fill="var(--ds-ink)" font-size="16">2. Map still old</text>
+  <text x="28" y="254" fill="var(--ds-text-muted)" font-size="15">It lists only the old files.</text>
+
+  <rect x="16" y="292" width="328" height="96" rx="8" fill="var(--ds-surface)" stroke="var(--ds-border)"/>
+  <rect x="28" y="304" width="64" height="22" rx="11" fill="var(--ds-review)"/>
+  <text x="60" y="320" text-anchor="middle" fill="var(--ds-canvas)" font-size="13">Review</text>
+  <text x="104" y="320" fill="var(--ds-ink)" font-size="16">3. Fast check</text>
+  <text x="28" y="362" fill="var(--ds-text-muted)" font-size="15">Skipped that step. Showed green.</text>
+
+  <rect x="16" y="400" width="328" height="96" rx="8" fill="var(--ds-surface)" stroke="var(--ds-border)"/>
+  <rect x="28" y="412" width="62" height="22" rx="11" fill="var(--ds-human)"/>
+  <text x="59" y="428" text-anchor="middle" fill="var(--ds-canvas)" font-size="13">Human</text>
+  <text x="102" y="428" fill="var(--ds-ink)" font-size="16">4. Merged</text>
+  <text x="28" y="470" fill="var(--ds-text-muted)" font-size="15">Reviewed, then merged.</text>
+
+  <rect x="16" y="508" width="328" height="96" rx="8" fill="var(--ds-surface)" stroke="var(--ds-border)"/>
+  <rect x="28" y="520" width="72" height="22" rx="11" fill="var(--ds-blocked)"/>
+  <text x="64" y="536" text-anchor="middle" fill="var(--ds-canvas)" font-size="13">Blocked</text>
+  <text x="112" y="536" fill="var(--ds-ink)" font-size="16">5. Full run</text>
+  <text x="28" y="578" fill="var(--ds-text-muted)" font-size="15">The skipped step fails.</text>
+
+  <rect x="16" y="616" width="328" height="112" rx="8" fill="var(--ds-surface)" stroke="var(--ds-border)"/>
+  <rect x="28" y="628" width="72" height="22" rx="11" fill="var(--ds-blocked)"/>
+  <text x="64" y="644" text-anchor="middle" fill="var(--ds-canvas)" font-size="13">Blocked</text>
+  <text x="112" y="644" fill="var(--ds-ink)" font-size="16">6. New work pauses</text>
+  <text x="28" y="686" fill="var(--ds-text-muted)" font-size="15">The branch is failing, so new</text>
+  <text x="28" y="708" fill="var(--ds-text-muted)" font-size="15">changes wait.</text>
+</svg>

@@ -19,7 +19,7 @@ forward compresses the remaining backlog into half the calendar time.
 | 4 | 2026-08-07 | Fri | `what-xbox-taught-me-about-ai-agents` |
 | 5 | 2026-08-11 | Tue | `claim-safety-evidence-before-metrics` |
 | 6 | 2026-08-14 | Fri | `what-i-will-not-automate` |
-| 7 | 2026-08-18 | Tue | `github-tokens-for-agent-fleets` |
+| 7 | 2026-08-18 | Tue | `dont-paste-your-github-key-in-chat` |
 | 8 | 2026-08-21 | Fri | `landing-floor-without-a-github-app` |
 
 **Do not put Live / Scheduled in this table.** That label rots the day a

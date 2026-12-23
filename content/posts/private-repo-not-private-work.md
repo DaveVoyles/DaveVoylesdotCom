@@ -1,9 +1,9 @@
 +++
 date = "2026-11-23T08:00:00-05:00"
 draft = false
-title = 'A private repo is not private work'
+title = "A private repo is not private work: my nightly recap hid 10 of its 12 items that weren't secret"
 author = 'Dave Voyles'
-description = 'The first time my nightly recap ran on its own, it marked 10 of its 12 items as too private to write about, though nothing in them was secret. The rule said "private work," and the run read that as "lives in a private repository." Every check still passed.'
+description = 'The first time my nightly recap ran on its own, it marked 10 of its 12 items as too private to write about, though nothing in them was secret. The rule said "private work," and the run read that as "lives in a private folder." Every check still passed.'
 categories = ['Programming', 'AI']
 tags = ['Build-log', 'privacy', 'automation', 'AI agents', 'checks']
 topics = ['Tech', 'AI and Agents']
@@ -18,13 +18,13 @@ The first time my nightly recap ran on its own, it marked 10 of its 12 items as 
 
 Think of a mailroom clerk who's told to stamp "confidential" on anything private. The company's building is a private building, so the clerk stamps nearly every envelope, lunch menu included. Nothing leaks, which is the good news. Nothing gets read either, which is the part nobody checks for.
 
-> In short: my unattended recap read "private work" as "private repository" and hid almost everything. The fix was a concrete list of what's sensitive and a warning when too little survives.
+> In short: my unattended recap read "private work" as "private folder" and hid almost everything. The fix was a concrete list of what's sensitive and a warning when too little survives.
 
 Here's my version. Every night, a file gets written that sums up what my AI coding assistants shipped that day. I call it the **recap**, and it has one row per piece of work. Each row carries a yes or no flag for whether it's safe to write about in public. That flag matters because it's where this blog's ideas come from: once a week, my blog bot reads the recap, throws out every row marked private, and turns what's left into a short list of post ideas.
 
 If the flag errs on the cautious side, nothing leaks and nothing gets written. The first part is nice. The second part is less nice.
 
-For a while I built the recap by hand at the end of a long session. Then I set it up to run on its own after midnight, and before I trusted it, I had it do a practice run on a day I had already recapped by hand. Same day, same 27 merged changes, same seven projects.
+For a while I built the recap by hand at the end of a long session. Then I set it up to run on its own after midnight, and before I trusted it, I had it do a practice run on a day I had already recapped by hand. Same day, same 27 changes I had accepted that day, same seven projects.
 
 | | Hand-built recap | Unattended run |
 | :--- | :--- | :--- |
@@ -34,9 +34,9 @@ For a while I built the recap by hand at the end of a long session. Then I set i
 
 The unattended version had decided that almost all of my work was too private to talk about. I fixed it that night, and the lesson is one I expect to keep relearning: **a privacy rule has to say what's sensitive, not where it lives, and a filter that throws away almost everything will pass every check you wrote for a filter that leaks.**
 
-![One day of work, 27 merged changes, splits into two recaps. The hand-built recap marks 16 of 17 rows public. The unattended run marks 2 of 12 public. Both pass the check.](/images/posts/private-repo-not-private-work-d1.webp)
+![One day of work, 27 changes I had accepted, splits into two recaps. The hand-built recap marks 16 of 17 rows public. The unattended run marks 2 of 12 public. Both pass the check.](/images/posts/private-repo-not-private-work-d1.webp)
 
-*Same day, same 27 merged changes. The hand-built recap kept 16 of 17 rows public; the unattended run kept 2 of 12. Both passed the checker.*
+*Same day, same 27 changes I had accepted. The hand-built recap kept 16 of 17 rows public; the unattended run kept 2 of 12. Both passed the checker.*
 
 ## What the rule actually said
 
@@ -44,15 +44,15 @@ This one was easy to diagnose because the inputs were identical, and every row i
 
 The run even explained itself, and it applied the rule exactly as written.
 
-When I wrote that, I meant private as in personal or sensitive: a hostname on my home network, a key, something about my kids. But six of my seven projects live in private repositories on GitHub, which just means code only I can see. Mine are private because they're personal tooling, not because they hold secrets. So the run had a perfectly reasonable second reading available, "anything in a private repository," and it took it.
+When I wrote that, I meant private as in personal or sensitive: a hostname on my home network, a key, something about my kids. But six of my seven projects live in private repositories on GitHub, which just means code only I can see. Mine are private because they're personal tooling, not because they hold secrets. So the run had a perfectly reasonable second reading available, "anything in a private folder," and it took it.
 
 ## Why every check stayed green
 
-The recap has a checker that runs before the file is saved. It confirms that each row has the fields it should and that the links point at real merged changes. Both files passed. Every check I had was written to stop the recap from saying too much. None of them could notice the recap saying too little, because a file with 2 usable rows out of 12 is perfectly well formed. It just doesn't do its job.
+The recap has a checker that runs before the file is saved. It confirms that every row is filled in and every link goes to a real change. Both files passed. Every check I had was written to stop the recap from saying too much. None of them could notice the recap saying too little, because a file with 2 usable rows out of 12 is perfectly well formed. It just doesn't do its job.
 
-![A checker that looks at shape, fields and links. A file with a broken link is blocked. A thin file with 2 usable rows out of 12 passes straight through.](/images/posts/private-repo-not-private-work-d2.webp)
+![A checker that looks at shape, whether each row is filled in, and links. A file with a broken link is blocked. A thin file with 2 usable rows out of 12 passes straight through.](/images/posts/private-repo-not-private-work-d2.webp)
 
-*Every check stopped the recap from saying too much. Nothing stopped it from saying too little. "Usable" here means a row marked safe to write about that links to at least one merged change.*
+*Every check stopped the recap from saying too much. Nothing stopped it from saying too little. "Usable" here means a row marked safe to write about that links to at least one change I had accepted.*
 
 The cautious failure was cheap this time, because I caught it on a practice run. If it had shipped, the likely outcome wasn't a leak. It was that my weekly idea list would quietly get thinner for a few weeks, I'd assume I'd had a slow stretch, and I'd never find out the recap had been throwing most of my work away.
 
@@ -60,15 +60,23 @@ The cautious failure was cheap this time, because I caught it on a practice run.
 
 The change had two small parts.
 
-The first was the wording. The rule now starts from the opposite default: my own engineering work is public, whether its repository is private or public, and repository visibility is never the test. A row gets marked private only when writing about it would expose something from a short list: hostnames, addresses or internal links; secrets or credentials; family, child or personal data; client or employer confidential material; or unpublished drafts.
+The first was the wording. The rule now starts from the opposite default: my own engineering work is public, whether the folder it lives in is private or public, and where it lives is never the test. A row gets marked private only when writing about it would expose something from a short list: hostnames, addresses or internal links; passwords or keys; family, child or personal data; client or employer confidential material; or unpublished drafts.
 
-The second part was a guard for the failure that had no guard. After the checker runs, the recap now counts its rows and how many are usable. If there are at least five rows and fewer than half are usable, it raises a warning. It's a warning and not a refusal, on purpose. Some days really are mostly sensitive, and I'd rather the recap still land and tell me it looks thin than refuse to save.
+![The old test reads private work as anything in a private folder. The new test is a short list of what's sensitive. Where the work lives is not the test.](/images/posts/private-repo-not-private-work-rule.svg)
+
+*The old test was where the work lives. The new test is a short list.*
+
+The second part was a guard for the failure that had no guard. After the checker runs, the recap now counts its rows and how many are usable. If there are at least five rows and fewer than half are usable, it warns me. It's a warning and not a refusal, on purpose. Some days really are mostly sensitive, and I'd rather the recap still land and tell me it looks thin than refuse to save.
 
 I re-ran the practice on the same day. It wrote 14 rows, marked 13 public, and all 13 were usable, which is close enough to the hand-built 16 of 17 for me to stop worrying.
 
 ## Two jobs that looked like one
 
-"Is this private" was really two questions sharing one flag. One is whether a piece of work should be written about at all, a judgment about content that belongs on the row. The other is whether the writing will leak names or links that should stay internal. That's a redaction job, and in my setup it happens later, when the blog bot turns a row into a post idea and strips out private project names and internal links before anything is drafted. The unattended run folded the second question into the first: it saw a private repository name and marked the whole row private. With the two jobs split, the flag can be generous and the redaction step can be strict.
+"Is this private" was really two questions sharing one flag. One is whether a piece of work should be written about at all, a judgment about content that belongs on the row. The other is whether the writing will leak names or links that should stay internal. That's a separate black-out step, and in my setup it happens later, when the blog bot turns a row into a post idea and strips out private project names and internal links before anything is drafted. The unattended run folded the second question into the first: it saw a private folder name and marked the whole row private. With the two jobs split, the flag can be generous and the redaction step can be strict.
+
+![Two questions side by side, both pointing at one flag. Left: is this safe to write about, a judgment that belongs on the row. Right: does the text name anything internal, a black-out that happens later.](/images/posts/private-repo-not-private-work-two-questions.svg)
+
+*Two questions were sharing one flag. The flag can stay generous once the black-out is its own step.*
 
 ## Signs your filter is too careful
 

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="860" viewBox="0 0 400 860" role="img">
+  <title>One merge door, then a person or the robot</title>
+  <desc>The helper reaches one door. Three checks follow: a reason, automatic checks passed, and a stamp on this version. With no robot, the door prints your step and you click. With a robot installed, the robot clicks.</desc>
+  <rect width="400" height="860" fill="#0a0f0c"/>
+  <text x="24" y="40" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">One door, then a click</text>
+  <text x="24" y="68" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#93a69a">The helper has one way in</text>
+
+  <rect x="24" y="92" width="352" height="72" rx="12" fill="#101813" stroke="#b094dc" stroke-width="2"/>
+  <text x="44" y="120" font-family="Verdana, Geneva, sans-serif" font-size="14" font-weight="bold" fill="#b094dc">AGENT</text>
+  <text x="44" y="146" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">The helper</text>
+
+  <text x="188" y="188" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#93a69a">↓</text>
+
+  <rect x="24" y="200" width="352" height="72" rx="12" fill="#101813" stroke="#e8b050" stroke-width="2"/>
+  <text x="44" y="228" font-family="Verdana, Geneva, sans-serif" font-size="14" font-weight="bold" fill="#e8b050">REVIEW</text>
+  <text x="44" y="254" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">The one door</text>
+
+  <text x="188" y="296" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#93a69a">↓</text>
+
+  <rect x="24" y="308" width="352" height="176" rx="12" fill="#101813" stroke="#50c4b8" stroke-width="2"/>
+  <text x="44" y="340" font-family="Verdana, Geneva, sans-serif" font-size="14" font-weight="bold" fill="#50c4b8">VERIFIED · THREE CHECKS</text>
+  <text x="44" y="376" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">A reason</text>
+  <text x="44" y="410" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">Automatic checks passed</text>
+  <text x="44" y="444" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">A stamp on this version</text>
+
+  <text x="188" y="508" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#93a69a">↓</text>
+
+  <rect x="24" y="520" width="352" height="100" rx="12" fill="#101813" stroke="#6ea8e6" stroke-width="2"/>
+  <text x="44" y="552" font-family="Verdana, Geneva, sans-serif" font-size="14" font-weight="bold" fill="#6ea8e6">HUMAN · NO ROBOT</text>
+  <text x="44" y="584" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">Prints your step. You click.</text>
+
+  <rect x="24" y="636" width="352" height="100" rx="12" fill="#101813" stroke="#b094dc" stroke-width="2"/>
+  <text x="44" y="668" font-family="Verdana, Geneva, sans-serif" font-size="14" font-weight="bold" fill="#b094dc">AGENT · ROBOT ON</text>
+  <text x="44" y="700" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">The robot clicks</text>
+  <text x="44" y="724" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#c3d3c8">Same checks</text>
+
+  <text x="24" y="788" font-family="Verdana, Geneva, sans-serif" font-size="16" font-weight="bold" fill="#50c4b8">The last click can stay yours.</text>
+</svg>

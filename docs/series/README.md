@@ -29,7 +29,7 @@ Production builds use neither flag — future posts stay hidden until their `dat
 |---------|-----|----------------|
 | Overview (live) | `/posts/agent-production-system/` | already live |
 | Eval gates | `/posts/eval-gates-not-theater/` | 2026-07-28 09:00 |
-| Tokens | `/posts/github-tokens-for-agent-fleets/` | 2026-08-18 09:00 |
+| Tokens | `/posts/dont-paste-your-github-key-in-chat/` | 2026-08-18 09:00 |
 
 ---
 

@@ -63,7 +63,7 @@ This is the program-manager muscle I brought from Xbox: knowing the critical pat
 
 ### The computers, and the pages that show status
 
-- **The home computer**: 20+ small programs (containers, running under Docker) across the computers at home that I operate, including the agents themselves and the services that support them, all with cautious default settings.
+- **The home computers**: 20+ small programs (containers, running under Docker) across the computers at home that I operate, including the agents themselves and the services that support them, all with cautious default settings.
 - **The cloud (Azure)**: the other half of the running surface, where work meets real deadlines and uptime promises.
 - **Dashboards**: web pages that show the system’s status at a glance. They support the system; they are not the point of it.
 

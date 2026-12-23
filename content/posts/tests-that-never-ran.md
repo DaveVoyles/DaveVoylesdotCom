@@ -25,9 +25,9 @@ Picture a building inspector who walks the halls with a clipboard, ticks every r
 
 ## The file nobody had put on the clipboard
 
-Whenever someone proposes a change to my code, a set of automatic checks starts up. Engineers call this **continuous integration**, or CI for short, and its green light is what most of us read as "safe to ship." What the light really means is narrower: every check the setup was told to start has passed. A test that isn't on that list doesn't get a vote.
+Whenever someone proposes a change to my code, a set of automatic checks starts up. Engineers call this **continuous integration**, or CI for short. The board shows green when every check the setup was told to start has passed. Most of us read that as "safe to ship." A test that isn't on that list doesn't get a vote.
 
-The project in question is the toolkit I use to make short product films and page kits. Several of its test suites had never been connected to the checks at all. One of them was a mixed bag: a few heavy tests that open a real web browser and encode video, and a few light ones that only read a command and compare a name. The heavy ones are expensive to run, so the whole file was left out. That quietly took the cheap ones with it.
+The project in question is the toolkit I use to make short product films and page kits. Several of its groups of tests had never been connected to the checks at all. One of them was a mixed bag: a few heavy tests that open a real web browser and encode video, and a few light ones that only check what the tool prints and compare it with the name it expects. The heavy ones are expensive to run, so the whole file was left out. That quietly took the cheap ones with it.
 
 That's a sensible trade right up until the day one of the cheap ones starts failing and the checks have no opinion about it.
 
@@ -37,14 +37,14 @@ The failing test checks how a scene render names its output file. A change in ho
 
 When someone ran it by hand, it failed for a plain reason: it expected one shape in the file name and got the other. On the main branch, the checks never started that file, so everything looked fine.
 
-That same afternoon, the suites that had never been on the list were connected. The mixed file stayed off, and a change a few hours later broke a test inside it while the light stayed green.
+That same afternoon, the groups of tests that had never been on the list were connected. The mixed file stayed off, and a change a few hours later broke a test inside it while the light stayed green.
 
 | Piece | What I assumed | What was true |
 |---|---|---|
 | Green light | The important tests passed | The important tests on the list passed |
 | Mixed test file | Too heavy to run, so skip the file | The light tests inside got skipped too |
-| The file-name test | Quiet, so fine | Failing on main against the sample project |
-| Unconnected suites | "We'll add them later" | Later came that afternoon, and the mixed file was still left out |
+| The file-name test | Quiet, so fine | Failing on the main branch against the sample project |
+| Unconnected groups of tests | "We'll add them later" | Later came that afternoon, and the mixed file was still left out |
 
 <!-- figure: cadence (D2), break shape: mixed file → whole file omitted → stale aspect red unseen; fix spine: pure case alone on schedule → expectation reads fixture → CI sees red then green; Field Notes lane -->
 
@@ -54,25 +54,29 @@ That same afternoon, the suites that had never been on the list were connected. 
 
 The fix was to stop treating the file as all or nothing. The light test doesn't need a browser, so it now runs alone as part of the cheap checks. The heavy tests stay out until there's a job built to host them. I didn't loosen anything to make it pass. The test now asks the sample project which frame shape to expect, and a second check covers the case where someone asks for landscape on purpose.
 
-The afternoon's wiring had its own details. Each newly connected suite runs only when files in its own area change, so an untouched corner of the project doesn't pay for tests it can't have broken. Among them were checks on the "make me a new starter project" paths, and if those never run, a broken starter can ship looking fine. Renders also stopped depending on one personal copy of the code on one machine, and a couple of voice-related guard tests joined the checks, with the video tool they need installed on the machine that runs them.
+The afternoon's wiring had its own details. Each newly connected group of tests runs only when files in its own area change, so an untouched corner of the project doesn't pay for tests it can't have broken. Among them were checks on the "make me a new starter project" paths, and if those never run, a broken starter can ship looking fine. Renders also stopped depending on one personal copy of the code on one machine, and a couple of voice-related guard tests joined the checks, with the video tool they need installed on the machine that runs them.
 
 None of that touched the mixed file. As far as the checks were concerned, that file read "we meant to look someday" until the test went on the list, and then it read "we looked."
 
 | Way this goes wrong | What it looks like | What to do |
 |---|---|---|
-| Never put on the list | Green while a known test is red on main | Compare the files that exist with the files the checks start |
+| Never put on the list | Green while a known test is red on the main branch | Compare the files that exist with the files the checks start |
 | Mixed file left out whole | One heavy test costs you the cheap ones | Split it and schedule the light tests alone |
 | Stale expectation | The test assumes something the project no longer does | Make it ask the project, not memory |
 | A filter that never matches | The step exists but never runs on real changes | Prove it with one deliberate change |
 
 ## How to find the next basement
 
+![Rooms on a clipboard each have a tick. One dark room, the mixed file, was never written down, so a light test inside it had no tick.](/images/posts/tests-that-never-ran-clipboard.svg)
+
+*Rooms on the clipboard get a tick. The mixed file was never written down.*
+
 You can do this in any project that trusts its green light. List the test files, then compare that list with everything the checks actually start. Whatever is missing isn't covered, no matter what color the light is. Look especially for mixed files, because the light tests inside one are usually a short step from running on their own.
 
-When you decide to skip something for now, write down what you skipped, in the setup itself. A note there outlasts anyone's memory of the plan by a week. And when you add a test to the list, run it once and confirm it fails for the reason you think it does before you fix it. Otherwise you've only scheduled a green that still means nothing.
+When you decide to skip something for now, write down what you skipped, in the file that tells the checks what to run. A note there outlasts anyone's memory of the plan by a week. And when you add a test to the list, run it once and confirm it fails for the reason you think it does before you fix it. Otherwise you've only scheduled a green that still means nothing.
 
 ## What green is willing to miss
 
-Not every test belongs on the cheapest machine. Leaving something out is a decision, and ours was to leave the mixed file off, which also left out a light test nobody was watching when it broke.
+Not every test belongs in the quick, cheap run. Leaving something out is a decision, and ours was to leave the mixed file off, which also left out a light test nobody was watching when it broke.
 
 If green is going to mean "this branch is safe to ship," the list has to include the tests that would have stopped you, or you have to say out loud which failures you're willing not to see. A fair question for any team is: what's on the clipboard, and who checks the rooms that aren't?

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="980" viewBox="0 0 400 980" role="img" aria-label="Before and after for the merge tool. Before: it checks status through the points wallet, the budget hits zero, and the result reads checks failed. After: it reads checks through the other wallet with a 20 minute deadline, a rate limit goes to a separate result that means wait, and the merge is one call tied to the exact latest version the checks ran on.">
+  <rect width="400" height="980" fill="#0a0f0c"/>
+  <text x="24" y="36" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">The merge tool</text>
+
+  <rect x="24" y="56" width="352" height="400" rx="12" fill="#101813" stroke="#e87870" stroke-width="2"/>
+  <text x="44" y="88" font-family="Verdana, Geneva, sans-serif" font-size="16" font-weight="bold" fill="#e87870">Before</text>
+  <rect x="44" y="104" width="312" height="48" rx="8" fill="#1a2430" stroke="#b094dc" stroke-width="2"/>
+  <text x="60" y="134" font-family="Verdana, Geneva, sans-serif" font-size="18" font-weight="bold" fill="#e8f1ea">Merge tool</text>
+  <text x="176" y="176" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#93a69a">↓</text>
+  <text x="44" y="200" font-family="Verdana, Geneva, sans-serif" font-size="14" fill="#93a69a">Checks through the points wallet</text>
+  <rect x="44" y="214" width="312" height="72" rx="8" fill="#1a2430" stroke="#e87870" stroke-width="2"/>
+  <text x="60" y="242" font-family="Verdana, Geneva, sans-serif" font-size="16" font-weight="bold" fill="#e8f1ea">Points wallet</text>
+  <text x="60" y="266" font-family="Verdana, Geneva, sans-serif" font-size="14" fill="#93a69a">5,000 points an hour</text>
+  <text x="320" y="250" font-family="Verdana, Geneva, sans-serif" font-size="16" font-weight="bold" fill="#e87870">0</text>
+  <text x="176" y="310" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#93a69a">↓</text>
+  <rect x="44" y="324" width="312" height="100" rx="8" fill="#1a2430" stroke="#e87870" stroke-width="2"/>
+  <text x="60" y="382" font-family="Verdana, Geneva, sans-serif" font-size="18" font-weight="bold" fill="#e8f1ea">Checks failed</text>
+
+  <rect x="24" y="476" width="352" height="468" rx="12" fill="#101813" stroke="#50c4b8" stroke-width="2"/>
+  <text x="44" y="508" font-family="Verdana, Geneva, sans-serif" font-size="16" font-weight="bold" fill="#50c4b8">After</text>
+  <rect x="44" y="524" width="312" height="64" rx="8" fill="#1a2430" stroke="#b094dc" stroke-width="2"/>
+  <text x="60" y="552" font-family="Verdana, Geneva, sans-serif" font-size="18" font-weight="bold" fill="#e8f1ea">Merge tool</text>
+  <text x="60" y="574" font-family="Verdana, Geneva, sans-serif" font-size="14" fill="#50c4b8">20 minute deadline</text>
+  <text x="176" y="612" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#93a69a">↓</text>
+  <text x="44" y="636" font-family="Verdana, Geneva, sans-serif" font-size="14" fill="#93a69a">Checks through the other wallet</text>
+  <rect x="44" y="650" width="312" height="64" rx="8" fill="#1a2430" stroke="#50c4b8" stroke-width="2"/>
+  <text x="60" y="678" font-family="Verdana, Geneva, sans-serif" font-size="16" font-weight="bold" fill="#e8f1ea">The other wallet</text>
+  <text x="60" y="700" font-family="Verdana, Geneva, sans-serif" font-size="14" fill="#93a69a">Separate limit</text>
+  <text x="176" y="738" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#93a69a">↓</text>
+  <rect x="44" y="752" width="148" height="72" rx="8" fill="#2a2414" stroke="#e8b050" stroke-width="2"/>
+  <text x="56" y="780" font-family="Verdana, Geneva, sans-serif" font-size="15" font-weight="bold" fill="#e8b050">Rate limit</text>
+  <text x="56" y="804" font-family="Verdana, Geneva, sans-serif" font-size="14" fill="#e8f1ea">means wait</text>
+  <rect x="208" y="752" width="148" height="160" rx="8" fill="#1a2430" stroke="#50c4b8" stroke-width="2"/>
+  <text x="220" y="780" font-family="Verdana, Geneva, sans-serif" font-size="15" font-weight="bold" fill="#e8f1ea">One call</text>
+  <text x="220" y="806" font-family="Verdana, Geneva, sans-serif" font-size="14" fill="#c3d3c8">Tied to the</text>
+  <text x="220" y="826" font-family="Verdana, Geneva, sans-serif" font-size="14" fill="#c3d3c8">exact latest</text>
+  <text x="220" y="846" font-family="Verdana, Geneva, sans-serif" font-size="14" fill="#c3d3c8">version the</text>
+  <text x="220" y="866" font-family="Verdana, Geneva, sans-serif" font-size="14" fill="#c3d3c8">checks ran on</text>
+</svg>
