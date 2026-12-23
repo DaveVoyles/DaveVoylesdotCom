@@ -18,7 +18,7 @@
     {{- end -}}
   {{- else if and (eq (lower (path.Ext $file)) ".svg") (fileExists $file) -}}
     {{- /* SVG is not a format imageConfig can measure. Read the root width and height. */ -}}
-    {{- $raw := readFile $file -}}
+    {{- $raw := replaceRE `(?s)^.*?(<svg\b.*?>).*$` `$1` (readFile $file) -}}
     {{- $wm := findRESubmatch `width="([0-9]+)"` $raw 1 -}}
     {{- $hm := findRESubmatch `height="([0-9]+)"` $raw 1 -}}
     {{- if and $wm $hm -}}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="640" viewBox="0 0 480 640" role="img" aria-label="One startup. About 0.6 seconds, the prompt is drawn. About 0.8 seconds, the ready check is too early. At 1 and 2.5 seconds, pastes are dropped. Between about 3.6 and 6 seconds, the app starts listening. At 4, 5.5, and 8 seconds, pastes land.">
+  <rect width="480" height="640" fill="#0a0f0c"/>
+  <text x="24" y="40" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">The paste was early</text>
+  <rect x="24" y="60" width="432" height="96" rx="12" fill="#101813" stroke="#93a69a" stroke-width="2"/>
+  <text x="40" y="96" font-family="Verdana, Geneva, sans-serif" font-size="17" fill="#93a69a">ABOUT 0.6 SECONDS</text>
+  <text x="40" y="128" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">Prompt drawn</text>
+  <rect x="24" y="168" width="432" height="96" rx="12" fill="#101813" stroke="#e8b050" stroke-width="2"/>
+  <text x="40" y="204" font-family="Verdana, Geneva, sans-serif" font-size="17" fill="#e8b050">ABOUT 0.8 SECONDS</text>
+  <text x="40" y="236" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">Ready check, too early</text>
+  <rect x="24" y="276" width="432" height="96" rx="12" fill="#101813" stroke="#e87870" stroke-width="2"/>
+  <text x="40" y="312" font-family="Verdana, Geneva, sans-serif" font-size="17" fill="#e87870">1 AND 2.5 SECONDS</text>
+  <text x="40" y="344" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">Those pastes dropped</text>
+  <rect x="24" y="384" width="432" height="108" rx="12" fill="#101813" stroke="#50c4b8" stroke-width="2"/>
+  <text x="40" y="418" font-family="Verdana, Geneva, sans-serif" font-size="17" fill="#50c4b8">ABOUT 3.6 TO 6 SECONDS</text>
+  <text x="40" y="452" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">The app starts listening</text>
+  <rect x="24" y="504" width="432" height="108" rx="12" fill="#101813" stroke="#7fd39a" stroke-width="2"/>
+  <text x="40" y="540" font-family="Verdana, Geneva, sans-serif" font-size="17" fill="#7fd39a">4, 5.5, AND 8 SECONDS</text>
+  <text x="40" y="574" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">Those pastes landed</text>
+</svg>

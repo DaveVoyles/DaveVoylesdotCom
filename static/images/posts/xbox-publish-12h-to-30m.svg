@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="560" viewBox="0 0 480 560" role="img" aria-label="Publishing a game package. Before: ready, long handoffs, 12 hours, live. After: ready, only real checks, a 30-minute target, live.">
+  <rect width="480" height="560" fill="#0a0f0c"/>
+  <text x="24" y="40" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">Ready to live</text>
+  <rect x="24" y="60" width="432" height="220" rx="12" fill="#101813" stroke="#e87870" stroke-width="2"/>
+  <text x="40" y="96" font-family="Verdana, Geneva, sans-serif" font-size="17" fill="#e87870">BEFORE</text>
+  <text x="40" y="134" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">Ready</text>
+  <text x="40" y="168" font-family="Verdana, Geneva, sans-serif" font-size="20" fill="#e8f1ea">Long handoffs</text>
+  <text x="40" y="206" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8b050">12 hours</text>
+  <text x="40" y="248" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">Live</text>
+  <rect x="24" y="296" width="432" height="236" rx="12" fill="#101813" stroke="#7fd39a" stroke-width="2"/>
+  <text x="40" y="332" font-family="Verdana, Geneva, sans-serif" font-size="17" fill="#7fd39a">AFTER</text>
+  <text x="40" y="370" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">Ready</text>
+  <text x="40" y="404" font-family="Verdana, Geneva, sans-serif" font-size="20" fill="#e8f1ea">Only real checks</text>
+  <text x="40" y="442" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#50c4b8">30-minute target</text>
+  <text x="40" y="484" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">Live</text>
+</svg>

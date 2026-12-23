@@ -59,7 +59,7 @@ Better:
 
 Most of the work path can still be fast: plans, code in a box, tests, cleanup, drafts that stay inside facts I can point to. Speed lives in the middle. The edges are where someone can get hurt, or you cannot undo it. That is the idea in [human approval](/posts/human-approval-merge-button/), used past the last click.
 
-I used to do this job at Xbox. My job was keeping a plan moving, and stopping it when the risk was too high. Same craft as [Xbox work to agent fleets](/posts/xbox-slas-to-agent-fleets/): what must finish, what can break, and who decides. Models change. The need for a hard edge does not.
+I used to do this job at Xbox. My job was keeping a plan moving, and stopping it when the risk was too high. Same craft as [Xbox work to agent fleets](/posts/what-xbox-taught-me-about-ai-agents/): what must finish, what can break, and who decides. Models change. The need for a hard edge does not.
 
 ## Five things I will not automate
 

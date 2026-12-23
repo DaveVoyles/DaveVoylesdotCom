@@ -1,5 +1,5 @@
 ---
-title: "We're Back"
+title: "We're Back: six years away, and what this site covers now"
 date: 2026-07-21
 draft: false
 tags: ["Meta"]
@@ -12,6 +12,6 @@ cover:
 
 It's been about six years since the last post here — heads-down at Xbox/Microsoft will do that to a blog.
 
-I'm picking this back up. Expect more content soon, mostly around AI and agentic workflows, the models behind them, engineering best practices, and video games — the same mix of tech and games this site has always been about, just with a few years of new things to say.
+I'm picking this back up. Expect more content soon, mostly about AI agents (software that does work for you, not just chatbots), the models behind them, building software well, and video games: the same mix of tech and games this site has always been about, just with a few years of new things to say.
 
 Thanks for sticking around. More soon.

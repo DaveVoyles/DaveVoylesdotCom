@@ -15,7 +15,7 @@ alt = "Two steel plates on a bench, one honestly stamped, one only shiny"
 caption = "Agents sound finished. Sounding finished is not the same as true."
 +++
 
-This is **part 5** of the [Agent production system](/posts/agent-production-system/) series. Previous: [From Xbox SLAs to agent fleets](/posts/xbox-slas-to-agent-fleets/).
+This is **part 5** of the [Agent production system](/posts/agent-production-system/) series. Previous: [From Xbox SLAs to agent fleets](/posts/what-xbox-taught-me-about-ai-agents/).
 
 Agents sound finished. Sounding finished is not the same as true, and that gap is where public trust goes if you let a fluent draft decide what ships.
 

@@ -17,7 +17,7 @@ Chat memory is convenient until you change apps.
 
 I run a Grok Bot roster every week: Chief of Staff, specialists, digests, drafts. I also point other agent platforms at the same durable facts about how I work. If those facts only live inside one vendor's chat memory, I am not building a system. I am renting amnesia with a nice screen.
 
-So I keep a **second brain** I own: long-term notes, habits, preferences, standing rules, how work really runs, that agents can read and update. Mine is **MainVault**, plain text notes for the work and for who I am, not app code. I already wrote about the owned notebook both tools get when [piloting Muse beside Grok Bot](/posts/piloting-muse-beside-grok-bot/). This post is how that notebook works day to day. No private repo links. The point is the pattern.
+So I keep a **second brain** I own: long-term notes, habits, preferences, standing rules, how work really runs, that agents can read and update. Mine is **MainVault**, plain text notes for the work and for who I am, not app code. I already wrote about the owned notebook both tools get when [piloting Muse beside Grok Bot](/posts/trying-a-new-ai-assistant-beside-my-old-one/). This post is how that notebook works day to day. No private repo links. The point is the pattern.
 
 ## Why a second brain beats chat memory alone
 
