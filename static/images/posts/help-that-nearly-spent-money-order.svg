@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="460" viewBox="0 0 400 460" role="img">
+  <title>Order of steps</title>
+  <desc>Before, the tool read the request file, checked passwords, and ran the job. After, it answers the question and stops, and only then, on a real request, reads the file.</desc>
+  <!-- token colors: ds-canvas, ds-surface, ds-ink, ds-text-muted, ds-blocked, ds-verified -->
+  <rect width="400" height="460" fill="rgb(10, 15, 12)"/>
+  <text x="200" y="32" text-anchor="middle" fill="rgb(232, 241, 234)" font-family="Geist, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="600">Order of steps</text>
+  <rect x="16" y="48" width="368" height="180" rx="10" fill="rgb(16, 24, 19)" stroke="rgb(232, 120, 112)" stroke-width="2"/>
+  <text x="32" y="80" fill="rgb(232, 120, 112)" font-family="Geist, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Before</text>
+  <g font-family="Geist, ui-sans-serif, system-ui, sans-serif" font-size="18" fill="rgb(232, 241, 234)">
+    <text x="32" y="116">1  Reads the request file</text>
+    <text x="32" y="152">2  Checks passwords</text>
+    <text x="32" y="188">3  Runs the job</text>
+  </g>
+  <rect x="16" y="244" width="368" height="196" rx="10" fill="rgb(16, 24, 19)" stroke="rgb(80, 196, 184)" stroke-width="2"/>
+  <text x="32" y="276" fill="rgb(80, 196, 184)" font-family="Geist, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">After</text>
+  <g font-family="Geist, ui-sans-serif, system-ui, sans-serif" font-size="18" fill="rgb(232, 241, 234)">
+    <text x="32" y="312">1  Answers the question</text>
+    <text x="32" y="348">2  Stops</text>
+    <text x="32" y="384">3  Only then, on a real request,</text>
+    <text x="56" y="412">reads the file</text>
+  </g>
+</svg>
