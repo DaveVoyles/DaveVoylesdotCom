@@ -105,19 +105,19 @@ earned.
 The final approval before work goes out, and why a program does not get to
 give it.
 
-**20.4 · [A private repo is not private work](/posts/private-repo-not-private-work/)**
+**20.4 · [A private repo is not private work: my nightly recap hid 10 of its 12 items that weren't secret](/posts/private-repo-not-private-work/)**
 A locked project folder is not the same as private work. What my nightly
 recap taught me about the difference.
 
-**20.5 · [Don't paste your GitHub key in chat](/posts/github-tokens-for-agent-fleets/)**
+**20.5 · [Don't paste your GitHub key in chat](/posts/dont-paste-your-github-key-in-chat/)**
 Why you never paste a password-like key into a chat window, and what to do
 instead.
 
-**20.6 · [I asked my software for help and it nearly started spending money](/posts/help-that-spent-money/)**
+**20.6 · [I asked my software for help and it nearly started spending money](/posts/help-that-nearly-spent-money/)**
 Asking a tool how it works should be the safest step there is. On mine, it
 nearly started a paid job.
 
-**20.7 · [My bargain AI plan ran out in a single night](/posts/cheap-tokens-still-count/)**
+**20.7 · [My bargain AI plan ran out in a single night](/posts/my-cheap-ai-plan-ran-out-in-one-night/)**
 A cheap AI plan, one busy night, and the whole week's allowance gone. What
 I measure now.
 
@@ -139,7 +139,7 @@ go out. Start here; it explains the mindset behind the rest.
 The checks an AI's work has to pass before I trust it, and why skipping
 them is false economy.
 
-**30.3 · [Green suites that hid holes: when every check says "fine" and the work is still broken](/posts/green-suites-that-hid-holes/)**
+**30.3 · [Green checks that hid holes: when every check says "fine" and the work is still broken](/posts/green-checks-that-hid-holes/)**
 Every check said fine while a real hole stayed open, until I planted a
 failure on purpose to see whether the alarm would ring.
 
@@ -193,11 +193,11 @@ I walk away, failing quietly three times in one afternoon.
 Old alarms on a dashboard look exactly like new ones. How we taught it to
 stop crying wolf.
 
-**40.5 · [Two agents, one /tmp, and a receipt that lied: why AI helpers working at the same time need separate workspaces](/posts/per-checkout-isolation/)**
+**40.5 · [Two agents, one shared scratch folder, and a receipt that lied: why AI helpers working at the same time need separate workspaces](/posts/two-agents-one-scratch-folder/)**
 Two assistants, one shared scratch folder, and proof of work that
 overwrote itself.
 
-**40.6 · [Landing one pull request closed the next](/posts/landing-closed-the-next-pr/)**
+**40.6 · [Merging one proposed change closed the next: why our merge tool now moves the waiting changes first](/posts/merging-one-change-closed-the-next/)**
 One change went in cleanly, and the next in line closed anyway. What was
 actually linked together underneath.
 
