@@ -215,6 +215,12 @@ name = 'rss'
 url = '/index.xml'
 
 [[menu.main]]
+identifier = 'start-here'
+name = 'Start Here'
+url = '/start-here/'
+weight = 1
+
+[[menu.main]]
 identifier = 'about'
 name = 'About'
 url = '/about/'
