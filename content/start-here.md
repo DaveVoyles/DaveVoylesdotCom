@@ -27,15 +27,15 @@ neighbourhood that matches your problem. That is what the numbers are for.
 
 ## The neighbourhoods at a glance
 
-| # | Neighbourhood | What it covers | Posts |
-|---|---|---|---|
-| 00 | Start Here | Plain-English foundations | 1, with more coming |
-| 10 | Agents at Work | What agents actually do all day | 7 |
-| 20 | Stay in Control | Approvals, boundaries, privacy, and cost | 8 |
-| 30 | Check the Work | Tests, checks, reviewers, and evidence | 10 |
-| 40 | When It Breaks | True stories of things going wrong | 9 |
-| 50 | Make Things | Agents for video and creative work | New, first posts coming |
-| 60 | Remember Everything | Notes, vaults, and maps that agents read | 1 |
+| # | Name | What it covers |
+|---|---|---|
+| 00 | Start Here (1, more coming) | Plain-English foundations |
+| 10 | Agents at Work (7) | What agents do all day |
+| 20 | Stay in Control (8) | Approvals, boundaries, privacy, cost |
+| 30 | Check the Work (10) | Tests, checks, reviewers, evidence |
+| 40 | When It Breaks (9) | True stories of things going wrong |
+| 50 | Make Things (new, first posts coming) | Video and creative work |
+| 60 | Remember Everything (1) | Notes, vaults, and maps agents read |
 
 ## 00 · Start Here
 
@@ -79,7 +79,9 @@ first run showed about friendly on-ramps.
 My two agents had no way to message each other, so I was carrying notes
 between them by hand. This is the fix.
 
-**10.6 · [My AI waited 27 minutes for a message I never sent](/posts/the-brief-that-never-landed/)**
+[//]: # (/posts/the-brief-that-never-landed/)
+
+**10.6 · My AI waited 27 minutes for a message I never sent** *(coming December 27)*
 My script reported "sent" and the task never arrived. On checking the
 receipt instead of trusting the report.
 
@@ -151,7 +153,9 @@ never on the list of things the checks run.
 The checks only ran the tests a change seemed to touch, and a stale list
 let a real break through.
 
-**30.6 · [My pull request was green before its tests had started](/posts/green-before-it-started/)**
+[//]: # (/posts/green-before-it-started/)
+
+**30.6 · My pull request was green before its tests had started** *(coming December 31)*
 My tools called work "green" three times before the tests had even run.
 Green is a claim, and claims need evidence.
 
@@ -198,8 +202,8 @@ Two assistants, one shared scratch folder, and proof of work that
 overwrote itself.
 
 **40.6 · [Merging one proposed change closed the next: why our merge tool now moves the waiting changes first](/posts/merging-one-change-closed-the-next/)**
-One change went in cleanly, and the next in line closed anyway. What was
-actually linked together underneath.
+One change merged cleanly, and the next in line closed anyway. The merge
+tool now moves the waiting changes first.
 
 **40.7 · [My merge tools had eight copies of one rule, and they disagreed eleven ways](/posts/one-rule-eight-copies/)**
 One rule, copied into eight files, disagreeing in eleven places. Why a
