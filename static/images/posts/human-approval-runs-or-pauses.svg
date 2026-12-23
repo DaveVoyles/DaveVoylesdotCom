@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" role="img">
+  <title>What runs on its own, and what always pauses</title>
+  <desc>Routine work runs after the checks. Force-pushes, secrets, destroying data, production changes, anything sent out, and public claims always pause for a person.</desc>
+  <style>
+    svg {
+      --ds-canvas: rgb(10, 15, 12);
+      --ds-surface: rgb(16, 24, 19);
+      --ds-ink: rgb(232, 241, 234);
+      --ds-text-muted: rgb(147, 166, 154);
+      --ds-content: rgb(195, 211, 200);
+      --ds-verified: rgb(80, 196, 184);
+      --ds-human: rgb(110, 168, 230);
+      --ds-review: rgb(232, 176, 80);
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  </style>
+  <rect width="640" height="640" fill="var(--ds-canvas)"/>
+  <text x="28" y="48" fill="var(--ds-ink)" font-size="30" font-weight="700">What runs, and what pauses</text>
+  <text x="28" y="84" fill="var(--ds-text-muted)" font-size="20">After the checks, or always a person</text>
+
+  <rect x="24" y="112" width="288" height="430" rx="10" fill="var(--ds-surface)" stroke="var(--ds-verified)" stroke-width="3"/>
+  <text x="44" y="156" fill="var(--ds-verified)" font-size="18" font-weight="700">VERIFIED</text>
+  <text x="44" y="198" fill="var(--ds-ink)" font-size="26" font-weight="700">Runs on its own</text>
+  <text x="44" y="268" fill="var(--ds-ink)" font-size="24">Routine work</text>
+  <text x="44" y="316" fill="var(--ds-content)" font-size="22">After the checks pass</text>
+  <text x="44" y="390" fill="var(--ds-content)" font-size="20">The middle of the work.</text>
+  <text x="44" y="422" fill="var(--ds-content)" font-size="20">No pause for a person.</text>
+
+  <rect x="328" y="112" width="288" height="430" rx="10" fill="var(--ds-surface)" stroke="var(--ds-human)" stroke-width="3"/>
+  <text x="348" y="156" fill="var(--ds-human)" font-size="18" font-weight="700">HUMAN</text>
+  <text x="348" y="198" fill="var(--ds-ink)" font-size="26" font-weight="700">Always pauses</text>
+  <text x="348" y="252" fill="var(--ds-ink)" font-size="22">Force-push</text>
+  <text x="348" y="290" fill="var(--ds-ink)" font-size="22">Secrets</text>
+  <text x="348" y="328" fill="var(--ds-ink)" font-size="22">Destroying data</text>
+  <text x="348" y="366" fill="var(--ds-ink)" font-size="22">Production changes</text>
+  <text x="348" y="404" fill="var(--ds-ink)" font-size="22">Anything sent out</text>
+  <text x="348" y="442" fill="var(--ds-ink)" font-size="22">Public claims</text>
+  <text x="348" y="500" fill="var(--ds-content)" font-size="18">Every time. No exception.</text>
+
+  <text x="28" y="586" fill="var(--ds-review)" font-size="20" font-weight="700">A guess also waits.</text>
+  <text x="28" y="616" fill="var(--ds-review)" font-size="20" font-weight="700">So does a change across projects.</text>
+</svg>

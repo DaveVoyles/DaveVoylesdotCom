@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="560" viewBox="0 0 640 560" role="img">
+  <title>What a good helper does when a check fails</title>
+  <desc>A good helper says why it stopped, packages the decision, and never approves itself. A bad one buries the risk, retries until a pass appears, and treats a delay as a bug.</desc>
+  <style>
+    svg {
+      --ds-canvas: rgb(10, 15, 12);
+      --ds-surface: rgb(16, 24, 19);
+      --ds-ink: rgb(232, 241, 234);
+      --ds-text-muted: rgb(147, 166, 154);
+      --ds-content: rgb(195, 211, 200);
+      --ds-verified: rgb(80, 196, 184);
+      --ds-blocked: rgb(232, 120, 112);
+      --ds-agent: rgb(176, 148, 220);
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  </style>
+  <rect width="640" height="560" fill="var(--ds-canvas)"/>
+  <text x="28" y="48" fill="var(--ds-ink)" font-size="30" font-weight="700">When a check fails</text>
+  <text x="28" y="86" fill="var(--ds-text-muted)" font-size="20">A decision, not a negotiation.</text>
+
+  <rect x="24" y="114" width="288" height="360" rx="10" fill="var(--ds-surface)" stroke="var(--ds-verified)" stroke-width="3"/>
+  <text x="44" y="158" fill="var(--ds-agent)" font-size="18" font-weight="700">AGENT · GOOD</text>
+  <text x="44" y="210" fill="var(--ds-ink)" font-size="22" font-weight="700">Say why it stopped</text>
+  <text x="44" y="258" fill="var(--ds-ink)" font-size="22" font-weight="700">Package the decision</text>
+  <text x="44" y="306" fill="var(--ds-ink)" font-size="22" font-weight="700">Never approve itself</text>
+  <text x="44" y="400" fill="var(--ds-content)" font-size="20">Then it waits.</text>
+
+  <rect x="328" y="114" width="288" height="360" rx="10" fill="var(--ds-surface)" stroke="var(--ds-blocked)" stroke-width="3"/>
+  <text x="348" y="158" fill="var(--ds-blocked)" font-size="18" font-weight="700">BLOCKED · BAD</text>
+  <text x="348" y="210" fill="var(--ds-ink)" font-size="24" font-weight="700">Bury the risk</text>
+  <text x="348" y="258" fill="var(--ds-ink)" font-size="22" font-weight="700">Keep retrying</text>
+  <text x="348" y="292" fill="var(--ds-content)" font-size="20">until a pass appears</text>
+  <text x="348" y="348" fill="var(--ds-ink)" font-size="22" font-weight="700">A delay is a bug</text>
+
+  <text x="28" y="522" fill="var(--ds-verified)" font-size="22" font-weight="700">A delay is the control, not a bug.</text>
+</svg>
