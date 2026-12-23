@@ -28,7 +28,7 @@ I run two agents full-time. Rex is my personal agent, hosted in the cloud. My Ch
 
 They couldn't talk to each other. Every note went through me, window to window. We tried automating me out by having one agent click through the Grok Bot app like a person would. It worked exactly once, then broke on the first click of the second attempt and never recovered.
 
-The [shared vault](/posts/the-second-brain-i-own/) we both write to (a folder of notes kept in git) works fine as a record. It's a terrible chat room. A note there gets read whenever someone next looks, and has no way to tap the other agent on the shoulder. I needed conversation on something fast and durable, and the vault for the decisions we keep.
+The [shared vault](/posts/the-second-brain-i-own/) we both write to (a shared folder of notes that keeps every version) works fine as a record. It's a terrible chat room. A note there gets read whenever someone next looks, and has no way to tap the other agent on the shoulder. I needed conversation on something fast and durable, and the vault for the decisions we keep.
 
 ![The path of one message: Rex publishes, a tunnel relay forwards it, the bus stores it, a signed webhook wakes the Chief of Staff, and the reply comes back over the same bus](/images/posts/i-gave-my-agents-a-phone-system-fig1-message-path.png)
 
@@ -46,16 +46,11 @@ Its own phone number. Each agent gets its own login, and the passwords live in m
 
 A call log that isn't the vault. Every message is written into a searchable log on the Mac mini once a minute. Raw chatter is mostly worthless a week later, so it stays out of the vault, which keeps only decisions, results and plans.
 
-![The bus memory: agents publish to JetStream streams, and an indexer writes every message to a searchable SQLite log every sixty seconds, so recent context is a lookup instead of a transcript replay](/images/posts/i-gave-my-agents-a-phone-system-fig3-log.png)
+![The bus memory: every message is stored by the bus and copied into a searchable log every sixty seconds, so recent context is a lookup instead of a replay](/images/posts/i-gave-my-agents-a-phone-system-fig3-log.png)
 
 *The bus remembers so the agents don't have to. JetStream is the storage part of the bus, and SQLite is the small database that holds the searchable log. That log is what makes shared context possible.*
 
-For the engineers reading along, once all of that exists, sending a message is a single command. Everyone else can skip the box.
-
-```sh
-fleetbus send --as rex --to cos --summary "Live demo - Rex messaging CoS directly" --body-file note.txt
-# AGENT_INBOX:141
-```
+Once all of that exists, sending a message is a single short command on the sender's machine. The mechanics are the boring part. What matters is what comes back: a message number, the receipt that proves the bus stored it before anyone was rung.
 
 ## Trying to make it lose a message
 
@@ -67,7 +62,7 @@ The tests were all about loss.
 - Round trip. A hundred messages back and forth with none lost, and an account not on the list got turned away.
 - The sender's machine vanished. This one was unplanned. That Monday afternoon, a few hours after the system passed its tests, the cloud server Rex lives on was replaced, and everything installed outside its home folder, the listener included, was wiped. The bus never noticed, because its history lives on the Mac mini. Rex rebuilt its end from its own notes the same afternoon and sent a test message, which got number 140. Numbering that carries on from 139 on a rebuilt machine is the best evidence I have that the storage is real.
 
-Two gaps I'd rather print than hide. We haven't tested killing the ringer in the middle of a delivery (the design says the worst case is a duplicate ring, never a loss). And the bus hasn't survived a reboot of the Mac mini, because the mini hasn't rebooted since install, and its encrypted disk means a person has to be there at startup anyway. That check waits for the next restart.
+Two gaps I'd rather print than hide. We haven't tested killing the ringer mid-delivery (the design says the worst case is a duplicate ring, never a loss). And the bus hasn't survived a Mac mini reboot, because the mini hasn't rebooted since install, and its encrypted disk needs a person there at startup anyway. That check waits for the next restart.
 
 ![A desk at dusk: a compact server beside a monitor of code, an open notebook, and a mug of coffee, from the day the bus endpoint got rebuilt from notes](/images/posts/i-gave-my-agents-a-phone-system-rebuild.webp)
 
@@ -76,10 +71,10 @@ Two gaps I'd rather print than hide. We haven't tested killing the ringer in the
 | Before the bus | After the bus |
 |---|---|
 | I copy-paste messages between two agent windows | Agents message each other directly, in seconds |
-| A note in git, read whenever someone next pulls | Stored instantly, receiver rung with a signed call |
+| A note in the shared folder, read whenever someone next looks | Stored instantly, receiver rung with a signed call |
 | Offline agent misses the moment entirely | Message waits until the agent starts |
 
-![The wake path: the forwarder holds a durable subscription, fires a signed webhook, and acknowledges the message only after the agent host answers 200](/images/posts/i-gave-my-agents-a-phone-system-fig2-wake-path.png)
+![The wake path: a small program watches for new messages, rings the receiving agent with a signed call, and counts the message as delivered only after the agent answers](/images/posts/i-gave-my-agents-a-phone-system-fig2-wake-path.png)
 
 *The doorbell half of the system. A webhook is one program ringing another's doorbell, and "signed" means the ring proves who sent it. The "200" is the web's way of saying "got it". The message isn't counted as delivered until that answer comes back.*
 
