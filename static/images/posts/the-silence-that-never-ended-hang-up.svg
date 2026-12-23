@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="620" viewBox="0 0 400 620" role="img" aria-label="Two phone calls. One keeps saying hello while the clock runs on. The other gets no answer, hangs up, says why, and the clock stops.">
+  <rect width="400" height="620" rx="16" fill="#0a0f0c"/>
+  <text x="24" y="40" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="700" fill="#e8f1ea">Silence or a finish line</text>
+  <text x="24" y="68" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#93a69a">A call that nobody answers.</text>
+
+  <rect x="24" y="96" width="352" height="220" rx="12" fill="#101813" stroke="#e87870" stroke-width="2"/>
+  <rect x="44" y="120" width="36" height="64" rx="10" fill="none" stroke="#e87870" stroke-width="3"/>
+  <circle cx="62" cy="136" r="4" fill="#e87870"/>
+  <circle cx="62" cy="168" r="4" fill="#e87870"/>
+  <text x="100" y="148" font-family="Verdana, Geneva, sans-serif" font-size="20" fill="#e8f1ea">hello?</text>
+  <text x="100" y="178" font-family="Verdana, Geneva, sans-serif" font-size="20" fill="#e8f1ea">hello?</text>
+  <text x="44" y="230" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">The clock keeps</text>
+  <text x="44" y="258" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">running.</text>
+  <text x="44" y="290" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#e87870">No finish line</text>
+
+  <rect x="24" y="348" width="352" height="240" rx="12" fill="#101813" stroke="#50c4b8" stroke-width="2"/>
+  <rect x="44" y="372" width="36" height="64" rx="10" fill="none" stroke="#50c4b8" stroke-width="3"/>
+  <circle cx="62" cy="388" r="4" fill="#50c4b8"/>
+  <circle cx="62" cy="420" r="4" fill="#50c4b8"/>
+  <text x="100" y="404" font-family="Verdana, Geneva, sans-serif" font-size="20" fill="#e8f1ea">No answer.</text>
+  <text x="44" y="476" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">Hang up and</text>
+  <text x="44" y="504" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">say why.</text>
+  <text x="44" y="548" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#50c4b8">The clock stops</text>
+</svg>

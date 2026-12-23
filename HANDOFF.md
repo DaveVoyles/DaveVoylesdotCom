@@ -1,13 +1,11 @@
 # HANDOFF — davevoyles.com
 
-**State (2026-12-22, Hermes):** Blog revamp Batch 1 is on draft pull request #284, branch `rex/blog-batch1-revamp`. It is **not merged and not live**. Do not merge it. Dave approves and merges. Merging to `main` publishes the site.
+**State (2026-12-23, Hermes):** Batches 2, 3 and 4 are on main and published. [#285](https://github.com/DaveVoyles/DaveVoylesdotCom/pull/285) merged earlier, [#287](https://github.com/DaveVoyles/DaveVoylesdotCom/pull/287) merged earlier, [#288](https://github.com/DaveVoyles/DaveVoylesdotCom/pull/288) landed at `f22be95` (9:57 AM ET, dave-bender-bot via `bin/land`, after Dave marked it ready).
 
-**On the branch, after the two Rex passes already there:** plain-language passes for the Muse/Grok Bot post, the 27-minute brief, the Xbox deadline post, the two-helpers post, and the homelab post. Four slugs changed, each with a Hugo alias. Series schedule data was regenerated with `make series-schedule` (there is no `make series-data` target). Dates and draft flags were not changed.
+**Waiting for Dave, still drafts:** Batch 1 [#284](https://github.com/DaveVoyles/DaveVoylesdotCom/pull/284) (`rex/blog-batch1-revamp`, not merged, not live). Start Here guide [#283](https://github.com/DaveVoyles/DaveVoylesdotCom/pull/283). Give Your Agent a Map [#282](https://github.com/DaveVoyles/DaveVoylesdotCom/pull/282). Do not merge 284. Dave approves and merges. Merging 284 publishes the posts whose dates have passed.
 
-**Give Your Agent a Map** is not on this branch. It stays on draft PR #282.
+**Scheduled, not live until the date:** the 27-minute brief (`the-brief-that-never-landed`) on 2026-12-27 at 00:05 ET, and `green-before-it-started` on 2026-12-31 at 00:05 ET. A production build hides future posts. The shared-budget post dated 2026-12-23 00:05 ET publishes with Batch 3.
 
-**Not done here:** UI screenshots the Muse post already promised (left in the post, not fabricated). Three-variant Engineering image picks were not run; the new figures are one hand-built SVG each. The Start Here guide (PR #283) still links the old slugs until that branch is updated.
+**On 284, not on main:** the four Batch 1 renames and their aliases, the 480px cap on SVG figures, and main merged through Batch 4. The second-brain post keeps Batch 4's paragraph, with the Muse link pointed at `/posts/trying-a-new-ai-assistant-beside-my-old-one/`. Start Here still links the old slugs until 283 is updated.
 
-**Checks on this checkout:** `make check`, `make check-voice`, and a real `hugo --minify` with extended 0.164.0 (`~/actions_hugo/bin/hugo`, not the Homebrew 0.173.0). The 27-minute brief is future-dated, so a production build hides it until its date. That is unchanged.
-
-**Lesson (standing):** `make check` requires an internal `/posts/` link to have a real `content/posts/<slug>.md`. An alias is not enough for that gate, so inbound links in posts this batch touched were updated to the new slugs.
+**Lesson (standing):** `make check` requires an internal `/posts/` link to have a real `content/posts/<slug>.md`. An alias is not enough for that gate.
