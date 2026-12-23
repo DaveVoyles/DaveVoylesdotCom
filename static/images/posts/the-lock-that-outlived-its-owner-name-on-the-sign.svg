@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="360" height="480" overflow="hidden" role="img">
+  <title>The next arrival checks the name on the sign</title>
+  <style>
+    :root {
+      --ds-canvas: rgb(10, 15, 12);
+      --ds-surface: rgb(16, 24, 19);
+      --ds-ink: rgb(232, 241, 234);
+      --ds-text-muted: rgb(147, 166, 154);
+      --ds-border: rgb(31, 47, 37);
+      --ds-verified: rgb(80, 196, 184);
+      --ds-blocked: rgb(232, 120, 112);
+      --ds-accent: rgb(127, 211, 154);
+    }
+    text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  </style>
+  <rect width="360" height="480" fill="var(--ds-canvas)"/>
+  <text x="20" y="34" fill="var(--ds-ink)" font-size="20">Name on the sign</text>
+
+  <rect x="48" y="52" width="264" height="92" rx="12" fill="var(--ds-surface)" stroke="var(--ds-border)" stroke-width="2"/>
+  <text x="180" y="88" text-anchor="middle" fill="var(--ds-text-muted)" font-size="14">In use</text>
+  <text x="180" y="118" text-anchor="middle" fill="var(--ds-ink)" font-size="20">held by its ID</text>
+
+  <line x1="180" y1="144" x2="180" y2="166" stroke="var(--ds-accent)" stroke-width="3"/>
+  <polygon points="180,178 173,164 187,164" fill="var(--ds-accent)"/>
+
+  <rect x="48" y="178" width="264" height="68" rx="12" fill="var(--ds-surface)" stroke="var(--ds-accent)" stroke-width="2"/>
+  <text x="180" y="220" text-anchor="middle" fill="var(--ds-ink)" font-size="20">Still there?</text>
+
+  <line x1="94" y1="246" x2="94" y2="268" stroke="var(--ds-verified)" stroke-width="3"/>
+  <polygon points="94,280 87,266 101,266" fill="var(--ds-verified)"/>
+  <line x1="266" y1="246" x2="266" y2="268" stroke="var(--ds-blocked)" stroke-width="3"/>
+  <polygon points="266,280 259,266 273,266" fill="var(--ds-blocked)"/>
+
+  <rect x="16" y="280" width="156" height="140" rx="12" fill="var(--ds-surface)" stroke="var(--ds-verified)" stroke-width="2"/>
+  <text x="94" y="322" text-anchor="middle" fill="var(--ds-verified)" font-size="18">Yes</text>
+  <text x="94" y="358" text-anchor="middle" fill="var(--ds-ink)" font-size="16">Waits</text>
+
+  <rect x="188" y="280" width="156" height="168" rx="12" fill="var(--ds-surface)" stroke="var(--ds-blocked)" stroke-width="2"/>
+  <text x="266" y="322" text-anchor="middle" fill="var(--ds-blocked)" font-size="18">No</text>
+  <text x="266" y="358" text-anchor="middle" fill="var(--ds-ink)" font-size="15">Rips the tag off</text>
+  <text x="266" y="388" text-anchor="middle" fill="var(--ds-ink)" font-size="15">Logs cleared</text>
+  <text x="266" y="418" text-anchor="middle" fill="var(--ds-ink)" font-size="15">Carries on</text>
+</svg>

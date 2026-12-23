@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 656" width="360" height="656" overflow="hidden" role="img">
+  <title>Two limits, one run</title>
+  <style>
+    :root {
+      --ds-canvas: rgb(10, 15, 12);
+      --ds-surface: rgb(16, 24, 19);
+      --ds-ink: rgb(232, 241, 234);
+      --ds-text-muted: rgb(147, 166, 154);
+      --ds-border: rgb(31, 47, 37);
+      --ds-verified: rgb(80, 196, 184);
+      --ds-blocked: rgb(232, 120, 112);
+      --ds-warn: rgb(214, 168, 72);
+    }
+    text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  </style>
+  <rect width="360" height="656" fill="var(--ds-canvas)"/>
+  <text x="20" y="40" fill="var(--ds-ink)" font-size="20">Two limits, one run</text>
+
+  <rect x="16" y="56" width="328" height="248" rx="12" fill="var(--ds-surface)" stroke="var(--ds-border)" stroke-width="2"/>
+  <text x="32" y="90" fill="var(--ds-verified)" font-size="16">Processes</text>
+  <text x="32" y="126" fill="var(--ds-ink)" font-size="16">Usual</text>
+  <text x="200" y="126" fill="var(--ds-ink)" font-size="16">475</text>
+  <text x="32" y="158" fill="var(--ds-ink)" font-size="16">After one run</text>
+  <text x="200" y="158" fill="var(--ds-ink)" font-size="16">about 2,270</text>
+  <text x="32" y="190" fill="var(--ds-ink)" font-size="16">The limit</text>
+  <text x="200" y="190" fill="var(--ds-blocked)" font-size="16">2,666</text>
+  <line x1="85" y1="210" x2="85" y2="238" stroke="var(--ds-text-muted)" stroke-width="3"/>
+  <rect x="32" y="214" width="296" height="20" rx="4" fill="var(--ds-canvas)" stroke="var(--ds-border)" stroke-width="2"/>
+  <rect x="32" y="214" width="252" height="20" rx="4" fill="var(--ds-verified)"/>
+  <line x1="328" y1="206" x2="328" y2="242" stroke="var(--ds-blocked)" stroke-width="3"/>
+  <line x1="284" y1="224" x2="316" y2="224" stroke="var(--ds-warn)" stroke-width="3"/>
+  <polygon points="328,224 316,218 316,230" fill="var(--ds-warn)"/>
+  <text x="32" y="276" fill="var(--ds-text-muted)" font-size="16">about 400 short of the limit</text>
+
+  <rect x="16" y="320" width="328" height="150" rx="12" fill="var(--ds-surface)" stroke="var(--ds-border)" stroke-width="2"/>
+  <text x="32" y="356" fill="var(--ds-warn)" font-size="16">Time</text>
+  <text x="32" y="396" fill="var(--ds-ink)" font-size="16">Sleeps last 10 minutes</text>
+  <text x="32" y="432" fill="var(--ds-ink)" font-size="16">A run takes about 5 minutes</text>
+
+  <line x1="180" y1="470" x2="180" y2="516" stroke="var(--ds-warn)" stroke-width="3"/>
+  <polygon points="180,528 173,512 187,512" fill="var(--ds-warn)"/>
+
+  <rect x="16" y="528" width="328" height="112" rx="12" fill="var(--ds-surface)" stroke="var(--ds-warn)" stroke-width="2"/>
+  <text x="32" y="562" fill="var(--ds-ink)" font-size="16">One run was fine.</text>
+  <text x="32" y="590" fill="var(--ds-ink)" font-size="16">The second run met the</text>
+  <text x="32" y="614" fill="var(--ds-ink)" font-size="16">first run's leftovers.</text>
+</svg>
