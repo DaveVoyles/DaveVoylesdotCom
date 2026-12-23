@@ -1,24 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-label="The same 124.9 million units, measured twice. The bill charged a tiny amount. The allowance counted them at full weight.">
-  <rect width="800" height="460" fill="#0a0f0c"/>
-  <text x="40" y="50" font-family="Verdana, Geneva, sans-serif" font-size="32" font-weight="bold" fill="#e8f1ea">Same night, two rulers</text>
-  <text x="40" y="84" font-family="Verdana, Geneva, sans-serif" font-size="20" fill="#93a69a">124.9 million units, counted two ways</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="640" viewBox="0 0 400 640" role="img" aria-label="The same 124.9 million units, measured twice. The bill charged a tiny amount. The allowance counted them at full weight.">
+  <rect width="400" height="640" fill="#0a0f0c"/>
+  <text x="24" y="40" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">Same night, two rulers</text>
+  <text x="24" y="70" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#93a69a">124.9 million units, counted two ways</text>
 
-  <rect x="40" y="112" width="348" height="250" rx="14" fill="#101813" stroke="#50c4b8" stroke-width="2"/>
-  <text x="64" y="150" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#50c4b8">THE BILL</text>
-  <text x="64" y="190" font-family="Verdana, Geneva, sans-serif" font-size="24" font-weight="bold" fill="#e8f1ea">What the bill</text>
-  <text x="64" y="222" font-family="Verdana, Geneva, sans-serif" font-size="24" font-weight="bold" fill="#e8f1ea">charged</text>
-  <rect x="64" y="268" width="300" height="28" rx="6" fill="#1f2f25"/>
-  <rect x="64" y="268" width="36" height="28" rx="6" fill="#50c4b8"/>
-  <text x="112" y="289" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">Tiny</text>
+  <rect x="24" y="96" width="352" height="200" rx="12" fill="#101813" stroke="#50c4b8" stroke-width="2"/>
+  <text x="44" y="132" font-family="Verdana, Geneva, sans-serif" font-size="14" fill="#50c4b8">THE BILL</text>
+  <text x="44" y="172" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">What the bill charged</text>
+  <rect x="44" y="204" width="312" height="28" rx="6" fill="#1f2f25"/>
+  <rect x="44" y="204" width="36" height="28" rx="6" fill="#50c4b8"/>
+  <text x="92" y="224" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#e8f1ea">Tiny</text>
 
-  <rect x="412" y="112" width="348" height="250" rx="14" fill="#101813" stroke="#e8b050" stroke-width="2"/>
-  <text x="436" y="150" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8b050">THE ALLOWANCE</text>
-  <text x="436" y="190" font-family="Verdana, Geneva, sans-serif" font-size="24" font-weight="bold" fill="#e8f1ea">What the allowance</text>
-  <text x="436" y="222" font-family="Verdana, Geneva, sans-serif" font-size="24" font-weight="bold" fill="#e8f1ea">counted</text>
-  <rect x="436" y="268" width="300" height="28" rx="6" fill="#1f2f25"/>
-  <rect x="436" y="268" width="300" height="28" rx="6" fill="#e8b050"/>
-  <text x="456" y="289" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#0a0f0c">Full weight</text>
+  <rect x="24" y="316" width="352" height="200" rx="12" fill="#101813" stroke="#e8b050" stroke-width="2"/>
+  <text x="44" y="352" font-family="Verdana, Geneva, sans-serif" font-size="14" fill="#e8b050">THE ALLOWANCE</text>
+  <text x="44" y="392" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">What the allowance</text>
+  <text x="44" y="420" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">counted</text>
+  <rect x="44" y="448" width="312" height="28" rx="6" fill="#1f2f25"/>
+  <rect x="44" y="448" width="312" height="28" rx="6" fill="#e8b050"/>
+  <text x="64" y="468" font-family="Verdana, Geneva, sans-serif" font-size="16" font-weight="bold" fill="#0a0f0c">Full weight</text>
 
-  <text x="40" y="412" font-family="Verdana, Geneva, sans-serif" font-size="20" fill="#93a69a">98 percent was cheap on the bill and full weight</text>
-  <text x="40" y="440" font-family="Verdana, Geneva, sans-serif" font-size="20" fill="#93a69a">on the allowance.</text>
+  <text x="24" y="560" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#93a69a">98 percent was cheap on the bill</text>
+  <text x="24" y="584" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#93a69a">and full weight on the allowance.</text>
 </svg>

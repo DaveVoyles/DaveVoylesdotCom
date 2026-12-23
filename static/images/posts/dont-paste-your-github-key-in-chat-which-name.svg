@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img">
+  <title>Which name does this click</title>
+  <desc>Opening a proposed change uses your login. Approving and merging after the automatic checks uses the robot.</desc>
+  <!-- token colors: ds-canvas, ds-surface, ds-ink, ds-text-muted, ds-human, ds-agent -->
+  <rect width="400" height="300" fill="rgb(10, 15, 12)"/>
+  <text x="200" y="32" text-anchor="middle" fill="rgb(232, 241, 234)" font-family="Geist, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="600">Which name does this click?</text>
+  <rect x="16" y="48" width="368" height="100" rx="10" fill="rgb(16, 24, 19)" stroke="rgb(110, 168, 230)" stroke-width="2"/>
+  <text x="32" y="84" fill="rgb(147, 166, 154)" font-family="Geist, ui-sans-serif, system-ui, sans-serif" font-size="16">Opening a proposed change</text>
+  <text x="32" y="122" fill="rgb(232, 241, 234)" font-family="Geist, ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="600">Your login</text>
+  <rect x="16" y="164" width="368" height="116" rx="10" fill="rgb(16, 24, 19)" stroke="rgb(176, 148, 220)" stroke-width="2"/>
+  <text x="32" y="196" fill="rgb(147, 166, 154)" font-family="Geist, ui-sans-serif, system-ui, sans-serif" font-size="16">Approving and merging after</text>
+  <text x="32" y="218" fill="rgb(147, 166, 154)" font-family="Geist, ui-sans-serif, system-ui, sans-serif" font-size="16">the automatic checks</text>
+  <text x="32" y="256" fill="rgb(232, 241, 234)" font-family="Geist, ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="600">The robot</text>
+</svg>

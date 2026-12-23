@@ -30,7 +30,7 @@ GitHub offers two ways for a program to ask for things. The older way (REST) is 
 
 Here's what I'd skimmed past. GitHub's docs say a user gets 5,000 of those points per hour, and that this covers my personal keys and any app acting on my behalf. The older way has its own separate allowance, counted in plain requests. So there are two wallets, and a lot of my tools were crowding into the points one without anyone choosing that. My reviewers and bots looped on everyday GitHub commands that quietly spent from that wallet.
 
-{{< motion-figure gif="/images/posts/the-budget-everyone-shared-fig1-the-hour-the-pool-emptied.webp" still="/images/posts/the-budget-everyone-shared-fig1-the-hour-the-pool-emptied-final.png" width="1200" height="675" alt="A timeline of one hour. A meter for the points wallet starts at 5,000 points per hour and drains as board scans fire, while two small background jobs tick steadily the whole time. At zero, the merge lane turns amber and reads waiting." >}}
+![A timeline of one hour. A meter for the points wallet starts at 5,000 points per hour and drains as board scans fire, while two small background jobs tick steadily the whole time. At zero, the merge lane turns amber and reads waiting.](/images/posts/the-budget-everyone-shared-fig1-the-hour.svg "The points wallet drains. Merging waits.")
 
 *The big scans did the heavy draining, two small background jobs ticked the whole hour, and merging was left waiting. The meter in the picture is the points wallet.*
 
@@ -50,9 +50,9 @@ That didn't survive my setup. My board belongs to my personal account, not an or
 
 ## The changes that worked
 
-![Two wallets side by side. The points wallet has 5,000 points an hour and the other wallet has a separate limit. The review checker, the merge tool, and the merge have moved to the other wallet. Board scans stay on the points wallet behind a floor, and an automatic check guards that side.](/images/posts/the-budget-everyone-shared-fig3-two-budgets.png)
+![Two wallets. The points wallet has 5,000 points an hour and the other wallet has a separate limit. The review checker, the merge tool, and the merge have moved to the other wallet. Board scans stay on the points wallet behind a floor, and an automatic check guards that side.](/images/posts/the-budget-everyone-shared-fig3-two-wallets.svg "What moved to the other wallet, and what stayed behind a floor.")
 
-*What moved to the other wallet, and what stayed behind a floor. The "lander" is the small tool that merges a change once its checks pass.*
+*What moved to the other wallet, and what stayed behind a floor.*
 
 | What I changed | In plain words |
 | :--- | :--- |
@@ -69,7 +69,7 @@ The diet is simple too. The status record now runs every five minutes instead of
 
 ## Merging, before and after
 
-![Before and after for the merge tool. Before: it checks status through the points wallet, the budget hits zero, and the result reads checks failed. After: it reads checks through the other wallet with a 20 minute deadline, a rate limit goes to a separate result that means wait, and the merge is one call tied to the exact latest version the checks ran on.](/images/posts/the-budget-everyone-shared-fig2-the-lander-before-and-after-final.png)
+![Before and after for the merge tool. Before: it checks status through the points wallet, the budget hits zero, and the result reads checks failed. After: it reads checks through the other wallet with a 20 minute deadline, a rate limit goes to a separate result that means wait, and the merge is one call tied to the exact latest version the checks ran on.](/images/posts/the-budget-everyone-shared-fig2-merge-before-after.svg "The same merge tool, before and after.")
 
 *The same merge tool, before and after.*
 

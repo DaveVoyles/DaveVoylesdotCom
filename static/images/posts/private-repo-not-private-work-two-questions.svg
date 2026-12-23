@@ -1,24 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Two questions were sharing one flag: whether the work is safe to write about, and whether the text names anything internal.">
-  <rect width="800" height="520" fill="#0a0f0c"/>
-  <text x="40" y="52" font-family="Verdana, Geneva, sans-serif" font-size="32" font-weight="bold" fill="#e8f1ea">Two questions, one flag</text>
-  <text x="40" y="86" font-family="Verdana, Geneva, sans-serif" font-size="20" fill="#93a69a">They looked like one decision. They are two jobs.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="640" viewBox="0 0 400 640" role="img" aria-label="Two questions were sharing one flag: whether the work is safe to write about, and whether the text names anything internal.">
+  <rect width="400" height="640" fill="#0a0f0c"/>
+  <text x="24" y="40" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">Two questions, one flag</text>
+  <text x="24" y="68" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#93a69a">They looked like one decision.</text>
+  <text x="24" y="90" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#93a69a">They are two jobs.</text>
 
-  <rect x="40" y="118" width="348" height="168" rx="14" fill="#101813" stroke="#6ea8e6" stroke-width="2"/>
-  <text x="64" y="158" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#6ea8e6">ON THE ROW</text>
-  <text x="64" y="204" font-family="Verdana, Geneva, sans-serif" font-size="26" font-weight="bold" fill="#e8f1ea">Safe to write</text>
-  <text x="64" y="240" font-family="Verdana, Geneva, sans-serif" font-size="26" font-weight="bold" fill="#e8f1ea">about?</text>
+  <rect x="24" y="112" width="352" height="118" rx="12" fill="#101813" stroke="#6ea8e6" stroke-width="2"/>
+  <text x="44" y="144" font-family="Verdana, Geneva, sans-serif" font-size="14" fill="#6ea8e6">ON THE ROW</text>
+  <text x="44" y="180" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">Safe to write</text>
+  <text x="44" y="208" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">about?</text>
 
-  <rect x="412" y="118" width="348" height="168" rx="14" fill="#101813" stroke="#e8b050" stroke-width="2"/>
-  <text x="436" y="158" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8b050">LATER</text>
-  <text x="436" y="204" font-family="Verdana, Geneva, sans-serif" font-size="26" font-weight="bold" fill="#e8f1ea">Anything internal</text>
-  <text x="436" y="240" font-family="Verdana, Geneva, sans-serif" font-size="26" font-weight="bold" fill="#e8f1ea">in the text?</text>
+  <rect x="24" y="246" width="352" height="118" rx="12" fill="#101813" stroke="#e8b050" stroke-width="2"/>
+  <text x="44" y="278" font-family="Verdana, Geneva, sans-serif" font-size="14" fill="#e8b050">LATER</text>
+  <text x="44" y="314" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">Anything internal</text>
+  <text x="44" y="342" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">in the text?</text>
 
-  <path d="M216 286 L216 324 L400 352" fill="none" stroke="#7fd39a" stroke-width="3"/>
-  <path d="M584 286 L584 324 L400 352" fill="none" stroke="#7fd39a" stroke-width="3"/>
+  <path d="M200 364 L200 392" fill="none" stroke="#7fd39a" stroke-width="3"/>
+  <path d="M194 386 L200 398 L206 386" fill="none" stroke="#7fd39a" stroke-width="3"/>
 
-  <rect x="216" y="352" width="368" height="88" rx="14" fill="#101813" stroke="#e87870" stroke-width="2"/>
-  <text x="240" y="390" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e87870">SHARED</text>
-  <text x="240" y="420" font-family="Verdana, Geneva, sans-serif" font-size="26" font-weight="bold" fill="#e8f1ea">One flag</text>
+  <rect x="24" y="408" width="352" height="100" rx="12" fill="#101813" stroke="#e87870" stroke-width="2"/>
+  <text x="44" y="444" font-family="Verdana, Geneva, sans-serif" font-size="14" fill="#e87870">SHARED</text>
+  <text x="44" y="480" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">One flag</text>
 
-  <text x="40" y="488" font-family="Verdana, Geneva, sans-serif" font-size="20" fill="#93a69a">Split them. The flag stays generous. The black-out stays strict.</text>
+  <text x="24" y="552" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#93a69a">The flag can be generous.</text>
+  <text x="24" y="576" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#93a69a">The black-out step can be strict.</text>
 </svg>

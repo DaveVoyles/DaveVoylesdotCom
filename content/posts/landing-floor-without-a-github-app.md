@@ -15,7 +15,7 @@ alt = "Locked steel hatch in a dark factory floor, the landing gate that will no
 caption = "If the rule matters, it lives in the lock, not in a sticky note."
 +++
 
-Companion to [Don't paste your GitHub key in chat](/posts/github-tokens-for-agent-fleets/) and the [agent production system](/posts/agent-production-system/) series.
+Companion to [Don't paste your GitHub key in chat](/posts/dont-paste-your-github-key-in-chat/) and the [agent production system](/posts/agent-production-system/) series.
 
 People mix two ideas. One is a lock on accepting a change. The other is a GitHub App, a robot that clicks the merge button for you. They are not the same thing. Treating them as the same thing is how a first setup becomes a hunt for a robot you did not need yet. **You can keep the last click.** That is enough to stop an agent from treating "please review" as a nice wish that evaporates when the session wants to say done.
 
@@ -86,6 +86,7 @@ Chat is not a merge pass. The session that reviewed the change does not get to c
 
 **Allowed**
 
+- Finish the change and propose it
 - A careful self-review
 - The one merge door
 - A clear reason when it says no, then a fix for the gap: no reason, failed tests, or an old stamp
@@ -99,13 +100,13 @@ Chat is not a merge pass. The session that reviewed the change does not get to c
 
 ## Where this sits in the series
 
-This post is the lock without the GitHub App. The [key post](/posts/github-tokens-for-agent-fleets/) is what you add when you want the robot to click. [Human approval](/posts/human-approval-merge-button/) is why a person still owns the edges that are hard to undo.
+This post is the lock without the GitHub App. The [key post](/posts/dont-paste-your-github-key-in-chat/) is what you add when you want the robot to click. [Human approval](/posts/human-approval-merge-button/) is why a person still owns the edges that are hard to undo.
 
 | Post | Role |
 | --- | --- |
 | [Eval gates](/posts/eval-gates-not-theater/) | Automatic tests before you trust the change |
 | [Human approval](/posts/human-approval-merge-button/) | A person still hits merge |
-| [Don't paste your GitHub key in chat](/posts/github-tokens-for-agent-fleets/) | Your login vs a robot login, if you add a GitHub App |
+| [Don't paste your GitHub key in chat](/posts/dont-paste-your-github-key-in-chat/) | Your login vs a robot login, if you add a GitHub App |
 | **This post** | The full lock **without** needing a GitHub App |
 
 On the About page, [Eval gates](/about/?node=eval) and [Human approval](/about/?node=human) are the idea. A robot that merges is a convenience on top.
@@ -118,7 +119,7 @@ The first time I had no GitHub App, the lock printed the step and I still had to
 2. That door needs a reason, passed automatic tests, and a stamp on this version.
 3. On a pass, the door prints your steps and does not merge.
 4. On a fail, the door names the gap and does not ask for a secret key.
-5. Later, only if you want a robot to click, you add your own GitHub App. The [key post](/posts/github-tokens-for-agent-fleets/) is that step.
+5. Later, only if you want a robot to click, you add your own GitHub App. The [key post](/posts/dont-paste-your-github-key-in-chat/) is that step.
 
 ## What this is not
 

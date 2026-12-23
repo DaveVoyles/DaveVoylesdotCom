@@ -53,7 +53,7 @@ A decision package is short on purpose. It says what the agent wants to do, why 
 
 Routine work can run on its own after the checks. The short list always pauses.
 
-![Two columns. Routine work runs on its own after the checks. Force-pushes, secrets, destroying data, production changes, anything sent out, and public claims always pause for a person. A guess, or a change across projects, also waits.](/images/posts/human-approval-runs-or-pauses.svg "Routine work runs after the checks. The short list always waits for a person.")
+![Routine work runs on its own after the checks. Force-pushes, secrets, anything data-destructive, production infrastructure changes, anything sent out, and public claims always pause for a person. A guess, or a change across projects, also waits.](/images/posts/human-approval-runs-or-pauses.svg "Routine work runs after the checks. The short list always waits for a person.")
 
 *Speed lives in the middle. A person owns the edges that are hard to undo.*
 
@@ -85,7 +85,7 @@ On the [About page](/about/?node=human), human approval sits **below** eval gate
 
 ## How an agent should treat the person
 
-![Two columns. A good helper says why it stopped, packages the decision, and never approves itself. A bad one buries the risk, retries until a pass appears, and treats a delay as a bug.](/images/posts/human-approval-good-and-bad.svg "Say why it stopped, and wait. Do not bury the risk or retry until a pass appears.")
+![A good helper says why it stopped, packages the decision, and never approves itself. A bad one buries the risk, retries until a pass appears, and treats a delay as a bug.](/images/posts/human-approval-good-and-bad.svg "Say why it stopped, and wait. Do not bury the risk or retry until a pass appears.")
 
 *The useful tell is what the helper does when a check fails.*
 
@@ -98,6 +98,6 @@ A well-built agent stops, says what it found, and hands over a decision. A poorl
 3. Keep the pause list above, every time.
 4. When a stop fires, the agent packages why, what it checked, and the decision.
 
-Later posts in this series lean on the same shape: [Landing floor without a GitHub App](/posts/landing-floor-without-a-github-app/), [Don't paste your GitHub key in chat](/posts/github-tokens-for-agent-fleets/), [Claim safety: evidence before metrics](/posts/claim-safety-evidence-before-metrics/).
+Later posts in this series lean on the same shape: [Landing floor without a GitHub App](/posts/landing-floor-without-a-github-app/), [Don't paste your GitHub key in chat](/posts/dont-paste-your-github-key-in-chat/), [Claim safety: evidence before metrics](/posts/claim-safety-evidence-before-metrics/).
 
 **Bottom line:** if your architecture has no place for a human to say no, you did not build a production system. You built a demo dressed up with automatic checks.
