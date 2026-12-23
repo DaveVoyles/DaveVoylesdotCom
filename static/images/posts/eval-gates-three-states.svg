@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 680" width="400" height="680" role="img" aria-label="Three states of the check. Green means it runs. Amber means it waits for a person. Red means it stops and tells someone.">
+  <!-- tokens: canvas #0a0f0c, surface #101813, ink #e8f1ea, muted #93a69a, verified #50c4b8, review #e8b050, blocked #e87870 -->
+  <rect width="400" height="680" rx="16" fill="#0a0f0c"/>
+  <text x="24" y="42" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">Three answers from the check</text>
+  <text x="24" y="68" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#93a69a">Green runs. Amber waits. Red stops.</text>
+
+  <rect x="24" y="96" width="352" height="168" rx="12" fill="#101813" stroke="#50c4b8" stroke-width="2.5"/>
+  <text x="44" y="126" font-family="Verdana, Geneva, sans-serif" font-size="13" font-weight="bold" fill="#50c4b8">VERIFIED · GREEN</text>
+  <text x="44" y="168" font-family="Verdana, Geneva, sans-serif" font-size="26" font-weight="bold" fill="#e8f1ea">Runs</text>
+  <text x="44" y="202" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#e8f1ea">Every check passed.</text>
+  <text x="44" y="228" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#93a69a">Nothing is on the stop list.</text>
+
+  <rect x="24" y="284" width="352" height="168" rx="12" fill="#101813" stroke="#e8b050" stroke-width="2.5"/>
+  <text x="44" y="314" font-family="Verdana, Geneva, sans-serif" font-size="13" font-weight="bold" fill="#e8b050">REVIEW · AMBER</text>
+  <text x="44" y="356" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">Waits for a person</text>
+  <text x="44" y="390" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#e8f1ea">The answer is unclear.</text>
+  <text x="44" y="416" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#93a69a">It never turns itself green.</text>
+
+  <rect x="24" y="472" width="352" height="168" rx="12" fill="#101813" stroke="#e87870" stroke-width="2.5"/>
+  <text x="44" y="502" font-family="Verdana, Geneva, sans-serif" font-size="13" font-weight="bold" fill="#e87870">BLOCKED · RED</text>
+  <text x="44" y="538" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">Stops and tells</text>
+  <text x="44" y="566" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">someone</text>
+  <text x="44" y="598" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#e8f1ea">A check failed. A person is told.</text>
+</svg>

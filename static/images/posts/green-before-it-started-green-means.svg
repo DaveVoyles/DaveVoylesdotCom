@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640" role="img">
+  <title>What green means</title>
+  <style>
+    :root {
+      --ds-canvas: rgb(10, 15, 12);
+      --ds-surface: rgb(16, 24, 19);
+      --ds-ink: rgb(232, 241, 234);
+      --ds-text-muted: rgb(147, 166, 154);
+      --ds-border: rgb(31, 47, 37);
+      --ds-blocked: rgb(232, 120, 112);
+      --ds-review: rgb(232, 176, 80);
+      --ds-verified: rgb(80, 196, 184);
+    }
+    text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  </style>
+  <rect width="360" height="640" fill="var(--ds-canvas)"/>
+  <text x="20" y="36" fill="var(--ds-ink)" font-size="22">What green means</text>
+  <text x="20" y="60" fill="var(--ds-text-muted)" font-size="15">Only one answer is a pass.</text>
+
+  <rect x="16" y="80" width="328" height="124" rx="8" fill="var(--ds-surface)" stroke="var(--ds-border)"/>
+  <rect x="28" y="94" width="72" height="22" rx="11" fill="var(--ds-blocked)"/>
+  <text x="64" y="110" text-anchor="middle" fill="var(--ds-canvas)" font-size="13">Blocked</text>
+  <text x="28" y="140" fill="var(--ds-ink)" font-size="16">Any required check failed</text>
+  <text x="28" y="162" fill="var(--ds-ink)" font-size="16">or was cancelled?</text>
+  <text x="28" y="188" fill="var(--ds-blocked)" font-size="18">Red</text>
+
+  <rect x="16" y="216" width="328" height="124" rx="8" fill="var(--ds-surface)" stroke="var(--ds-border)"/>
+  <rect x="28" y="230" width="68" height="22" rx="11" fill="var(--ds-review)"/>
+  <text x="62" y="246" text-anchor="middle" fill="var(--ds-canvas)" font-size="13">Review</text>
+  <text x="28" y="276" fill="var(--ds-ink)" font-size="16">Any still queued</text>
+  <text x="28" y="298" fill="var(--ds-ink)" font-size="16">or running?</text>
+  <text x="28" y="324" fill="var(--ds-review)" font-size="18">Wait</text>
+
+  <rect x="16" y="352" width="328" height="108" rx="8" fill="var(--ds-surface)" stroke="var(--ds-border)"/>
+  <rect x="28" y="366" width="78" height="22" rx="11" fill="var(--ds-verified)"/>
+  <text x="67" y="382" text-anchor="middle" fill="var(--ds-canvas)" font-size="13">Verified</text>
+  <text x="28" y="412" fill="var(--ds-ink)" font-size="16">Every required check passed?</text>
+  <text x="28" y="442" fill="var(--ds-verified)" font-size="18">Green</text>
+
+  <rect x="16" y="472" width="328" height="124" rx="8" fill="var(--ds-surface)" stroke="var(--ds-border)"/>
+  <rect x="28" y="486" width="68" height="22" rx="11" fill="var(--ds-review)"/>
+  <text x="62" y="502" text-anchor="middle" fill="var(--ds-canvas)" font-size="13">Review</text>
+  <text x="28" y="532" fill="var(--ds-ink)" font-size="16">Zero checks, or only</text>
+  <text x="28" y="554" fill="var(--ds-ink)" font-size="16">skipped ones?</text>
+  <text x="28" y="580" fill="var(--ds-review)" font-size="18">Wait</text>
+</svg>

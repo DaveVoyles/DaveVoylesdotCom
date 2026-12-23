@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 820" width="640" height="820" role="img">
+  <title>Six steps to build the exam</title>
+  <desc>Pick 10 to 20 past changes, write the answer key, prove each one catchable, add healthy controls, run it three times, and keep the misses as written rules you have not switched on.</desc>
+  <style>
+    svg {
+      --ds-canvas: rgb(10, 15, 12);
+      --ds-surface: rgb(16, 24, 19);
+      --ds-ink: rgb(232, 241, 234);
+      --ds-text-muted: rgb(147, 166, 154);
+      --ds-content: rgb(195, 211, 200);
+      --ds-human: rgb(110, 168, 230);
+      --ds-verified: rgb(80, 196, 184);
+      --ds-review: rgb(232, 176, 80);
+      --ds-agent: rgb(176, 148, 220);
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  </style>
+  <rect width="640" height="820" fill="var(--ds-canvas)"/>
+  <text x="32" y="52" fill="var(--ds-ink)" font-size="34" font-weight="700">Build the exam</text>
+  <text x="32" y="92" fill="var(--ds-text-muted)" font-size="26">Six steps. Keep the questions frozen.</text>
+
+  <rect x="32" y="116" width="576" height="96" rx="8" fill="var(--ds-surface)" stroke="var(--ds-human)" stroke-width="3"/>
+  <text x="52" y="152" fill="var(--ds-human)" font-size="22" font-weight="700">1 · Human</text>
+  <text x="52" y="188" fill="var(--ds-ink)" font-size="28" font-weight="700">Pick 10 to 20 past changes</text>
+
+  <rect x="32" y="224" width="576" height="96" rx="8" fill="var(--ds-surface)" stroke="var(--ds-review)" stroke-width="3"/>
+  <text x="52" y="260" fill="var(--ds-review)" font-size="22" font-weight="700">2 · Review</text>
+  <text x="52" y="296" fill="var(--ds-ink)" font-size="28" font-weight="700">Write the answer key</text>
+
+  <rect x="32" y="332" width="576" height="96" rx="8" fill="var(--ds-surface)" stroke="var(--ds-verified)" stroke-width="3"/>
+  <text x="52" y="368" fill="var(--ds-verified)" font-size="22" font-weight="700">3 · Verified</text>
+  <text x="52" y="404" fill="var(--ds-ink)" font-size="28" font-weight="700">Prove each one catchable</text>
+
+  <rect x="32" y="440" width="576" height="96" rx="8" fill="var(--ds-surface)" stroke="var(--ds-agent)" stroke-width="3"/>
+  <text x="52" y="476" fill="var(--ds-agent)" font-size="22" font-weight="700">4 · Agent</text>
+  <text x="52" y="512" fill="var(--ds-ink)" font-size="28" font-weight="700">Add healthy controls</text>
+
+  <rect x="32" y="548" width="576" height="96" rx="8" fill="var(--ds-surface)" stroke="var(--ds-human)" stroke-width="3"/>
+  <text x="52" y="584" fill="var(--ds-human)" font-size="22" font-weight="700">5 · Human</text>
+  <text x="52" y="620" fill="var(--ds-ink)" font-size="28" font-weight="700">Run it three times</text>
+
+  <rect x="32" y="656" width="576" height="132" rx="8" fill="var(--ds-surface)" stroke="var(--ds-review)" stroke-width="3"/>
+  <text x="52" y="692" fill="var(--ds-review)" font-size="22" font-weight="700">6 · Review</text>
+  <text x="52" y="728" fill="var(--ds-ink)" font-size="24" font-weight="700">Keep the misses as written rules</text>
+  <text x="52" y="762" fill="var(--ds-ink)" font-size="24" font-weight="700">you have not switched on</text>
+</svg>

@@ -14,47 +14,55 @@ alt = "A green status lamp glows over an empty factory assembly line, with still
 caption = "The line had the all-clear. Nothing had started."
 +++
 
-Between November 30 and December 1, my merge tool refused the same pull request twice, and both times it was right. Another tool of mine had called that pull request "green" while the real tests hadn't even started. (A pull request is a proposed change waiting for approval.) Over those two days I got the question "is this pull request green?" wrong three different ways.
+Between November 30 and December 1, the tool that does the merge for us refused the same pull request twice, and both times it was right. Another tool of mine had called that pull request "green" while the real tests hadn't even started. (A pull request is a proposed change waiting for approval.) Over those two days I got the question "is this pull request green?" wrong three different ways.
 
-Picture a pilot's pre-flight checklist. Someone glances at it, sees one tick and no crosses, and declares the plane ready to go, when the sheet was only half printed. That was my tool.
+Picture a half-printed pre-flight checklist. One tick, no crosses, and someone calls the plane ready. That was my tool.
 
-In my setup, AI agents ask it all day long and act on the answer, where a person would have glanced at the merge button. When the answer is wrong, everything keeps running: a good change sits there refused, or a change moves ahead before anything has tested it, and every log line looks ordinary.
+AI agents ask it all day long and act on the answer, where a person would have glanced at the merge button. When the answer is wrong, everything keeps running: a good change sits there refused, or a change moves ahead before anything has tested it.
 
-The rule I ended up with is this: **green means the newest run of every check you require has finished and passed, and nothing is still waiting to start.** Zero checks isn't green, skipped isn't a pass, cancelled is a failure, and a check you don't require is only a suggestion.
+A required check is one your team has marked as the one that must pass before a change can merge. The rule I ended up with is this: **green means the newest run of every check you require has finished and passed, and nothing is still waiting to start.** Zero checks isn't green, skipped isn't a pass, cancelled is a failure, and a check you don't require is only a suggestion.
+
+![Four questions about a pull request. If any required check failed or was cancelled, the answer is red. If any check is still queued or running, the answer is wait. If every required check has passed, the answer is green. If there are zero checks, or only skipped ones, the answer is wait.](/images/posts/green-before-it-started-green-means.svg)
+
+*Only one of these is green.*
 
 > In short: green should mean every required check has run and passed on its newest try, with nothing still waiting to start.
 
-![Three check lists. In the first, an older failed gates run sits above a newer passed gates run, and the merge tool answers no. In the second, only a passed triage row is listed, gates is queued with no row yet, and the wait tool answers green. In the third, a failed content tests row is tagged not required, and merge stays open.](/images/posts/green-before-it-started-fig1-three-mistakes.png)
+![Three check lists. In the first, an older failed gates run sits above a newer passed gates run, and the answer is no. In the second, only a passed triage row is listed, gates is queued with no row yet, and the wait tool answers green. In the third, a failed content tests row is tagged not required, and merge stays open.](/images/posts/green-before-it-started-fig1-three-mistakes.png)
 
 *Three ways the answer can be wrong. In each list, "gates" is the required check that runs the real tests, and "triage" is a quick early one. Left: an old failure still on the sheet. Middle: a required check that hasn't shown up yet. Right: a red check nobody had to respect.*
 
+![Three mistakes. An old failure still on the sheet: the tool said no, and the newest try had passed, so it should have said green. A required check that had not started: the tool said green, and it should have said wait. A red check nobody had to respect: the required checks stayed green because that failure was not required, and it should have been able to say red and stop the merge.](/images/posts/green-before-it-started-three-mistakes.svg)
+
+*What the tool answered, and what it should have answered.*
+
 ## The old failure that wouldn't leave the sheet
 
-The first mistake was a false red, which is the friendlier kind, since it only wastes time. A pull request failed its main check once, somebody ran it again, and the second try passed. My merge tool still refused, saying a check was failing.
+The first mistake said no when the answer was yes, which is the friendlier kind of red, since it only wastes time. A pull request failed its main check once, somebody ran it again, and the second try passed. The tool that does the merge for us still refused, saying a check was failing.
 
-GitHub keeps both attempts on the sheet, the failure from the first try and the success from the second, as two lines with the same name. My tool counted every line, saw a failure, and said no. A change that ever needed a second try could never merge. The fix is to keep only the newest line for each check and ignore its older attempts.
+GitHub keeps both tries, the failure and the later success, as two lines with the same name. The tool counted every line, saw a failure, and said no. A change that ever needed a second try could never merge. The fix is to keep only the newest line for each check and ignore its older attempts.
 
-The wait tool (the one that blocks until checks settle and then reports) was brand new that morning, and it shipped with the same mistake. One fix covered both tools that evening.
+The wait tool, the helper that sits until every check has settled and then answers, was brand new that morning, and it shipped with the same mistake. One fix covered both tools that evening.
 
 Here's the rule most of us would write first ("no failures means green") next to the rule from above. Each row is a made-up sheet, and "gates" is the one required check.
 
-| Case | What the sheet holds | Naive rule | Fixed rule |
-|---|---|---|---|
-| Second try | old "gates" failure, newer "gates" success | red | green |
-| Not started | only "triage" passed, "gates" has no line yet | green | wait |
-| Zero checks | nothing at all | green | wait |
-| Cancelled | "gates" was cancelled | green | red |
-| Skipped only | "gates" was skipped | green | wait |
-| Newer failure | old success, newer failure | red | red |
-| Done | "triage" and "gates" both passed | green | green |
+| Case | Naive rule | Fixed rule |
+|---|---|---|
+| Second try: old gates failure, newer gates success | red | green |
+| Not started: only triage passed, gates has no line yet | green | wait |
+| Zero checks: nothing at all | green | wait |
+| Cancelled: gates was cancelled | green | red |
+| Skipped only: gates was skipped | green | wait |
+| Newer failure: old success, newer failure | red | red |
+| Done: triage and gates both passed | green | green |
 
 The second-try row is the first rule being too strict. Four others are it saying green when nothing useful has passed, and that direction hurts.
 
 ## Green before anything ran
 
-The second mistake was the dangerous kind. A different wait tool said a pull request was green while its required check, the one that runs the real test suite, hadn't even started.
+The second mistake was the dangerous kind. A different wait tool said a pull request was green while its required check, the one that runs the real group of tests, hadn't even started.
 
-When you push a change, GitHub queues up the jobs that should run on it. A job still in the queue usually has no line on the sheet yet. It isn't listed as pending, it just isn't listed, which surprised me. So for a little while the sheet held one line, a quick triage check that had already passed. From the wait tool's side that was one check and no failures, so it reported green. My merge tool, which does know which checks are required, refused, and refused a second time when the agent tried again. If the merge tool had been as trusting as the wait tool, the change would have landed before its real tests ran.
+When you send a change to GitHub, it lines up the jobs that should run on it. A job still in line usually has no line on the sheet yet. It isn't listed as waiting, it just isn't listed. For a little while the only line was a quick triage check that had already passed, so the wait tool reported green. The tool that does the merge for us knows which checks are required, so it refused, and refused again when the agent tried a second time. If it had been as trusting, the change would have merged before its real tests ran.
 
 {{< motion-figure gif="/images/posts/green-before-it-started-fig2-queued-then-green.webp" still="/images/posts/green-before-it-started-fig2-queued-then-green-final.png" width="1600" height="840" alt="A check list with a passed triage row and an empty gates slot, which the old wait tool reads as green. Then a fixed wait tool answers wait until a gates row appears, runs, and passes, and only then answers green." >}}
 
@@ -64,17 +72,17 @@ Now every required check has to be on the sheet and passing, and nothing for tha
 
 ## The test that caught it and couldn't stop it
 
-The third mistake was on my own website, and I'd bet it's sitting in more repos than the other two.
+The third mistake was on my own website.
 
-On November 30 the site's content tests caught a real problem on a draft post: an oversized cover image. They ran as a separate job, though, and that job wasn't a required check. So the tests went red, the required checks stayed green, and nothing stood between that draft and a merge. If it had landed, the same tests would have failed later in the deploy, after the change was already on the main branch. That's an annoying time to learn about it.
+On November 30 the site's content tests caught a real problem on a draft post: an oversized cover image. They ran as a separate job, though, and that job wasn't a required check. So the tests went red, the required checks stayed green, and nothing stood between that draft and a merge. If it had merged, the same tests would have failed later in the deploy, after the change was already on the main branch. That's an annoying time to learn about it.
 
-The fix, which landed December 1, moved the content tests into the build check the site already requires, so they run before the site is built, the same gates the deploy runs. I raised that check's time limit from five minutes to ten (the tests took about a minute), and I deleted the separate job so there was one place to look instead of two that could disagree.
+The fix, which went in on December 1, moved the content tests into the build check the site already requires, so they run before the site is built, the same gates the deploy runs. I raised that check's time limit from five minutes to ten (the tests took about a minute), and I deleted the separate job so there was one place to look instead of two that could disagree.
 
 Sometimes a check that isn't required is one you meant to leave optional. Make that choice on purpose, because a red check nobody must respect looks just like one that blocks. My last post, ["All my checks passed, and the build still broke"](https://davevoyles.com/posts/ci-that-only-checked-what-you-touched/), was about checks that ran the wrong tests. This one is about reading the checks that did run.
 
 ## For the engineers: the rule as code
 
-Everyone else can skip the box. This is a simplified version of the rule. It keeps the newest run of each check and applies the rule in order. I ran it against the seven made-up cases from the table above, and it gave the "fixed" column.
+Everyone else can skip the box. It is the rule written for a computer to follow. It keeps the newest run of each check and applies the rule in order. I ran it against the seven made-up cases from the table above, and it gave the "fixed" column.
 
 ```jq
 # is-green.jq
@@ -107,11 +115,11 @@ def state:
   else "green" end
 ```
 
-My rule is stricter than GitHub's in one place. GitHub's docs say a required check can be successful, skipped or neutral and still let you merge. If the only thing that "passed" was skipped, nothing ran, and I'd rather wait than land on that.
+My rule is stricter than GitHub's in one place. GitHub's docs say a required check can be successful, skipped or neutral and still let you merge. If the only thing that "passed" was skipped, nothing ran, and I'd rather wait than merge on that.
 
 ## Questions before you trust a green light
 
-If only people read your merge button, these mistakes cost a few confused minutes. Once a script or an agent acts on green, it follows whatever the definition says on every run. Before there was a shared wait tool, my agents each wrote their own polling loops, and some of those loops read a cancelled run as a pass. Now the docs point every wait on checks at the shared tool.
+If only people read your merge button, these mistakes cost a few confused minutes. Once a script or an agent acts on green, it follows whatever the definition says on every run. Before there was a shared wait tool, my agents each wrote their own repeated checks, and some of those checks read a cancelled run as a pass. Now the docs point every wait on checks at the shared tool.
 
 Questions worth asking, no code required:
 
