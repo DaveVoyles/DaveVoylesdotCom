@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="The old test treated private work as anything in a private folder. The new test is a short list of what is sensitive.">
+  <rect width="800" height="500" fill="#0a0f0c"/>
+  <text x="40" y="52" font-family="Verdana, Geneva, sans-serif" font-size="32" font-weight="bold" fill="#e8f1ea">The test is what's sensitive</text>
+  <text x="40" y="86" font-family="Verdana, Geneva, sans-serif" font-size="20" fill="#93a69a">Where the work lives is not the test.</text>
+
+  <rect x="40" y="118" width="348" height="300" rx="14" fill="#101813" stroke="#e87870" stroke-width="2"/>
+  <text x="64" y="158" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e87870">OLD TEST</text>
+  <text x="64" y="206" font-family="Verdana, Geneva, sans-serif" font-size="28" font-weight="bold" fill="#e8f1ea">Private work</text>
+  <text x="64" y="258" font-family="Verdana, Geneva, sans-serif" font-size="28" fill="#7fd39a">↓</text>
+  <text x="64" y="312" font-family="Verdana, Geneva, sans-serif" font-size="26" font-weight="bold" fill="#e8f1ea">Anything in a</text>
+  <text x="64" y="350" font-family="Verdana, Geneva, sans-serif" font-size="26" font-weight="bold" fill="#e8f1ea">private folder</text>
+
+  <rect x="412" y="118" width="348" height="300" rx="14" fill="#101813" stroke="#50c4b8" stroke-width="2"/>
+  <text x="436" y="158" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#50c4b8">NEW TEST</text>
+  <text x="436" y="230" font-family="Verdana, Geneva, sans-serif" font-size="28" font-weight="bold" fill="#e8f1ea">A short list of</text>
+  <text x="436" y="270" font-family="Verdana, Geneva, sans-serif" font-size="28" font-weight="bold" fill="#e8f1ea">what's sensitive</text>
+
+  <text x="40" y="464" font-family="Verdana, Geneva, sans-serif" font-size="20" fill="#93a69a">A row is private only when the writing would expose that list.</text>
+</svg>
