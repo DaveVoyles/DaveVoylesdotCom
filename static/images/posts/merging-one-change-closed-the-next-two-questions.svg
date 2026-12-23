@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600" role="img" aria-label="Two questions before it merges. Can this change be merged cleanly? Has every waiting change been moved to the main line? Yes to both means merge and clean up. Anything else means stop.">
+  <rect width="400" height="600" rx="16" fill="#0a0f0c"/>
+  <text x="24" y="40" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="700" fill="#e8f1ea">Two questions</text>
+  <text x="24" y="68" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#93a69a">Before it merges.</text>
+
+  <rect x="24" y="92" width="352" height="200" rx="12" fill="#101813" stroke="#e8b050" stroke-width="2"/>
+  <text x="44" y="128" font-family="Verdana, Geneva, sans-serif" font-size="16" font-weight="700" fill="#e8b050">1</text>
+  <text x="72" y="128" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">Can this change be</text>
+  <text x="72" y="156" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">merged cleanly?</text>
+  <text x="44" y="200" font-family="Verdana, Geneva, sans-serif" font-size="16" font-weight="700" fill="#e8b050">2</text>
+  <text x="72" y="200" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">Has every waiting</text>
+  <text x="72" y="228" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">change been moved</text>
+  <text x="72" y="256" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">to the main line?</text>
+
+  <line x1="108" y1="292" x2="108" y2="314" stroke="#50c4b8" stroke-width="3"/>
+  <polygon points="96,314 120,314 108,328" fill="#50c4b8"/>
+  <line x1="292" y1="292" x2="292" y2="314" stroke="#e87870" stroke-width="3"/>
+  <polygon points="280,314 304,314 292,328" fill="#e87870"/>
+
+  <rect x="24" y="328" width="168" height="220" rx="12" fill="#101813" stroke="#50c4b8" stroke-width="2"/>
+  <text x="40" y="368" font-family="Verdana, Geneva, sans-serif" font-size="16" font-weight="700" fill="#50c4b8">YES TO BOTH</text>
+  <text x="40" y="412" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">Merge and</text>
+  <text x="40" y="440" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">clean up</text>
+
+  <rect x="208" y="328" width="168" height="220" rx="12" fill="#101813" stroke="#e87870" stroke-width="2"/>
+  <text x="224" y="368" font-family="Verdana, Geneva, sans-serif" font-size="16" font-weight="700" fill="#e87870">ANYTHING ELSE</text>
+  <text x="224" y="412" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#e8f1ea">Stop</text>
+</svg>

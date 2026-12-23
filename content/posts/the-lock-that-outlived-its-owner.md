@@ -18,7 +18,7 @@ Picture a meeting room with a sign on the door that flips to "in use." Now pictu
 
 I had that exact problem in my own tools, and I didn't see it until a reviewer pointed at it. Nothing had broken yet. It would have taken one badly timed restart.
 
-Here's the setup. My AI coding assistants don't merge their own work by hand. They run a small program of mine that checks a change, merges it, and tidies up afterwards. The assistants are only allowed to wait about two minutes on any one command, and a careful merge can take longer than that, so the program learned to work in the background. An assistant starts it, walks away, and checks back later to ask whether the change landed.
+Here's the setup. My AI coding assistants don't merge their own work by hand. They run a small program of mine that checks a change, merges it, and tidies up afterwards. The assistants are only allowed to wait about two minutes on any one step, and a careful merge can take longer than that, so the program learned to work in the background. An assistant starts it, walks away, and checks back later to ask whether the change was merged.
 
 Background work needs an "in use" sign, because you never want two copies merging the same change at once. Programmers call that sign a **lock**. Mine was the simplest kind there is. The program created an empty folder, and any other copy that saw the folder knew to stay out. When the work finished, the program deleted the folder.
 
@@ -32,11 +32,15 @@ That works until the program dies before it can clean up. If the computer restar
 
 ## Put a name on the sign
 
-The fix is small. When the program puts up its sign, it also writes down its own ID number, the one the computer hands to every running program. Think of it as signing the "in use" sheet instead of only ticking a box.
+The fix is small. When the program puts up its sign, it also writes down its own ID number, the pid in the picture, the one the computer hands to every running program. Think of it as signing the "in use" sheet instead of only ticking a box.
 
 Now when another copy finds the sign up, it has something to check. It reads the number and asks the computer a yes or no question: is that program still running? If the answer is yes, it waits its turn, same as before. If the answer is no, it knows the sign is stale. It takes the sign down, makes a note of what it did and whose sign it was, and gets on with the job.
 
 That note matters more than it sounds. On the day something odd happens, I can see that a sign was cleared and why, instead of guessing.
+
+![A sign filled in as held by an example ID. The next arrival reads the number and asks if that program is still there. Yes means it waits. No means it takes the tag off, notes that it cleared the sign, and carries on.](/images/posts/the-lock-that-outlived-its-owner-name-on-the-sign.svg)
+
+*The next arrival reads the name and asks whether that program is still there.*
 
 | What's going on | The old sign | The sign with a name |
 | :--- | :--- | :--- |
@@ -44,7 +48,7 @@ That note matters more than it sounds. On the day something odd happens, I can s
 | The worker died, or the computer restarted | Wait forever | See that nobody's there, clear it, carry on |
 | The sign went up but the name never got written | Wait forever | Treat it as abandoned, clear it, carry on |
 
-For the engineers reading along, this is the heart of it, trimmed from the real script. Everyone else can skip the box.
+For the engineers reading along, this is the heart of it, trimmed from the real program. Everyone else can skip the box.
 
 ```bash
 take_lock() { mkdir "$lock" 2>/dev/null && echo $$ > "$lock/pid"; }
@@ -75,7 +79,7 @@ If the sign carried the starter's name, the very next check would look for the s
 
 ## What this doesn't fix
 
-I'd rather tell you than have you find out. While the fix was being reviewed, a reviewer found a smaller gap inside it. If two copies show up at the same moment and both see an abandoned sign, both can decide it's theirs to clear. The window for that is tiny, and it's written down as follow-up work, but it isn't closed. For something that many jobs use at once, I'd reach for a purpose-built locking tool, such as `flock`, instead of a folder with a name in it.
+I'd rather tell you than have you find out. While the fix was being reviewed, a reviewer found a smaller gap inside it. If two copies show up at the same moment and both see an abandoned sign, both can decide it's theirs to clear. The gap is tiny, and it's written down as follow-up work, but it isn't closed. For something that many jobs use at once, I'd reach for a ready-made locking tool from the operating system, instead of a folder with a name in it.
 
 There's also an assumption baked in. Every copy of my program runs under the same user account on the same computer. If that weren't true, the "is that program still running?" question could come back with a wrong no, and a second copy would walk in on a job that was still going.
 

@@ -67,7 +67,7 @@ agent drafts drift" and "Voice do / don't"). Plan:
 
 **Voice exemplars.** Read both before drafting:
 `content/posts/advisory-pr-triage.md` and
-`content/posts/per-checkout-isolation.md`. Dave approved them as the sound
+`content/posts/two-agents-one-scratch-folder.md`. Dave approved them as the sound
 he wants. On 2026-12-08 both were brought to the plain-language bar below, on
 Dave's go, as a level pass that kept their voice. Do not copy the 2011-2014 Wayback-recovered gaming posts; they are
 a different era. Do not mine posts that are scheduled but not yet live.

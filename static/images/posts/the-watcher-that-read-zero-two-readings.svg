@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520" overflow="hidden" role="img">
+  <title>What the log showed, and what was true</title>
+  <style>
+    :root {
+      --ds-canvas: rgb(10, 15, 12);
+      --ds-surface: rgb(16, 24, 19);
+      --ds-ink: rgb(232, 241, 234);
+      --ds-text-muted: rgb(147, 166, 154);
+      --ds-border: rgb(31, 47, 37);
+      --ds-verified: rgb(80, 196, 184);
+      --ds-blocked: rgb(232, 120, 112);
+      --ds-warn: rgb(214, 168, 72);
+    }
+    text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  </style>
+  <rect width="360" height="520" fill="var(--ds-canvas)"/>
+  <text x="20" y="34" fill="var(--ds-ink)" font-size="20">Two readings</text>
+
+  <rect x="20" y="52" width="320" height="168" rx="12" fill="var(--ds-surface)" stroke="var(--ds-blocked)" stroke-width="2"/>
+  <text x="36" y="84" fill="var(--ds-blocked)" font-size="16">What the log showed</text>
+  <text x="36" y="120" fill="var(--ds-ink)" font-size="16">Idle 0 seconds</text>
+  <text x="36" y="150" fill="var(--ds-ink)" font-size="16">Lid open</text>
+  <text x="36" y="180" fill="var(--ds-ink)" font-size="16">No runner started</text>
+
+  <text x="36" y="248" fill="var(--ds-warn)" font-size="15">The safe default</text>
+  <text x="36" y="270" fill="var(--ds-warn)" font-size="15">filled the gap</text>
+
+  <rect x="20" y="284" width="320" height="200" rx="12" fill="var(--ds-surface)" stroke="var(--ds-verified)" stroke-width="2"/>
+  <text x="36" y="320" fill="var(--ds-verified)" font-size="16">What was true</text>
+  <text x="36" y="356" fill="var(--ds-ink)" font-size="16">Idle 49 seconds</text>
+  <text x="36" y="386" fill="var(--ds-ink)" font-size="16">Lid open</text>
+  <text x="36" y="416" fill="var(--ds-ink)" font-size="16">Tool not found</text>
+
+  <line x1="300" y1="210" x2="300" y2="276" stroke="var(--ds-warn)" stroke-width="3"/>
+  <polygon points="300,292 293,274 307,274" fill="var(--ds-warn)"/>
+</svg>

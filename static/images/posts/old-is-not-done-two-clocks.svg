@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="360" height="480" overflow="hidden" role="img">
+  <title>How old the item is, and how old the information is</title>
+  <style>
+    :root {
+      --ds-canvas: rgb(10, 15, 12);
+      --ds-surface: rgb(16, 24, 19);
+      --ds-ink: rgb(232, 241, 234);
+      --ds-text-muted: rgb(147, 166, 154);
+      --ds-border: rgb(31, 47, 37);
+      --ds-blocked: rgb(232, 120, 112);
+      --ds-verified: rgb(80, 196, 184);
+    }
+    text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  </style>
+  <rect width="360" height="480" fill="var(--ds-canvas)"/>
+  <text x="20" y="34" fill="var(--ds-ink)" font-size="20">Two clocks</text>
+
+  <rect x="16" y="52" width="328" height="190" rx="12" fill="var(--ds-surface)" stroke="var(--ds-border)" stroke-width="2"/>
+  <circle cx="78" cy="148" r="48" fill="var(--ds-canvas)" stroke="var(--ds-ink)" stroke-width="3"/>
+  <line x1="78" y1="148" x2="78" y2="114" stroke="var(--ds-ink)" stroke-width="3"/>
+  <line x1="78" y1="148" x2="108" y2="160" stroke="var(--ds-blocked)" stroke-width="3"/>
+  <text x="146" y="112" fill="var(--ds-ink)" font-size="16">How old</text>
+  <text x="146" y="136" fill="var(--ds-ink)" font-size="16">the item is</text>
+  <rect x="146" y="156" width="16" height="36" rx="2" fill="var(--ds-blocked)"/>
+  <polygon points="162,156 198,168 162,180" fill="var(--ds-blocked)"/>
+  <text x="146" y="216" fill="var(--ds-blocked)" font-size="15">Flag still raised</text>
+
+  <rect x="16" y="262" width="328" height="190" rx="12" fill="var(--ds-surface)" stroke="var(--ds-border)" stroke-width="2"/>
+  <circle cx="78" cy="358" r="48" fill="var(--ds-canvas)" stroke="var(--ds-ink)" stroke-width="3"/>
+  <line x1="78" y1="358" x2="78" y2="328" stroke="var(--ds-ink)" stroke-width="3"/>
+  <line x1="78" y1="358" x2="96" y2="370" stroke="var(--ds-verified)" stroke-width="3"/>
+  <text x="146" y="322" fill="var(--ds-ink)" font-size="16">How old your</text>
+  <text x="146" y="346" fill="var(--ds-ink)" font-size="16">information is</text>
+  <text x="146" y="386" fill="var(--ds-verified)" font-size="15">A page read</text>
+  <text x="146" y="410" fill="var(--ds-verified)" font-size="15">a minute ago</text>
+</svg>
