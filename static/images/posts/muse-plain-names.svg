@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Three plain names: helpers that stay between sessions, Muse running on its own locked computer, and a guard that checks sensitive network moves.">
+  <rect width="800" height="520" fill="#0a0f0c"/>
+  <text x="40" y="52" font-family="Verdana, Geneva, sans-serif" font-size="28" font-weight="bold" fill="#e8f1ea">Plain names for the jargon</text>
+  <text x="40" y="84" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#93a69a">Same products. The words a new reader actually needs.</text>
+
+  <rect x="40" y="116" width="720" height="112" rx="14" fill="#101813" stroke="#b094dc" stroke-width="2"/>
+  <text x="64" y="156" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#b094dc">HELPERS THAT STAY</text>
+  <text x="64" y="190" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">Named teammates, still there tomorrow</text>
+
+  <rect x="40" y="248" width="720" height="112" rx="14" fill="#101813" stroke="#50c4b8" stroke-width="2"/>
+  <text x="64" y="288" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#50c4b8">MUSE'S OWN COMPUTER</text>
+  <text x="64" y="322" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">A locked-down machine, made for Muse</text>
+
+  <rect x="40" y="380" width="720" height="112" rx="14" fill="#101813" stroke="#e8b050" stroke-width="2"/>
+  <text x="64" y="420" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#e8b050">THE GUARD</text>
+  <text x="64" y="454" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">Sensitive network moves get checked</text>
+</svg>
