@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 560" role="img" aria-label="Five jobs spend from one shared card: board scans, the status record, the review checker, the merge tool, and the daily summary. The hourly allowance was used up.">
+  <rect width="860" height="560" fill="#0a0f0c"/>
+  <text x="36" y="48" font-family="Verdana, Geneva, sans-serif" font-size="32" font-weight="bold" fill="#e8f1ea">Five jobs, one card</text>
+  <text x="36" y="82" font-family="Verdana, Geneva, sans-serif" font-size="20" fill="#93a69a">Keys that count against my account</text>
+
+  <g font-family="Verdana, Geneva, sans-serif" font-size="24" font-weight="bold" fill="#e8f1ea">
+    <rect x="36" y="112" width="340" height="64" rx="12" fill="#101813" stroke="#b094dc" stroke-width="2"/>
+    <text x="56" y="152">Board scans</text>
+    <rect x="36" y="188" width="340" height="64" rx="12" fill="#101813" stroke="#b094dc" stroke-width="2"/>
+    <text x="56" y="228">Status record</text>
+    <rect x="36" y="264" width="340" height="64" rx="12" fill="#101813" stroke="#b094dc" stroke-width="2"/>
+    <text x="56" y="304">Review checker</text>
+    <rect x="36" y="340" width="340" height="64" rx="12" fill="#101813" stroke="#b094dc" stroke-width="2"/>
+    <text x="56" y="380">Merge tool</text>
+    <rect x="36" y="416" width="340" height="64" rx="12" fill="#101813" stroke="#b094dc" stroke-width="2"/>
+    <text x="56" y="456">Daily summary</text>
+  </g>
+
+  <g stroke="#7fd39a" stroke-width="2" fill="none">
+    <path d="M376 144 H430"/>
+    <path d="M376 220 H430"/>
+    <path d="M376 296 H430"/>
+    <path d="M376 372 H430"/>
+    <path d="M376 448 H430"/>
+  </g>
+
+  <rect x="430" y="150" width="390" height="292" rx="16" fill="#101813" stroke="#a0a8b0" stroke-width="2"/>
+  <text x="454" y="194" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#a0a8b0">WALLET</text>
+  <text x="454" y="240" font-family="Verdana, Geneva, sans-serif" font-size="28" font-weight="bold" fill="#e8f1ea">Shared card</text>
+  <text x="454" y="278" font-family="Verdana, Geneva, sans-serif" font-size="22" fill="#93a69a">Hourly allowance</text>
+  <rect x="454" y="312" width="340" height="28" rx="6" fill="#1f2f25"/>
+  <rect x="454" y="312" width="28" height="28" rx="6" fill="#e87870"/>
+  <text x="454" y="380" font-family="Verdana, Geneva, sans-serif" font-size="26" font-weight="bold" fill="#e87870">Used up</text>
+
+  <text x="36" y="524" font-family="Verdana, Geneva, sans-serif" font-size="20" fill="#93a69a">Any one of them can empty it for the rest.</text>
+</svg>
