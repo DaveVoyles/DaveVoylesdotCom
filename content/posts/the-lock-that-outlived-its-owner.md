@@ -79,7 +79,7 @@ If the sign carried the starter's name, the very next check would look for the s
 
 ## What this doesn't fix
 
-I'd rather tell you than have you find out. While the fix was being reviewed, a reviewer found a smaller gap inside it. If two copies show up at the same moment and both see an abandoned sign, both can decide it's theirs to clear. The gap is a fraction of a second, and it's written down as follow-up work, but it isn't closed. For something that many jobs use at once, I'd reach for a ready-made locking tool from the operating system, instead of a folder with a name in it.
+I'd rather tell you than have you find out. While the fix was being reviewed, a reviewer found a smaller gap inside it. If two copies show up at the same moment and both see an abandoned sign, both can decide it's theirs to clear. The gap is tiny, and it's written down as follow-up work, but it isn't closed. For something that many jobs use at once, I'd reach for a ready-made locking tool from the operating system, instead of a folder with a name in it.
 
 There's also an assumption baked in. Every copy of my program runs under the same user account on the same computer. If that weren't true, the "is that program still running?" question could come back with a wrong no, and a second copy would walk in on a job that was still going.
 

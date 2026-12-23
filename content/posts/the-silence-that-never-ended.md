@@ -42,7 +42,7 @@ Swapping in padding that asks for a total length equal to the video's gave the s
 
 ## My first guess was wrong
 
-The stall showed up as a test that hung, not as a broken video somebody watched. The first theory was that the tool was waiting for someone to type. Many programs that run without a person watching them listen for a keypress by default, and a program waiting for a keypress inside an automated job will wait a very long time. It was a fair suspect.
+The stall showed up as a test that hung, not as a broken video somebody watched. The first theory was that the tool was waiting for someone to type. Many programs you start by typing a command listen for a keypress by default, and a program waiting for a keypress inside an automated job will wait a very long time. It was a fair suspect.
 
 It was a real trap, but it wasn't the one biting us. I tested that instead of assuming it: with the keyboard input closed, the render still stalled. Forcing the tool down to a single thread of work still stalled too. Only giving the padding a length made the stalls stop. When something fails one time in 25, loop the exact call until it fails again and narrow it down before you fix the thing you assumed. A guess that sounds right gets you a fix that also sounds right, and the stall keeps happening.
 
@@ -63,7 +63,7 @@ The fix went in over two changes, and none of it is clever.
 
 Then the proof. A follow-up change put the same limit on the padding in the other render scripts and ran each of them 50 times in a loop, with 0 stalls. It also ran the old step and the new one side by side on short and long tracks and got the same audio, sample for sample: the same decoded audio, hash for hash. I care about the "same audio" part as much as the "zero stalls" part, because a fix that changes how the films sound is just a new bug with better manners.
 
-One footnote: two of the programs that never pad audio were left out of this change. They don't use the step tied to the hang, but they don't have a deadline either, and "every call" ought to mean every call.
+One footnote: the calls in two scripts that never pad audio were left out of this change. They don't use the step tied to the hang, but they don't have a deadline either, and "every call" ought to mean every call.
 
 ## Why this matters more with agents
 

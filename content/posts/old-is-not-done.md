@@ -32,7 +32,7 @@ Both alarms had the same story. A nightly run failed, an alarm opened, and the n
 
 The pull request looked like the same thing in a different costume. Nobody had touched it in days, and every minute the page looked at it, saw how old it was, and called it stuck again. I read all three as old news dressed up as current news. For the two alarms, I was right.
 
-So the first cleanup had two parts, and both sounded reasonable. When a later nightly run of the same test on the same copy of the project passes, close the alarm and leave a note linking the passing run. And on the strip, hide any row older than 72 hours that hasn't been re-checked, sort it below the live ones, and stop counting it. That second rule shipped with a note saying, more or less, that a blocked pull request nobody has touched in 72 hours will also look stale, that this is intended, and that you should re-check before acting.
+So the first cleanup had two parts, and both sounded reasonable. When a later nightly run of the same test on the same branch passes, close the alarm and leave a note linking the passing run. And on the strip, hide any row older than 72 hours that hasn't been re-checked, sort it below the live ones, and stop counting it. That second rule shipped with a note saying, more or less, that a blocked pull request nobody has touched in 72 hours will also look stale, that this is intended, and that you should re-check before acting.
 
 The bug was sitting in that note, written down as a feature.
 
@@ -57,7 +57,7 @@ The next change was small. Rows for live pull requests now count as verified, be
 
 The next change left one thing alone on purpose. Stuck rows older than 72 hours still went quiet, because that was my original complaint, the pull request that showed up as stuck on every refresh. A second change a few minutes later reversed that too. A live pull request that has sat past its limit for a stage stays on the strip however old it is, and it goes quiet only when the page couldn't refresh it. The test that used to demand the opposite was replaced with one saying age alone never hides anything.
 
-I find that part a little funny, the way your own bugs get funny once they're fixed. The pull request I'd complained about was the strip working. It *was* stuck. What I really wanted was for it to stop being stuck, which is a job for me and not for a filter.
+The pull request I'd complained about was the strip working. It *was* stuck. What I really wanted was for it to stop being stuck, which is a job for me and not for a filter.
 
 ## The auto-close was too eager
 
@@ -69,8 +69,6 @@ Whether yours is an agent dashboard or an on-call page, these are the questions 
 
 ![Two clocks. The first is how old the item is, and its red flag is still raised. The second is how old your information about it is: a page read a minute ago.](/images/posts/old-is-not-done-two-clocks.svg)
 
-*Age of the item is not the same thing as age of the page that reported it.*
-
 - Do you separate how old an item is from how old your information about it is? The first is often the reason it matters. The second is the only good reason to doubt it.
 - When a row goes quiet, is it because the data couldn't be refreshed, and does the row say so?
 - Does a failure only close when a newer success answers that same failure, same check and same branch?
@@ -78,6 +76,6 @@ Whether yours is an agent dashboard or an on-call page, these are the questions 
 
 ## Quieter, for the right reason
 
-The strip is calmer now, and for a better reason. Old alarms close themselves when a later run proves them over. Live work stays on the list for as long as it's live, and the only things that go gray are things the page honestly couldn't check. I'd rather have a dashboard I can trust than one that's tidy, and those turned out to be different requests.
+I'd rather have a dashboard I can trust than one that's tidy, and those turned out to be different requests.
 
 Go read the hide rules on your own list tonight, especially any with a note saying the hiding is intended, and tell me what you find. The filter version of this mistake, a privacy rule that quietly threw away almost everything it touched, is in [A private repo is not private work](/posts/private-repo-not-private-work/).

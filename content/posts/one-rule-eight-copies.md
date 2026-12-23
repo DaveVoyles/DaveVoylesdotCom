@@ -64,7 +64,7 @@ The first version merged on a Saturday morning, and a second reviewing agent and
 
 The follow-up merged about an hour and a half after the first one, with the test count going from 133 to 137 checks. Each is a case where the code answered a slightly different question than the one being asked: approved at some point, rather than approved at this version, as it stood, by a review that's still in force.
 
-![A proposed change timeline. A counted SHIP is accepted at commit A. Four separate cases follow, each checked on its own: the comment is edited later, a docs-only change passes with no review, the review is dismissed, and a new commit B is pushed. The answers are unsure, no, no and unsure.](/images/posts/one-rule-eight-copies-fig3.png)
+![A proposed change timeline. A counted SHIP lands at commit A. Four separate cases follow, each checked on its own: the comment is edited later, a docs-only change passes with no review, the review is dismissed, and a new commit B is pushed. The answers are unsure, no, no and unsure.](/images/posts/one-rule-eight-copies-fig3.png)
 
 *Approved at this version, as it stood, by a review that's still in force. Each event breaks one of those three.*
 
@@ -79,6 +79,6 @@ Tests only prove the decider gives the answers I expected for the cases I though
 
 ## Keeping it at one copy
 
-The last piece keeps the work from leaking away. A new check fails any change that adds a second copy of the rule outside the one place, and the standards my agents read now point at the rule document instead of restating the rule in their own words. I didn't trust myself, or my agents, to remember not to write a ninth copy, so the build remembers for us.
+The last piece keeps the work from leaking away. A new check fails any change that adds verdict-reading code outside the decider, and the standards my agents read now point at the rule document instead of restating the rule in their own words. I didn't trust myself, or my agents, to remember not to write a ninth copy, so the build remembers for us.
 
 If more than one tool in your world decides whether something may ship, count how many copies of that rule you have. The number is probably bigger than you think, and the copies have probably drifted. Ask your team where the rule lives, whether there's one place every tool asks, what happens when that place can't tell, and what stops someone from quietly adding another copy. Mine found holes my tests never would have, once I made "unsure" mean no and let real changes try to break it.

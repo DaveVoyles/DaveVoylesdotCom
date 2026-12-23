@@ -45,13 +45,13 @@ Every hop is a place where a claim can pass along without anyone checking it, ex
 
 So I rank the ways a coding task can run. The order comes from whether I can see the work and what it costs.
 
-| Rank | Route | Where it runs | How I watch it |
-|---|---|---|---|
-| 1, the default | Bender, my engineering agent (Hermes, which I extend and operate) | The Pro | Hermex, the app that lists Hermes sessions |
-| 2 | Claude Code, briefed by Rex | The Pro | The Claude Remote app |
-| 3, avoid for now | Cloud agents through Rex's own tooling | Someone else's computer | Ask Rex |
+| Route | Where it runs, and how I watch it |
+|---|---|
+| 1, the default: Bender, my engineering agent (Hermes, which I extend and operate) | The Pro, in Hermex, the app that lists Hermes sessions |
+| 2: Claude Code, briefed by Rex | The Pro, in the Claude Remote app |
+| 3, avoid for now: Cloud agents through Rex's own tooling | Someone else's computer. Ask Rex |
 
-Cloud sits last because it counts against my monthly limit with the AI provider. I keep it for the days when a lot of jobs are running and I don't want to bury the machines at home, which isn't most days.
+Cloud sits last because it uses up plan usage. I keep it for the days when a lot of jobs are running and I don't want to bury the machines at home, which isn't most days.
 
 ## Two small settings decide whether a run exists to me
 

@@ -34,7 +34,7 @@ Here's the setup. I like small changes, because I can follow what changed withou
 
 Here's a made-up example, not one from the incident. Suppose change A adds a new piece of information to what a service reports, and change B shows that piece of information on a page. B can't be built without A, so B's author starts from A's work, and B points at A. That lets a reviewer look at the page change on its own, apart from the service change underneath it.
 
-Now A is approved. My tool merges A into the main line, then deletes A's working copy as part of tidying up. That's the old address disappearing. B was pointed at that branch, and what B should do now is point at the main line, which already contains A's work. Programmers call that move **retargeting**, and it's the change of address.
+Now A is approved. My tool merges A into the main line, then deletes A's working branch as part of tidying up. That's the old address disappearing. B was pointed at that branch, and what B should do now is point at the main line, which already contains A's work. Programmers call that move **retargeting**, and it's the change of address.
 
 GitHub's documentation says it files that change of address for you when the branch is deleted. In our case it didn't. The branch went away, and B closed. I never worked out why our run differed from the documentation, so I can't tell you whether it's a quirk of our setup or something else.
 
@@ -50,14 +50,14 @@ I want the tool to answer two questions before it touches anything the next chan
 
 The first question matters even when every automated test is a passing run. Passing tests don't tell you whether a change conflicts with the thing it's merging into. So the tool asks GitHub directly. If GitHub reports a conflict, the tool stops with its own distinct message and tells whoever is running it to update their branch from the main line first. If GitHub hasn't decided yet, the tool waits a moment and asks again, and if the answer is still undecided, it stops. An undecided answer is never treated as a yes.
 
-Only then does it look for open changes built on this one and move each of them to the main line. If any of those moves fails, it refuses to merge. When they all go through, it merges and removes the working copy in one step. The order matters, because looking after the waiting changes once their base is already gone would be too late to prevent what we saw.
+Only then does it look for open changes built on this one and move each of them to the main line. If any of those moves fails, it refuses to merge. When they all go through, it merges and removes the branch in one step. The order matters, because looking after the waiting changes once their base is already gone would be too late to prevent what we saw.
 
 | Part of the merge | Before | Now |
 | :--- | :--- | :--- |
 | Can it merge? | Found out during the merge attempt | Ask GitHub first |
 | Conflict or undecided answer | Failed late | Stops early and says so |
 | Waiting changes | Left to cleanup after the merge | Moved to the main line before the merge, and a failed move blocks the merge |
-| Merge and cleanup | Merge, delete the working copy | Same, but only after the checks and moves succeed |
+| Merge and cleanup | Merge, delete the branch | Same, but only after the checks and moves succeed |
 | The next change | Closed in our incident | Stays open for review |
 
 {{< motion-figure gif="/images/posts/landing-closed-the-next-pr-d2-merge-decision.gif" still="/images/posts/landing-closed-the-next-pr-d2-merge-decision-final.png" alt="The step that merges checks for a conflict and for an undecided answer. A waiting change that cannot be moved stops it. Only a clean run reaches the merge." >}}

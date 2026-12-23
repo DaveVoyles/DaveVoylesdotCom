@@ -27,7 +27,7 @@ When this goes wrong, parallel agents contaminate each other's evidence. A recei
 
 ![Two agents share one scratch folder, versus each working copy with its own space](/images/posts/per-checkout-isolation-shared-vs-checkout.png)
 
-*Left: two agents share one scratch folder, so receipts get overwritten and tests fail for no clear reason. Right: each checkout gets its own scratch space, so checkpoints read receipts they can trace back to that checkout.*
+*Left: two agents share one scratch folder, so receipts get overwritten and tests fail in a way that looks like bad timing. Right: each checkout gets its own scratch space, so checkpoints read receipts they can trace back to that checkout.*
 
 ## Where it hurt
 
@@ -43,7 +43,7 @@ Once you treat product names as the boundary, you keep finding shared places tha
 
 | Approach | What it optimizes | What breaks |
 | :--- | :--- | :--- |
-| One shared scratch folder | Demo speed; fewer folders to name | Parallel overwrites; the wrong receipt wins; tests that fail for no clear reason |
+| One shared scratch folder | Demo speed; fewer folders to name | Parallel overwrites; the wrong receipt wins; tests that fail in a way that looks like bad timing |
 | Separate by product or agent name | Branding clarity | Places that never heard the brand; two checkouts of the same product still collide |
 | Each checkout gets its own space | Honest parallel work; receipts that mean something | Slightly more care with paths up front, which is worth it |
 
