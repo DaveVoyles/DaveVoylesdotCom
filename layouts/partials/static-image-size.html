@@ -16,6 +16,16 @@
         {{- if and .Width .Height -}}{{- $out = dict "Width" .Width "Height" .Height -}}{{- end -}}
       {{- end -}}
     {{- end -}}
+  {{- else if and (eq (lower (path.Ext $file)) ".svg") (fileExists $file) -}}
+    {{- $hits := findRE `<svg[^>]*>` (os.ReadFile $file) 1 -}}
+    {{- with $hits -}}
+      {{- $open := index . 0 -}}
+      {{- $w := replaceRE `^.*(?:\s|^)width="([0-9]+)".*$` `$1` $open -}}
+      {{- $h := replaceRE `^.*(?:\s|^)height="([0-9]+)".*$` `$1` $open -}}
+      {{- if and (findRE `^[0-9]+$` $w 1) (findRE `^[0-9]+$` $h 1) -}}
+        {{- $out = dict "Width" $w "Height" $h -}}
+      {{- end -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 {{- return $out -}}

@@ -1429,6 +1429,10 @@
   max-width: 40%;
   margin-inline: auto;
 }
+.post-content .post-figure:has(img[src$=".svg"]) {
+  max-width: 480px;
+  margin-inline: auto;
+}
 .post-content .post-figure-link {
   display: block;
   cursor: zoom-in;
