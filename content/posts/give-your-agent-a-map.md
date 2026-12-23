@@ -1,6 +1,6 @@
 +++
 draft = true
-title = 'Give Your Agent a Map: How AGENTS.md Layering Actually Works'
+title = 'Give Your Agent a Map: the simple instruction file that stops your AI helper guessing'
 author = 'Dave Voyles'
 description = "Why my agents guess less than most: one plain Markdown file that gives them the tour, layered from global to project to folder so the closest rules win. What belongs in it, what ruins it, and a template you can steal."
 categories = ['Programming']
@@ -31,11 +31,10 @@ guess. Confidently.
 AGENTS.md is the tour. It's a plain Markdown file (a README written for
 agents instead of humans) that sits in the folder your agents work in. When
 an agent starts a task there, it reads the file first: what this place is,
-what's where, and what the rules are. Codex, Cursor, Aider, and a growing list
-of other tools read it natively. Claude Code runs the same play under its own
-name, CLAUDE.md. It doesn't read AGENTS.md directly, though an import lets
-the two coexist. The format is stewarded as an open standard, so this isn't
-one vendor's trick.
+what's where, and what the rules are. Most AI coding tools read it natively,
+including Codex and Cursor. Claude Code runs the same play under its own
+name, CLAUDE.md, and a one-line import lets the two coexist. The format is
+stewarded as an open standard, so this isn't one vendor's trick.
 
 ![One AGENTS.md file, read natively by most agent tools, with a one-line import bridge carrying it into Claude Code](/images/posts/give-your-agent-a-map-fig2-bridge.png)
 *One file, every tool. Most read it natively; Claude Code arrives by a one-line bridge.*
@@ -64,11 +63,6 @@ from the same map, with the local detail layered on top.
 
 *Three layers: global at the top, then the project, then the nested file in the folder you are working in. Every layer applies, and the closest one wins.*
 
-A detail worth knowing: tools implement this slightly differently. Codex, for
-example, stacks the files from the top down and lets the closer ones override,
-with a size cap on the combined total. The principle survives every
-implementation I've seen: *near beats far.*
-
 ## The discipline: it's a map, not an encyclopedia
 
 Here's where people ruin it. They hear "instructions for agents" and write a
@@ -78,10 +72,10 @@ and the important rules get lost in the pile.
 
 A map doesn't describe the territory. It shows you how to get around it.
 
-GitHub's own analysis of more than 2,500 repos backs the shape of this: the
-files that work cover commands, testing, project structure, code style,
-workflow, and boundaries, with the commands early, where an agent hits them
-first.
+GitHub studied more than 2,500 repos that use these files, and the ones that
+work cover the same six things: commands, testing, project structure, code
+style, workflow, and boundaries, with the commands early, where an agent hits
+them first.
 
 So the rules I run by:
 
@@ -106,10 +100,12 @@ So the rules I run by:
 One honest caveat: a map is not magic. One study found a stated rule broken
 in about 38% of runs when it lived in the file, versus under 2% when the same
 rule was repeated right before the task, so for a rule that absolutely
-cannot break, enforce it with tooling (permissions, hooks, sandboxes), not
-prose. AGENTS.md doesn't make an agent perfect. It makes the agent
-*oriented*. And oriented agents guess less, ask better questions, and waste
-fewer of your tokens wandering around.
+cannot break, enforce it with tooling (settings that refuse the action,
+automatic checks, a walled-off workspace), not prose. AGENTS.md doesn't make
+an agent perfect. It makes the agent *oriented*. And oriented agents guess
+less, ask better questions, and waste less of the usage you pay for
+wandering around. (Agents meter that usage in tokens, the units of text
+they read and write.)
 
 ![A three-step loop: the same mistake twice earns one line in the file, the next run reads it and the mistake stops, and stale lines get pruned](/images/posts/give-your-agent-a-map-fig3-failures.png)
 *The file grows from failures, one earned line at a time, and gets pruned as it grows.*
@@ -142,6 +138,33 @@ brackets, and you're done in five minutes:
 ```
 
 Three lines filled in beats a perfect system nobody starts.
+
+## The same file, for a folder that is not code
+
+Nothing above requires a software project. Here is the same shape filled in
+for a video folder:
+
+```markdown
+# AGENTS.md
+
+## What this folder is
+Raw footage, scripts, and finished videos. One subfolder per video.
+
+## What's where
+- [footage/] — raw clips, never edited in place
+- [scripts/] — one script per video, named by date
+- [finished/] — exported videos only
+
+## Rules
+- Never delete or rename anything in footage/
+- Drafts go in scripts/; only I move a video to finished/
+- Captions on every export
+```
+
+Same map, no code anywhere in it. A household admin folder, a research
+folder, a folder of family photos with rules about what never gets shared:
+the shape holds, because the agent's problem is the same in every folder.
+It does not know your rules until you write them down once.
 
 ## The takeaway
 
