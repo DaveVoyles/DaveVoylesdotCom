@@ -15,7 +15,7 @@ alt = "Hand on a red irreversible-action gate control, with force-push, prod-des
 caption = "The system names the limits. A person still says yes or no."
 +++
 
-This is **part 6** of the [Agent production system](/posts/agent-production-system/) series. Previous: [Claim safety](/posts/claim-safety-evidence-before-metrics/). Later: [GitHub tokens](/posts/github-tokens-for-agent-fleets/) and [the last click](/posts/landing-floor-without-a-github-app/).
+This is **part 6** of the [Agent production system](/posts/agent-production-system/) series. Previous: [Claim safety](/posts/claim-safety-evidence-before-metrics/). Later: [GitHub tokens](/posts/dont-paste-your-github-key-in-chat/) and [the last click](/posts/landing-floor-without-a-github-app/).
 
 ## Words I use below
 

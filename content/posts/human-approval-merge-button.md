@@ -131,6 +131,6 @@ The tell, either way, is what happens when a check fails or a gate fires. A well
 3. **Carve irreversible** — force-push, secrets, data-destructive, production infrastructure, external sends always pause.
 4. **Require decision briefs** — when a gate fires, the agent packages why, what it checked, and what you must decide.
 
-Later posts in this series lean on the same shape: [Landing floor without a GitHub App](/posts/landing-floor-without-a-github-app/), [GitHub tokens for agent fleets](/posts/github-tokens-for-agent-fleets/), [Claim safety: evidence before metrics](/posts/claim-safety-evidence-before-metrics/).
+Later posts in this series lean on the same shape: [Landing floor without a GitHub App](/posts/landing-floor-without-a-github-app/), [GitHub tokens for agent fleets](/posts/dont-paste-your-github-key-in-chat/), [Claim safety: evidence before metrics](/posts/claim-safety-evidence-before-metrics/).
 
 **Bottom line:** if your architecture has no place for a human to say no, you did not build a production system. You built a demo with continuous-integration cosplay.

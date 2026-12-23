@@ -121,7 +121,7 @@ Cloud is not a logo strip on a résumé. In this system, **Azure** (and GitHub/A
 3. **Harden the defaults** — drop capabilities, scope networks, keep secrets per-service, put risky traffic behind a VPN gateway.  
 4. **Put routine ops on a ladder** — plan → isolate → eval/policy → escalate irreversible (same shape as [human approval](/posts/human-approval-merge-button/)).
 
-Later posts in this series lean on the same production shape: [Eval gates](/posts/eval-gates-not-theater/), [Human approval](/posts/human-approval-merge-button/), [Claim safety](/posts/claim-safety-evidence-before-metrics/), [GitHub tokens](/posts/github-tokens-for-agent-fleets/), [Landing floor](/posts/landing-floor-without-a-github-app/).
+Later posts in this series lean on the same production shape: [Eval gates](/posts/eval-gates-not-theater/), [Human approval](/posts/human-approval-merge-button/), [Claim safety](/posts/claim-safety-evidence-before-metrics/), [GitHub tokens](/posts/dont-paste-your-github-key-in-chat/), [Landing floor](/posts/landing-floor-without-a-github-app/).
 
 **Steal this rule:** if you cannot draw the host layer, you do not yet have an agent **production** system — you have a conversation with nowhere to live.
 

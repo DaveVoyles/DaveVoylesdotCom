@@ -15,14 +15,14 @@ alt = "Locked steel hatch in a dark factory floor — the landing gate that will
 caption = "If the rule matters, it lives in the lock, not in a sticky note."
 +++
 
-Companion to [GitHub tokens for agent fleets](/posts/github-tokens-for-agent-fleets/) and the [agent production system](/posts/agent-production-system/) series.
+Companion to [GitHub tokens for agent fleets](/posts/dont-paste-your-github-key-in-chat/) and the [agent production system](/posts/agent-production-system/) series.
 
 ## Words I use below
 
 - **Agent** — a program that writes and lands code for you, in a chat session
 - **Pull request (PR)** — a proposed change waiting for review; on GitHub it has its own page, with a button to accept it
 - **Merge** — accepting that proposed change so it becomes part of the main project
-- **GitHub App** — a robot you install on a GitHub project so it can click buttons as itself — not as you; it can approve, and it can merge; people treat this robot as the “real” setup, and it is not — it is extra (this post does not tell you how to install one; if you later *want* that robot, read the [token post](/posts/github-tokens-for-agent-fleets/))
+- **GitHub App** — a robot you install on a GitHub project so it can click buttons as itself — not as you; it can approve, and it can merge; people treat this robot as the “real” setup, and it is not — it is extra (this post does not tell you how to install one; if you later *want* that robot, read the [token post](/posts/dont-paste-your-github-key-in-chat/))
 - **Lock** — a program that says no when a rule is broken; the agent cannot talk it into a yes; I also call this the **landing floor**
 - **Stamp** — a review that applies to **one exact version** of the code; “looks good” in chat is not a stamp
 - **Automatic tests** — checks that run by themselves when you propose a change; green means they passed
@@ -117,13 +117,13 @@ The merge door is the program. Chat is not. A session that reviewed the change a
 
 ## Where this sits in the series
 
-This post is the lock *without* the GitHub App. The [token post](/posts/github-tokens-for-agent-fleets/) is what you add when you *want* the robot to click. [Human approval](/posts/human-approval-merge-button/) is why a person still owns irreversible edges; this post is how the landing floor stays real even when the robot is missing.
+This post is the lock *without* the GitHub App. The [token post](/posts/dont-paste-your-github-key-in-chat/) is what you add when you *want* the robot to click. [Human approval](/posts/human-approval-merge-button/) is why a person still owns irreversible edges; this post is how the landing floor stays real even when the robot is missing.
 
 | Post | Role |
 |------|------|
 | [Eval gates](/posts/eval-gates-not-theater/) | Automatic tests before you trust the change |
 | [Human approval](/posts/human-approval-merge-button/) | A person still hits merge |
-| [GitHub tokens for agent fleets](/posts/github-tokens-for-agent-fleets/) | Your login vs a robot login, if you add a GitHub App |
+| [GitHub tokens for agent fleets](/posts/dont-paste-your-github-key-in-chat/) | Your login vs a robot login, if you add a GitHub App |
 | **This post** | The full lock **without** needing a GitHub App |
 
 On the About picture: [Eval gates](/about/?node=eval) and [Human approval](/about/?node=human) are the idea. A robot that merges is a convenience on top.
@@ -136,7 +136,7 @@ The first time I had no GitHub App, the lock printed a merge command. I still ha
 2. That door needs a **reason + green automatic tests + a stamp on this version**.  
 3. On pass: print **your** merge steps. Do not merge anyway.  
 4. On fail: name the gap. Do not ask for a secret key.  
-5. Later — only if you want a robot to click — add **your own** GitHub App ([token post](/posts/github-tokens-for-agent-fleets/)).
+5. Later — only if you want a robot to click — add **your own** GitHub App ([token post](/posts/dont-paste-your-github-key-in-chat/)).
 
 ## What this is *not*
 
