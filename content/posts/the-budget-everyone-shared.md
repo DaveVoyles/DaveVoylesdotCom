@@ -16,6 +16,10 @@ caption = "Every agent was spending from it."
 
 On Tuesday, November 24, none of my coding assistants could merge a change. The tests were fine, and no reviewer had said no. My GitHub account had used up its hourly allowance, and every assistant was spending from it, because they all talk to GitHub with keys that count against my account. Some of them even reported the empty allowance in a way that looked like broken code.
 
+![Five jobs drawing on one shared card: board scans, the status record, the review checker, the merge tool, and the daily summary. The hourly allowance is used up.](/images/posts/the-budget-everyone-shared-shared-card.svg)
+
+*Five jobs, one card. The card ran out.*
+
 Picture a company card the whole team shares. Everyone swipes it for small things all month and nobody checks the balance. Then one person books a huge group dinner, the card declines, and nobody can buy anything, including the person who only needed a coffee. That card was my GitHub account.
 
 **If several automations act as one account, they share one wallet, and any one of them can empty it for the rest.** If you run more than a couple against one GitHub account, you probably share one too, noticed or not.
@@ -24,11 +28,11 @@ Picture a company card the whole team shares. Everyone swipes it for small thing
 
 GitHub offers two ways for a program to ask for things. The older way (REST) is like ordering one dish at a time, and each order counts as one request. The newer way (GraphQL) is like ordering a whole tasting menu in one go: every open change, plus its checks, plus its comments. That's convenient, but GitHub bills it in points, and a big nested order costs far more than a small one.
 
-Here's what I'd skimmed past. GitHub's docs say a user gets 5,000 of those points per hour, and that this covers my personal keys and any app acting on my behalf. The older way has its own separate allowance, counted in plain requests. So there are two wallets, and a lot of my tools were crowding into the points one without anyone choosing that. My reviewers and bots looped on everyday GitHub commands that quietly spent points.
+Here's what I'd skimmed past. GitHub's docs say a user gets 5,000 of those points per hour, and that this covers my personal keys and any app acting on my behalf. The older way has its own separate allowance, counted in plain requests. So there are two wallets, and a lot of my tools were crowding into the points one without anyone choosing that. My reviewers and bots looped on everyday GitHub commands that quietly spent from that wallet.
 
-{{< motion-figure gif="/images/posts/the-budget-everyone-shared-fig1-the-hour-the-pool-emptied.webp" still="/images/posts/the-budget-everyone-shared-fig1-the-hour-the-pool-emptied-final.png" width="1200" height="675" alt="A timeline of one hour. A meter labeled GraphQL budget starts at 5,000 points per hour and drains as board scan blocks fire, while two small poller drips tick steadily the whole time. At zero, the merge lane turns amber and reads waiting." >}}
+![A timeline of one hour. A meter for the points wallet starts at 5,000 points per hour and drains as board scans fire, while two small background jobs tick steadily the whole time. At zero, the merge lane turns amber and reads waiting.](/images/posts/the-budget-everyone-shared-fig1-the-hour.svg "The points wallet drains. Merging waits.")
 
-*The big scans did the heavy draining, two small background jobs ticked the whole hour, and merging was left waiting. "GraphQL" in the picture is the points wallet.*
+*The big scans did the heavy draining, two small background jobs ticked the whole hour, and merging was left waiting. The meter in the picture is the points wallet.*
 
 ## Who was swiping the card
 
@@ -40,15 +44,15 @@ Then came the confusing part. The tool that merges a change watched its checks t
 
 ## The fix I wanted, and why I couldn't have it
 
-My first plan was to stop reading the board as me. A GitHub app gets its own allowance (the docs give an installation at least 5,000 points an hour), so board reads run as an app wouldn't compete with everything else.
+My first plan was to stop reading the board as me. A GitHub app gets its own allowance of at least 5,000 units an hour, so board reads run as an app wouldn't compete with everything else.
 
 That didn't survive my setup. My board belongs to my personal account, not an organization, and the app route couldn't read it. GitHub's docs point the same way: apps get a board permission only for organizations. Some people online say it can be made to work, but I didn't need to settle that day. I needed merges back.
 
 ## The changes that worked
 
-![Two pools side by side. GraphQL has 5,000 points an hour and REST has a separate limit. The review poller, the lander and the merge have moved to REST. Board scans stay on GraphQL behind a floor, and a CI check guards the GraphQL side.](/images/posts/the-budget-everyone-shared-fig3-two-budgets.png)
+![Two wallets. The points wallet has 5,000 points an hour and the other wallet has a separate limit. The review checker, the merge tool, and the merge have moved to the other wallet. Board scans stay on the points wallet behind a floor, and an automatic check guards that side.](/images/posts/the-budget-everyone-shared-fig3-two-wallets.svg "What moved to the other wallet, and what stayed behind a floor.")
 
-*What moved to the other wallet, and what stayed behind a floor. The "lander" is the small tool that merges a change once its checks pass.*
+*What moved to the other wallet, and what stayed behind a floor.*
 
 | What I changed | In plain words |
 | :--- | :--- |
@@ -61,11 +65,11 @@ The floor means big board reads check what's left before they start. The daily s
 
 The written rule went in as three small updates one morning: read the board one page at a time, bots don't read it at all, and reviewers and bots use the older wallet. Fixing one job helps once. Writing the rule down keeps the next script from drifting back, and the automatic check catches the script that never read it.
 
-The diet is simple too. The status record now runs every five minutes instead of every minute, and it no longer asks about the checks and comments on changes that have already merged. The review checker keeps a receipt for each repo, and if nothing changed, GitHub answers "not modified." GitHub's docs say that answer doesn't count against the hourly limit, so checking an unchanged list costs nothing.
+The diet is simple too. The status record now runs every five minutes instead of every minute, and it no longer asks about the checks and comments on changes that have already merged. The review checker remembers what the list looked like for each project, and if nothing changed, GitHub says "nothing changed." GitHub's docs say that answer doesn't count against the hourly limit, so checking an unchanged list costs nothing.
 
 ## Merging, before and after
 
-![Before and after for the lander. Before: it checks status over GraphQL, the budget hits zero, and the result reads checks failed. After: it reads checks over REST with a 20 minute deadline, a rate limit goes to a separate rate limited (wait) result, and the merge is one call pinned to the head commit.](/images/posts/the-budget-everyone-shared-fig2-the-lander-before-and-after-final.png)
+![Before and after for the merge tool. Before: it checks status through the points wallet, the budget hits zero, and the result reads checks failed. After: it reads checks through the other wallet with a 20 minute deadline, a rate limit goes to a separate result that means wait, and the merge is one call tied to the exact latest version the checks ran on.](/images/posts/the-budget-everyone-shared-fig2-merge-before-after.svg "The same merge tool, before and after.")
 
 *The same merge tool, before and after.*
 
@@ -75,7 +79,7 @@ After, three things differ. The tool reads checks through the separate wallet an
 
 ## Questions to ask your own team
 
-- Who shares the wallet? Every personal key and every app acting as you counts against the same one, 5,000 points an hour on a normal account.
+- Who shares the wallet? Every personal key and every app acting as you counts against the same one, 5,000 units an hour on a normal account.
 - Can anyone see the balance before spending it? Looking is free.
 - Does "couldn't read" look different from "empty"? A summary that can't load data should fail, not report a quiet day.
 - Does a rate limit have its own result? One that looks like failing tests sends someone to fix tests that aren't broken.

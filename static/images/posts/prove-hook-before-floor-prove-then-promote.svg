@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 700" width="640" height="700" role="img">
+  <title>Prove the guard, then promote it</title>
+  <desc>A new guard faces a short self-test it cannot fake. If that test passes, the new copy becomes the floor. If it fails or times out, the old copy stays.</desc>
+  <style>
+    svg {
+      --ds-canvas: rgb(10, 15, 12);
+      --ds-surface: rgb(16, 24, 19);
+      --ds-ink: rgb(232, 241, 234);
+      --ds-text-muted: rgb(147, 166, 154);
+      --ds-content: rgb(195, 211, 200);
+      --ds-verified: rgb(80, 196, 184);
+      --ds-review: rgb(232, 176, 80);
+      --ds-blocked: rgb(232, 120, 112);
+      --ds-agent: rgb(176, 148, 220);
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  </style>
+  <rect width="640" height="700" fill="var(--ds-canvas)"/>
+  <text x="32" y="44" fill="var(--ds-ink)" font-size="30" font-weight="700">Prove the guard, then promote it</text>
+  <text x="32" y="78" fill="var(--ds-text-muted)" font-size="22">A failed test keeps the old copy.</text>
+
+  <rect x="32" y="96" width="576" height="88" rx="8" fill="var(--ds-surface)" stroke="var(--ds-agent)" stroke-width="3"/>
+  <text x="52" y="132" fill="var(--ds-agent)" font-size="22" font-weight="700">Agent</text>
+  <text x="52" y="164" fill="var(--ds-ink)" font-size="26" font-weight="700">New guard</text>
+
+  <path d="M320 184 L320 212" stroke="#93a69a" stroke-width="3" fill="none"/>
+  <path d="M312 200 L320 212 L328 200" stroke="#93a69a" stroke-width="3" fill="none"/>
+
+  <rect x="32" y="212" width="576" height="120" rx="8" fill="var(--ds-surface)" stroke="var(--ds-review)" stroke-width="3"/>
+  <text x="52" y="248" fill="var(--ds-review)" font-size="22" font-weight="700">Review</text>
+  <text x="52" y="284" fill="var(--ds-ink)" font-size="26" font-weight="700">Short self-test</text>
+  <text x="52" y="316" fill="var(--ds-content)" font-size="22">The guard cannot fake it</text>
+
+  <path d="M320 332 L320 364" stroke="#93a69a" stroke-width="3" fill="none"/>
+  <path d="M172 364 L468 364" stroke="#93a69a" stroke-width="3" fill="none"/>
+  <path d="M172 364 L172 448" stroke="#50c4b8" stroke-width="3" fill="none"/>
+  <path d="M164 436 L172 448 L180 436" stroke="#50c4b8" stroke-width="3" fill="none"/>
+  <path d="M468 364 L468 448" stroke="#e87870" stroke-width="3" fill="none"/>
+  <path d="M460 436 L468 448 L476 436" stroke="#e87870" stroke-width="3" fill="none"/>
+  <text x="320" y="412" text-anchor="middle" fill="var(--ds-ink)" font-size="22" font-weight="700">Two ways out</text>
+
+  <rect x="32" y="448" width="280" height="230" rx="8" fill="var(--ds-surface)" stroke="var(--ds-verified)" stroke-width="3"/>
+  <text x="48" y="488" fill="var(--ds-verified)" font-size="22" font-weight="700">Verified · passed</text>
+  <text x="48" y="528" fill="var(--ds-ink)" font-size="24" font-weight="700">New copy becomes</text>
+  <text x="48" y="560" fill="var(--ds-ink)" font-size="24" font-weight="700">the floor</text>
+  <text x="48" y="604" fill="var(--ds-content)" font-size="22">This is the copy</text>
+  <text x="48" y="636" fill="var(--ds-content)" font-size="22">that runs</text>
+
+  <rect x="328" y="448" width="280" height="230" rx="8" fill="var(--ds-surface)" stroke="var(--ds-blocked)" stroke-width="3"/>
+  <text x="344" y="488" fill="var(--ds-blocked)" font-size="22" font-weight="700">Blocked</text>
+  <text x="344" y="524" fill="var(--ds-blocked)" font-size="22" font-weight="700">Failed or timed out</text>
+  <text x="344" y="568" fill="var(--ds-ink)" font-size="24" font-weight="700">Old copy stays</text>
+  <text x="344" y="612" fill="var(--ds-content)" font-size="22">The install</text>
+  <text x="344" y="644" fill="var(--ds-content)" font-size="22">is refused</text>
+</svg>

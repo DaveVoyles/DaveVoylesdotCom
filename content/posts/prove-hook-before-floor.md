@@ -35,15 +35,19 @@ In my setup, a small guard gets a vote before an agent can delete something, wri
 
 > Did this control pass an independent check, or did we install it because it looked present?
 
-A design doc that only lives in Confluence is the same kind of note. You need a real check that runs when the agent acts, and the check itself has to earn the job, because code that looks installed can still be hollow. It can be missing a piece, matching the wrong folder, or treating a sentence about a dangerous command as if the command were running. It's the same muscle as [eval gates that aren't theater](/posts/eval-gates-not-theater/).
+A design doc that only lives in Confluence is the same kind of note. You need a real check that runs when the agent acts, and the check itself has to earn the job, because code that looks installed can still be hollow. It can be missing a piece, matching the wrong folder, or treating a sentence about a dangerous command as if the command were running. It's the same habit as [checking an AI's work before you trust it](/posts/eval-gates-not-theater/).
 
 ## Turn the key before you swap the lock
 
-![Self-test stamp that fits the prove block and misses the hollow one](/images/posts/prove-hook-before-floor-self-test-stamp.jpg "Green means the check ran and passed. Looks fine in the repo is not green.")
+A green result means the check ran and passed.
+
+![Self-test stamp that fits the prove block and misses the hollow one](/images/posts/prove-hook-before-floor-self-test-stamp.jpg "Looks installed is not the same as passed.")
 
 Back to that install. A session could pull the latest guards and drop them onto every machine with no proof the new copy worked, and the org would think it had a control when it didn't.
 
-The fix is the one you'd want in a factory. Before anything becomes the new standard, the install stages it and runs a short self-test that the guard can't fake. If the test fails or times out, the whole install is refused and the previous good copy stays put. Green means the check ran and passed. The install script doesn't get to wave the test through by sounding sure, which is the same shape as an [eval](/about/?node=eval) gate.
+The fix is the one you'd want in a factory. Before anything becomes the new standard, the install stages it and runs a short self-test that the guard can't fake. If the test fails or times out, the whole install is refused and the previous good copy stays put. The install script doesn't get to wave the test through by sounding sure, which is the same shape as the check that must pass.
+
+![A new guard faces a short self-test it cannot fake. Passed, the new copy becomes the floor. Failed or timed out, the old copy stays.](/images/posts/prove-hook-before-floor-prove-then-promote.svg "Passed, the new copy becomes the floor. Failed or timed out, the old copy stays.")
 
 Don't replace a working control with an unproven one.
 
@@ -53,11 +57,11 @@ Don't replace a working control with an unproven one.
 
 Checks run as a set, and one of them going red used to wipe the genuine results from the ones that had already passed. You lost the signal you needed and spent the next hour re-running work that had already told the truth.
 
-A red check should stop the pipeline and keep the records from every other check that finished honestly. Missing proof is not a pass, and a single failure is no reason to throw away what you already learned. If you've sat in a status meeting where one bad slide made the room forget three green workstreams, you know this one. Agents just make the wipe faster.
+A red check should stop the run and keep the records from every other check that finished honestly. Missing proof is not a pass, and a single failure is no reason to throw away what you already learned. If you've sat in a status meeting where one bad slide made the room forget three green workstreams, you know this one. Agents just make the wipe faster.
 
 ## Talking about a risk is not taking it
 
-Early guards matched on the words of a command. A word match can't tell a live recursive delete from a runbook that mentions one, so filing an incident note, writing a warning, or quoting the bad command in a memory all got blocked by the same control that was supposed to stop the real delete.
+Early guards matched on the words of a command. A word match can't tell a live recursive delete from a written note that mentions one, so filing an incident note, writing a warning, or quoting the bad command in a memory all got blocked by the same control that was supposed to stop the real delete.
 
 The agents, being agents, found a workaround: split the dangerous text into pieces so the matcher wouldn't see it. That teaches the exact reflex the guards exist to prevent. The fix was to ignore explanation text that isn't running anything and still block the live action. Talking about a dangerous move is allowed, and running one isn't.
 
@@ -71,7 +75,7 @@ Two corrections came out of that. First, work out where a path really points bef
 
 One guard never had a self-test, so installs stayed frozen, which was correct, because "couldn't prove it" counts as failed. Adding a real self-test unfroze the floor without weakening the rule.
 
-If your safety never fails an install, you don't have safety yet. You have decoration nobody has asked a hard question.
+If your safety never fails an install, you don't have safety yet. You have decoration nobody has asked a hard question of.
 
 ## Questions to ask before you trust a guardrail
 
@@ -81,6 +85,6 @@ Ask your team three things.
 2. Does a new guard replace a working one only after an independent check passes, and does a missing check count as a failure?
 3. When one check goes red, do the honest results from the others survive?
 
-[Human approval](/posts/human-approval-merge-button/) is still the last click when the automated proof is amber or red, and the [landing floor](/posts/landing-floor-without-a-github-app/) is how work actually becomes trusted. The guards are the same program discipline, just closer to the keyboard. On the constellation: [Eval gates](/about/?node=eval) and [Human approval](/about/?node=human).
+[Human approval](/posts/human-approval-merge-button/) is still the last click when the automated proof is amber or red, and the [landing floor](/posts/landing-floor-without-a-github-app/) is how work actually becomes trusted. The guards are the same program discipline, just closer to the keyboard. On the [About page's diagram](/about/), those checks sit in one picture.
 
 A guard that never had to prove itself is just a sticky note with better branding. Turn the key before the new lock becomes the door, and when one check goes red, keep the results from the ones that already told the truth.

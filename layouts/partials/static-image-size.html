@@ -16,6 +16,16 @@
         {{- if and .Width .Height -}}{{- $out = dict "Width" .Width "Height" .Height -}}{{- end -}}
       {{- end -}}
     {{- end -}}
+  {{- else if and (eq (lower (path.Ext $file)) ".svg") (fileExists $file) -}}
+    {{- /* SVG is not a format imageConfig can measure. Read the root width and height. */ -}}
+    {{- $raw := readFile $file -}}
+    {{- $wm := findRESubmatch `width="([0-9]+)"` $raw 1 -}}
+    {{- $hm := findRESubmatch `height="([0-9]+)"` $raw 1 -}}
+    {{- if and $wm $hm -}}
+      {{- $w := index (index $wm 0) 1 -}}
+      {{- $h := index (index $hm 0) 1 -}}
+      {{- if and $w $h -}}{{- $out = dict "Width" $w "Height" $h -}}{{- end -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 {{- return $out -}}

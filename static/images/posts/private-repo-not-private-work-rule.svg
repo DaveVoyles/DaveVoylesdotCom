@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="620" viewBox="0 0 400 620" role="img" aria-label="The old test treated private work as anything in a private folder. The new test is a short list of what is sensitive.">
+  <rect width="400" height="620" fill="#0a0f0c"/>
+  <text x="24" y="40" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">The test is what's</text>
+  <text x="24" y="68" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">sensitive</text>
+  <text x="24" y="100" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#93a69a">Where the work lives is not the test.</text>
+
+  <rect x="24" y="124" width="352" height="180" rx="12" fill="#101813" stroke="#e87870" stroke-width="2"/>
+  <text x="44" y="156" font-family="Verdana, Geneva, sans-serif" font-size="14" fill="#e87870">OLD TEST</text>
+  <text x="44" y="196" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">Private work</text>
+  <text x="44" y="232" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#7fd39a">↓</text>
+  <text x="44" y="268" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">Anything in a</text>
+  <text x="44" y="296" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">private folder</text>
+
+  <rect x="24" y="324" width="352" height="180" rx="12" fill="#101813" stroke="#50c4b8" stroke-width="2"/>
+  <text x="44" y="356" font-family="Verdana, Geneva, sans-serif" font-size="14" fill="#50c4b8">NEW TEST</text>
+  <text x="44" y="408" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">A short list of</text>
+  <text x="44" y="440" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">what's sensitive</text>
+
+  <text x="24" y="548" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#93a69a">A row is private only when the</text>
+  <text x="24" y="572" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#93a69a">writing would expose that list.</text>
+</svg>
