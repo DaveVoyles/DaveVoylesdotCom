@@ -63,15 +63,15 @@ which job, how they hand work to each other, and the machines they live on.
 The whole setup on one page: who does what, and where the human still
 decides. Read this one first in this neighbourhood.
 
-**10.2 · [From Xbox SLAs to agent fleets](/posts/xbox-slas-to-agent-fleets/)**
+**10.2 · [From Xbox SLAs to agent fleets](/posts/what-xbox-taught-me-about-ai-agents/)**
 What running Xbox-scale launches taught me about running AI helpers:
 deadlines, risk, and knowing who owns what.
 
-**10.3 · [Two brains, two jobs: why I split my AI helpers into an engineer and an assistant](/posts/two-brains-bender-maya/)**
+**10.3 · [Two brains, two jobs: why I split my AI helpers into an engineer and an assistant](/posts/two-ai-helpers-two-jobs/)**
 Why one do-everything agent blurred coding and calendar work, and why
 splitting the roles fixed it.
 
-**10.4 · [Piloting Muse beside Grok Bot (and why Dad started on Muse)](/posts/piloting-muse-beside-grok-bot/)**
+**10.4 · [Piloting Muse beside Grok Bot (and why Dad started on Muse)](/posts/trying-a-new-ai-assistant-beside-my-old-one/)**
 Trying a new AI assistant next to the one I already run, and what my dad's
 first run showed about friendly on-ramps.
 
@@ -85,7 +85,7 @@ between them by hand. This is the fix.
 My script reported "sent" and the task never arrived. On checking the
 receipt instead of trusting the report.
 
-**10.7 · [Twenty-plus containers and agent-operated ops](/posts/docker-homelab-agent-ops/)**
+**10.7 · [Twenty-plus containers and agent-operated ops](/posts/where-my-agents-live/)**
 The back room where my agents live: twenty-plus small programs, kept tidy,
 watched, and restarted safely.
 

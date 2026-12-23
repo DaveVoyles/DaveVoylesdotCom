@@ -15,3 +15,5 @@ It's been about six years since the last post here — heads-down at Xbox/Micros
 I'm picking this back up. Expect more content soon, mostly about AI agents (software that does work for you, not just chatbots), the models behind them, building software well, and video games: the same mix of tech and games this site has always been about, just with a few years of new things to say.
 
 Thanks for sticking around. More soon.
+
+New here? [Start with the guide](/start-here/).
