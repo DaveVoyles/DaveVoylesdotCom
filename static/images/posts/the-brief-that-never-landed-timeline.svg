@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" role="img" aria-label="Three steps: the handoff was marked accepted, the prompt stayed empty, and the silence lasted 27 minutes while every record still said the assistant was busy.">
+  <rect x="0" y="0" width="360" height="640" rx="16" fill="#0a0f0c"/>
+  <text x="24" y="46" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">In order</text>
+  <text x="24" y="74" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#93a69a">The log said accepted.</text>
+  <text x="24" y="96" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#93a69a">The prompt stayed empty.</text>
+
+  <rect x="24" y="108" width="312" height="140" rx="12" fill="#101813" stroke="#b094dc" stroke-width="3"/>
+  <text x="44" y="144" font-family="Verdana, Geneva, sans-serif" font-size="14" fill="#b094dc">STEP 1</text>
+  <text x="44" y="176" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">Handed off</text>
+  <text x="44" y="208" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#c3d3c8">The log said the task</text>
+  <text x="44" y="230" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#c3d3c8">was accepted.</text>
+
+  <rect x="24" y="268" width="312" height="140" rx="12" fill="#101813" stroke="#e8b050" stroke-width="3"/>
+  <text x="44" y="304" font-family="Verdana, Geneva, sans-serif" font-size="14" fill="#e8b050">STEP 2</text>
+  <text x="44" y="336" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">Empty prompt</text>
+  <text x="44" y="368" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#c3d3c8">The assistant waited.</text>
+  <text x="44" y="390" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#c3d3c8">The task never arrived.</text>
+
+  <rect x="24" y="428" width="312" height="148" rx="12" fill="#101813" stroke="#e87870" stroke-width="3"/>
+  <text x="44" y="464" font-family="Verdana, Geneva, sans-serif" font-size="14" fill="#e87870">STEP 3</text>
+  <text x="44" y="496" font-family="Verdana, Geneva, sans-serif" font-size="22" font-weight="bold" fill="#e8f1ea">Silence noticed</text>
+  <text x="44" y="528" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#c3d3c8">27 minutes. Every record</text>
+  <text x="44" y="550" font-family="Verdana, Geneva, sans-serif" font-size="16" fill="#c3d3c8">still said it was busy.</text>
+</svg>

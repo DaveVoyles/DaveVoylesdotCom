@@ -1,9 +1,11 @@
 +++
 date = '2026-09-14T12:18:27-04:00'
 draft = false
-title = 'Piloting Muse beside Grok Bot (and why Dad started on Muse)'
+title = 'Piloting Muse beside Grok Bot: why my dad started with the simpler AI assistant'
+slug = 'trying-a-new-ai-assistant-beside-my-old-one'
+aliases = ['/posts/piloting-muse-beside-grok-bot/']
 author = 'Dave Voyles'
-description = 'Piloting Meta’s Muse beside a mature multi-bot Grok Bot desk — not a feature-parity scorecard — with a second brain I own, and a Dad pilot that chose the friendlier on-ramp.'
+description = "Trying Meta's Muse beside a Grok Bot desk I already run. Not a scorecard. A notebook I own, and why my dad started with the simpler assistant."
 categories = ['Programming', 'AI']
 tags = ['AI agents', 'Muse', 'Grok Bot', 'MainVault', 'second brain']
 topics = ['Tech', 'AI and Agents']
@@ -13,104 +15,73 @@ alt = "Second brain hub across Grok Bot and Muse"
 caption = "One vault you own; two agents that read from it."
 +++
 
-I am running two personal agents at once right now: **Grok Bot** and Meta’s new **Muse**.
+I am running two personal assistants at once: Grok Bot, the one I already use, and Meta's new Muse. This is not brand loyalty, and it is not a scorecard. Muse is new, and the two are not at the same maturity. Grok Bot is a roster I have already wired. I want to see where each one wins before I pick a winner.
 
-That is not a brand loyalty bit. It is a bake-off with an honest mismatch of maturity: I am **piloting Muse** next to a **mature multi-bot Grok Bot** desk I already run. This is not a feature-parity scorecard. Muse is new and simple. Grok Bot is a roster I have already wired. I want to feel where each one wins on its own terms before I pretend there is a single winner.
+This post maps how the Grok Bot desk shows up in a normal week, why Muse's easy setup is winning the first week for me and for my dad, and the one pattern I am forcing into both so the test stays fair: a second brain I own.
 
-This post is the high-level map: how that mature Grok Bot desk shows up day to day, why Muse’s setup story is currently winning as a pilot for me and for my dad, and the one pattern I am forcing into both stacks so the experiment stays fair. That pattern is a **second brain** I own.
-
-Official product write-ups if you want the vendor versions first: Meta’s Muse intro on [about.fb.com](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/), Muse on the web at [muse.ai](https://muse.ai), and Grok Bot’s overview in the [xAI docs](https://docs.x.ai/grok-bot/overview) plus Cursor’s [getting started](https://cursor.com/help/grok-bot/getting-started.md) page.
+Here are the vendor pages if you want them first: Meta's Muse intro on [about.fb.com](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/), Muse on the web at [muse.ai](https://muse.ai), Grok Bot's overview in the [xAI docs](https://docs.x.ai/grok-bot/overview), and Cursor's [getting started](https://cursor.com/help/grok-bot/getting-started.md) page.
 
 Screenshots of both UIs will land in a later pass — I am still collecting clean captures.
 
+![An easy front door beside a deeper workshop: Muse on one side, Grok Bot on the other](/images/posts/muse-simplicity-vs-functionality.png)
+
 ## Words I use below
 
-**Personal agent.** Software that can take multi-step work off your plate in real apps (mail, browser, files), not only answer questions.
+**Personal agent.** Software that can take multi-step work off your plate in real apps (mail, a browser, files), not only answer questions.
 
-**Grok Bot.** Cursor / xAI’s persistent bots: named teammates, a cloud computer, optional access to *your* computer or server, connectors, browser, routines, skills.
+**Grok Bot.** Helpers from Cursor and xAI that keep a name and a job from one day to the next. Each one gets a computer in the cloud and, if you allow it, your own computer or a server. They can plug into other apps, use a browser, run on a schedule, and follow saved instructions.
 
-**Muse.** Meta’s personal agent. Messaging-simple, runs on a dedicated Muse Secure VM, free for a useful amount of work, paid tiers if you want more usage.
+**Muse.** Meta's personal agent, reached the way you would text a person. It runs on a private computer Meta keeps separate for you (a secure virtual machine). A guard stops sensitive network moves unless they are allowed (Meta calls that guard a Sentinel). Free for a useful amount of work, with paid tiers if you want more.
 
-**Second brain.** Long-term notes you own — habits, preferences, how your work actually runs — that agents can read and update. Mine lives in **MainVault** on GitHub.
+**Second brain.** Long-term notes you own: habits, preferences, how your work actually runs. Agents can read them and update them. Mine lives in **MainVault**, on GitHub.
 
-Those four words are the toolkit. Now the comparison.
+## How Grok Bot shows up in my week
 
-## How Grok Bot actually shows up in my week
+I do not have one giant chat. Chief of Staff is the inbox for "what should happen next." Specialists own digests, engineering handoffs, research, blog drafts, fantasy football, shopping watches. They message each other and they run while I am away. A direct app connection is preferred when one exists (Gmail is the obvious one). On X, on YouTube, or on a site with no connection built for software, they use a browser instead.
 
-On Grok Bot I do not have one mega-chat that does everything. I have a small company.
-
-**Chief of Staff** is the inbox for “what should happen next.” Specialists own digests, engineering handoffs, research, blog drafts, fantasy football, shopping watches — you get the idea. They message each other. They run routines while I am away. They prefer a **connector** when one exists (Gmail is the obvious one), and they fall back to **browser access** when the job is on X or YouTube or some site without a clean API.
-
-The valuable part is not the roster chart. It is the operating model: confirm before email or money, keep durable facts somewhere agents can find them again, and route work instead of stuffing every skill into one bot until it forgets who it is.
-
-That power comes with setup. You create bots, shape jobs, connect plugins, teach skills, tune routines. For me that is a feature. For someone who just wants “read my mail and draft the client reply,” it can feel like assembling a kitchen before cooking dinner.
+One rule sits under the roster: confirm before email or money, keep durable facts where an agent can find them again, and hand work to the right helper instead of stuffing every skill into one until it forgets who it is. Setup is the cost. You create the helpers, shape the jobs, connect the add-ons, teach the skills, and tune what runs while you are out. For me that is a feature. For someone who just wants "read my mail and draft the client reply," it feels like assembling a kitchen before cooking dinner.
 
 ## How Muse feels from the other chair
 
-Muse’s pitch is blunt: a personal agent built to be usable by everyone, with a secure VM, a Sentinel that gates sensitive network moves, and a messaging surface that feels like texting a person ([Meta’s intro](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)).
+Muse's pitch is a personal agent for everyone: that private computer, that guard on sensitive network moves, and a thread that feels like texting a person ([Meta's intro](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)).
 
-I am using it heavily. I have not paid a dollar yet. The free tier is a real on-ramp, not a demo that expires after three clever prompts. I am considering a paid usage bump (Meta lists a roughly **$20**/month tier on the live Muse plans — I will cite the pricing page when screenshots land) mostly so I can keep comparing usage head-to-head with Grok Bot without the free-tier ceiling becoming the whole story.
+I am using it heavily, and I have not paid a dollar. The free tier is a real on-ramp, not a demo that expires after three clever prompts. I am considering a paid bump (Meta lists a roughly $20 a month tier on the live plans, and I will cite the pricing page when screenshots land) so a head-to-head with Grok Bot is not decided by the free ceiling.
 
-The advantage that keeps surprising me is not a model benchmark. It is **how fast you get to useful**. Muse was easier to stand up than Grok Bot. That sounds like a slight. It is not. Ease of first value is a product feature, especially when the alternative is a roster of specialists and a cloud computer you have to learn to trust.
+The surprise is how fast it got useful. Muse was easier to stand up than Grok Bot, which matters when the other path is a roster and a cloud computer you have to learn to trust.
 
-So the high-level split in my head looks like this:
-
-| | **Grok Bot** | **Muse** |
+| | Grok Bot | Muse |
 | :--- | :--- | :--- |
-| **Shape** | Many named bots + group handoffs | Personal agent that feels like one teammate |
-| **Computer** | Cloud computer *plus* your local machine / server when you allow it | Muse Secure VM for you |
-| **On-ramp** | More setup; deeper once wired | Faster to first useful day; free tier |
-| **Depth** | Local env, your browser, herd other coding agents | Simpler personal-agent surface |
-| **My use** | Ops roster, routines, site drafts, research digests | Daily heavy use while I evaluate |
-| **Money so far** | Paid Cursor / SuperGrok path | $0 so far (considering a paid usage bump) |
+| Shape | Many named helpers, handing work across the group | One teammate, reached like a message |
+| Computer | A cloud computer, plus your own machine or server when you allow it | A private computer, kept separate for you |
+| On-ramp | More setup. Deeper once it is wired | Faster to a useful first day. A free tier |
+| Depth | Your machine, your browser, and other coding assistants it can direct | A simpler personal-agent surface |
+| My use | The roster I run: schedules, site drafts, research digests | Heavy daily use while I evaluate it |
+| Money so far | The paid Cursor and SuperGrok path | $0 so far (I am considering a paid bump) |
 
-I am not declaring a winner, and I am not pretending Muse and Grok Bot are the same product at the same maturity. They compete on different axes. The honest tradeoff inside this pilot is **simplicity versus functionality**.
+I am not declaring a winner. Grok Bot can drive my machine, use my browser, and hand the building work to assistants I already pay for (Claude, Grok Build, and ChatGPT), so that usage stays on those bills instead of melting into one pile. A sealed personal-agent computer usually does not invite that much, which is why the desk I already run still lives there.
 
-## Simplicity vs functionality
+## The notebook both of them read
 
-I appreciate how simple Muse is. That is real.
+Whatever I open, I want it to already know how I work: preferences, standing locks, project facts. I do not want to explain my life again every Monday. Chat memory helps, and it is not enough. Chat memory is rented. A second brain is owned.
 
-![Simplicity vs functionality — Muse pilot vs Grok Bot depth](/images/posts/muse-simplicity-vs-functionality.png)
+MainVault is that notebook, on GitHub, and it grows. Each agent gets access based on its job. They read. They write when they learn something durable, or when I say "remember that." The more that goes in, the more useful any agent is once it is pointed at the same notes.
 
-*Muse wins the easy front door. Grok Bot wins the workshop: local computer, browser depth, herding other coding agents.*
+A fuller MainVault post can wait. The claim here is the narrow one. **Portable notes are how you compare personal agents without cheating.** If each product only knows what is inside itself, you are comparing two amnesias.
 
+## Why Dad started on Muse
 
-Grok Bot can go much further, mostly because it can run against **your computer or server** and therefore reach your local environment. For me that is massive. I can have it drive my machine. I can have it call my other agentic coding subscriptions — Claude, Grok Build, ChatGPT — and let Grok Bot manage those agents while they do the implementation, with usage kept on those meters instead of melting into one pile. Because it can also use **my own browser**, I can grant far more permissions and far more things it is allowed to do than a sealed personal-agent VM usually invites.
+I had been planning to help my father run Grok Bot in his business: sorting mail, drafting replies, client documents, research. Then Muse showed up. I parked the Grok Bot rollout and started him on Muse. It was immediately easier to use. He has been on it heavily: reading email, drafting responses on its own, preparing client documents, doing research.
 
-So the tradeoff is blunt: Muse is far simpler, faster, and easier to get started — which is exactly why it is a strong **pilot**. Grok Bot can offer far more functionality once you are willing to wire the deeper access — which is why my **mature multi-bot** desk still lives there. “Easier setup” is not a dunk on Grok Bot; it is the pilot advantage. Dad’s path correctly optimized for the first half of that sentence. My own desk still needs the second half.
+He has a second brain too, and I preload it. When something would help his Muse agent, I add it to his vault, a private binder with no public link: a skill, a standing note, an instruction to spin up a certain kind of helper. Next time his agent looks, the guidance is there. Dad does not have to learn GitHub. I do the gardener work.
 
-## The second brain both of them get
+![Dad's parked Grok Bot path beside Muse and his own vault](/images/posts/muse-dad-muse-agent-vault.png)
 
-Here is the non-negotiable.
+*Left: the heavier Grok Bot plan, parked. Right: Muse on the free tier, on mail, client documents, and research, with me updating his vault so the next session is smarter.*
 
-Whatever agent I open, I want it to inherit context about how I work — preferences, standing locks, project facts — without me re-explaining my life every Monday. Chat memory helps. It is not enough. Chat memory is rented. A **second brain** is owned.
+## What I am watching
 
-Mine is **MainVault**: a GitHub-backed vault that grows over time. Agents get access based on their jobs. They read. They write when they learn something durable or when I say “remember that.” The more I put in, the smarter *any* agent becomes when I point it at the same notebook.
+1. **Ceiling.** Does the path from free to about $20 a month keep up once the work looks like a real operations desk, not a personal assistant?
+2. **The cost of depth.** After an easy start, is a local computer, a browser, and directing other coding assistants still worth the setup?
+3. **One notebook, two vendors.** How painful is it to keep one vault honest across two companies, with no private links leaking into a public post?
 
-I will write a fuller MainVault post later. The claim for this piece is narrower: **portable context is how you compare personal agents without cheating**. If Muse only knows what is inside Muse, and Grok Bot only knows what is inside Grok Bot, you are not comparing agents. You are comparing two amnesias.
-
-## Dad’s pilot: park Grok Bot, start Muse
-
-I had been building a plan to help my father run **Grok Bot** inside his own business — mail triage, draft replies, client-facing documents, research. Then Muse showed up.
-
-I parked the Grok Bot rollout for him and started him on Muse instead. It was immediately more user-friendly. He has been making heavy use of it: reading email, drafting responses proactively, preparing documents for clients, doing research.
-
-I also gave him a second brain of his own. I preload it. When I see something that would help **Dad’s Muse agent**, I add instructions to **his** second-brain vault (a private binder I preload — no public repo links here) — a skill, a standing note, a “spin up this kind of helper” instruction. Next time his agent looks, the new guidance is there. Dad does not have to learn GitHub. I do the gardener work.
-
-![Dad’s parked Grok Bot path vs Muse + his vault](/images/posts/muse-dad-muse-agent-vault.png)
-
-*Left: the powerful-but-heavier Grok Bot plan, parked. Right: Muse free tier, his agent on mail / client docs / research, me updating his vault so the next session is smarter.*
-
-That is the parental version of the same rule: pick the agent the human will actually use, and keep the durable brain portable so you can still change products later without starting from zero.
-
-## What I am watching next
-
-Three open questions, none of them religious:
-
-1. **Ceiling.** Does Muse’s free → $20 path keep up once the workload looks like a real ops desk, not a personal assistant?
-2. **Depth tax.** Does local-computer + browser + herding other coding agents stay worth the setup tax once Muse’s on-ramp has spoiled you?
-3. **Portable brain.** How painful is it, in practice, to keep one vault honest across two vendors without private links leaking into public posts?
-
-I am not shipping a scorecard today. I am shipping the frame: run both, own the notebook, judge the on-ramp honestly, admit when you need local depth, and help the non-technical person in your life start where the product is friendly.
-
-If you want the product docs again: [Muse intro](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/), [muse.ai](https://muse.ai), [Grok Bot overview](https://docs.x.ai/grok-bot/overview), [Grok Bot getting started](https://cursor.com/help/grok-bot/getting-started.md).
+No scorecard today. Run both, own the notebook, judge the on-ramp honestly, admit when the local depth is the point, and help the non-technical person in your life start where the product is friendly.
