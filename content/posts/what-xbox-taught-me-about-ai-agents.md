@@ -29,15 +29,15 @@ A clever model can write a patch in thirty seconds. It cannot, by itself, own th
 These are from programs I led, and they are on [About](/about/). They are not helper metrics. They are why my defaults look like a program, not a playground.
 
 - Retiring an old commerce path that still carried roughly $50M a year, with zero downtime
-- A publishing pipeline rebuilt from 12 hours toward a 30-minute deadline promise
+- A publishing pipeline rebuilt from 12 hours to a 30-minute target
 - 10+ years at Microsoft, across Xbox and other teams
 - Delivery across 12+ engineering groups on high-stakes platform work
 
 The commerce program is the clearest example. Retiring a path that still carried real revenue is not a "migrate when convenient" story. Every cutover step either had a hard pass-or-fail check, or it stopped and waited for a human with the authority to say go. Nobody shipped on "looks fine to me." The deadline promise was the scoreboard. The gates were the product.
 
-Publishing had the same shape at a different speed. Getting a game package from "ready" to "live" was a 12-hour to 30-minute problem: long tails, handoffs across teams, and a window that did not care how confident the person felt. The work was not "make people type faster." It was "remove every step that is not a real check, and make every real check automatic or explicitly owned."
+Publishing had the same shape at a different speed. Getting a game package from "ready" to "live" was a 12 hours to a 30-minute target problem: long tails, handoffs across teams, and a window that did not care how confident the person felt. The work was not "make people type faster." It was "remove every step that is not a real check, and make every real check automatic or explicitly owned."
 
-![From ready to live: about 12 hours of long handoffs, then a 30-minute target once only the real checks remain](/images/posts/xbox-publish-12h-to-30m.svg)
+![From ready to live: 12 hours of long handoffs, then a 30-minute target once only the real checks remain](/images/posts/xbox-publish-12h-to-30m.svg)
 
 *Same package. The long tail was the handoffs that were not real checks.*
 

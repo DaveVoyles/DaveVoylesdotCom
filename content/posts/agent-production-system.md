@@ -30,8 +30,8 @@ Think **factory floor**, not chatbot:
 5. **Human approval**: anything that cannot be undone, or could break a lot if it went wrong, stops for my yes.
 6. Computers at home and in the cloud run the whole thing; **dashboards** show what is happening.
 
-![The factory line in six steps: work arrives, the coordinator assigns it, agents do the work, checks test it, a human approves anything you cannot undo, and then it ships](/images/posts/agent-system-flow.svg)
-*Every job travels the line. Anything you cannot undo stops for a human.*
+![The factory line in six steps: work arrives, the coordinator assigns it, agents do the work, checks test it, a human stops anything that could break a lot or that you cannot undo, and then it ships](/images/posts/agent-system-flow.svg)
+*Anything that could break a lot, or that you cannot undo, stops for a human.*
 
 That whole setup is drawn as an interactive map on my [About page](/about/?cluster=agents). Click any part of it for a plain-English explanation of what that part does.
 
@@ -50,12 +50,12 @@ I **extend and operate** multi-agent platforms and skill fleets. I do **not** cl
 
 ![Eval gates and human-in-the-loop control: streams pass checkpoint arches; amber paths pause at a human console](/images/posts/agent-eval-gates.jpg)
 
-- **Eval gates**: automatic checks every change must pass before it goes in. If a check cannot decide, the work stops rather than guesses. A green light has to be earned.
+- **Eval gates**: automatic checks every change must pass before it goes in. If a check cannot decide, the work stops rather than guesses. Green is not theater.
 - **Human approval**: a hard stop whenever a mistake could break a lot: overwriting shared work, exposing a password, changing something that cannot be undone, or a check result nobody can interpret.
 
 | The agents do | I do |
 |---|---|
-| The work itself, in their own workspaces | Approve anything that cannot be undone |
+| The work itself, in their own workspaces | Approve anything you cannot undo, or that could break a lot |
 | Run the checks and gather the evidence | Own every number that goes public |
 | Stop and escalate when a check cannot decide | Decide the cases the rules do not cover |
 

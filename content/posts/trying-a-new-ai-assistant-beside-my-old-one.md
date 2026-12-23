@@ -16,7 +16,7 @@ caption = "One vault you own; two agents that read from it."
 
 I am running two personal helpers at once: **Grok Bot**, the desk I already run, and **Muse**, Meta's newer one.
 
-A personal helper here means software that can take multi-step work off your plate in real apps, such as mail, a browser, and files, not only answer questions. This is a bake-off with an honest mismatch. Muse is new and simple. Grok Bot is a roster I have already wired. I want to feel where each one wins on its own terms before I pretend there is a single winner.
+A personal helper here means software that can take multi-step work off your plate in real apps, such as mail, a browser, and files, not only answer questions. This is a bake-off with an honest mismatch. Muse is new and simple. Grok Bot is a roster I have already wired. I want to feel where each one wins before I pretend there is a single winner.
 
 The pattern I am forcing into both is a **second brain** I own: long-term notes about habits, preferences, and how my work actually runs, that either helper can read and update. Mine lives in MainVault on GitHub. Chat memory is rented. A notebook I control is not.
 
@@ -30,15 +30,15 @@ On Grok Bot I do not have one giant chat. I have a small company. Grok Bot, from
 
 **Chief of Staff** is the inbox for "what should happen next." Specialists own digests, engineering handoffs, research, blog drafts, fantasy football, and shopping watches. They message each other and run routines while I am away. They prefer a connector when one exists (Gmail is the obvious one) and use the browser for X, YouTube, or a site with no clean connection for software.
 
-The operating model is the valuable part: confirm before email or money, keep durable facts where the helpers can find them again, and route work instead of stuffing every skill into one helper until it forgets who it is. The setup is real. You create the helpers, shape the jobs, connect plugins, teach skills, and tune routines. For someone who only wants mail read and a client reply drafted, that is assembling a kitchen before dinner.
+The valuable part: confirm before email or money, keep durable facts where the helpers can find them again, and route work instead of stuffing every skill into one helper until it forgets who it is. For me that is a feature. You create the helpers, shape the jobs, connect plugins, teach skills, and tune routines. For someone who only wants mail read and a client reply drafted, that is assembling a kitchen before dinner.
 
 ## How Muse feels from the other chair
 
-Muse's pitch is blunt: a personal helper anyone can use, reached by messaging, like texting a person. It runs on a dedicated computer Meta keeps locked down (they call it a secure VM, a virtual machine), and a guard they call a Sentinel checks sensitive network moves. Free for a useful amount of work, and paid tiers if you want more. [Meta's intro](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/).
+Muse's pitch is blunt: a personal helper anyone can use, reached by messaging, like texting a person. It runs on a dedicated computer Meta keeps secure (they call it a secure VM, a virtual machine), and a guard they call a Sentinel stops sensitive network moves unless they are allowed. Free for a useful amount of work, and paid tiers if you want more. [Meta's intro](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/).
 
-![Three plain names for the jargon: helpers that stay, Muse's own locked computer, and a guard on sensitive network moves](/images/posts/muse-plain-names.svg)
+![Three plain names: helpers that stay, Muse's own secure computer, and a guard that stops sensitive network moves unless they are allowed](/images/posts/muse-plain-names.svg)
 
-*Persistent helpers stay between sessions. Muse's computer is a locked-down machine made for it. The guard checks sensitive network moves.*
+*Helpers stay between sessions. Muse's computer is a secure machine made for it. The guard stops sensitive network moves unless they are allowed.*
 
 I am using it heavily. I have not paid a dollar yet. The free tier is a real on-ramp, not a demo that expires after three clever prompts. I am considering a paid usage bump (Meta lists a roughly **$20** a month tier on the live Muse plans, and I will cite the pricing page when screenshots land) mostly so the free-tier ceiling does not become the whole comparison with Grok Bot.
 

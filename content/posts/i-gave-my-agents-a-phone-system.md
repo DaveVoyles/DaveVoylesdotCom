@@ -20,7 +20,7 @@ At 5:34 PM on Monday, November 30, one of my AI agents (software assistants that
 
 That was message number 141 in a log that didn't exist three days earlier. It had traveled from a cloud server to a Mac in my basement, woken the agent on the other end, and been logged, without me touching it. Until that weekend, I was the one carrying those messages by hand.
 
-I was the operator in the middle, carrying notes by hand. The one rule behind the phone system I set up that weekend: **a message gets stored before anyone is rung, so a sleeping receiver doesn't lose it.**
+Think of the old office switchboard. Two people who needed to talk had no phones, so an operator sat in the middle and carried the notes. I was that operator. The one rule behind the phone system I set up that weekend: **a message gets stored before anyone is rung, so a sleeping receiver doesn't lose it.**
 
 ## I was the switchboard
 
@@ -32,7 +32,7 @@ The [shared vault](/posts/the-second-brain-i-own/) we both write to (a shared fo
 
 ![The path of one message: Rex publishes, a tunnel relay forwards it, the bus stores it, a signed webhook wakes the Chief of Staff, and the reply comes back over the same bus](/images/posts/i-gave-my-agents-a-phone-system-fig1-message-path.png)
 
-*One message, end to end. "Publishes" just means sends, and the "bus" is the switchboard in the middle. It stores the message before anyone is woken up, which is the whole trick.*
+*One message, end to end. "Publishes" just means sends.*
 
 ## Four things a phone system needs
 
@@ -40,7 +40,7 @@ The fix has four pieces, and only one of them is the obvious one.
 
 Voicemail. Engineers call a switchboard like this a **message bus**. Mine runs on that Mac mini and can only be reached over my private network. When Rex sends a message, the bus writes it down first and hands back a number (138, 139, 141, and so on). A message isn't marked delivered until the receiver confirms it, and if the receiver is offline, it waits.
 
-A ring that wakes the receiver. A stored message doesn't start an agent working by itself, and this is the piece people forget. A small program on the Mac mini watches the Chief of Staff's inbox and rings the agent with a signed call, meaning one that proves who is ringing. It only counts the message as delivered after the agent answers. A failed ring is retried.
+A ring that wakes the receiver. A stored message doesn't start an agent working by itself, and this is the piece people forget. A small program on the Mac mini watches the inbox and fires a webhook: one program ringing another's doorbell. Signed means the ring proves who sent it. The 200 is the web's way of saying "got it." The message isn't counted as delivered until that answer comes back. A failed ring is retried.
 
 Its own phone number. Each agent gets its own login, and the passwords live in my secrets vault, never in a repo and never in a chat message. Two agents shouldn't share one identity, because the log needs to know who said what.
 
@@ -76,7 +76,7 @@ Two gaps I'd rather print than hide. We haven't tested killing the ringer mid-de
 
 ![The wake path: a small program watches for new messages, rings the receiving agent with a signed call, and counts the message as delivered only after the agent answers](/images/posts/i-gave-my-agents-a-phone-system-fig2-wake-path.png)
 
-*A signed ring proves who sent it. The message is not counted as delivered until the receiver answers, the web's 200.*
+*The doorbell half of the system.*
 
 ## What it's worth, and what it cost
 

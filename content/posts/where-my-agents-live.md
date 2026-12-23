@@ -43,7 +43,7 @@ Twenty-plus is an abstract number until you know what it does on an ordinary nig
 | Plex | Movie and TV night |
 | The game archive, filed by platform and year | A game I bought in 2009, found in a couple of clicks |
 | Three small programs that keep the movie library organized | The movie library stays organized without me babysitting it |
-| A program that copies shared quality settings | Quality settings stay in sync, so I am not hand-tuning those three |
+| A program that copies community-maintained quality settings | Quality settings stay in sync, so I am not hand-tuning those three |
 | One front door and a health board | A glance, instead of signing in to two machines |
 | Watchtower, nightly, and only if I opted that service in | Updates that cannot silently move a service I wanted left alone |
 | A private tunnel for downloads | If the tunnel drops, those downloads stop instead of spilling out the front door |
@@ -52,13 +52,13 @@ Twenty-plus is an abstract number until you know what it does on an ordinary nig
 
 *Proof of life, not a product shot. The computers earn their keep on ordinary nights before they do anything with helpers.*
 
-A small program copies community-maintained quality settings into those three. Watchtower updates on a fixed nightly schedule, and only a service I have labeled as allowed to change.
+Watchtower updates on a fixed nightly schedule, and only a service I have labeled as allowed to change.
 
 ## The boring half, on purpose
 
 I care less about clever tricks than about defaults that assume a mistake:
 
-- Take away powers the app does not need.
+- Take away powers the app does not need, where possible.
 - Networks are scoped on purpose, not one flat room where everything can see everything.
 - When the workload allows, the app can read its files but cannot rewrite the system files inside its own box.
 - Secrets live in per-service files, not one shared blob every box can read.
@@ -72,9 +72,9 @@ The download clients, the pieces most exposed to untrusted traffic, talk through
 1. Plan the change as a concrete description of what is about to happen, not a vague summary of intent.
 2. Apply it in isolation where possible: a dry run, or a scoped pass, before anything touches a live service.
 3. Pass the same kind of automatic checks that gate a proposed change (engineers call that a pull request, then just "the change").
-4. If it cannot be undone with a config restore or a simple restart, stop and wait for a human.
+4. If it cannot be undone with a config restore or a simple restart, or it is unclear, stop and wait for a human.
 
-![The wrong path restarts a healthy stack because it felt stuck. The right path is plan, try it in isolation, pass the checks, and stop if you cannot undo it.](/images/posts/docker-homelab-agent-ops-ladder.png "Restart on a hunch is not care. The ladder is.")
+![The wrong path restarts a healthy stack because it felt stuck. The right path is plan, try it in isolation, pass the checks, and stop if you cannot undo it or it is unclear.](/images/posts/docker-homelab-agent-ops-ladder.png "Restart on a hunch is not care. The ladder is.")
 
 *Left answers "how do I look busy?" Right answers "would I have approved this before it ran?"*
 

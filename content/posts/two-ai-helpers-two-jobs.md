@@ -16,14 +16,14 @@ caption = 'Two jobs, two doors. One brain that does everything is a coordination
 
 I used to want one helper that could do everything.
 
-Write the proposed change (engineers call that a pull request, then just "the change"), tidy the calendar, answer Slack, review the line-by-line code difference, remind me about lacrosse pickup. One chat, one brain, one place to yell. It felt efficient until the failures started rhyming. Coding work leaned on personal-assistant shortcuts. A calendar reminder interrupted a code review. A front door that looked helpful became a noisy hallway where every request sounded the same. "The helper is up," meaning the process is running and the light is on, stopped meaning either job was actually done.
+Write the proposed change (engineers call that a pull request, then just "the change"), tidy the calendar, answer Slack, review the line-by-line code difference, remind me about lacrosse pickup. One chat, one brain, one place to yell. It felt efficient until the failures started rhyming. Coding work leaned on personal-assistant shortcuts. Calendar noise interrupted engineering focus. A front door that looked helpful became a noisy hallway where every request sounded the same. "The helper is up," meaning the process is running and the light is on, stopped meaning either job was actually done.
 
 **Two helpers, one job each.** One does the engineering. One does the personal assistant work. Different computers when what breaks if this breaks is different. Each job gets its own door, not one shared hallway. And each door has to prove it answered today.
 
 | One helper that does everything | Two helpers, one job each |
 | --- | --- |
 | The calendar, reminders, and the code change share one chat | The calendar and reminders stay on one helper. The code change stays on the other |
-| A reminder can interrupt the review | The reminder cannot reach the review |
+| A reminder can interrupt the review | Calendar noise stays on the other helper |
 | "It is running" counts as done | A fresh code word, said back, counts as done |
 | One door for every request | Each job has its own door |
 
@@ -31,9 +31,9 @@ The code word is a nonce, said "nonse." Think of the restaurant buzzer that only
 
 ## The two jobs have names
 
-**Bender** is the engineering helper. The platform under it is Hermes, which I extend and operate. I did not build Hermes. Bender runs on the smaller home computer, the Mini-class host. I named it after the Futurama robot people already recognize. The name and the job are mine.
+**Bender** is the engineering helper. The platform under it is Hermes, which I extend and operate. I did not build Hermes. Bender runs on one of two separate computers. I named it after the Futurama robot people already recognize. The name and the job are mine.
 
-**Maya** is the personal assistant. The platform under it is OpenClaw, also not mine to claim as an author. Maya runs on the larger home computer, the Pro-class host. Calendar, reminders, life logistics. No authority to merge a change.
+**Maya** is the personal assistant. The platform under it is OpenClaw, also not mine to claim as an author. Maya runs on the other computer. Calendar, reminders, life logistics. No authority to merge a change.
 
 ![Bender, the engineering helper's name, after the Futurama robot](/images/posts/two-brains-bender-maya-bender.png "sm")
 
@@ -49,7 +49,7 @@ If you get this wrong, you buy one helper that is busy and still incoherent. Peo
 
 I extend and operate a small fleet on a homelab, roughly the same 20-plus container world I write about elsewhere, plus coding helpers and an assistant. The temptation was one stack, one identity, one place to configure tools. Docs drifted. Names drifted. "Hermes" meant engineering on one machine and something softer on another. Review jobs borrowed runner labels that belonged to nobody. A convenience hallway started answering for both jobs badly.
 
-The settling move was boring on purpose. Bender is the engineering coordinator on the smaller computer. Maya is the assistant on the larger one. I parked the noisy shared hallways. Each brain got a direct door. A short live check, a smoke, pings both with a fresh code word and requires the echo.
+The settling move was boring on purpose. Bender is the engineering coordinator on one computer. Maya is the assistant on the other. I parked the noisy shared hallways. Each brain got a direct door. A short live check, a smoke, pings both with a fresh code word and requires the echo.
 
 On the engineering side, unattended review of a proposed change runs on its own runner, a machine labeled for that job and no other. A label that matches nothing does not fail fast. It sits in a queue and looks merely slow. The automatic checks fail out loud when the review credential is missing, so "no secret" and "review passed" never look the same. A named exception is allowed only when it is named. Silence is a choice. The reviewer never merges. I keep the authority to merge. A separate, narrower run lands work that was already approved.
 
