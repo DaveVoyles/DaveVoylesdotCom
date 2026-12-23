@@ -17,7 +17,7 @@ When I finally sat down and counted, one rule of mine, the one for whose review 
 
 Picture a company where every office has the house rules photocopied and pinned to the wall, including the one about whose signature counts before a purchase goes through. Someone updates the original, nobody updates the copies, and a clerk gets refused in one building for something that sailed through the next. That was my setup, except the offices were tools.
 
-Here's how it got there. My agents open pull requests all day (a pull request is a proposed change waiting for approval), and a separate reviewer bot reads each one and leaves a verdict, either SHIP (merge it) or BLOCK (don't). Four tools act on that verdict. One helps me merge by hand, one merges on its own, one audits merges after the fact, and one starts a review automatically when a sensitive change opens. Each needed to know whether a SHIP counted, so each had grown its own little reader for the review comments. It happened one helpful change at a time, which is how most of my messes happen.
+Here's how it got there. My agents open pull requests all day (a pull request is a proposed change waiting for approval), and a separate reviewer bot reads each one and leaves a verdict, either SHIP (merge it) or BLOCK (don't). Four tools act on that verdict. One puts a change in for me by hand, one does it on its own, one audits merges after the fact, and one starts a review automatically when a sensitive change opens. Each needed to know whether a SHIP counted, so each had grown its own little reader for the review comments. It happened one helpful change at a time, which is how most of my messes happen.
 
 **If several tools have to agree on a yes, they need one place to ask, and that place has to say "I'm not sure" out loud instead of guessing.**
 
@@ -25,15 +25,21 @@ Here's how it got there. My agents open pull requests all day (a pull request is
 
 *Four tools, four answers to the same question. Once they all ask a single place, they all get the same answer.*
 
+![Eight copies of one rule. One is marked the rule, the drifted copies are crossed out, and then one front desk takes four arrows in.](/images/posts/one-rule-eight-copies-one-desk.svg)
+
+*Eight copies of one rule. They disagreed in eleven places. One place to ask took over, and the four tools come to it.*
+
 ## What eleven disagreements look like
 
 Most were small, the kind you'd never notice reading any one file. The tool that starts reviews still told people that "SHIP WITH NITS" counted as an approval, at a time when the written rule said it didn't. The one that got my attention sat in the required check, the status GitHub looks at before it lets anything merge. That check caught a BLOCK left in a comment, but it missed a BLOCK the reviewer had posted as the body of a formal review. A change could be blocked in plain sight and the gate would never see it.
 
-The other cost was slower. When I wanted to change who could approve what, the last round of that work took seven pull requests across three repositories, because every copy had to move together.
+The other cost was slower. When I wanted to change who could approve what, the last round of that work took seven proposed changes across three projects, because every copy had to move together.
 
 ## One front desk instead of eight wall posters
 
-The fix was to stop letting tools read review comments at all. I wrote one small command, the **decider**, that only reads and never changes anything. You give it a repository, a pull request and the exact version of the change you care about. It reads the reviews itself and prints one line, which is the real artifact of this post. Everyone else can skip the box.
+The fix was to stop letting tools read review comments at all. I wrote one small command, the **decider**, that only reads and never changes anything. You give it a project, a proposed change and the exact version of it. It reads the reviews itself and prints one line, which is the real artifact of this post. Everyone else can skip the box.
+
+Engineers can read the one line it prints; the rest of us only need the answer.
 
 ```
 reviewer-ship-decision counted=yes|no by=bot|<agent>|none session=ID|- comment=URL|- head=40-hex docs_only=yes|no
@@ -41,7 +47,7 @@ reviewer-ship-decision counted=yes|no by=bot|<agent>|none session=ID|- comment=U
 
 Every tool that merges, audits or starts a review now asks the decider. Only a clear yes means approved. The rule itself lives in one plain-language document with eleven numbered rulings, and the tests refuse to pass if a ruling has no case proving it.
 
-The part I care about most is what happens when the decider can't tell. It answers "unsure" with a reason, and it never says yes in that state. A failed lookup, an answer it can't read, a missing setting or an incomplete version number all land on unsure, and every caller treats unsure as no. Engineers call that **fail closed**: when something breaks, the cost is a change that waits for a person, not one that merges without a review.
+The part I care about most is what happens when the decider can't tell. It answers "unsure" with a reason, and it never says yes in that state. A failed lookup, an answer it can't read, a missing setting or an incomplete version number all land on unsure, and every caller treats unsure as no. That is what engineers call failing closed: when something breaks, the cost is a change that waits for a person, not one that merges without a review.
 
 ![A four-row decision table. SHIP at this commit prints counted=yes and merges. BLOCK at this commit prints counted=no and refuses. An API error and a commit that moved while judging both print counted=unsure and refuse, waiting for a person.](/images/posts/one-rule-eight-copies-fig2.png)
 
@@ -56,15 +62,15 @@ The first version merged on a Saturday morning, and a second reviewing agent and
 3. Dismissed reviews. A SHIP inside a review someone had dismissed still counted. Now it doesn't, while a dismissed BLOCK still stands, because dismissing a "no" shouldn't quietly turn it into a "yes."
 4. A moving target. If someone added a new commit while the decider was judging, it answered about a version that was no longer the one being merged. Now that's unsure too.
 
-The follow-up landed about an hour and a half after the first one, with the test count going from 133 to 137. Each is a case where the code answered a slightly different question than the one being asked: approved at some point, rather than approved at this version, as it stood, by a review that's still in force.
+The follow-up merged about an hour and a half after the first one, with the test count going from 133 to 137 checks. Each is a case where the code answered a slightly different question than the one being asked: approved at some point, rather than approved at this version, as it stood, by a review that's still in force.
 
-![A pull request timeline. A counted SHIP lands at commit A. Four separate cases follow, each checked on its own: the comment is edited later, a docs-only change passes with no review, the review is dismissed, and a new commit B is pushed. The answers are unsure, no, no and unsure.](/images/posts/one-rule-eight-copies-fig3.png)
+![A proposed change timeline. A counted SHIP is accepted at commit A. Four separate cases follow, each checked on its own: the comment is edited later, a docs-only change passes with no review, the review is dismissed, and a new commit B is pushed. The answers are unsure, no, no and unsure.](/images/posts/one-rule-eight-copies-fig3.png)
 
 *Approved at this version, as it stood, by a review that's still in force. Each event breaks one of those three.*
 
 ## Then real changes found four more
 
-Tests only prove the decider gives the answers I expected for the cases I thought of. So that afternoon I ran throwaway pull requests through the real merge path, start to finish, and cleaned each one up afterward. That turned up four more problems.
+Tests only prove the decider gives the answers I expected for the cases I thought of. So that afternoon I ran throwaway proposed changes through the real merge path, start to finish, and cleaned each one up afterward. That turned up four more problems.
 
 5. A file path that wasn't what it looked like. On my Mac, a temporary folder is really a shortcut to another folder. The decider checks whether it's being run directly by comparing paths, compared the wrong form, and quietly printed nothing. Every caller treats no answer as no, so every merge was refused. That was annoying, but it's exactly the failure I'd signed up for: the system stopped instead of guessing.
 6. A cancelled run that looked like a failure. When a check run was cancelled, the decider read it as a failed one. My first fix didn't work on real changes, so it took a second to get it right.
@@ -73,6 +79,6 @@ Tests only prove the decider gives the answers I expected for the cases I though
 
 ## Keeping it at one copy
 
-The last piece keeps the work from leaking away. A new check fails any pull request that adds verdict-reading code outside the decider, and the standards my agents read now point at the rule document instead of restating the rule in their own words. I didn't trust myself, or my agents, to remember not to write a ninth copy, so the build remembers for us.
+The last piece keeps the work from leaking away. A new check fails any change that adds a second copy of the rule outside the one place, and the standards my agents read now point at the rule document instead of restating the rule in their own words. I didn't trust myself, or my agents, to remember not to write a ninth copy, so the build remembers for us.
 
 If more than one tool in your world decides whether something may ship, count how many copies of that rule you have. The number is probably bigger than you think, and the copies have probably drifted. Ask your team where the rule lives, whether there's one place every tool asks, what happens when that place can't tell, and what stops someone from quietly adding another copy. Mine found holes my tests never would have, once I made "unsure" mean no and let real changes try to break it.
