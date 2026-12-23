@@ -40,7 +40,7 @@ If you get this wrong, you buy false confidence. Teams stop looking. Executives 
 
 I extend and operate a small fleet of machines for agents and for the chores around them: the automatic checks, the live health checks, the closeouts, and the scheduled jobs. In one hardening pass we fixed a set of related lies.
 
-A small server that shares status accepted a form that opens the service on every network address, including the ones people think are local-only. A helper elsewhere already rejected that form. The self-tests only tried the spelling that already worked. Groups of tests looked like coverage, and the automatic checks never ran them. Notes were saved to the wrong folder because a setting was read when the program started instead of when it saved. That looked green when the automatic checks had supplied the setting, and it broke when a scheduled job or a person ran the same program by hand.
+A feed server accepted a form that opens the service on every network address, including ones that look local-only. A helper elsewhere already rejected that form. The self-tests only tried the spelling that already worked. Groups of tests looked like coverage, and the automatic checks never ran them. Notes were saved to the wrong folder because a setting was read when the program started instead of when it saved. That looked green when the automatic checks had supplied the setting, and it broke when a scheduled job or a person ran the same program by hand.
 
 We split one enormous live health check into named steps, and nearly shipped a version where the helpers hid the failure, the count of checks stayed the same, and the report still said pass. The fix was to let the failure surface, plus a planted failure that must go red and name the step.
 
@@ -56,7 +56,7 @@ No private repo URLs, runner ids, or invented uptime hours here — just the fai
 
 People hear "the checks are green" and hear readiness, so the next thing can ship. The people doing the work hear "the jobs that ran did not fail," which is narrower and sometimes empty. Those are not the same sentence. When humans, coding agents, and machines keep running with nobody watching, the second sentence is what you bought.
 
-Closeouts that run themselves, machines you host yourself, and scheduled jobs that live for months make the dashboards prettier and the holes quieter. Treating a missing check as a pass, printing pass when nothing was checked, and reading "waiting in line" as "running" train people to stop looking in dark corners. If a suite cannot go red on a planted failure, it cannot protect you from the unplanted ones.
+Closeouts that run themselves, machines you host yourself, and scheduled jobs that stay in place a long time make the dashboards prettier and the holes quieter. Treating a missing check as a pass, printing pass when nothing was checked, and reading "waiting in line" as "running" train people to stop looking in dark corners. If a suite cannot go red on a planted failure, it cannot protect you from the unplanted ones.
 
 ## The decision
 
@@ -78,7 +78,7 @@ Closeouts that run themselves, machines you host yourself, and scheduled jobs th
 
 The gates ask narrow questions. Did the helper reject a form that listens on every address? Did the planted step get named? Is every job's machine online? Is every scheduled-job path real? Was the pre-check present, and did it pass?
 
-The operating system notices a dead process. It does not notice a stale path written inside a scheduled job. The host leaves a job waiting when no machine claims it. A group of tests stays green if it never tries the dangerous form of the listen address. The gates exist to check the pairings the machines will not check for you.
+The operating system notices a dead process. It does not notice a stale path written inside a scheduled job. GitHub leaves the job waiting when no machine claims it. A group of tests stays green if it never tries the dangerous form of the listen address. The gates exist to check the pairings the machines will not check for you.
 
 ![People, automation, the machines, and the checks that ask the hard questions.](/images/posts/green-suites-that-hid-holes-system-model.png)
 

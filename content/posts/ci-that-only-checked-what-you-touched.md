@@ -75,11 +75,11 @@ A red run is a bad time to assume there's one cause. This one had three, and onl
 
 A check that watches for leftover background processes took a single snapshot, caught a process still shutting down, and called it a leak. The check now looks a few times over a short window and reports only what's there every time. And a set of tests that measure how long things take ran late on a machine busy with a lot of agent sessions. We didn't loosen the limits. Those tests now run on their own, and the change says plainly that the load itself isn't fixed, so they may still wobble.
 
-| Problem | First guess | What it turned out to be | What changed |
-|---|---|---|---|
-| The setup's own check failed after merge | Fails for no real reason | A stale map entry | Regenerated the entry; the failing case names itself |
-| Leftover-process check failed | Real leak | A process caught mid-shutdown | Look a few times; report only what stays |
-| Timing tests failed | Slow code | A very busy machine | Run them on their own; limits unchanged |
+| Problem | First guess | Cause, and what changed |
+|---|---|---|
+| The setup's own check failed after merge | Fails for no real reason | A stale map entry. The entry was regenerated, and the failing case names itself. |
+| The check for leftover processes failed | Real leak | A process caught while shutting down. Look a few times, and report only what stays. |
+| Timing tests failed | Slow code | A very busy machine. Run them on their own. The limits are unchanged. |
 
 ## What I'd ask your team
 

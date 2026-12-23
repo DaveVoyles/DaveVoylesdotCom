@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 680" role="img" aria-label="Three states of the check. Green means it runs. Amber means it waits for a person. Red means it stops and tells someone.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 680" width="400" height="680" role="img" aria-label="Three states of the check. Green means it runs. Amber means it waits for a person. Red means it stops and tells someone.">
   <!-- tokens: canvas #0a0f0c, surface #101813, ink #e8f1ea, muted #93a69a, verified #50c4b8, review #e8b050, blocked #e87870 -->
   <rect width="400" height="680" rx="16" fill="#0a0f0c"/>
   <text x="24" y="42" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">Three answers from the check</text>

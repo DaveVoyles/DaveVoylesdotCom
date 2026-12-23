@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 640" role="img" aria-label="Three questions for a green dashboard. Did a planted failure turn it red? Does a missing check count as a pass? Does every job have a machine that is online?">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 640" width="400" height="640" role="img" aria-label="Three questions for a green dashboard. Did a planted failure turn it red? Does a missing check count as a pass? Does every job have a machine that is online?">
   <!-- tokens: canvas #0a0f0c, surface #101813, ink #e8f1ea, muted #93a69a, review #e8b050 -->
   <rect width="400" height="640" rx="16" fill="#0a0f0c"/>
   <text x="24" y="42" font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold" fill="#e8f1ea">Three questions</text>

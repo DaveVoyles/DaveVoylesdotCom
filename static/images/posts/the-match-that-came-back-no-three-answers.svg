@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 900" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 900" width="640" height="900" role="img">
   <title>Three answers from a search, and two ways a check can sort them</title>
   <desc>A search can say found, read it all and found nothing, or broke. Today's check drops broke into not found, and not found allows the change. The next step, not running yet, listens to all three and blocks when the search breaks.</desc>
   <style>

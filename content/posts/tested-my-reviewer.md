@@ -60,7 +60,7 @@ The misses did not go into a drawer. Each kind of bug the reviewer walked past i
 
 If an AI reviews anything for you, whether code, documents or contracts, you can build a smaller version of this in an afternoon, out of material you already have.
 
-![Six steps: pick 10 to 20 past changes, write the answer key, prove each one catchable, add healthy controls, run it three times, and keep the misses as unwritten rules.](/images/posts/tested-my-reviewer-build-the-exam.svg)
+![Six steps: pick 10 to 20 past changes, write the answer key, prove each one catchable, add healthy controls, run it three times, and keep the misses as written rules you have not switched on.](/images/posts/tested-my-reviewer-build-the-exam.svg)
 
 *Six steps. Then leave the questions alone.*
 

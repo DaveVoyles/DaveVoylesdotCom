@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" width="360" height="400" overflow="hidden" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="360" height="220" overflow="hidden" role="img">
   <title>Rooms on the clipboard, and the mixed file</title>
   <style>
     :root {
@@ -12,28 +12,23 @@
     }
     text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
   </style>
-  <rect width="360" height="400" fill="var(--ds-canvas)"/>
-  <text x="16" y="34" fill="var(--ds-ink)" font-size="20">The clipboard</text>
-  <text x="16" y="58" fill="var(--ds-text-muted)" font-size="14">Ticked rooms were written down.</text>
+  <rect width="360" height="220" fill="var(--ds-canvas)"/>
+  <text x="12" y="22" fill="var(--ds-ink)" font-size="16">The clipboard</text>
+  <text x="12" y="42" fill="var(--ds-text-muted)" font-size="13">Ticked rooms were written down.</text>
 
-  <rect x="12" y="76" width="164" height="308" rx="8" fill="var(--ds-surface)" stroke="var(--ds-border)"/>
-  <rect x="24" y="90" width="78" height="22" rx="11" fill="var(--ds-verified)"/>
-  <text x="63" y="106" text-anchor="middle" fill="var(--ds-canvas)" font-size="13">Verified</text>
-  <text x="24" y="140" fill="var(--ds-ink)" font-size="15">On the list</text>
-  <text x="24" y="186" fill="var(--ds-verified)" font-size="16">Tick</text>
-  <text x="70" y="186" fill="var(--ds-ink)" font-size="16">Room</text>
-  <text x="24" y="230" fill="var(--ds-verified)" font-size="16">Tick</text>
-  <text x="70" y="230" fill="var(--ds-ink)" font-size="16">Room</text>
-  <text x="24" y="274" fill="var(--ds-verified)" font-size="16">Tick</text>
-  <text x="70" y="274" fill="var(--ds-ink)" font-size="16">Room</text>
-  <text x="24" y="340" fill="var(--ds-text-muted)" font-size="13">Written down.</text>
+  <rect x="12" y="54" width="164" height="154" rx="8" fill="var(--ds-surface)" stroke="var(--ds-border)"/>
+  <text x="24" y="78" fill="var(--ds-ink)" font-size="14">On the list</text>
+  <text x="24" y="106" fill="var(--ds-verified)" font-size="14">Tick</text>
+  <text x="64" y="106" fill="var(--ds-ink)" font-size="14">Room</text>
+  <text x="24" y="130" fill="var(--ds-verified)" font-size="14">Tick</text>
+  <text x="64" y="130" fill="var(--ds-ink)" font-size="14">Room</text>
+  <text x="24" y="154" fill="var(--ds-verified)" font-size="14">Tick</text>
+  <text x="64" y="154" fill="var(--ds-ink)" font-size="14">Room</text>
+  <text x="24" y="186" fill="var(--ds-text-muted)" font-size="13">Written down.</text>
 
-  <rect x="188" y="76" width="132" height="308" rx="8" fill="var(--ds-surface)" stroke="var(--ds-border)"/>
-  <rect x="200" y="90" width="72" height="22" rx="11" fill="var(--ds-blocked)"/>
-  <text x="236" y="106" text-anchor="middle" fill="var(--ds-canvas)" font-size="13">Blocked</text>
-  <text x="200" y="148" fill="var(--ds-ink)" font-size="15">Off the list</text>
-  <rect x="200" y="176" width="108" height="110" rx="8" fill="var(--ds-canvas)" stroke="var(--ds-blocked)"/>
-  <text x="212" y="220" fill="var(--ds-ink)" font-size="15">Mixed</text>
-  <text x="212" y="244" fill="var(--ds-ink)" font-size="15">file</text>
-  <text x="212" y="270" fill="var(--ds-text-muted)" font-size="13">Unlisted</text>
+  <rect x="184" y="54" width="164" height="154" rx="8" fill="var(--ds-surface)" stroke="var(--ds-border)"/>
+  <text x="196" y="78" fill="var(--ds-ink)" font-size="14">Off the list</text>
+  <rect x="196" y="92" width="140" height="100" rx="8" fill="var(--ds-canvas)" stroke="var(--ds-blocked)"/>
+  <text x="208" y="128" fill="var(--ds-ink)" font-size="15">Mixed file</text>
+  <text x="208" y="156" fill="var(--ds-text-muted)" font-size="13">Unlisted</text>
 </svg>

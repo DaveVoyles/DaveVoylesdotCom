@@ -35,12 +35,12 @@ Agents make that discipline more important, not less. A person who cuts a corner
 
 I keep the list boring on purpose. Boring is the point. A gate that needs a specialist to understand is a gate nobody will trust in a 2am incident.
 
-- **Tests.** The change does what it claims when the checks run, not only in chat. If the agent says "I fixed it," the group of tests is what gets to agree or disagree, not the agent's own summary.
+- **Tests and lint.** The change does what it claims when the checks run, not only in chat. If the agent says "I fixed it," the group of tests is what gets to agree or disagree, not the agent's own summary.
 - **A safety list.** Destructive or irreversible kinds of action (force-pushes, dropped tables, secret rotation, anything the system calls forced) do not sneak through as just another change. They are sent to a person by rule, not because we hope the agent remembers to ask.
 - **Claim safety.** Public numbers and words about who made a thing stay lined up with the evidence, not with whatever sounds most impressive in the moment. A later post in this series is about that.
 - **Checks finished.** A pass means the automatic checks ran to the end, not that someone started them and walked away. People call that pass green: the board's color for "the checks we asked for have passed." A run that is still going is not a pass. It is an open question.
 
-![The agent finishes the work, the check runs tests and the safety list and claim safety and waits until the checks finish, then green proceeds, amber pauses, or red stops.](/images/posts/eval-gates-order.svg)
+![The agent finishes the work, the check runs tests and lint, the safety list, and claim safety, and waits until the checks finish, then green proceeds, amber pauses, or red stops.](/images/posts/eval-gates-order.svg)
 
 *In plain words: the work finishes, the check runs, and only then does the change proceed, pause, or stop.*
 

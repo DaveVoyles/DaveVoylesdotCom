@@ -46,15 +46,15 @@ The wait tool, the helper that sits until every check has settled and then answe
 
 Here's the rule most of us would write first ("no failures means green") next to the rule from above. Each row is a made-up sheet, and "gates" is the one required check.
 
-| Case | What the sheet holds | Naive rule | Fixed rule |
-|---|---|---|---|
-| Second try | old "gates" failure, newer "gates" success | red | green |
-| Not started | only "triage" passed, "gates" has no line yet | green | wait |
-| Zero checks | nothing at all | green | wait |
-| Cancelled | "gates" was cancelled | green | red |
-| Skipped only | "gates" was skipped | green | wait |
-| Newer failure | old success, newer failure | red | red |
-| Done | "triage" and "gates" both passed | green | green |
+| Case | Naive rule | Fixed rule |
+|---|---|---|
+| Second try: old gates failure, newer gates success | red | green |
+| Not started: only triage passed, gates has no line yet | green | wait |
+| Zero checks: nothing at all | green | wait |
+| Cancelled: gates was cancelled | green | red |
+| Skipped only: gates was skipped | green | wait |
+| Newer failure: old success, newer failure | red | red |
+| Done: triage and gates both passed | green | green |
 
 The second-try row is the first rule being too strict. Four others are it saying green when nothing useful has passed, and that direction hurts.
 
