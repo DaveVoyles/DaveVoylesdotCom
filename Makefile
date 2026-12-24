@@ -54,6 +54,7 @@ test:
 
 perf: submodules
 	NODE_PATH="$$(npm root -g)" node scripts/perf-check.mjs
+	NODE_PATH="$$(npm root -g)" node scripts/perf-check.mjs --path /guide-demo/
 
 list-future: submodules
 	hugo list future

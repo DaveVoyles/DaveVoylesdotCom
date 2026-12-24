@@ -83,6 +83,119 @@ that for you. A cover never also appears in the body. The series script
 (`scripts/new-series-post.sh`) does steps 3 and 4 itself when you pass it
 a stop and an object that is already drawn.
 
+## Guide pages and operable figures
+
+A guide is a page with `layout = "guide"` in its front matter. Nothing
+else turns it on: `post_kind = "guide"` alone changes nothing. Plan:
+[`design/0009-agent-field-guide.md`](design/0009-agent-field-guide.md)
+(card D12). Every component is shown on `/guide-demo/`
+(`content/guide-demo.md`, a draft: `hugo server -D`), which `make perf`
+also measures.
+
+| Front matter | What it does |
+|---|---|
+| `stop` | Colours the page and prints "Stop N · Guide" above the title. |
+| `video = "<YouTube id>"` | Shows the video. |
+| `video_coming = true` | Shows "Video for this stop: coming". With neither, there is no slot. |
+
+The words between shortcodes are the main line, at the reading column.
+A place for the next-stop button sits under the video (card D17 fills
+it).
+
+### Boxes
+
+```
+{{< deeper title="The real file" id="starter-file" >}}
+Markdown.
+{{< /deeper >}}
+```
+
+A closed "Go deeper" fold-out. `id` is its address (`#starter-file`);
+without it the address is `deeper-` and the title
+(`#deeper-the-real-file`), and without either it is numbered by
+position, which moves when the page changes. A second fold-out with the
+same address gets its number added. A link to it opens it. The reader
+test skips it; site search reads it.
+
+No shortcode takes **another shortcode or raw HTML** inside it, or in
+`in-your-tool` or `still` text: Hugo would drop it, so the build stops
+and says so. Write a placeholder such as `<name>` in backticks. The
+figures take nothing but steps between their tags.
+
+```
+{{< in-your-tool claude="..." codex="..." cursor="..." >}}
+
+{{< try-it >}}
+Markdown.
+{{< /try-it >}}
+```
+
+Code a reader should copy takes `{class="copy"}` after a language (use
+`text` if it has none). It gets a header row with a "Copy" button. The
+row names the block by its `title`, or else its language.
+
+````
+```text {class="copy" title="AGENTS.md"}
+the line to copy
+```
+````
+
+### Figures
+
+Guides use figures the reader works; each takes two or more steps.
+
+```
+{{< toggle title="Near beats far" ask="Where is the agent working?" >}}
+{{< step label="At the project root" >}}
+What is true in this state.
+{{< /step >}}
+{{< step label="In src/legacy" >}}
+What is true in this one.
+{{< /step >}}
+{{< /toggle >}}
+```
+
+Inside a step or a `still`, three things are drawn specially, all in
+plain markdown:
+
+```
+- project/
+  - **src/**
+    - legacy/
+
+* Project\
+  indent with 4 spaces: Wins
+
+> The one sentence that says what happens here.
+```
+
+- **Folder list:** list items ending in `/`, nested as the folders are.
+  The bold one is the current folder.
+- **State row:** an item written `Name: Wins`, `Name: Overridden` or
+  `Name: Does not apply`, drawn highlighted, struck through or dashed. A
+  trailing backslash puts a rule under the name. Start this list with
+  `*` when it follows a folder list, or markdown joins the two.
+- **Result bar:** a quote (`>`).
+
+| Shortcode | Controls | Use it for |
+|---|---|---|
+| `toggle` | One button per step | Choosing between a few named cases |
+| `stepper` | "Prev", "Next", the step names, arrow keys | A sequence read in order |
+| `scrubber` | A slider and the step names | A range with a direction: less to more, early to late |
+| `pinned` | Scrolling | A picture that stays while the words change it |
+| `once` | None | Story pages: a list whose rows arrive once, on first sight |
+
+`pinned` steps also need `still`, the picture for that step, usually
+`still="![what it shows](/images/posts/x.svg)"`. From 1024px the picture
+stays put and scrolling changes it; below that, and with no script, each
+step shows its own still above its words. A `still` may run over
+several lines inside backticks. `once` takes a `title` and plain
+markdown, no steps, and works on any post, not only a guide.
+
+Write every step so it reads on its own. With no script the page shows
+all of them, one under the other, and that is also what search reads.
+The reader test reads figure text as main line.
+
 ## One real artifact per post
 
 Every post carries at least one real artifact: a code snippet, a log

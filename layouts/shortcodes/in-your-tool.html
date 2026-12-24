@@ -1,0 +1,17 @@
+{{- /* {{< in-your-tool claude="..." codex="..." cursor="..." >}} All three are required; markdown is allowed. */ -}}
+{{- $page := .Page -}}
+{{- $claude := .Get "claude" -}}{{- $codex := .Get "codex" -}}{{- $cursor := .Get "cursor" -}}
+{{- if not (and $claude $codex $cursor) -}}{{- errorf "in-your-tool: claude, codex and cursor are required at %s" .Position -}}{{- end -}}
+{{- range $name, $_ := .Params -}}
+{{- if not (in (slice "claude" "codex" "cursor") $name) -}}{{- errorf "in-your-tool: %s is not one of claude, codex, cursor and would be dropped, at %s" $name $.Position -}}{{- end -}}
+{{- end -}}
+<aside class="in-your-tool">
+<h2>In your tool</h2>
+<dl>
+{{- range slice (slice "Claude Code" $claude) (slice "Codex" $codex) (slice "Cursor" $cursor) }}
+{{- $said := index . 1 | $page.RenderString }}
+{{- if in (string $said) "raw HTML omitted" }}{{ errorf "in-your-tool: %s has a <...> that would be dropped (put it in backticks), at %s" (index . 0) $.Position }}{{ end }}
+<div><dt>{{ index . 0 }}</dt><dd>{{ $said }}</dd></div>
+{{- end }}
+</dl>
+</aside>

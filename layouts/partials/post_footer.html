@@ -1,0 +1,28 @@
+{{- /* The foot of a post, shared by single.html and guide.html. */ -}}
+<footer class="post-footer">
+  {{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}
+  <ul class="post-tags">
+    {{- range (.GetTerms $tags) }}
+    <li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a></li>
+    {{- end }}
+  </ul>
+  {{- $topics := .Language.Params.Taxonomies.topic | default "topics" }}
+  {{- with (.GetTerms $topics) }}
+  <ul class="post-tags post-topics">
+    {{- range . }}
+    <li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a></li>
+    {{- end }}
+  </ul>
+  {{- end }}
+  {{- /* Every post ends with this, above the older and newer links; words
+         from docs/design/0009-brief.md. */}}
+  {{- if eq .Type "posts" }}
+  <p class="follow">New guides land here first. Follow along on <a href="https://www.linkedin.com/in/davevoyles/">LinkedIn</a> or <a href="https://x.com/DaveVoyles">X</a>.</p>
+  {{- end }}
+  {{- if (.Param "ShowPostNavLinks") }}
+  {{- partial "post_nav_links.html" . }}
+  {{- end }}
+  {{- if (and site.Params.ShowShareButtons (ne .Params.disableShare true)) }}
+  {{- partial "share_icons.html" . -}}
+  {{- end }}
+</footer>

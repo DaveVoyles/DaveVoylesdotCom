@@ -41,7 +41,7 @@ hugo server -D      # then http://localhost:1313/scene-demo/
 ## The speed gate
 
 ```bash
-make perf                                   # the demo scene at all three levels, and the home page
+make perf                                   # the demo scene at all three levels, the home page, then /guide-demo/
 NODE_PATH=$(npm root -g) node scripts/perf-check.mjs --path /about/     # another page
 NODE_PATH=$(npm root -g) node scripts/perf-check.mjs --shots /tmp/shots # plus screenshots and the motion measure
 NODE_PATH=$(npm root -g) node scripts/perf-check.mjs --break longtask   # prove it can fail (text, late, shift, tap, longtask)

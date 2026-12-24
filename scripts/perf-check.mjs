@@ -382,6 +382,51 @@ async function shots(dir) {
   }
 }
 
+// An animate-once figure really animates: with its rows scrolled into view, the
+// browser is running the animation on every one. The guide demo must have one.
+async function arrives(url) {
+  const { context, page } = await open({ url, throttle: false });
+  const figure = page.locator("[data-once]").first();
+  if (await figure.count()) {
+    await figure.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    const ran = await page
+      .waitForFunction(() => {
+        const rows = [...document.querySelector("[data-once]").querySelectorAll(".fig-once-body > p, .fig-once-body li")];
+        return rows.length && rows.every((row) => row.getAnimations().some((a) => a.animationName === "fig-arrive"));
+      }, null, { timeout: 5000 })
+      .then(() => true, () => false);
+    check(ran, "the animate-once figure animates every row once it is seen");
+  } else if (url === "/guide-demo/") {
+    fail("no animate-once figure on the guide demo");
+  }
+  await context.close();
+}
+
+// Everything written in a figure's navy result bar is readable on it: links,
+// bold and code too (4.5:1 or better). The guide demo must show each of those.
+async function barContrast(url) {
+  const { context, page } = await open({ url, throttle: false });
+  const found = await page.evaluate(() => {
+    const light = (color) => {
+      const [r, g, b] = color.match(/[\d.]+/g).slice(0, 3).map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    return [...document.querySelectorAll(".fig blockquote, .fig blockquote *")].map((el) => {
+      const behind = getComputedStyle(el.closest("blockquote")).backgroundColor;
+      const [hi, lo] = [light(getComputedStyle(el).color), light(behind)].sort((a, b) => b - a);
+      return { tag: el.tagName, ratio: (hi + 0.05) / (lo + 0.05) };
+    });
+  });
+  if (found.length) {
+    const worst = found.reduce((a, b) => (a.ratio < b.ratio ? a : b));
+    check(worst.ratio >= 4.5, `result bar text contrast: worst ${worst.ratio.toFixed(2)}:1 (${worst.tag}) of ${found.length} elements`);
+  }
+  if (url === "/guide-demo/") {
+    check(["A", "STRONG", "EM", "CODE"].every((tag) => found.some((f) => f.tag === tag)), "the demo's result bar has a link, bold, italic and code to measure");
+  }
+  await context.close();
+}
+
 try {
   console.log(`load average ${loadavg().map((n) => n.toFixed(1)).join(" ")}${args.break ? `, breaking "${args.break}" on purpose` : ""}`);
   if (args.path === DEMO) {
@@ -399,6 +444,8 @@ try {
     await offScreen();
   } else {
     await gate("as a phone picks it", args.path);
+    await arrives(args.path);
+    await barContrast(args.path);
   }
   if (args.shots) await shots(args.shots);
 } finally {

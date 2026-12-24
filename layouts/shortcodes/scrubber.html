@@ -1,0 +1,4 @@
+{{- /* {{< scrubber title="..." ask="..." >}} two or more {{< step >}} {{< /scrubber >}} */ -}}
+{{- /* Reading .Inner runs the steps; anything else left in it would be lost. */ -}}
+{{- if trim .Inner " \r\n\t" -}}{{- errorf "scrubber: only steps go inside; other words would be dropped, at %s" .Position -}}{{- end -}}
+{{- partial "figure-kit.html" (dict "kind" "scrubber" "sc" .) -}}

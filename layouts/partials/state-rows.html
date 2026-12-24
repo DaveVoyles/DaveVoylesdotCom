@@ -1,0 +1,22 @@
+{{- /*
+  The two lists a figure step can draw. Argument: rendered HTML. Returns HTML.
+  - State row: a list item "Name: Wins", "Name: Overridden" or
+    "Name: Does not apply". A line break (a trailing backslash) after the name
+    puts a rule under it.
+  - Folder list: a list item ending in "/". The bold one is the current folder.
+*/ -}}
+{{- $html := string . -}}
+{{- $text := `((?:[^<]|</?(?:strong|em|code)>)*?)` -}}
+{{- range slice (slice "Wins" "win") (slice "Overridden" "over") (slice "Does not apply" "off") -}}
+{{- $word := index . 0 -}}
+{{- $class := index . 1 -}}
+{{- $find := printf `<li>%s<br ?/?>\s*%s: %s</li>` $text $text $word -}}
+{{- $put := printf `<li class="state state--%s"><span class="state-text"><span class="state-name">${1}</span><span class="state-rule">${2}</span></span> <span class="state-chip">%s</span></li>` $class $word -}}
+{{- $html = replaceRE $find $put $html -}}
+{{- $find = printf `<li>%s: %s</li>` $text $word -}}
+{{- $put = printf `<li class="state state--%s"><span class="state-name">${1}</span> <span class="state-chip">%s</span></li>` $class $word -}}
+{{- $html = replaceRE $find $put $html -}}
+{{- end -}}
+{{- $html = replaceRE `<li><strong>([^<]*/)</strong>(\s*<ul>|</li>)` `<li class="folder is-current" aria-current="true"><span class="folder-name">${1}</span>${2}` $html -}}
+{{- $html = replaceRE `<li>([^<]*/)(\s*<ul>|</li>)` `<li class="folder"><span class="folder-name">${1}</span>${2}` $html -}}
+{{- return (safeHTML $html) -}}
