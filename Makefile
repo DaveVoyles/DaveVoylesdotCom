@@ -8,7 +8,8 @@ help:
 	@echo "make check           - content gates + --ds-* token checker"
 	@echo "make check-voice     - voice check on posts dated 2026-11-01+ (exits 1 on a finding; PR job only)"
 	@echo "make series-schedule - regenerate data/series/*.yaml from post front matter"
-	@echo "make test            - regression suites for check-content.sh, topics_mapping.py, triage_stale_content.py"
+	@echo "make test            - regression suites for check-content.sh, topics_mapping.py, triage_stale_content.py, reader-test.py"
+	@echo "                       (live reader test, advisory: docs/reader-test.md)"
 	@echo "make list-future     - posts waiting on publish date"
 	@echo "make list-tags       - unique tags in content/posts"
 	@echo "make video           - preview: draft -> render, stops there (POST=<slug>)"
@@ -44,6 +45,7 @@ test:
 	./scripts/tests/test-sync-series-schedule.sh
 	python3 scripts/tests/test_topics_mapping.py
 	python3 scripts/tests/test_triage_stale_content.py
+	python3 scripts/tests/test_reader_test.py
 	python3 scripts/tests/test_stop_fields.py
 
 list-future: submodules

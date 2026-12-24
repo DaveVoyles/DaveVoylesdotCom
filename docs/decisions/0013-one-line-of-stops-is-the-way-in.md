@@ -31,7 +31,7 @@ Dave wants the blog to be a field guide to getting more out of AI agents, with a
 
 ## Decision Outcome
 
-Option 1. The eight stops are Meet, Brief, Remember, Equip, Delegate, Check, Control and Let it run. Every agent post records one stop and one kind, guide or story, in its front matter. The menu becomes The Guide, Stories, About, Earlier work and Search.
+Option 1. The eight stops are Meet, Brief, Remember, Equip, Delegate, Check, Control and Let it run. Every agent post records one stop and one kind, guide or story, in its front matter (the kind field is `post_kind`). The menu becomes The Guide, Stories, About, Earlier work and Search.
 
 The graph and the vault leave the site with their addresses redirected to the map. The nine-part series folds into the stops. Agent posts show tags from a short fixed list, and new posts add tags only from it. No tag is removed from any post and every tag page stays, because a static site on this host can redirect a page but not a feed, and 155 tag pages exist. Posts from 2011 to 2024 keep their tags and topics inside a section called Earlier work.
 
