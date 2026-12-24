@@ -123,5 +123,32 @@ class LayoutTest(unittest.TestCase):
         self.assertNotIn("</p>", summary)
 
 
+class ScenePagerTest(unittest.TestCase):
+    """A paginated list renders one page object several times (plan 0009 D6)."""
+
+    def test_every_pager_page_loads_the_scene_loader(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp)
+            for name in ("layouts", "assets", "themes/PaperMod"):
+                shutil.copytree(ROOT / name, site / name)
+            shutil.copy(ROOT / "hugo.toml", site)
+            files = {
+                "layouts/paged/list.html": '{{ define "main" }}{{ range (.Paginate .Pages 1).Pages }}{{ .Title }}{{ end }}'
+                '{{ partial "scene.html" (dict "name" "backdrop") }}{{ end }}',
+                "content/paged/_index.md": page('title = "Paged"'),
+                "content/paged/one.md": page('title = "One"'),
+                "content/paged/two.md": page('title = "Two"'),
+            }
+            for name, text in files.items():
+                path = site / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(text, encoding="utf-8")
+            out = site / "public"
+            subprocess.run(["hugo", "--quiet", "--source", str(site), "--destination", str(out)], check=True)
+            for name in ("paged/index.html", "paged/page/2/index.html"):
+                with self.subTest(page=name):
+                    self.assertIn("/js/scene-loader", (out / name).read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()

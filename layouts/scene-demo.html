@@ -1,0 +1,37 @@
+{{- /*
+  The demo scene (plan 0009 D6, docs/scenes.md). Its content page is a draft, so
+  it is never in the production build. ?scene=full|lite|still picks a level.
+  The words are the approved ones (docs/design/0009-brief.md).
+*/ -}}
+{{- define "main" }}
+<style>
+  .demo-hero h1 { font: 700 clamp(2.25rem, 1rem + 4vw, 5rem) / 1.04 var(--ds-font-display); letter-spacing: -0.035em; text-wrap: balance; }
+  .demo-hero p { margin-top: var(--ds-space-5); color: var(--ds-ink-secondary); font-size: var(--ds-fs-4); }
+  .demo-copy { position: relative; z-index: 1; padding: var(--ds-space-5) 0; }
+  .demo-stops { padding: var(--ds-space-7) 0; list-style-position: inside; }
+  .demo-stops li { min-height: 7rem; border-top: 1px solid var(--ds-line); padding-top: var(--ds-space-4); }
+  @media (min-width: 1024px) {
+    .demo-copy { max-width: 46%; }
+  }
+</style>
+<section class="scene-host--backdrop demo-hero">
+  {{- partial "scene.html" (dict "name" "backdrop" "demo" true) }}
+  <div class="demo-copy">
+    <h1>{{ .Title }}</h1>
+    <p>A plain-English field guide in eight stops, from someone who works with agents every day.</p>
+  </div>
+</section>
+<ol class="demo-stops">
+  {{- range slice
+    "Meet: What an agent is, and a safe first job"
+    "Brief: The instruction file that stops it guessing"
+    "Remember: Give it a memory you own"
+    "Equip: Skills, tools and the keys to your accounts"
+    "Delegate: Hand off real work, to one agent or several"
+    "Check: How to know the work is right"
+    "Control: Approvals, privacy, keys and cost"
+    "Let it run: Overnight and on a schedule, safely" }}
+  <li>{{ . }}</li>
+  {{- end }}
+</ol>
+{{- end }}

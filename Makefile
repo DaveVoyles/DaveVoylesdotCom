@@ -1,5 +1,5 @@
 # davevoyles.com — common agent/human tasks
-.PHONY: submodules preview build check check-voice test list-future list-tags help series-schedule video-draft video-render video-upload video-embed video video-publish
+.PHONY: submodules preview build check check-voice test perf list-future list-tags help series-schedule video-draft video-render video-upload video-embed video video-publish
 
 help:
 	@echo "make submodules      - init PaperMod theme"
@@ -8,8 +8,9 @@ help:
 	@echo "make check           - content gates + --ds-* token checker"
 	@echo "make check-voice     - voice check on posts dated 2026-11-01+ (exits 1 on a finding; PR job only)"
 	@echo "make series-schedule - regenerate data/series/*.yaml from post front matter"
-	@echo "make test            - regression suites for check-content.sh, topics_mapping.py, triage_stale_content.py, reader-test.py, the built layouts and render-covers.mjs"
+	@echo "make test            - regression suites for check-content.sh, topics_mapping.py, triage_stale_content.py, reader-test.py, the built layouts, the scene level rules and render-covers.mjs"
 	@echo "                       (live reader test, advisory: docs/reader-test.md)"
+	@echo "make perf            - phone speed gate, needs a global Playwright (docs/scenes.md); not run by CI"
 	@echo "make list-future     - posts waiting on publish date"
 	@echo "make list-tags       - unique tags in content/posts"
 	@echo "make video           - preview: draft -> render, stops there (POST=<slug>)"
@@ -48,7 +49,11 @@ test:
 	python3 scripts/tests/test_reader_test.py
 	python3 scripts/tests/test_stop_fields.py
 	python3 scripts/tests/test_layouts.py
+	node --test scripts/tests/scene-level.test.mjs
 	node --test scripts/tests/render-covers.test.mjs
+
+perf: submodules
+	NODE_PATH="$$(npm root -g)" node scripts/perf-check.mjs
 
 list-future: submodules
 	hugo list future

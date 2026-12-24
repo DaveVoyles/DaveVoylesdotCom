@@ -20,6 +20,7 @@ Without the submodule, Hugo fails looking for theme partials.
 | **Propose blog ideas** (list only — do not draft) | [`docs/idea-playbook.md`](docs/idea-playbook.md) |
 | **Propose post images** (3 variants → Engineering pick) | [`docs/image-playbook.md`](docs/image-playbook.md) |
 | **Series** post (Agent production system) | [`docs/series/README.md`](docs/series/README.md) |
+| A moving scene, or the phone speed gate (`make perf`) | [`docs/scenes.md`](docs/scenes.md) |
 | Home, About, projects, WebGL | [`docs/portfolio-surfaces.md`](docs/portfolio-surfaces.md) |
 | Numbers, titles, banned claims | [`docs/claim-safe-facts.md`](docs/claim-safe-facts.md) |
 | Platform limits (static, images, deploy) | [`docs/platform-guide.md`](docs/platform-guide.md) |
