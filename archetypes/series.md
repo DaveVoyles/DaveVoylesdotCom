@@ -13,9 +13,10 @@ stop = ""
 post_kind = "story"
 cover_object = ""
 [cover]
-image = "/images/posts/agent-system-ops-floor.jpg"
+# Drawn from stop and cover_object: node scripts/render-covers.mjs {{ .File.ContentBaseName }}
+image = "/images/posts/{{ .File.ContentBaseName }}-drawn.svg"
+social = "/images/posts/{{ .File.ContentBaseName }}-drawn-social.png"
 alt = ""
-caption = ""
 +++
 
 This is **part N** of the [Agent production system](/posts/agent-production-system/) series.

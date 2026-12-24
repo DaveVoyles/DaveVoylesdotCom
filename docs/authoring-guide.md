@@ -45,8 +45,9 @@ Series scaffold:
 Series prev/next is **automatic** from `series` + `series_weight` — do not
 hand-maintain “Next → (scheduled)” tables at the bottom of posts.
 
-**Covers:** series posts should set `[cover]` with an image under
-`static/images/posts/`; `make check` fails if the path is missing.
+**Covers:** an agent post's cover is drawn in code from its `stop` and
+`cover_object` ([image playbook](image-playbook.md#the-cover-rule)); `make check`
+fails if the `[cover]` image path is missing.
 
 ## Stop, kind and cover object (plan 0009)
 Every post dated 2026 or later records where it sits on the line of eight
@@ -267,6 +268,11 @@ title = 'My Post Slug'
 stop = ""
 post_kind = "story"
 cover_object = ""
+[cover]
+# Drawn from stop and cover_object: node scripts/render-covers.mjs my-post-slug
+image = "/images/posts/my-post-slug-drawn.svg"
+social = "/images/posts/my-post-slug-drawn-social.png"
+alt = ""
 +++
 ```
 
@@ -281,6 +287,8 @@ Edit the front matter as needed:
 - `tags` — optional, add as a TOML array, e.g. `tags = ['hugo', 'meta']`.
 - `stop`, `post_kind`, `cover_object` — required; see
   [Stop, kind and cover object](#stop-kind-and-cover-object-plan-0009).
+- `[cover]` — fill `stop` and `cover_object`, then run the command in its
+  comment. `alt` is the object's name.
 
 Write the post body as Markdown below the closing `+++`.
 

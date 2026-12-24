@@ -2,8 +2,8 @@
 
 How to make a figure or a cover for davevoyles.com. Both are built
 from HTML and SVG on the site's own `--ds-*` colour tokens, which are
-light. Covers are one object and no words. Voice and claim rules
-live in [`authoring-guide.md`](authoring-guide.md) and
+light. Covers are one object and no words, drawn by a script.
+Voice and claim rules live in [`authoring-guide.md`](authoring-guide.md) and
 [`claim-safe-facts.md`](claim-safe-facts.md). Plan:
 [`design/0008-blog-voice-and-visuals.md`](design/0008-blog-voice-and-visuals.md)
 (card D6).
@@ -19,7 +19,7 @@ Everything lives in [`figure-kit/`](figure-kit/).
 |---|---|
 | `figure-kit/kit.css` | The figure styles. Colours are `var(--ds-*)` only, no raw values. |
 | `figure-kit/figure-template.html` | The starting file. Copy it, change the text. |
-| `figure-kit/render.mjs` | Renders a figure or cover to PNG at 2x with Playwright and Chrome. |
+| `figure-kit/render.mjs` | Renders a figure to PNG at 2x with Playwright and Chrome. |
 | `figure-kit/posts/` | The sources of the figures that ship, one HTML file per image. |
 
 **Old and new.** Most shipped figures are dark PNGs from before the
@@ -62,22 +62,26 @@ PW_DIR=<dir whose node_modules has playwright> \
 
 ## The cover rule
 
-A cover is **one object, no words, 16 by 9**.
+An agent post's cover is **drawn in code** ([ADR 0015](decisions/0015-covers-are-drawn-in-code.md)):
+one simple object, no words, tinted by the post's stop. There are no
+variants and no pick; the choice is the object, recorded as
+`cover_object` in front matter. Posts that have not been moved over yet
+keep their old covers.
 
-- One object that stands in for the post's rule (a tray, a bar, a
-  button). Not a diagram, not a collage.
-- No text, no numbers, no logos, no faces. If the beat needs labels
-  it is a figure and goes in the body.
-- 16 by 9, designed at 800 by 450 and exported at 1600 by 900, as
-  `static/images/posts/<slug>-cover.png`. Wire it with `[cover]`.
-- Also export the **1200 by 630 social crop** as
-  `static/images/posts/<slug>-cover-social.png`: crop the 16 by 9
-  design to 800 by 420 around the object (`render.mjs --crop
-  800x420`), then resize to 1200 by 630. Keep the object inside the
-  middle 800 by 420 so the crop never cuts it.
-- Alt text describes the object and says what it stands for. The
-  caption is the rule in Dave's voice.
-- A cover never also appears in the body.
+1. Set `stop` and `cover_object` in the post's front matter.
+2. If the object is new, draw it in `scripts/cover-objects.mjs`. An
+   object with no drawing stops the generator with an error.
+3. Run `node scripts/render-covers.mjs <slug>` (needs Chrome, or set
+   `CHROME`). It writes `static/images/posts/<slug>-drawn.svg` (16 by 9)
+   and `<slug>-drawn-social.png` (1200 by 630).
+4. Put the `[cover]` lines it prints in the front matter. `alt` is the
+   object's name.
+
+Colours come from `assets/css/extended/00-tokens.css`. After changing a
+drawing or a stop colour, render the affected posts again; `make test`
+fails while a committed cover differs from what the code draws. It cannot
+check the PNG's pixels, so always render both together. A cover never
+also appears in the body.
 
 ## One real artifact per post
 
@@ -93,30 +97,29 @@ This section carries forward Dave's image rules of 2026-09-14 and
 2026-09-20. Plan 0008 changed how figures look, not who makes or
 picks them.
 
+The steps below are for figures; covers follow the cover rule above.
+
 - **Blog writes three briefs only.** It does not generate images:
   no Imagine, no session image tool.
-- **Engineer builds on the Mini or the Pro.** Figures and drawn
-  covers come from the kit. A generated cover, when the post calls
-  for one, comes from a local image CLI on that machine, never from
-  Grok Bot Imagine.
+- **Engineer builds on the Mini or the Pro.** Figures come from the
+  kit, never from Grok Bot Imagine.
 - **The pick happens in the Engineering room.** The pick packet goes
   to the Chief of Staff; Engineer and Roberto choose. Dave can
   override.
 - **Blog lands only the named winner.**
 
-## Process: three variants, one winner
+## Figures: three variants, one winner
 
 1. **Read the post.** Pull the visual beats already on the page.
    Ground each candidate in a sentence that is in the post.
 2. **Make three distinct variants** from the kit, not three
-   near-copies. For a cover that means three different objects or
-   compositions. Keep them outside the repo (scratch folder) or in
+   near-copies. Keep them outside the repo (scratch folder) or in
    the pull request description as a table.
 3. **Engineer and Roberto pick one and say why.** Name the winner
    in the pull request in one line. Dave can override.
 4. **Wire only the winner.** Commit the winner's PNG and its HTML
-   source. Rejects stay out of git. Set `[cover]` or inline
-   `![]()` with honest alt text.
+   source. Rejects stay out of git. Add the
+   inline `![]()` with honest alt text.
 5. **Put a figure under the H2 it illustrates**, after the paragraph
    that states the beat. Roughly one image, table or code block per
    three paragraphs so the post is not a wall of text.

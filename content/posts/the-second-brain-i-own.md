@@ -11,8 +11,9 @@ stop = "remember"
 post_kind = "guide"
 cover_object = "notebook"
 [cover]
-image = "/images/posts/second-brain-rented-vs-owned.png"
-alt = "Rented chat memory versus a second brain you own"
+image = "/images/posts/the-second-brain-i-own-drawn.svg"
+social = "/images/posts/the-second-brain-i-own-drawn-social.png"
+alt = "Notebook"
 caption = "Chat memory is RAM. The vault is the drive you keep."
 +++
 

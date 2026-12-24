@@ -41,9 +41,9 @@ stop = ""
 post_kind = "story"
 cover_object = ""
 [cover]
-image = "/images/posts/${slug}.jpg"
-alt = "TODO: cover alt text — unique to this post, do not reuse another part's cover"
-caption = "TODO: cover caption"
+image = "/images/posts/${slug}-drawn.svg"
+social = "/images/posts/${slug}-drawn-social.png"
+alt = ""
 +++
 
 This is **part ${weight}** of the [Agent production system](/posts/agent-production-system/) series.
@@ -60,7 +60,7 @@ EOF
 echo "Created: $file"
 echo "Next:"
 echo "  1. Edit title/description/body (claim-safe); fill stop and cover_object (docs/authoring-guide.md)."
-echo "  2. Add a unique [cover] — do not copy another part's image."
+echo "  2. Draw the cover: node scripts/render-covers.mjs ${slug}  (make check fails until then; set alt to the object's name)."
 echo "  3. Add a slug/date row to docs/series/agent-production-system.md (no Status column)."
 echo "  4. python3 scripts/sync-series-schedule.py"
 echo "  5. make check && make preview"
