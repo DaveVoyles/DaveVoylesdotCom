@@ -1,8 +1,8 @@
 {{- /*
-  Home: "Ledger". The writing is the product, so the home page is a hero and a
-  typographic index of posts (30-home.css).
-  No full archive here (ADR 0010): featured + a short recent run + a link to /archives/.
-  Config: params.home in hugo.toml.
+  Home (plan 0009 D7): the promise line and one button to the map page over the
+  backdrop scene, the eight-stop ribbon, the latest posts, who is writing, then
+  the "currently building" strip and the topics. No full archive here
+  (ADR 0010). Config: params.home in hugo.toml. Styles: 30-home.css.
 */ -}}
 {{- define "main" }}
 
@@ -15,41 +15,25 @@
 {{- $featured := first $featuredCount $pages }}
 {{- $recent := first $recentCount (after $featuredCount $pages) }}
 
-<div class="ledger" id="home">
+<div class="home" id="home">
 
-  <header class="ledger-hero">
-    <div class="ledger-hero-in">
-      <h1 class="ledger-title">{{ site.Title }}</h1>
-      <div class="ledger-intro">
-        {{- with site.Params.homeInfoParams.Avatar }}
-        <img class="ledger-avatar" width="64" height="64" src="{{ . | absURL }}" alt="{{ site.Params.homeInfoParams.AvatarAlt | default site.Title }}" decoding="async">
-        {{- end }}
-        <div class="ledger-intro-text">
-          {{- with $home.who_line }}
-          <p class="ledger-who">{{ . }}</p>
-          {{- end }}
-          <p class="ledger-lede">{{ $home.hero_line | default site.Params.homeInfoParams.Content }}</p>
-        </div>
-      </div>
+  <section class="home-hero scene-host--backdrop">
+    {{- partial "scene.html" (dict "name" "backdrop") }}
+    <div class="home-wrap home-copy">
+      <h1>Get more out of your AI agents.</h1>
+      <p>A plain-English field guide in eight stops, from someone who works with agents every day.</p>
+      <a class="home-btn" href="{{ "start-here/" | relURL }}">See the whole map</a>
     </div>
-  </header>
-
-  {{- with $home.start_here }}
-  <section class="ledger-section ledger-start" aria-labelledby="ledger-start">
-    <h2 class="ledger-kicker" id="ledger-start"><a href="{{ "start-here/" | relURL }}">{{ partial "start-here-label.html" . }}</a></h2>
-    <ol class="ledger-start-list">
-      {{- range . }}
-      {{- $pick := . }}
-      {{- with site.GetPage (printf "/posts/%s" .page) }}
-      <li><a href="{{ .RelPermalink }}"><span class="ledger-start-title">{{ .Title }}</span>{{ with $pick.why }}<span class="ledger-start-why">{{ . }}</span>{{ end }}</a></li>
-      {{- end }}
-      {{- end }}
-    </ol>
   </section>
-  {{- end }}
 
-  <section class="ledger-section" aria-labelledby="ledger-writing">
-    <h2 class="sr-only" id="ledger-writing">Writing</h2>
+  <div class="home-wrap home-ribbon">
+    {{- partial "home-ribbon.html" . }}
+  </div>
+
+  <div class="ledger">
+
+  <section class="ledger-section" aria-labelledby="ledger-latest">
+    <h2 class="ledger-head" id="ledger-latest">Latest</h2>
     <ol class="ledger-list">
       {{- range $featured }}
       <li class="ledger-row ledger-row--lead">
@@ -79,6 +63,18 @@
     </ol>
     <p class="ledger-more"><a href="{{ "/archives/" | relURL }}">All {{ len $pages }} posts →</a></p>
   </section>
+
+  {{- with $home.who_line }}
+  <section class="ledger-section" aria-labelledby="ledger-who">
+    <h2 class="ledger-head" id="ledger-who">Who is writing</h2>
+    <div class="ledger-who">
+      {{- with site.Params.homeInfoParams.Avatar }}
+      <img class="ledger-avatar" width="96" height="96" src="{{ . | absURL }}" alt="{{ site.Params.homeInfoParams.AvatarAlt | default site.Title }}" loading="lazy" decoding="async">
+      {{- end }}
+      <p>{{ . }}</p>
+    </div>
+  </section>
+  {{- end }}
 
   {{- if and ($home.show_building | default true) $home.building }}
   <section class="ledger-section" aria-labelledby="ledger-building">
@@ -115,6 +111,7 @@
     </ul>
   </section>
   {{- end }}
+  </div>
 </div>
 
 {{- $homeJS := resources.Get "js/home.js" | resources.Minify | fingerprint }}

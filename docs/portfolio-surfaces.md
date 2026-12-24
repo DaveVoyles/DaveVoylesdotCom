@@ -32,10 +32,10 @@ posts = calm reading. Don’t put About-level WebGL noise on every post page.
 
 | Path | Owns |
 |------|------|
-| [`hugo.toml`](../hugo.toml) → `[params.home]` / `[[params.home.projects]]` | Home counts, toggles, status line, **projects cards** |
-| [`hugo.toml`](../hugo.toml) → `[params.homeInfoParams]` | Home photo and bio fallback |
+| [`hugo.toml`](../hugo.toml) → `[params.home]` / `[[params.home.projects]]` | Home counts, toggles, "Who is writing" words, **projects cards** |
+| [`hugo.toml`](../hugo.toml) → `[params.homeInfoParams]` | Home photo |
 | [`content/about.md`](../content/about.md) | About copy + structured data under `[about]` front matter |
-| [`layouts/index.html`](../layouts/index.html) | Home "Ledger" (hero, writing index, building, topics) |
+| [`layouts/index.html`](../layouts/index.html) | Home (hero, ribbon, latest posts, who is writing, building, topics) |
 | [`layouts/about.html`](../layouts/about.html) | About portfolio layout |
 | [`layouts/partials/about-constellation.html`](../layouts/partials/about-constellation.html) | SVG constellation + JSON blob for the detail panel |
 | [`assets/css/extended/00-tokens.css`](../assets/css/extended/00-tokens.css) | Shared `--ds-*` color/type/space/motion tokens |
@@ -67,11 +67,12 @@ layout dir is `_partials/` on current PaperMod).
 
 Home **does not paginate the full post archive**. It shows:
 
-1. **Hero** — name, the avatar from `[params.homeInfoParams]` and one line (`params.home.hero_line`)  
-2. **Start here** — three posts from `[[params.home.start_here]]` (`page` is the file name under `content/posts/`); not counted in the caps  
-3. **Writing** — newest `featured_count` post with summary, then `recent_count` posts as a dated index, then a link to `/archives/`. Each row has a 16 by 9 WebP thumbnail (480 by 270, centre crop of the cover). A post can set `thumb = "/images/posts/<file>"` in front matter to override a cover that crops badly; a post with no image gets a token-coloured tile (`layouts/partials/home-thumb.html`)  
-4. **Currently building** — `[[params.home.building]]`  
-5. **Topics** — chips from the `topics` taxonomy  
+1. **Hero** — the promise line, the sub line and one button to the map page (`/start-here/`), over the `backdrop` scene ([`scenes.md`](scenes.md)). The words are the approved ones ([`design/0009-brief.md`](design/0009-brief.md)) and live in `layouts/index.html`  
+2. **Ribbon** — the eight stop colours, stop 1 tagged Start and stop 8 End; not links (`layouts/partials/home-ribbon.html`)  
+3. **Latest** — newest `featured_count` post with summary, then `recent_count` posts as a dated index, then a link to `/archives/`. Each row has a 16 by 9 WebP thumbnail (480 by 270, centre crop of the cover). A post can set `thumb = "/images/posts/<file>"` in front matter to override a cover that crops badly; a post with no image gets a token-coloured tile (`layouts/partials/home-thumb.html`)  
+4. **Who is writing** — `params.home.who_line` and the avatar from `[params.homeInfoParams]`  
+5. **Currently building** — `[[params.home.building]]`  
+6. **Topics** — chips from the `topics` taxonomy  
 
 Post shortcodes: `{{< summary >}}…{{< /summary >}}` (callout of three lines at most, for posts over 1,200 words) and `{{< define term="x" >}}meaning{{< /define >}}` (a term defined inline where first used).
 
@@ -81,7 +82,7 @@ Config: `[params.home]` in `hugo.toml`.
 
 | Task | Where |
 |------|--------|
-| Change hero status text | `params.home.status` |
+| Change the "Who is writing" words | `params.home.who_line` |
 | Currently building strip | `[[params.home.building]]` — `label`, `note`, optional `url`; toggle `show_building` |
 | Add/edit a project card | `[[params.home.projects]]` — `title`, `badge`, `blurb`, `url`, `url_label`, optional `secondary_url` / `secondary_label` |
 | Show more/fewer recent posts | `params.home.recent_count` |
@@ -209,7 +210,7 @@ One light theme ("Daylight Ribbon", [`design/0009-brief.md`](design/0009-brief.m
 - Tokens and fonts: `assets/css/extended/00-tokens.css` (colours live only there)
 - Header, menu, footer, search palette: `assets/css/extended/20-chrome.css`
 - Post and list layouts: `40-reading.css`; About and figures: `custom.css`; home: `30-home.css`
-- Home classes: `.ledger-*`
+- Home classes: `.home-*` and `.ribbon-*` (hero and ribbon), `.ledger-*` (the rest)
 - About classes: `.about-*`
 - Post and list pages are one centred column; a post's table of contents is a
   closed fold-out under the title, and a rail from 1024px

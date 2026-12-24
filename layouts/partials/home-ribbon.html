@@ -1,0 +1,79 @@
+{{- /*
+  The eight stops on one ribbon of colour, "Start" to "End" (plan 0009 D7). Not
+  links. One drawing per width: top to bottom on a phone, two rows from 640px,
+  climbing from 1024px (30-home.css shows one). Drawn here at build time, so it
+  is complete with no script.
+
+  points: a lead-in, the eight stops, a tail, in the drawing's own units. The
+  ribbon is a smooth line through them that narrows between stops, like a twist.
+*/ -}}
+{{- $layouts := slice
+  (dict "name" "phone" "w" 340.0 "h" 262.0 "base" 9.0 "start" "left" "end" "right" "points" (slice
+    (slice 100 4) (slice 104 24) (slice 190 54) (slice 270 84) (slice 290 114)
+    (slice 224 144) (slice 136 174) (slice 68 204) (slice 122 234) (slice 156 260)))
+  (dict "name" "tablet" "w" 720.0 "h" 208.0 "base" 11.0 "start" "above" "end" "below" "points" (slice
+    (slice 20 60) (slice 90 54) (slice 270 54) (slice 450 54) (slice 630 54)
+    (slice 630 154) (slice 450 154) (slice 270 154) (slice 90 154) (slice 20 148)))
+  (dict "name" "desktop" "w" 1200.0 "h" 300.0 "base" 15.0 "start" "above" "end" "above" "points" (slice
+    (slice 4 272) (slice 75 254) (slice 225 228) (slice 375 202) (slice 525 176)
+    (slice 675 150) (slice 825 124) (slice 975 98) (slice 1125 72) (slice 1198 56)))
+}}
+{{- $samples := 16 }}
+{{- range $layout := $layouts }}
+{{- $p := $layout.points }}
+{{- $base := $layout.base }}
+<div class="ribbon ribbon--{{ $layout.name }}" style="{{ printf "aspect-ratio:%.0f/%.0f" $layout.w $layout.h | safeCSS }}">
+  <svg viewBox="0 0 {{ $layout.w }} {{ $layout.h }}" aria-hidden="true" focusable="false">
+    {{- range $seg := seq 0 8 }}
+    {{- $a := index $p (math.Max 0 (sub $seg 1) | int) }}
+    {{- $b := index $p $seg }}
+    {{- $c := index $p (add $seg 1) }}
+    {{- $d := index $p (math.Min 9 (add $seg 2) | int) }}
+    {{- $x0 := float (index $b 0) }}{{ $y0 := float (index $b 1) }}
+    {{- $x3 := float (index $c 0) }}{{ $y3 := float (index $c 1) }}
+    {{- $x1 := add $x0 (div (sub $x3 (float (index $a 0))) 6.0) }}
+    {{- $y1 := add $y0 (div (sub $y3 (float (index $a 1))) 6.0) }}
+    {{- $x2 := sub $x3 (div (sub (float (index $d 0)) $x0) 6.0) }}
+    {{- $y2 := sub $y3 (div (sub (float (index $d 1)) $y0) 6.0) }}
+    {{- $left := slice }}{{ $right := slice }}{{ $shine := slice }}
+    {{- /* one sample past the end, so neighbours overlap and no seam shows */}}
+    {{- range $i := seq 0 (add $samples 1) }}
+      {{- if or (lt $seg 8) (le $i $samples) }}
+      {{- $t := div (float $i) (float $samples) }}
+      {{- $u := sub 1.0 $t }}
+      {{- $x := add (mul $u $u $u $x0) (mul 3.0 $u $u $t $x1) (mul 3.0 $u $t $t $x2) (mul $t $t $t $x3) }}
+      {{- $y := add (mul $u $u $u $y0) (mul 3.0 $u $u $t $y1) (mul 3.0 $u $t $t $y2) (mul $t $t $t $y3) }}
+      {{- $dx := add (mul $u $u (sub $x1 $x0)) (mul 2.0 $u $t (sub $x2 $x1)) (mul $t $t (sub $x3 $x2)) }}
+      {{- $dy := add (mul $u $u (sub $y1 $y0)) (mul 2.0 $u $t (sub $y2 $y1)) (mul $t $t (sub $y3 $y2)) }}
+      {{- $len := math.Max 0.001 (math.Sqrt (add (mul $dx $dx) (mul $dy $dy))) }}
+      {{- $nx := div (sub 0.0 $dy) $len }}{{ $ny := div $dx $len }}
+      {{- $w := mul $base (add 0.35 (mul 0.65 (math.Abs (math.Cos (mul math.Pi $t))))) }}
+      {{- /* the lead-in and the tail taper instead of twisting */}}
+      {{- if eq $seg 0 }}{{ $w = mul $base (add 0.12 (mul 0.88 $t $t)) }}{{ end }}
+      {{- if eq $seg 8 }}{{ $w = mul $base (add 0.12 (mul 0.88 $u $u)) }}{{ end }}
+      {{- $left = $left | append (printf "%.1f %.1f" (add $x (mul $nx $w)) (add $y (mul $ny $w))) }}
+      {{- $right = slice (printf "%.1f %.1f" (sub $x (mul $nx $w)) (sub $y (mul $ny $w))) | append $right }}
+      {{- if le $i $samples }}{{ $shine = $shine | append (printf "%.1f %.1f" (sub $x (mul $nx $w 0.45)) (sub $y (mul $ny $w 0.45))) }}{{ end }}
+      {{- end }}
+    {{- end }}
+    {{- /* segment n runs from stop n to stop n+1, so the colour changes between them */}}
+    {{- $from := math.Max 1 $seg | int }}
+    {{- $to := math.Min 8 (add $seg 1) | int }}
+    {{- $id := printf "ribbon-%s-%d" $layout.name $seg }}
+    <linearGradient id="{{ $id }}" gradientUnits="userSpaceOnUse" x1="{{ $x0 }}" y1="{{ $y0 }}" x2="{{ $x3 }}" y2="{{ $y3 }}"><stop offset="0" style="{{ printf "stop-color:var(--ds-stop-%d)" $from | safeCSS }}"/><stop offset="1" style="{{ printf "stop-color:var(--ds-stop-%d)" $to | safeCSS }}"/></linearGradient>
+    <path fill="url(#{{ $id }})" d="M{{ delimit $left "L" }}L{{ delimit $right "L" }}Z"/>
+    <path class="ribbon-shine" d="M{{ delimit $shine "L" }}"/>
+    {{- end }}
+  </svg>
+  <ol class="ribbon-stops">
+    {{- range $n := seq 1 8 }}
+    {{- $at := index $p $n }}
+    <li{{ if eq $n 1 }} class="is-start"{{ else if eq $n 8 }} class="is-end"{{ end }} style="{{ printf "left:%.2f%%;top:%.2f%%;--ds-stop:var(--ds-stop-%d)" (div (mul 100.0 (index $at 0)) $layout.w) (div (mul 100.0 (index $at 1)) $layout.h) $n | safeCSS }}">
+      <span class="ribbon-chip">{{ $n }}</span>
+      {{- if eq $n 1 }} <span class="ribbon-tag ribbon-tag--{{ $layout.start }}">Start</span>{{ end }}
+      {{- if eq $n 8 }} <span class="ribbon-tag ribbon-tag--{{ $layout.end }}">End</span>{{ end -}}
+    </li>
+    {{- end }}
+  </ol>
+</div>
+{{- end }}
