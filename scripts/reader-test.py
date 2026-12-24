@@ -5,7 +5,10 @@
 
 The reader gets only the main line and five multiple-choice questions, three
 times. A guide passes when at least two of the three runs score 4 or more.
-See docs/reader-test.md.
+
+First comes a blind control: three readers get the questions with no article
+and are told to guess. If those guesses would pass, the question file is
+invalid and the guide cannot pass. See docs/reader-test.md.
 
 Main line = the post body without front matter, fenced code, images, HTML
 comments, shortcodes, and fold-outs. A fold-out is a <details> block or a
@@ -20,7 +23,8 @@ command gets the prompt on stdin, runs in an empty directory, and must print
 {"model": "<name>", "text": "<reply>"} and exit 0. It is responsible for giving
 the model no memory, tools or instructions of its own.
 
-Exit codes: 0 pass, 1 fail, 2 bad input, 3 not run (never a pass).
+Exit codes: 0 pass, 1 fail, 2 bad input, 3 not run (never a pass), 4 invalid
+question file (answerable without the article).
 """
 
 import argparse
@@ -38,7 +42,7 @@ RUNS = 3
 QUESTIONS = 5
 PASS_SCORE = 4
 PASS_RUNS = 2
-EXIT_PASS, EXIT_FAIL, EXIT_BAD_INPUT, EXIT_NOT_RUN = 0, 1, 2, 3
+EXIT_PASS, EXIT_FAIL, EXIT_BAD_INPUT, EXIT_NOT_RUN, EXIT_INVALID = 0, 1, 2, 3, 4
 REPO = Path(__file__).resolve().parent.parent
 
 # Set from the calibration in docs/reader-test.md. While True, a result is
@@ -130,16 +134,22 @@ def load_questions(path):
 
 
 def build_prompt(text, questions):
-    lines = [
-        "Read the article, then answer the questions using only what the article says.",
-        "Do not use anything you know from elsewhere. If the article does not tell you, answer X.",
+    """The reader's prompt. With text=None, the blind control: no article, guess."""
+    if text is None:
+        lines = [
+            "Answer the questions. There is no article: give your best guess for each one.",
+        ]
+    else:
+        lines = [
+            "Read the article, then answer the questions using only what the article says.",
+            "Do not use anything you know from elsewhere. If the article does not tell you, answer X.",
+        ]
+    lines += [
         f"Reply with exactly {QUESTIONS} lines and nothing else, each a question number, a colon",
-        "and one letter, such as 1: X",
-        "",
-        "<article>",
-        text,
-        "</article>",
+        "and one letter, such as 1: " + ("A" if text is None else "X"),
     ]
+    if text is not None:
+        lines += ["", "<article>", text, "</article>"]
     for number, q in enumerate(questions, 1):
         lines += ["", f"{number}. {q['question']}"]
         lines += [f"   {letter}) {choice}" for letter, choice in q["choices"].items()]
@@ -217,7 +227,7 @@ def run(args):
         source = Path(args.post).read_text(encoding="utf-8")
     except (OSError, UnicodeError) as error:
         raise BadInput(f"cannot read the post ({type(error).__name__})")
-    prompt = build_prompt(main_line(source), questions)
+    text = main_line(source)
 
     debug = Path(args.debug_dir).resolve() if args.debug_dir else None
     if debug:
@@ -225,18 +235,28 @@ def run(args):
             raise BadInput("--debug-dir must be outside the repository: it holds model answers")
         debug.mkdir(parents=True, exist_ok=True)
 
-    scores, models = [], []
-    for number in range(1, RUNS + 1):
-        model, reply = ask(args.runner, prompt, args.timeout)
-        if debug:
-            (debug / f"{Path(args.post).stem}-run{number}.txt").write_text(reply, encoding="utf-8")
-        scores.append(score(reply, questions))
-        models.append(model)
-        print(f"run {number}: {scores[-1]}/{QUESTIONS}  model: {model}", flush=True)
+    models = set()
 
-    passed = passes(scores)
+    def three_runs(label, prompt):
+        scores = []
+        for number in range(1, RUNS + 1):
+            model, reply = ask(args.runner, prompt, args.timeout)
+            if debug:
+                name = f"{Path(args.post).stem}-{label.replace(' ', '-')}{number}.txt"
+                (debug / name).write_text(reply, encoding="utf-8")
+            scores.append(score(reply, questions))
+            models.add(model)
+            print(f"{label} {number}: {scores[-1]}/{QUESTIONS}  model: {model}", flush=True)
+        return scores
+
     note = " (advisory: gates nothing)" if ADVISORY else ""
-    print(f"result: {'pass' if passed else 'fail'}{note}  model: {', '.join(sorted(set(models)))}")
+    if passes(three_runs("blind run", build_prompt(None, questions))):
+        print(f"result: invalid question file: questions answerable without the article{note}"
+              f"  model: {', '.join(sorted(models))}")
+        return EXIT_INVALID
+
+    passed = passes(three_runs("run", build_prompt(text, questions)))
+    print(f"result: {'pass' if passed else 'fail'}{note}  model: {', '.join(sorted(models))}")
     return EXIT_PASS if passed else EXIT_FAIL
 
 

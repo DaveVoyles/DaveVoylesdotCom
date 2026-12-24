@@ -20,6 +20,7 @@ QUESTIONS = [{"question": f"Q{n}?", "choices": {"A": "a", "B": "b"}, "answer": "
 FIVE = "1: A\n2: A\n3: A\n4: A\n5: A\n"
 FOUR = "1: A\n2: A\n3: A\n4: A\n5: B\n"
 THREE = "1: A\n2: A\n3: A\n4: B\n5: B\n"
+BLIND = [THREE] * 3  # guesses that would not pass, so the article runs follow
 
 # A stand-in runner: replies with the next recorded answer on each call.
 FAKE = """
@@ -93,7 +94,14 @@ class Scoring(unittest.TestCase):
 
     def test_reader_never_sees_the_key(self):
         questions = [dict(q, answer="SECRET") for q in QUESTIONS]
-        self.assertNotIn("SECRET", rt.build_prompt("text", questions))
+        for text in ("text", None):
+            self.assertNotIn("SECRET", rt.build_prompt(text, questions))
+
+    def test_blind_control_gets_no_article_and_must_guess(self):
+        prompt = rt.build_prompt(None, QUESTIONS)
+        self.assertNotIn("<article>", prompt)
+        self.assertNotIn("answer X", prompt)
+        self.assertIn("best guess", prompt)
 
     def test_repo_question_files_are_valid(self):
         files = sorted((ROOT / "data" / "reader-tests").glob("*.json"))
@@ -121,18 +129,28 @@ class EndToEnd(unittest.TestCase):
         return code, out.getvalue()
 
     def test_pass_and_fail(self):
-        code, out = self.run_script([FIVE, THREE, FOUR])
+        code, out = self.run_script(BLIND + [FIVE, THREE, FOUR])
         self.assertEqual(code, rt.EXIT_PASS)
         self.assertIn("run 2: 3/5  model: recorded-model", out)
         self.assertIn("result: pass", out)
-        code, out = self.run_script([FIVE, THREE, "no idea, SECRETWORD"])
+        code, out = self.run_script(BLIND + [FIVE, THREE, "no idea, SECRETWORD"])
         self.assertEqual(code, rt.EXIT_FAIL)
         self.assertNotIn("SECRETWORD", out)
+
+    def test_passing_blind_control_invalidates_the_question_file(self):
+        # The article runs would all pass; they must not be reached or count.
+        code, out = self.run_script([FIVE, THREE, FOUR] + [FIVE] * 3)
+        self.assertEqual(code, rt.EXIT_INVALID)
+        self.assertIn("blind run 1: 5/5", out)
+        self.assertIn("questions answerable without the article", out)
+        self.assertNotIn("result: pass", out)
+        self.assertEqual(len(json.loads((self.dir / "replies.json").read_text())), 3)
 
     def test_unreachable_model_is_not_run_never_a_pass(self):
         for name, kwargs in {
             "missing program": {"runner": "no-such-reader-program"},
-            "fails after two passes": {"replies": [FIVE, FIVE, None]},
+            "fails in the blind control": {"replies": [THREE, None]},
+            "fails after two passes": {"replies": BLIND + [FIVE, FIVE, None]},
             "not json": {"runner": "echo hello"},
             "no model name": {"runner": "echo '{\"text\": \"1: A\"}'"},
             "hangs": {"runner": "sleep 30", "extra": ["--timeout", "0.2"]},
@@ -148,7 +166,7 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(self.run_script()[0], rt.EXIT_BAD_INPUT)
 
     def test_answers_are_never_written_inside_the_repo(self):
-        code, _ = self.run_script([FIVE] * 3, extra=["--debug-dir", str(ROOT / "scratch-answers")])
+        code, _ = self.run_script(BLIND + [FIVE] * 3, extra=["--debug-dir", str(ROOT / "scratch-answers")])
         self.assertEqual(code, rt.EXIT_BAD_INPUT)
         self.assertFalse((ROOT / "scratch-answers").exists())
 

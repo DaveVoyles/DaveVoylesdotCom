@@ -2,7 +2,7 @@
 
 Can a fresh, cheap model understand a guide from its plain main line alone? (Plan 0009, card D3.)
 
-**Status: advisory.** It gates nothing: calibration could not tell a plain post from its technical version.
+**Status: advisory.** It gates nothing: calibration could not tell a plain post from its technical version, and the calibration questions are invalid by the blind control below.
 
 ## Run it
 
@@ -10,7 +10,7 @@ Can a fresh, cheap model understand a guide from its plain main line alone? (Pla
 python3 scripts/reader-test.py content/posts/<slug>.md data/reader-tests/<slug>.json
 ```
 
-It sends the main line and five questions to a fresh model three times. A guide passes when at least two runs score four or more out of five. It prints scores, the model's name and pass or fail, never the answers.
+It first runs a blind control: three fresh readers get the five questions with no article and are told to guess. If those guesses would pass, the result is "invalid question file" and the guide is not tested. Otherwise it sends the main line and the questions to a fresh model three times. A guide passes when at least two runs score four or more out of five. It prints scores, the model's name and pass or fail, never the answers.
 
 | Exit code | Meaning |
 |-----------|---------|
@@ -18,6 +18,7 @@ It sends the main line and five questions to a fresh model three times. A guide 
 | 1 | fail |
 | 2 | bad post, question file or option |
 | 3 | not run: the model could not be reached. Never a pass |
+| 4 | invalid question file: the questions are answerable without the article |
 
 `make test` covers the stripping and scoring with recorded answers and needs no model. A live run needs a model login.
 
@@ -27,7 +28,7 @@ It sends the main line and five questions to a fresh model three times. A guide 
 
 - Someone other than the guide's drafter writes it, and it is never shown to the drafter.
 - Ask what a non-engineer should take away, in plain words.
-- Make the wrong choices believable. A choice that is silly on its face can be ruled out without reading.
+- A good question is answerable only from the article: it turns on what this guide says (a choice it made, an example it gave), and every wrong choice is just as believable to someone who has not read it.
 - Do not change the questions after seeing a score in order to change the result.
 
 ## The main line
@@ -46,11 +47,11 @@ To check the default runner is still fresh after a `claude` update, ask it somet
 
 Model reported by the runner: `claude-haiku-5-5`. Post: `the-lock-that-outlived-its-owner`.
 
-| Text given to the reader | Run 1 | Run 2 | Run 3 | Result |
-|--------------------------|-------|-------|-------|--------|
-| Plain version (current) | 5 | 5 | 5 | pass |
-| Technical version (`dba1ae8~1`) | 5 | 5 | 5 | pass |
-| An unrelated one-line article | 0 | 0 | 0 | fail |
-| No article, told to guess | 5 | 5 | 5 | (diagnostic) |
+| What the reader got | Run 1 | Run 2 | Run 3 | Would pass |
+|---------------------|-------|-------|-------|------------|
+| No article, told to guess (blind control) | 5 | 5 | 5 | yes |
+| Plain version (current) | 5 | 5 | 5 | yes |
+| Technical version (`dba1ae8~1`) | 5 | 5 | 5 | yes |
+| An unrelated one-line article, not told to guess | 0 | 0 | 0 | no |
 
-The test does not tell the two versions apart. The last row shows why it cannot be trusted as a gate: for this topic, a model can pick all five right choices from general knowledge. It catches a text that is about something else, not one that is hard to follow. The guide's plain reading therefore still rests on an independent human-style read.
+**The current calibration questions are invalid.** A model picks the right choices from general knowledge, so the script now reports exit code 4 for them, and their 5s on both versions prove nothing about either text. The last two versions' scores were taken before the blind control was built. The questions were left as they were written. The test stays advisory: a new question set has to pass the blind control and then tell the two versions apart. Until then a guide's plain reading rests on an independent human-style read.
