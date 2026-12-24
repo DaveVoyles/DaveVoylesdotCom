@@ -1,11 +1,11 @@
 // Site-level override of themes/PaperMod/assets/js/fastsearch.js (Hugo's
 // asset lookup prefers a site path over the same path in the theme), forked
-// at PaperMod commit 154d006e0182dfc7da38008323976b02e6bfab4a. The only
-// intentional change from that vendored copy is the initSearch() trigger
-// at the bottom of this file (see the comment there). If PaperMod's own
+// at PaperMod commit 154d006e0182dfc7da38008323976b02e6bfab4a. Two
+// intentional changes from that vendored copy: the initSearch() trigger at
+// the bottom of this file (see the comment there), and the query kept in the
+// address as ?q= so Back and reload show the same results. If PaperMod's own
 // fastsearch.js changes upstream, re-diff against the new version and
-// re-apply the same one-line change rather than assuming this fork is
-// still current.
+// re-apply both rather than assuming this fork is still current.
 import * as params from '@params';
 
 const resList = document.getElementById('searchResults');
@@ -59,6 +59,17 @@ const reset = () => {
     resList.innerHTML = '';
     sInput.value = '';
     sInput.focus();
+    keepQuery('');
+};
+
+const keepQuery = (query) => {
+    const url = new URL(window.location.href);
+    if (query) {
+        url.searchParams.set('q', query);
+    } else {
+        url.searchParams.delete('q');
+    }
+    history.replaceState(history.state, '', url);
 };
 
 const setActiveResult = (element) => {
@@ -121,6 +132,7 @@ const performSearch = () => {
     }
 
     const query = sInput.value.trim();
+    keepQuery(query);
     if (!query) {
         renderResults([]);
         return;
@@ -148,6 +160,8 @@ const initSearch = async () => {
         const data = await response.json();
         if (data) {
             fuse = new Fuse(data, buildFuseOptions());
+            sInput.value = sInput.value || new URLSearchParams(window.location.search).get('q') || '';
+            performSearch();
         }
     } catch (error) {
         console.error(error);

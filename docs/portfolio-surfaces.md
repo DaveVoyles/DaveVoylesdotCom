@@ -33,17 +33,17 @@ posts = calm reading. Don’t put About-level WebGL noise on every post page.
 | Path | Owns |
 |------|------|
 | [`hugo.toml`](../hugo.toml) → `[params.home]` / `[[params.home.projects]]` | Home counts, toggles, status line, **projects cards** |
-| [`hugo.toml`](../hugo.toml) → `[params.homeInfoParams]` | Sidebar bio (every page), avatar |
+| [`hugo.toml`](../hugo.toml) → `[params.homeInfoParams]` | Home photo and bio fallback |
 | [`content/about.md`](../content/about.md) | About copy + structured data under `[about]` front matter |
 | [`layouts/index.html`](../layouts/index.html) | Home "Ledger" (hero, writing index, building, topics) |
 | [`layouts/about.html`](../layouts/about.html) | About portfolio layout |
-| [`layouts/partials/about-constellation.html`](../layouts/partials/about-constellation.html) | SVG constellation + JSON blob for WebGL |
-| [`layouts/partials/sidebar.html`](../layouts/partials/sidebar.html) | Persistent bio rail |
+| [`layouts/partials/about-constellation.html`](../layouts/partials/about-constellation.html) | SVG constellation + JSON blob for the detail panel |
 | [`assets/css/extended/00-tokens.css`](../assets/css/extended/00-tokens.css) | Shared `--ds-*` color/type/space/motion tokens |
-| [`assets/css/extended/custom.css`](../assets/css/extended/custom.css) | Post, list and About styles (PaperMod aliases) |
+| [`assets/css/extended/40-reading.css`](../assets/css/extended/40-reading.css) | Post, vault and list layouts |
+| [`assets/css/extended/custom.css`](../assets/css/extended/custom.css) | Type, About and post figures (PaperMod aliases) |
 | [`assets/js/home.js`](../assets/js/home.js) | Home thumbnail fade-in |
-| [`assets/js/about-constellation.js`](../assets/js/about-constellation.js) | About cluster highlight + Three.js constellation |
-| [`layouts/graph.html`](../layouts/graph.html) | Post graph page (separate stack: force-graph CDN) |
+| [`assets/js/about-constellation.js`](../assets/js/about-constellation.js) | About cluster highlight and node detail |
+| [`layouts/graph.html`](../layouts/graph.html) | Post graph page (force-graph, kept in `static/vendor/`) |
 
 Theme files live in `themes/PaperMod` (**git submodule**). Prefer site-level
 overrides under `layouts/` and `assets/` — don’t edit the submodule for
@@ -153,17 +153,16 @@ The graph is a **map of how Dave’s personal agent/container stack is wired**
 It is **not** a career timeline, org chart, or generic skills mind-map.
 Copy/title/caption must keep that clear.
 
-### Data contract (SVG + WebGL)
+### Data contract (SVG)
 
 - Nodes: `id`, `label`, `cluster` (`agents` \| `web` \| `program` \| `production`), `x`, `y` (0–100 layout space)  
 - Edges: `from`, `to` (node ids)  
 - DOM: `data-node-id`, `data-cluster` on SVG nodes; pills and impact cards use `data-cluster`  
-- JSON: partial embeds graph via `data-constellation-data` for WebGL boot  
-- JS: `assets/js/about-constellation.js` — cluster highlight shared; Three.js scene when WebGL + motion allowed  
+- JSON: partial embeds graph via `data-constellation-data` for the detail panel  
+- JS: `assets/js/about-constellation.js` — cluster highlight and node detail  
 
-**Progressive enhancement:** interactive SVG always present; WebGL upgrades
-when available; `prefers-reduced-motion: reduce` keeps SVG only; context
-loss falls back to SVG.
+**Progressive enhancement:** the SVG is the map; the script adds highlighting
+and the detail panel.
 
 ### Claim safety
 
@@ -183,20 +182,20 @@ Hard rules that have already bitten agents:
 
 ---
 
-## WebGL architecture
+## Scripts and libraries
 
 | Page | Script | Library | Purpose |
 |------|--------|---------|---------|
-| About | `about-constellation.js` | Three.js r170 CDN (UMD) | 3D system map + orbit drag |
-| Graph | inline in `graph.html` | force-graph CDN | 2D force layout of posts |
+| About | `about-constellation.js` | none | SVG system map and detail panel |
+| Graph | inline in `graph.html` | force-graph 1.51.4, `static/vendor/force-graph/` | 2D force layout of posts |
 
 **Patterns we use:**
 
-- Load Three via dynamic `<script>` only when the host element exists and
-  WebGL is available  
-- Fingerprint + minify site JS through Hugo `resources.Get`  
-- Read colours from the CSS tokens for palette alignment  
-- No React/bundler — keep the static Hugo pipeline  
+- Libraries are pinned and kept in the repository with their licences; no page
+  loads a script, style or font from another host
+- Fingerprint + minify site JS through Hugo `resources.Get`
+- Read colours from the CSS tokens for palette alignment
+- No React/bundler — keep the static Hugo pipeline
 
 **Do not** add a webpack/Vite app for these surfaces unless Dave
 explicitly wants a stack change (would be an ADR).
@@ -209,10 +208,10 @@ One light theme ("Daylight Ribbon", [`design/0009-brief.md`](design/0009-brief.m
 
 - Tokens and fonts: `assets/css/extended/00-tokens.css` (colours live only there)
 - Header, menu, footer, search palette: `assets/css/extended/20-chrome.css`
-- Components: `assets/css/extended/custom.css`; home: `30-home.css`
+- Post and list layouts: `40-reading.css`; About and figures: `custom.css`; home: `30-home.css`
 - Home classes: `.ledger-*`
 - About classes: `.about-*`
-- Sidebar/shell: plan 0004 (`.page-shell`, `.sidebar-bio`, TOC rail)
+- Post and list pages are one centred column; posts add a TOC rail from 1024px
 
 ---
 
@@ -239,7 +238,7 @@ edit the projects loop in `layouts/index.html`.
 
 1. Add `[[about.constellation.nodes]]` with unique `id`, `label`, `cluster`, `x`, `y`, and **`detail`** (plain-English panel copy)  
 2. Add edges with `[[about.constellation.edges]]`  
-3. Preview About — SVG updates at build; WebGL + detail panel read the same JSON  
+3. Preview About — SVG updates at build; the detail panel reads the same JSON  
 
 ### Deep-link a cluster or node
 
@@ -252,7 +251,7 @@ edit the projects loop in `layouts/index.html`.
 1. Prefer a dedicated `layout = "..."` + `layouts/<name>.html` (see About)  
 2. Put page-only JS in `assets/js/` and load it only from that layout  
 3. Document progressive enhancement + reduced-motion  
-4. Don’t load Three site-wide from `baseof`  
+4. Don’t load page-only libraries site-wide from `baseof`  
 
 ---
 
@@ -262,8 +261,7 @@ These slowed the 2026-07 portfolio work; keep them in mind:
 
 1. **Home was still a full paginated archive** until the dashboard rewrite —
    don’t reintroduce “list all 76 posts on `/`”. Full history is `/archives/`.  
-2. **`custom.css` already exists** and owns the console theme — platform-guide
-   used to say it didn’t.  
+2. **`custom.css` already exists** — platform-guide used to say it didn’t.  
 3. **About is data-driven front matter**, not long markdown — editing body
    prose alone does nothing useful.  
 4. **Constellation meaning** must stay “agent production system,” not résumé
@@ -274,8 +272,7 @@ These slowed the 2026-07 portfolio work; keep them in mind:
    from LinkedIn memory.  
 7. **PaperMod submodule + `_partials`** — empty `themes/PaperMod` = broken
    builds; init submodule first.  
-8. **CDN Three is intentional** — same spirit as force-graph on `/graph/`;
-   don’t assume npm install is required for a small canvas.  
+8. **No CDNs** — vendor the pinned file with its licence under `static/vendor/`.  
 
 ---
 
@@ -284,7 +281,7 @@ These slowed the 2026-07 portfolio work; keep them in mind:
 | Doc | Relevance |
 |-----|-----------|
 | [ADR 0005](decisions/0005-graph-view-introduces-first-client-side-js.md) | First interactive JS (graph) — sets progressive-enhancement tone |
-| [ADR 0006](decisions/0006-sidebar-based-page-shell.md) | Persistent sidebar shell |
+| [ADR 0006](decisions/0006-sidebar-based-page-shell.md) | Persistent sidebar shell (superseded by plan 0009: no rail) |
 | [plan 0004](design/0004-ssp-inspired-sidebar-toc-vault.md) | Sidebar, TOC, vault |
 | [ADR 0010](decisions/0010-home-dashboard-not-full-archive.md) | Home is dashboard, not full archive |
 

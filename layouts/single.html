@@ -8,7 +8,7 @@
   column and the TOC rail (still the same <details class="toc"> markup
   toc.html always emits) is hidden by CSS: stacked after the article it
   sat below the tags as a closed, empty-looking box. Plan 0004 D3 adds sticky positioning (CSS,
-  assets/css/extended/custom.css) and scroll-spy active-link highlighting
+  assets/css/extended/40-reading.css) and scroll-spy active-link highlighting
   (assets/js/toc-active.js, IntersectionObserver) to the rail. Plan 0004
   D5 routes the article body through partials/render-wikilink-content.html
   instead of plain .Content, so [[Note Title]] wikilinks resolve (ADR
@@ -98,6 +98,11 @@
       <li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a></li>
       {{- end }}
     </ul>
+    {{- end }}
+    {{- /* Every post ends with this, above the older and newer links; words
+           from docs/design/0009-brief.md. */}}
+    {{- if eq .Type "posts" }}
+    <p class="follow">New guides land here first. Follow along on <a href="https://www.linkedin.com/in/davevoyles/">LinkedIn</a> or <a href="https://x.com/DaveVoyles">X</a>.</p>
     {{- end }}
     {{- if (.Param "ShowPostNavLinks") }}
     {{- partial "post_nav_links.html" . }}

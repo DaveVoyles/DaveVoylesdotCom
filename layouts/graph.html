@@ -25,7 +25,8 @@
 
 <div id="graph-container" class="graph-box"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/force-graph@1.51.4/dist/force-graph.min.js" defer></script>
+{{- /* force-graph 1.51.4, the published file, with its licence beside it. */}}
+<script src="{{ "vendor/force-graph/force-graph.min.js" | relURL }}" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", async function() {
     try {
@@ -63,8 +64,9 @@ document.addEventListener("DOMContentLoaded", async function() {
             'Journalism and Marketing and PR',
         ];
 
-        // Track which topics are active (toggled on). Start with all on.
-        const activeTopics = new Set(allTopics);
+        // Which topics are toggled on. All on at first; the choice is kept in
+        // this history entry, so Back and reload show the same view.
+        const activeTopics = new Set((history.state && history.state.topics) || allTopics);
 
         // Canvas colours come from the site tokens.
         const computedStyle = getComputedStyle(document.documentElement);
@@ -150,7 +152,7 @@ document.addEventListener("DOMContentLoaded", async function() {
             button.type = 'button';
             button.className = 'graph-filter-toggle';
             button.setAttribute('data-topic', topic);
-            button.setAttribute('aria-pressed', 'true');
+            button.setAttribute('aria-pressed', String(activeTopics.has(topic)));
 
             const swatch = document.createElement('span');
             swatch.style.backgroundColor = topicColors[topic];
@@ -166,6 +168,8 @@ document.addEventListener("DOMContentLoaded", async function() {
                     activeTopics.add(topic);
                     button.setAttribute('aria-pressed', 'true');
                 }
+
+                history.replaceState({ topics: [...activeTopics] }, '');
 
                 // Update graph with filtered data
                 graphData = getFilteredGraphData();

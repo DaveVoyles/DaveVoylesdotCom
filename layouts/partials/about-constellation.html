@@ -1,5 +1,5 @@
 {{- /*
-  About constellation: SVG fallback + WebGL canvas host + detail panel.
+  About constellation: SVG map + detail panel.
 
   Node/edge topology comes from front matter. Positions are percent-based
   (0–100). data-cluster / data-node-id (and the JSON blob below) are the
@@ -16,13 +16,6 @@
 
 <div class="about-constellation-stage">
   <figure class="about-constellation-figure" data-constellation-root>
-    <div
-      class="about-constellation-webgl"
-      data-constellation-webgl
-      hidden
-      aria-hidden="true"
-    ></div>
-
     <svg
       class="about-constellation-svg"
       viewBox="0 0 100 100"

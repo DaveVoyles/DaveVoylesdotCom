@@ -153,10 +153,6 @@
 }
 .site-foot a:hover { color: var(--ds-link-hover); }
 
-/* --- Shell --- */
-/* Home and About carry their own bio, so they run without the sidebar rail. */
-.page-shell--solo { grid-template-columns: minmax(0, 1fr) !important; }
-
 /* --- Command palette --- */
 .cmdk-btn {
   display: inline-flex;
@@ -202,7 +198,7 @@
 .cmdk-res li[aria-selected="true"] a { background: var(--ds-stop-3-tint); box-shadow: inset 2px 0 0 var(--ds-primary); }
 .cmdk-t { font-size: var(--ds-fs-3); font-weight: 600; }
 .cmdk-m { font-size: var(--ds-fs-3); color: var(--ds-ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cmdk-res mark { background: transparent; color: var(--ds-primary-deep); font-weight: 700; }
+.cmdk-res mark { padding: 0; background: transparent; color: var(--ds-primary-deep); font-weight: 700; }
 .cmdk-none { padding: var(--ds-space-2) var(--ds-space-3); color: var(--ds-ink-muted); font-size: var(--ds-fs-3); }
 .cmdk-foot { display: flex; gap: var(--ds-space-4); padding: var(--ds-space-2) var(--ds-space-4); border-top: 1px solid var(--ds-line); font-size: var(--ds-fs-1); color: var(--ds-ink-muted); }
 

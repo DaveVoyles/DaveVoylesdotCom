@@ -194,11 +194,8 @@ blurb = "Head coach at Harriton High School (Lower Merion, PA). Team site for sc
 url = "https://harritonlacrosse.com/"
 url_label = "Team site"
 
-# Persistent sidebar bio + social links (plan 0004 / D1, ADR 0006). Rendered
-# on every page via layouts/partials/sidebar.html, not gated to the
-# homepage -- PaperMod has no built-in persistent-sidebar concept, so this
-# reuses the theme's homeInfoParams config surface but through a custom
-# partial rather than the theme's homepage-only home_info.html.
+# Who is writing: the home page reads the photo and, without a hero_line, the
+# text (layouts/index.html). Post and list pages carry no bio rail.
 [params.homeInfoParams]
 Title = "Hi, I'm Dave 👋"
 Content = "I'm a software engineer and TPM who has worked at Comcast, Microsoft, and Xbox — now an evangelist at Salesforce helping developers get the most out of AI tooling. Head lacrosse coach at Harriton High School (Lower Merion, PA). I write about AI/agents, cloud, games — plus whatever I'm building on the side."
