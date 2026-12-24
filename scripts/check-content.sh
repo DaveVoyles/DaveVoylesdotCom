@@ -183,7 +183,7 @@ while IFS= read -r -d '' file; do
     continue
   fi
   # date year >= 2026: TOML (either quote style or bare) or YAML
-  if rg -q "^date\s*[=:]\s*[\"']?202[6-9]" "$file"; then
+  if rg -q "^date\s*[=:]\s*[\"']?(202[6-9]|20[3-9][0-9])" "$file"; then
     scan_files+=("$file")
   fi
 done < <(find "$POSTS_DIR" -name '*.md' -print0)

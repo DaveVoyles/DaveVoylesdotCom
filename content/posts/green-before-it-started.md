@@ -9,7 +9,7 @@ tags = ['How-to', 'CI', 'automation', 'AI agents']
 topics = ['Tech', 'AI and Agents']
 stop = "check"
 post_kind = "story"
-cover_object = "checklist"
+cover_object = "traffic-light"
 [cover]
 image = "/images/posts/green-before-it-started-cover.png"
 social = "/images/posts/green-before-it-started-cover-social.png"

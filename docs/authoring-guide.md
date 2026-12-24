@@ -69,7 +69,8 @@ cover_object = "padlock"
 Place a post by what its body is about, not by its title. The first placement,
 with the objects reserved for the planned guides, is in
 [`design/0009-stops.md`](design/0009-stops.md). `make check` fails on a missing
-or unknown value, a repeated object, or a second guide at a stop. Posts dated
+or unknown value, a repeated object, or a second guide at a stop. It also fails
+on a post whose date it cannot read (use TOML or YAML front matter). Posts dated
 before 2026 need none of the three.
 
 ## Option A: have an agent draft it (fastest)

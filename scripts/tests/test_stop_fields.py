@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""The stop, kind and cover_object gate in check-content.sh (plan 0009 D8).
+"""The stop, post_kind and cover_object gate (plan 0009 D8).
 
-Also covers the claim-safety scan reaching posts whose date is not
-double-quoted. Fixtures go through POSTS_DIR; tracked content is not touched.
+Most cases call check-stop-fields.py directly. A few run check-content.sh end
+to end, including the claim-safety scan. Fixtures live in temporary folders;
+tracked content is not touched.
 """
 
+import importlib.util
 import os
 import subprocess
 import tempfile
@@ -12,6 +14,11 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+spec = importlib.util.spec_from_file_location("gate", ROOT / "scripts/check-stop-fields.py")
+gate = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(gate)
+
+FIELDS = 'stop = "check"\npost_kind = "story"\ncover_object = "padlock"\n'
 
 
 def toml_post(date='"2026-05-01T09:00:00-04:00"', stop="check", kind="story",
@@ -22,38 +29,63 @@ def toml_post(date='"2026-05-01T09:00:00-04:00"', stop="check", kind="story",
     return f"+++\n{head}\n{table}+++\n\n{body}\n"
 
 
-class StopFields(unittest.TestCase):
-    def run_gate(self, *posts):
+def write_posts(folder, posts):
+    for i, text in enumerate(posts):
+        Path(folder, f"p{i}.md").write_text(text, encoding="utf-8")
+
+
+class Gate(unittest.TestCase):
+    def errors(self, *posts):
         with tempfile.TemporaryDirectory() as tmp:
-            for i, text in enumerate(posts):
-                Path(tmp, f"p{i}.md").write_text(text, encoding="utf-8")
-            return subprocess.run(
-                [str(ROOT / "scripts/check-content.sh")],
-                env={**os.environ, "POSTS_DIR": tmp},
-                capture_output=True, text=True,
-            )
+            write_posts(tmp, posts)
+            return "\n".join(gate.check(tmp)[0])
 
     def assert_passes(self, *posts):
-        r = self.run_gate(*posts)
-        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.errors(*posts), "")
 
     def assert_fails(self, message, *posts):
-        r = self.run_gate(*posts)
-        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
-        self.assertIn(message, r.stderr)
+        self.assertIn(message, self.errors(*posts))
 
     def test_good_posts_pass(self):
         self.assert_passes(toml_post(kind="guide"), toml_post(obj="key"))
 
     def test_every_date_form_is_an_agent_post(self):
-        for date in ('"2026-05-01"', "'2026-05-01T09:00:00-04:00'",
-                     "2026-05-01T09:00:00-04:00"):
-            with self.subTest(date=date):
-                self.assert_fails("stop is missing", toml_post(date=date, stop=None))
+        base = toml_post(stop=None, date='"2026-05-01"')
+        forms = {
+            "double quoted": base,
+            "single quoted": toml_post(stop=None, date="'2026-05-01T09:00:00-04:00'"),
+            "bare": toml_post(stop=None, date="2026-05-01T09:00:00-04:00"),
+            "after 2029": toml_post(stop=None, date="2031-01-01"),
+            "indented": base.replace("date =", "  date ="),
+            "capital key": base.replace("date =", "Date ="),
+            "quoted key": base.replace("date =", '"date" ='),
+            "publishDate only": base.replace("date =", "publishDate ="),
+            "blank line first": "\n" + base,
+            "[cover] in a string": base.replace(
+                "date =", 'summary = """\n[cover]\n"""\ndate ='),
+            "YAML capital": '---\nDate: 2026-05-01\ntitle: T\n---\n',
+        }
+        for name, post in forms.items():
+            with self.subTest(name):
+                self.assert_fails("stop is missing", post)
+
+    def test_unreadable_date_fails(self):
+        for name, post in {
+            "JSON": '{\n"date": "2026-05-01"\n}\n\nBody.\n',
+            "no front matter": "Body.\n",
+            "unclosed": '+++\ndate = "2026-05-01"\n',
+            "no date": '+++\ntitle = "T"\ndraft = false\n+++\n',
+            "not a date": toml_post(date='"soon"'),
+        }.items():
+            with self.subTest(name):
+                self.assert_fails("cannot determine the date", post)
+
+    def test_title_only_stub_is_not_a_post(self):
+        self.assert_passes('+++\ntitle = "Test"\n+++\n')
 
     def test_each_missing_field_fails(self):
         for field, arg in (("stop", "stop"), ("post_kind", "kind"), ("cover_object", "obj")):
-            with self.subTest(field=field):
+            with self.subTest(field):
                 self.assert_fails(f"{field} is missing", toml_post(**{arg: None}))
 
     def test_values_outside_the_allowed_set_fail(self):
@@ -72,9 +104,26 @@ class StopFields(unittest.TestCase):
         self.assert_fails("second guide at stop 'check'",
                           toml_post(kind="guide"), toml_post(kind="guide", obj="key"))
 
-    def test_field_stranded_under_a_table_fails(self):
-        post = toml_post(stop=None, table='[cover]\nimage = ""\nstop = "check"\n')
-        self.assert_fails("stop is missing", post)
+    def test_field_outside_the_top_level_does_not_count(self):
+        for name, table in {
+            "under a table": '[cover]\nimage = ""\nstop = "check"\n',
+            "inside a string": 'summary = """\nstop = "check"\n"""\n',
+            "inside a literal string": "summary = '''\nstop = \"check\"\n'''\n",
+        }.items():
+            with self.subTest(name):
+                self.assert_fails("stop is missing", toml_post(stop=None, table=table))
+
+    def test_valid_forms_pass(self):
+        indented = "".join(f"  {line}\n" for line in FIELDS.splitlines())
+        for name, head in {
+            "indented": indented,
+            "quoted keys": FIELDS.replace("stop", '"stop"'),
+            "capital keys": FIELDS.replace("stop", "Stop"),
+            "string holding syntax": 'summary = """\n[x]\n+++\nkind = "a"\n"""\n' + FIELDS,
+            "hash in a string": 'summary = "a # \\""\n' + FIELDS,
+        }.items():
+            with self.subTest(name):
+                self.assert_passes(f'+++\ndate = "2026-05-01"\n{head}+++\n\nBody.\n')
 
     def test_yaml_front_matter(self):
         good = ('---\ntitle: "T"\ndate: 2026-05-01T09:00:00-04:00\nstop: "meet"\n'
@@ -85,19 +134,38 @@ class StopFields(unittest.TestCase):
         self.assert_fails("stop is missing", nested)
 
     def test_kind_key_fails_because_the_pinned_hugo_rejects_it(self):
-        for date in ('"2026-05-01"', "'2014-05-01'"):
-            with self.subTest(date=date):
-                post = toml_post(date=date).replace('title = "T"', 'title = "T"\nkind = "story"')
+        for date, key in (('"2026-05-01"', "kind"), ("'2014-05-01'", "Kind")):
+            with self.subTest(key):
+                post = toml_post(date=date).replace('title = "T"', f'title = "T"\n{key} = "story"')
                 self.assert_fails("'kind' is reserved by Hugo", post)
 
     def test_post_before_2026_needs_nothing(self):
         self.assert_passes(toml_post(date="'2014-05-01'", stop=None, kind=None, obj=None))
 
-    def test_claim_scan_reaches_every_date_form(self):
-        for date in ('"2026-05-01"', "'2026-05-01'", "2026-05-01"):
-            with self.subTest(date=date):
-                self.assert_fails("forbidden authorship claim",
-                                  toml_post(date=date, body="I built OpenClaw."))
+
+class EndToEnd(unittest.TestCase):
+    def run_script(self, *posts):
+        with tempfile.TemporaryDirectory() as tmp:
+            write_posts(tmp, posts)
+            return subprocess.run(
+                [str(ROOT / "scripts/check-content.sh")],
+                env={**os.environ, "POSTS_DIR": tmp},
+                capture_output=True, text=True,
+            )
+
+    def test_good_post_passes(self):
+        r = self.run_script(toml_post())
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_gate_and_claim_scan_fail_the_run(self):
+        dates = ('"2026-05-01"', "'2026-05-01'", "2026-05-01", "2030-05-01")
+        claims = [toml_post(date=d, obj=o, body="I built OpenClaw.")
+                  for d, o in zip(dates, ("key", "gate", "door", "lamp"))]
+        r = self.run_script(*claims, toml_post(stop=None))
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("stop is missing", r.stderr)
+        for i in range(len(claims)):
+            self.assertRegex(r.stderr, rf"forbidden authorship claim in \S+/p{i}\.md")
 
 
 if __name__ == "__main__":

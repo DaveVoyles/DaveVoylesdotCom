@@ -7,7 +7,7 @@ description = "My two AI agents had no way to message each other, so I was carry
 categories = ['Programming', 'AI']
 tags = ['Build-log', 'AI agents', 'agent tooling', 'NATS', 'automation']
 topics = ['Tech', 'AI and Agents']
-stop = "equip"
+stop = "delegate"
 post_kind = "story"
 cover_object = "telephone"
 [cover]

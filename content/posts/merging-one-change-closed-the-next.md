@@ -10,7 +10,7 @@ topics = ['Tech', 'AI and Agents']
 aliases = ['/posts/landing-closed-the-next-pr/']
 stop = "run"
 post_kind = "story"
-cover_object = "moving-box"
+cover_object = "dominoes"
 [cover]
 image = '/images/posts/landing-closed-the-next-pr-cover-direction-2.gif'
 still = '/images/posts/landing-closed-the-next-pr-cover-direction-2-final.png'
