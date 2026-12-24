@@ -1,42 +1,34 @@
-/* Home "Ledger": hero with one quiet motion look, then a typographic index. Tokens only. */
+/* Home "Ledger": hero over a still backdrop, then a typographic index. Tokens only. */
 
 .ledger { max-width: 62rem; margin: 0 auto; padding-bottom: var(--ds-space-8); }
 
-/* --- Hero: fixed height so the late-mounted look never shifts layout --- */
-.ledger-hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: flex;
-  align-items: flex-end;
-  min-height: min(26rem, 55svh);
-  border: 1px solid var(--border);
-  border-radius: var(--ds-radius-md);
-  background:
-    radial-gradient(60% 90% at 78% 30%, var(--ds-hero-glow-a), transparent 70%),
-    radial-gradient(40% 70% at 15% 90%, var(--ds-hero-glow-b), transparent 70%),
-    var(--theme);
-}
-.ledger-look { position: absolute; inset: 0; z-index: -2; opacity: 0; transition: opacity var(--ds-dur-slow) var(--ds-ease-out); }
-.ledger-look.is-ready { opacity: 0.85; }
-.ledger-look canvas { display: block; width: 100%; height: 100%; }
-.ledger-hero::after {
+/* --- Backdrop: a still diagonal wash behind the hero, cut on an angle. It is
+   atmosphere only, so it never takes a tap and stays clear of the text. --- */
+.is-home { position: relative; isolation: isolate; }
+.is-home::before {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
   z-index: -1;
-  background: linear-gradient(180deg, transparent 20%, var(--theme) 100%);
   pointer-events: none;
+  background: linear-gradient(169deg, transparent 2%, var(--ds-mesh-4) 30%, var(--ds-mesh-3) 55%, var(--ds-mesh-2) 80%, var(--ds-mesh-1));
+  clip-path: polygon(0 0, 100% 0, 100% 62%, 0 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 66%, var(--ds-mask));
+  mask-image: linear-gradient(90deg, transparent 66%, var(--ds-mask));
 }
-.ledger-hero-in { width: 100%; padding: var(--ds-space-7) var(--ds-space-6); }
+
+.ledger-hero { padding: var(--ds-space-6) 0 var(--ds-space-2); }
 .ledger-title {
   margin: 0 0 var(--ds-space-4);
   font-family: var(--ds-font-display);
   font-size: var(--ds-fs-display);
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+  line-height: 1;
+  letter-spacing: -0.035em;
   font-weight: 700;
-  color: var(--ds-hero-title-from);
+  color: var(--ds-ink);
 }
 .ledger-intro { display: flex; align-items: center; gap: var(--ds-space-4); }
 .ledger-avatar {
@@ -50,16 +42,16 @@
 .ledger-intro-text { min-width: 0; }
 .ledger-who {
   margin: 0 0 var(--ds-space-1);
-  font: var(--ds-fs-2) ui-monospace, "SF Mono", Menlo, monospace;
-  letter-spacing: 0.02em;
+  font-size: var(--ds-fs-3);
+  font-weight: 500;
   line-height: 1.5;
-  color: var(--accent);
+  color: var(--ds-ink-muted);
 }
 .ledger-lede {
   margin: 0;
   max-width: 38rem;
   font-size: var(--ds-fs-4);
-  line-height: 1.6;
+  line-height: 1.45;
   color: var(--content);
 }
 
@@ -69,13 +61,11 @@
 /* --- Start here: three picks for a first-time reader --- */
 .ledger-start { margin-top: var(--ds-space-6); }
 .ledger-kicker {
-  margin: 0 0 var(--ds-space-3);
-  font: var(--ds-fs-2) ui-monospace, "SF Mono", Menlo, monospace;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
+  margin: 0 0 var(--ds-space-2);
+  font-size: var(--ds-fs-4);
+  color: var(--ds-ink);
 }
-.ledger-kicker a { display: inline-block; padding-block: var(--ds-space-1); color: inherit; text-decoration: underline; text-underline-offset: 0.25rem; }
+.ledger-kicker a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: underline; text-decoration-color: var(--ds-primary); text-underline-offset: 0.25rem; }
 .ledger-kicker a:hover, .ledger-kicker a:focus-visible { color: var(--primary); }
 
 .ledger-start-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: var(--ds-space-3); counter-reset: start; }
@@ -85,9 +75,9 @@
   height: 100%;
   padding: var(--ds-space-4);
   border: 1px solid var(--border);
-  border-radius: var(--ds-radius-md);
+  border-radius: 14px;
   background: var(--ds-surface);
-  font: 600 var(--ds-fs-4) var(--ds-font-display);
+  font: 700 var(--ds-fs-4) var(--ds-font-display);
   letter-spacing: -0.01em;
   line-height: 1.3;
   color: var(--primary);
@@ -98,7 +88,7 @@
   content: "0" counter(start);
   display: block;
   margin-bottom: var(--ds-space-2);
-  font: var(--ds-fs-2) ui-monospace, "SF Mono", Menlo, monospace;
+  font: var(--ds-fs-1) var(--ds-font-mono);
   color: var(--secondary);
 }
 .ledger-start-list a:hover, .ledger-start-list a:focus-visible { border-color: var(--accent); color: var(--accent); }
@@ -106,8 +96,9 @@
 .ledger-start-why {
   display: block;
   margin-top: var(--ds-space-2);
+  font-family: var(--ds-font-body);
   font-weight: 400;
-  font-size: var(--ds-fs-2);
+  font-size: var(--ds-fs-3);
   line-height: 1.5;
   letter-spacing: 0;
   color: var(--secondary);
@@ -124,8 +115,8 @@
   border-top: 1px solid var(--border);
 }
 .ledger-row:last-child { border-bottom: 1px solid var(--border); }
-.ledger-date { font: var(--ds-fs-2) ui-monospace, "SF Mono", Menlo, monospace; color: var(--secondary); }
-.ledger-post { font-family: var(--ds-font-display); margin: 0; font-size: var(--ds-fs-5); line-height: 1.3; letter-spacing: -0.015em; font-weight: 600; }
+.ledger-date { font-size: var(--ds-fs-3); color: var(--secondary); }
+.ledger-post { font-family: var(--ds-font-display); margin: 0; font-size: var(--ds-fs-5); line-height: 1.3; letter-spacing: -0.015em; font-weight: 700; }
 .ledger-post a { color: var(--primary); text-decoration: none; }
 .ledger-post a:hover, .ledger-post a:focus-visible { color: var(--accent); }
 .ledger-row--lead { padding: var(--ds-space-5) 0; }
@@ -150,27 +141,24 @@
 .ledger-thumb--tile {
   display: grid;
   place-items: center;
-  background:
-    radial-gradient(70% 90% at 80% 20%, var(--ds-hero-glow-a), transparent 70%),
-    radial-gradient(60% 80% at 10% 90%, var(--ds-hero-glow-b), transparent 70%),
-    var(--ds-surface);
+  background: var(--ds-stop-3-tint);
 }
-.ledger-tile-mark { font: 700 var(--ds-fs-7) var(--ds-font-display); color: var(--accent); opacity: 0.8; }
+.ledger-tile-mark { font: 700 var(--ds-fs-7) var(--ds-font-display); color: var(--ds-stop-3-text); }
 .ledger-thumb.is-pre { opacity: 0; transform: translateY(8px); }
 .ledger-row--lead .ledger-post { font-size: var(--ds-fs-7); line-height: 1.15; letter-spacing: -0.025em; }
 .ledger-sum { margin: var(--ds-space-2) 0 0; max-width: 40rem; color: var(--secondary); font-size: var(--ds-fs-3); line-height: 1.55; }
-.ledger-topic { font-size: var(--ds-fs-2); color: var(--accent); text-decoration: none; white-space: nowrap; }
+.ledger-topic { font-size: var(--ds-fs-3); color: var(--accent); text-decoration: none; white-space: nowrap; }
 .ledger-topic:hover, .ledger-topic:focus-visible { text-decoration: underline; }
-.ledger-more { margin: var(--ds-space-4) 0 0; font-size: var(--ds-fs-2); }
-.ledger-more a { color: var(--accent); text-decoration: none; }
-.ledger-more a:hover, .ledger-more a:focus-visible { text-decoration: underline; }
+.ledger-more { margin: var(--ds-space-4) 0 0; font-size: var(--ds-fs-3); }
+.ledger-more a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--ds-link); text-decoration: underline; text-decoration-color: var(--ds-primary); text-underline-offset: 0.25rem; }
+.ledger-more a:hover, .ledger-more a:focus-visible { color: var(--ds-link-hover); }
 
 /* --- Currently building: three hairline columns --- */
 .ledger-building { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--border); }
 .ledger-building li { border-bottom: 1px solid var(--border); }
 .ledger-building a { display: block; padding: var(--ds-space-4) 0; color: inherit; text-decoration: none; }
-.ledger-b-name { display: block; font: 600 var(--ds-fs-4) var(--ds-font-display); letter-spacing: -0.01em; color: var(--primary); }
-.ledger-b-note { display: block; margin-top: var(--ds-space-1); font-size: var(--ds-fs-2); color: var(--secondary); line-height: 1.5; }
+.ledger-b-name { display: block; font: 700 var(--ds-fs-4) var(--ds-font-display); letter-spacing: -0.01em; color: var(--primary); }
+.ledger-b-note { display: block; margin-top: var(--ds-space-1); font-size: var(--ds-fs-3); color: var(--secondary); line-height: 1.5; }
 .ledger-building a:hover .ledger-b-name, .ledger-building a:focus-visible .ledger-b-name { color: var(--accent); }
 
 /* --- Topics --- */
@@ -178,11 +166,13 @@
 .ledger-chips a {
   display: inline-flex;
   gap: var(--ds-space-2);
-  align-items: baseline;
-  padding: var(--ds-space-1) var(--ds-space-3);
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--ds-space-4);
+  background: var(--ds-surface);
   border: 1px solid var(--border);
   border-radius: var(--ds-radius-full);
-  font-size: var(--ds-fs-2);
+  font-size: var(--ds-fs-3);
   color: var(--secondary);
   text-decoration: none;
   transition: border-color var(--ds-dur-fast), color var(--ds-dur-fast);
@@ -191,8 +181,6 @@
 .ledger-chips b { font-weight: 500; color: var(--accent); }
 
 @media (max-width: 640px) {
-  .ledger-hero { min-height: min(20rem, 50svh); }
-  .ledger-hero-in { padding: var(--ds-space-5) var(--ds-space-4); }
   .ledger-row { grid-template-columns: 1fr; gap: var(--ds-space-1); }
   .ledger-date { padding-top: 0; }
   .ledger-thumb { width: 6.5rem; }
@@ -202,27 +190,23 @@
   .ledger-row--lead .ledger-post { font-size: var(--ds-fs-6); }
   .ledger-topic { justify-self: start; margin-top: var(--ds-space-1); }
 }
+@media (min-width: 640px) {
+  .ledger-lede { font-size: var(--ds-fs-5); }
+  .is-home::before { height: 190px; }
+}
 @media (min-width: 1024px) {
+  .is-home::before { height: 400px; -webkit-mask-image: linear-gradient(90deg, transparent 62%, var(--ds-mask) 92%); mask-image: linear-gradient(90deg, transparent 62%, var(--ds-mask) 92%); }
   .ledger-start-list { grid-template-columns: repeat(3, 1fr); gap: var(--ds-space-4); }
   .ledger-building { grid-template-columns: repeat(3, 1fr); column-gap: var(--ds-space-6); border-top: 0; }
   .ledger-building li { border-top: 1px solid var(--border); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ledger-look { transition: none; }
   .ledger-thumb.is-pre { opacity: 1; transform: none; }
-}
-
-/* --- Post pages share the home display face (sans), mono stays for chrome --- */
-.post-single .post-title {
-  font-family: var(--ds-font-display);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
 }
 
 /* --- Micro-motion (CSS only; every effect is off under reduced motion) --- */
 @media (prefers-reduced-motion: no-preference) {
-  .ledger-row { position: relative; transition: background-color var(--ds-dur-base) var(--ds-ease-out); }
+  .ledger-row { position: relative; transition: background-color var(--ds-dur-base) var(--ds-ease); }
   .ledger-row::before {
     content: "";
     position: absolute;
@@ -233,32 +217,14 @@
     background: var(--accent);
     transform: scaleY(0);
     transform-origin: top;
-    transition: transform var(--ds-dur-base) var(--ds-ease-out);
+    transition: transform var(--ds-dur-base) var(--ds-ease);
   }
-  .ledger-main { transition: transform var(--ds-dur-base) var(--ds-ease-out); }
-  .ledger-thumb { transition: opacity var(--ds-dur-base) var(--ds-ease-out), transform var(--ds-dur-base) var(--ds-ease-out); }
+  .ledger-main { transition: transform var(--ds-dur-base) var(--ds-ease); }
+  .ledger-thumb { transition: opacity var(--ds-dur-base) var(--ds-ease), transform var(--ds-dur-base) var(--ds-ease); }
   .ledger-row:hover::before, .ledger-row:focus-within::before { transform: scaleY(1); }
   .ledger-row:hover .ledger-main, .ledger-row:focus-within .ledger-main { transform: translateX(var(--ds-space-1)); }
   .ledger-row:active .ledger-main { transform: translateX(var(--ds-space-1)) scale(0.99); transition-duration: var(--ds-dur-fast); }
-  .ledger-row--lead .ledger-sum { opacity: 0.6; transition: opacity var(--ds-dur-base) var(--ds-ease-out); }
-  .ledger-row--lead:hover .ledger-sum, .ledger-row--lead:focus-within .ledger-sum { opacity: 1; }
-  /* nav sliding pill (assets/js/nav-pill.js positions it) */
-  .menu { position: relative; }
-  .nav-pill {
-    position: absolute;
-    top: 50%;
-    left: 0;
-    height: 2rem;
-    margin-top: -1rem;
-    border-radius: var(--ds-radius-full);
-    background: var(--ds-spot);
-    pointer-events: none;
-    opacity: 0;
-    transition: transform var(--ds-dur-base) var(--ds-ease-out), width var(--ds-dur-base) var(--ds-ease-out), opacity var(--ds-dur-base);
-  }
-  .nav-pill.is-on { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .nav-pill { display: none; } }
 
 /* --- Post callouts (shortcodes: summary, define). Tokens only. --- */
 .callout-summary {
@@ -271,7 +237,7 @@
 }
 .callout-summary-label {
   margin: 0 0 var(--ds-space-2);
-  font: var(--ds-fs-2) ui-monospace, "SF Mono", Menlo, monospace;
+  font: var(--ds-fs-1) var(--ds-font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);

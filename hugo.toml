@@ -78,6 +78,10 @@ target = 'static'
 source = 'static/images/posts'
 target = 'assets/thumbsrc'
 
+# Highlight with classes, so the theme's stylesheet colours code (not inline styles).
+[markup.highlight]
+noClasses = false
+
 [privacy.youtube]
 privacyEnhanced = true
 
@@ -88,9 +92,8 @@ homeTitle = 'Dave Voyles · AI, agents, cloud and games'
 # Share image (1200x630) for the homepage and any page without its own cover.
 images = ['images/site-social.png']
 
-# Dark is first paint (issue #184). Light stays on the PaperMod toggle (opt-in).
-# When this is "auto", OS dark preference becomes the default.
-defaultTheme = "dark"
+# One light theme (docs/design/0009-brief.md); no toggle.
+defaultTheme = "light"
 disableThemeToggle = true
 
 # Site-wide TOC default (plan 0004 / D3): `.Param "ShowToc"` in
@@ -104,10 +107,10 @@ ShowToc = true
 # A post can opt out with `ShowPostNavLinks = false` in its front matter.
 ShowPostNavLinks = true
 
-# Manifest / browser chrome — must match --ds-bg dark (web-design-standards).
+# Browser chrome colour: must match --ds-canvas.
 [params.assets]
-theme_color = "#0a0f0c"
-msapplication_TileColor = "#0a0f0c"
+theme_color = "#f6f9fc"
+msapplication_TileColor = "#f6f9fc"
 
 # Homepage "ops dashboard + magazine" shell (A+B hybrid). Home no longer
 # paginates the full 76-post archive — featured + a short recent desk +

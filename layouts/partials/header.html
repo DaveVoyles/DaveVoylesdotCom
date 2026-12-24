@@ -1,0 +1,41 @@
+{{- /*
+  Project override of PaperMod's header: name and guide name, the [[menu.main]]
+  items, and a "Menu" button below 1024px. The button is shown by script; with
+  no script the menu stays visible under the name.
+*/ -}}
+<header class="header site-head">
+    <div class="site-head-in">
+        <a class="brand" href="{{ "" | absLangURL }}" accesskey="h" title="{{ site.Title }} (Alt + H)">
+            <span class="brand-who">{{ site.Title }}</span>
+            <span class="brand-sep" aria-hidden="true"></span>
+            <span class="brand-guide">{{ partial "guide-mark.html" . }}The Agent Field Guide</span>
+        </a>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" hidden>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>Menu
+        </button>
+        {{- $currentPage := . }}
+        <nav class="site-nav" aria-label="Main">
+            <ul id="menu" class="menu">
+                {{- range site.Menus.main }}
+                {{- $item := (cond (strings.HasSuffix .URL "/") .URL (printf "%s/" .URL)) | absLangURL }}
+                <li><a href="{{ .URL | absLangURL }}"{{ if eq $item ($currentPage.Permalink | absLangURL) }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+                {{- end }}
+            </ul>
+        </nav>
+        <div class="head-tools"></div>
+    </div>
+</header>
+<script>
+(function () {
+    var head = document.querySelector(".site-head"), btn = head.querySelector(".menu-btn"), nav = head.querySelector(".site-nav");
+    var set = function (open) { nav.classList.toggle("is-open", open); btn.setAttribute("aria-expanded", String(open)); };
+    head.classList.add("has-menu-js");
+    btn.hidden = false;
+    btn.addEventListener("click", function () { set(!nav.classList.contains("is-open")); });
+    document.addEventListener("click", function (e) { if (!head.contains(e.target)) set(false); });
+    head.addEventListener("focusout", function (e) { if (e.relatedTarget && e.relatedTarget !== btn && !nav.contains(e.relatedTarget)) set(false); });
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && nav.classList.contains("is-open")) { set(false); btn.focus(); }
+    });
+})();
+</script>

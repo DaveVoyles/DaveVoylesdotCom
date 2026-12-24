@@ -326,21 +326,20 @@
     }
   }
 
-  function readAccentHex() {
-    const raw = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
-    const m = raw.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
-    if (m) {
-      return (Number(m[1]) << 16) | (Number(m[2]) << 8) | Number(m[3]);
-    }
-    return 0x5fb87a;
+  // The map is a dark plate on the light page: its colours are the figure's
+  // tokens (custom.css), read here as numbers for Three.js.
+  function readHex(name, fallback) {
+    const raw = getComputedStyle(figure).getPropertyValue(name).trim();
+    const m = raw.match(/^#([0-9a-f]{6})$/i);
+    return m ? parseInt(m[1], 16) : fallback;
   }
 
   function clusterColor(cluster, accent) {
     const map = {
       agents: accent,
-      web: 0x4aa8c9,
-      program: 0xc4a35a,
-      production: 0x7a8f9a,
+      web: readHex("--ds-stop-3", accent),
+      program: readHex("--ds-stop-8", accent),
+      production: readHex("--ds-plate-text", accent),
     };
     return map[cluster] || accent;
   }
@@ -384,7 +383,8 @@
       "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js"
     );
 
-    const accent = readAccentHex();
+    const accent = readHex("--accent", 0x08bdf2);
+    const plateLine = readHex("--ds-plate-line", accent);
     const width = figure.clientWidth || 640;
     const height = Math.max(320, Math.min(480, Math.round(width * 0.55)));
 
@@ -394,7 +394,7 @@
     figure.classList.add("about-constellation-figure--webgl");
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x0d0f0d, 0.045);
+    scene.fog = new THREE.FogExp2(readHex("--ds-plate", 0), 0.045);
 
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
     camera.position.set(0, 0.4, 11.5);
@@ -411,11 +411,11 @@
     const key = new THREE.PointLight(accent, 1.4, 40);
     key.position.set(2, 4, 6);
     scene.add(key);
-    const fill = new THREE.PointLight(0x4a6a55, 0.55, 40);
+    const fill = new THREE.PointLight(plateLine, 0.55, 40);
     fill.position.set(-4, -2, 4);
     scene.add(fill);
 
-    const grid = new THREE.GridHelper(14, 14, accent, 0x1a221a);
+    const grid = new THREE.GridHelper(14, 14, accent, plateLine);
     grid.position.y = -4.2;
     grid.material.opacity = 0.35;
     grid.material.transparent = true;

@@ -67,7 +67,7 @@
     else if (e.key === "Enter") { const a = res.querySelector('[aria-selected="true"] a'); if (a) { e.preventDefault(); location.href = a.href; } }
   });
 
-  const nav = document.querySelector(".logo-switches") || document.querySelector(".header-nav");
+  const nav = document.querySelector(".head-tools");
   if (nav) {
     const b = document.createElement("button");
     b.type = "button"; b.className = "cmdk-btn"; b.setAttribute("aria-label", "Open search palette");
