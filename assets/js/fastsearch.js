@@ -1,16 +1,18 @@
 // Site-level override of themes/PaperMod/assets/js/fastsearch.js (Hugo's
 // asset lookup prefers a site path over the same path in the theme), forked
-// at PaperMod commit 154d006e0182dfc7da38008323976b02e6bfab4a. Two
+// at PaperMod commit 154d006e0182dfc7da38008323976b02e6bfab4a. Three
 // intentional changes from that vendored copy: the initSearch() trigger at
-// the bottom of this file (see the comment there), and the query kept in the
-// address as ?q= so Back and reload show the same results. If PaperMod's own
+// the bottom of this file (see the comment there), the query kept in the
+// address as ?q= so Back and reload show the same results, and the links shown
+// when nothing matches (layouts/search.html). If PaperMod's own
 // fastsearch.js changes upstream, re-diff against the new version and
-// re-apply both rather than assuming this fork is still current.
+// re-apply them rather than assuming this fork is still current.
 import * as params from '@params';
 
 const resList = document.getElementById('searchResults');
 const sInput = document.getElementById('searchInput');
 const searchBox = document.getElementById('searchbox');
+const noMatch = document.getElementById('searchNone');
 
 let fuse;
 let currentElement = null;
@@ -60,6 +62,13 @@ const reset = () => {
     sInput.value = '';
     sInput.focus();
     keepQuery('');
+    showNoMatch(false);
+};
+
+const showNoMatch = (show) => {
+    if (noMatch) {
+        noMatch.hidden = !show;
+    }
 };
 
 const keepQuery = (query) => {
@@ -135,12 +144,14 @@ const performSearch = () => {
     keepQuery(query);
     if (!query) {
         renderResults([]);
+        showNoMatch(false);
         return;
     }
 
     const searchOptions = params.fuseOpts?.limit ? { limit: params.fuseOpts.limit } : undefined;
     const results = searchOptions ? fuse.search(query, searchOptions) : fuse.search(query);
     renderResults(results);
+    showNoMatch(results.length === 0);
 };
 
 const initSearch = async () => {

@@ -5,6 +5,10 @@
  * Tokens only; breakpoints 640 / 1024 / 1440.
  */
 
+/* A short page keeps its footer at the bottom without scrolling. */
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.main { flex: 1 0 auto; width: 100%; min-height: 0; }
+
 /* ---- Columns ---- */
 /* --nav-width is the header's width; wide pages (home, About, graph) use it. */
 .main { max-width: calc(var(--nav-width) + var(--gap) * 2); }
@@ -20,12 +24,18 @@
   column-gap: var(--ds-space-7);
   align-items: start;
 }
-.post-single { min-width: 0; margin: 0; }
+.post-shell > .post-header,
+.post-single { min-width: 0; margin-block: 0; }
 .post-toc-rail { display: none; }
 
 @media (min-width: 1024px) {
   .post-shell:not(.post-shell--no-toc) { grid-template-columns: minmax(0, var(--ds-column)) minmax(0, 16rem); }
+  /* The title block is wider than the prose and starts on the same edge. */
+  .post-shell > .post-header { grid-column: 1 / -1; width: var(--ds-column-head); }
+  .post-shell--no-toc > .post-header { margin-right: calc(var(--ds-column) - var(--ds-column-head)); }
   .post-toc-rail {
+    grid-column: 2;
+    grid-row: 2;
     display: block;
     position: sticky;
     top: var(--gap);
@@ -37,9 +47,9 @@
 /* With room for a rail on both sides, the article sits at the page's centre. */
 @media (min-width: 1440px) {
   .post-shell:not(.post-shell--no-toc) { grid-template-columns: 18rem var(--ds-column) 18rem; }
-  .post-shell > .post-single { grid-column: 2; }
-  .post-shell--no-toc > .post-single { grid-column: 1; }
-  .post-toc-rail { grid-column: 3; grid-row: 1; }
+  .post-shell:not(.post-shell--no-toc) > .post-header { grid-column: 2 / -1; }
+  .post-shell:not(.post-shell--no-toc) > .post-single { grid-column: 2; }
+  .post-toc-rail { grid-column: 3; }
 }
 
 /* The theme's fixed go-to-top button covers text where there is no gutter. */
@@ -48,8 +58,9 @@
 }
 
 /* ---- Title block ---- */
-.post-header,
-.page-header { margin: var(--ds-space-6) 0 var(--ds-space-5); }
+.page-header,
+.vault-note .post-header { margin: var(--ds-space-6) 0 var(--ds-space-5); }
+.post-shell > .post-header { margin: 0 0 var(--ds-space-5); padding-top: var(--ds-space-6); }
 
 .post-title,
 .page-header h1,
@@ -80,7 +91,7 @@
   font-size: var(--ds-fs-3);
   color: var(--ds-ink-muted);
 }
-.post-header .post-meta { padding-bottom: var(--ds-space-4); border-bottom: 1px solid var(--ds-line-strong); }
+.post-header .post-meta { max-width: var(--ds-column); padding-bottom: var(--ds-space-4); border-bottom: 1px solid var(--ds-line-strong); }
 @media (min-width: 640px) {
   .post-description { font-size: var(--ds-fs-5); }
 }
@@ -102,7 +113,7 @@
 .md-content ul:not(:last-child),
 .md-content ol:not(:last-child) { margin-bottom: var(--ds-space-5); }
 .post-content > p:first-child {
-  font-size: var(--ds-fs-5);
+  font-size: var(--ds-fs-4);
   line-height: 1.5;
   color: var(--ds-ink);
 }
@@ -233,29 +244,33 @@
 
 .follow {
   margin: var(--ds-space-7) 0 var(--ds-space-5);
-  padding: var(--ds-space-5) 0;
+  padding: var(--ds-space-4) 0;
   border-block: 1px solid var(--ds-line-strong);
   font-size: var(--ds-fs-4);
   font-weight: 600;
-  line-height: 2.7;
+  line-height: 2.5; /* two 44px tap areas never meet */
   color: var(--ds-ink);
   text-wrap: pretty;
 }
+/* The links sit in the sentence; the tap area around each is 44px or more. */
 .follow a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  min-width: 44px;
-  margin: 0 2px;
-  padding: 0 var(--ds-space-4);
-  border: 1px solid var(--ds-line-strong);
-  border-radius: var(--ds-radius-full);
-  background: var(--ds-surface);
+  position: relative;
   color: var(--ds-link);
-  line-height: 1;
+  text-decoration: underline;
+  text-decoration-color: var(--ds-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
 }
-.follow a:hover { border-color: var(--ds-primary); color: var(--ds-link-hover); }
+.follow a::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 44px);
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+.follow a:hover { color: var(--ds-link-hover); }
 
 /* Older on the left, newer on the right; a lone card stays on its own side. */
 .post-footer .paginav {
@@ -346,7 +361,7 @@
 
 /* ---- Table of contents rail ---- */
 .post-toc-rail details.toc {
-  margin: var(--ds-space-6) 0 0;
+  margin: 0;
   padding: var(--ds-space-2) 0;
   border: 1px solid var(--ds-line);
   border-radius: 14px;
@@ -513,3 +528,23 @@
 .searchResults li svg { flex: none; width: 1.25rem; }
 .searchResults li:hover,
 .searchResults li:focus-within { transform: none; border-color: var(--ds-primary); }
+
+/* ---- Ways on: the 404 page and a search with no match ---- */
+.onward { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3); margin-top: var(--ds-space-5); }
+.onward[hidden] { display: none; }
+.onward a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 var(--ds-space-5);
+  border: 1px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font-size: var(--ds-fs-3);
+  font-weight: 600;
+}
+.onward a:hover { border-color: var(--ds-primary); color: var(--ds-link-hover); }
+.onward a.onward-main { border-color: var(--ds-btn); background: var(--ds-btn); color: var(--ds-on-btn); }
+.onward a.onward-main:hover { border-color: var(--ds-btn-hover); background: var(--ds-btn-hover); color: var(--ds-on-btn); }
+.not-found + .onward { justify-content: center; }

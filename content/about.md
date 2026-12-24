@@ -9,8 +9,7 @@ hideMeta = true
 hideReadingTime = true
 
 # ---------------------------------------------------------------------------
-# Portfolio About data model (static first; WebGL constellation can bind to
-# the same constellation.* fields later without rewriting copy).
+# Portfolio About data model (static first).
 # Claim safety: numbers and authorship claims must stay aligned with
 # resume-builder-Dave/docs/candidate-profile.md + accuracy-and-claims.md.
 # ---------------------------------------------------------------------------
@@ -152,15 +151,14 @@ line = "Proud to call Philadelphia home. Builder first — TPM by craft."
 linkedin = "https://www.linkedin.com/in/davevoyles/"
 github = "https://github.com/davevoyles"
 
-# Constellation topology — rendered as interactive SVG today; same ids/clusters
-# are the hand-off surface for a future Three.js / WebGL scene.
+# Constellation topology — rendered as interactive SVG, with stable ids.
 # Intent: this is a map of Dave's *personal agent/container production system*
 # (orchestrator, agents, Docker host, gates) — NOT a career timeline, org chart,
 # or generic skills mind-map. Labels should stay system-shaped so visitors read
 # it as "how my agent fleet works," not "what jobs I've held."
 [about.constellation]
 title = "My agent production system"
-subtitle = "A map of how I run multi-agent work in production — not a résumé timeline. Click a node for what it does; hover a skill pill to highlight a layer. Keys 1–4 filter clusters; Esc clears. Drag to orbit in WebGL."
+subtitle = "A map of how I run multi-agent work in production — not a résumé timeline. Click a node for what it does; hover a skill pill to highlight a layer. Keys 1–4 filter clusters; Esc clears."
 
 [[about.constellation.nodes]]
 id = "orchestrator"

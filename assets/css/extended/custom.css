@@ -934,6 +934,7 @@ kbd {
 
 /* The go-to-top button, on the light page. */
 .top-link {
+  bottom: 6rem; /* clear of the footer links */
   background: var(--ds-surface);
   box-shadow: var(--ds-shadow-1);
   width: 44px;

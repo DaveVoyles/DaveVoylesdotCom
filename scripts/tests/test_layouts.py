@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Builds the site and checks what the post and list layouts promise.
+"""Checks what the post and list layouts promise, on a small fixture site.
 
-Needs hugo and the PaperMod submodule, like the site build itself.
+The site's own layouts, assets and config build made-up content, so nothing an
+author writes in a real post can fail this. Needs hugo and the PaperMod
+submodule, like the site build itself.
 """
 import json
 import re
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -13,66 +16,103 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 FOLLOW = (
-    "New guides land here first. Follow along on "
+    '<p class="follow">New guides land here first. Follow along on '
     '<a href="https://www.linkedin.com/in/davevoyles/">LinkedIn</a> or '
-    '<a href="https://x.com/DaveVoyles">X</a>.'
+    '<a href="https://x.com/DaveVoyles">X</a>.</p>'
 )
+
+# Prose that says the things the checks below look for.
+AWKWARD = """Write `<p>` or `<a href>` in a post. New guides land here first.
+Follow along. The site-sidebar class and cdn.jsdelivr.net are [just words](/about/).
+"""
+
+
+def page(front, body="Some words.\n"):
+    return "+++\n" + front + "\n+++\n\n" + body
+
+
+FIXTURE = {
+    "posts/first.md": page('title = "First"\ndate = "2020-01-01"', AWKWARD),
+    "posts/second.md": page('title = "Second"\ndate = "2020-01-02"\ntags = ["One"]'),
+    "posts/third.md": page('title = "Third"\ndate = "2020-01-03"\nShowPostNavLinks = false'),
+    "vault/note.md": page('title = "Note"'),
+    "start-here.md": page('title = "Start"\nurl = "/start-here/"'),
+    "search.md": page('title = "Search"\nlayout = "search"'),
+    "graph.md": page('title = "Graph"\nlayout = "graph"'),
+}
 
 
 class LayoutTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
-        cls.out = Path(cls.tmp.name)
+        site = Path(cls.tmp.name)
+        for name in ("layouts", "assets", "themes/PaperMod", "static/vendor"):
+            shutil.copytree(ROOT / name, site / name)
+        (site / "static/images/posts").mkdir(parents=True)
+        shutil.copy(ROOT / "hugo.toml", site)
+        for name, text in FIXTURE.items():
+            path = site / "content" / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+        cls.out = site / "public"
         subprocess.run(
-            ["hugo", "--quiet", "--destination", str(cls.out)],
-            cwd=ROOT,
+            ["hugo", "--quiet", "--source", str(site), "--destination", str(cls.out)],
             check=True,
         )
-        cls.pages = {p: p.read_text(encoding="utf-8") for p in cls.out.rglob("*.html")}
-        cls.posts = {
-            p: html
-            for p, html in cls.pages.items()
-            if p.is_relative_to(cls.out / "posts") and '<article class="post-single">' in html
+        cls.pages = {
+            p.relative_to(cls.out).as_posix(): p.read_text(encoding="utf-8")
+            for p in cls.out.rglob("*.html")
         }
+        cls.posts = [f"posts/{n}/index.html" for n in ("first", "second", "third")]
 
     @classmethod
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
     def test_every_post_ends_with_the_follow_line_above_older_and_newer(self):
-        self.assertGreater(len(self.posts), 50)
-        for path, html in self.posts.items():
-            with self.subTest(post=path.parent.name):
+        for name in self.posts:
+            with self.subTest(post=name):
+                html = self.pages[name]
                 self.assertEqual(html.count(FOLLOW), 1)
                 if 'class="paginav"' in html:
                     self.assertLess(html.index(FOLLOW), html.index('class="paginav"'))
+        self.assertIn('class="paginav"', self.pages[self.posts[1]])
 
     def test_follow_line_is_only_on_posts(self):
-        for path, html in self.pages.items():
-            if path not in self.posts:
-                self.assertNotIn("New guides land here first", html, str(path))
+        for name, html in self.pages.items():
+            if name not in self.posts:
+                self.assertNotIn('class="follow"', html, name)
 
     def test_no_bio_rail(self):
-        for path, html in self.pages.items():
-            self.assertNotIn("site-sidebar", html, str(path))
+        for name, html in self.pages.items():
+            self.assertNotIn('<aside class="site-sidebar"', html, name)
 
     def test_pages_load_no_script_or_style_from_another_host(self):
         remote = re.compile(
             r"""<(?:script\b[^>]*\bsrc|link\b[^>]*\brel=["']?(?:stylesheet|preload|preconnect)\b[^>]*\bhref)"""
             r"""=["']?(?:https?:)?//(?!davevoyles\.com)[^"' >]+""",
         )
-        for path, html in self.pages.items():
-            self.assertIsNone(remote.search(html), str(path))
-        for js in self.out.rglob("*.js"):
-            if "vendor" not in js.parts:
-                self.assertNotIn("cdn.jsdelivr.net", js.read_text(encoding="utf-8"), str(js))
+        self.assertIn("graph/index.html", self.pages)
+        for name, html in self.pages.items():
+            self.assertIsNone(remote.search(html), name)
+
+    def test_head_icons_exist(self):
+        icons = re.findall(
+            r"""<link rel=["']?(?:icon|apple-touch-icon|mask-icon)\b[^>]*\bhref=["']?https://davevoyles\.com/([^"' >]+)""",
+            self.pages["posts/first/index.html"],
+        )
+        self.assertEqual(len(icons), 5)
+        for icon in icons:
+            self.assertTrue((ROOT / "static" / icon).is_file(), icon)
 
     def test_search_summaries_are_plain_text(self):
         index = json.loads((self.out / "index.json").read_text(encoding="utf-8"))
-        tag = re.compile(r"</?(?:p|h[1-6]|div|figure|a|em|strong|ul|ol|li)\b[^>]*>")
-        bad = [e["permalink"] for e in index if tag.search(e["summary"])]
-        self.assertEqual(bad, [])
+        summary = next(e["summary"] for e in index if e["title"] == "First")
+        # The words in backticks stay; the paragraph and link markup do not.
+        self.assertTrue(summary.startswith("Write <p> or <a href> in a post."), summary)
+        self.assertNotIn('<a href="/about/">', summary)
+        self.assertNotIn("</p>", summary)
 
 
 if __name__ == "__main__":

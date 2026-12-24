@@ -110,9 +110,10 @@
 
   /* reading pages: fluid title, heading and prose sizes; column widths */
   --ds-fs-prose: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem); /* 17 to 18 */
-  --ds-fs-title: clamp(2.125rem, 1.6rem + 2.2vw, 3.25rem);
+  --ds-fs-title: clamp(1.875rem, 1.4rem + 2vw, 2.75rem); /* 30 to 44 */
   --ds-fs-h2: clamp(1.625rem, 1.4rem + 1vw, 2.125rem);
   --ds-column: 35rem; /* 60 to 75 characters of prose */
+  --ds-column-head: 48rem;
   --ds-column-list: 56rem;
 
   /* spacing (shared 4px grid — do not change values) */

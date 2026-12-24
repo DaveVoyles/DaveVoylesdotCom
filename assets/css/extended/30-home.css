@@ -1,24 +1,6 @@
-/* Home "Ledger": hero over a still backdrop, then a typographic index. Tokens only. */
+/* Home "Ledger": a hero, then a typographic index. Tokens only. */
 
 .ledger { max-width: 62rem; margin: 0 auto; padding-bottom: var(--ds-space-8); }
-
-/* --- Backdrop: a still diagonal wash behind the hero, cut on an angle. It is
-   atmosphere only, so it never takes a tap and stays clear of the text. --- */
-.is-home { position: relative; isolation: isolate; }
-.is-home::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 72px;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(169deg, transparent 2%, var(--ds-mesh-4) 30%, var(--ds-mesh-3) 55%, var(--ds-mesh-2) 80%, var(--ds-mesh-1));
-  clip-path: polygon(0 0, 100% 0, 100% 62%, 0 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 66%, var(--ds-mask));
-  mask-image: linear-gradient(90deg, transparent 66%, var(--ds-mask));
-}
 
 .ledger-hero { padding: var(--ds-space-6) 0 var(--ds-space-2); }
 .ledger-title {
@@ -153,6 +135,16 @@
 .ledger-more a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--ds-link); text-decoration: underline; text-decoration-color: var(--ds-primary); text-underline-offset: 0.25rem; }
 .ledger-more a:hover, .ledger-more a:focus-visible { color: var(--ds-link-hover); }
 
+/* Below the desktop cut the lead post stacks, so its title gets the full width. */
+@media not all and (min-width: 1024px) {
+  .ledger-row--lead .ledger-main { flex-direction: column; align-items: stretch; gap: var(--ds-space-3); }
+  .ledger-row--lead .ledger-thumb { width: 100%; max-width: 30rem; }
+}
+.ledger-who,
+.ledger-lede { text-wrap: balance; }
+.ledger-start-why,
+.ledger-sum { text-wrap: pretty; }
+
 /* --- Currently building: three hairline columns --- */
 .ledger-building { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--border); }
 .ledger-building li { border-bottom: 1px solid var(--border); }
@@ -184,18 +176,14 @@
   .ledger-row { grid-template-columns: 1fr; gap: var(--ds-space-1); }
   .ledger-date { padding-top: 0; }
   .ledger-thumb { width: 6.5rem; }
-  .ledger-row--lead .ledger-main { flex-direction: column; align-items: stretch; gap: var(--ds-space-3); }
-  .ledger-row--lead .ledger-thumb { width: 100%; }
   .ledger-avatar { width: 3rem; height: 3rem; }
   .ledger-row--lead .ledger-post { font-size: var(--ds-fs-6); }
   .ledger-topic { justify-self: start; margin-top: var(--ds-space-1); }
 }
 @media (min-width: 640px) {
   .ledger-lede { font-size: var(--ds-fs-5); }
-  .is-home::before { height: 190px; }
 }
 @media (min-width: 1024px) {
-  .is-home::before { height: 400px; -webkit-mask-image: linear-gradient(90deg, transparent 62%, var(--ds-mask) 92%); mask-image: linear-gradient(90deg, transparent 62%, var(--ds-mask) 92%); }
   .ledger-start-list { grid-template-columns: repeat(3, 1fr); gap: var(--ds-space-4); }
   .ledger-building { grid-template-columns: repeat(3, 1fr); column-gap: var(--ds-space-6); border-top: 0; }
   .ledger-building li { border-top: 1px solid var(--border); }

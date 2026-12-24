@@ -2,7 +2,7 @@
   Site-level override of PaperMod's single.html (plan 0002 / D5, plan 0004 /
   D2, D3, D5 -- two different plans both happen to have a "D5", unrelated
   to each other): adds a post-topics footer block (plan 0002 D5), and
-  wraps the article in a .post-shell so the TOC gets a reserved right-hand
+  wraps the title block and article in a .post-shell so the TOC gets a right-hand
   rail on desktop widths instead of rendering inline above the content
   (plan 0004 D2, ADR 0006). Below ~1024px .post-shell collapses to one
   column and the TOC rail (still the same <details class="toc"> markup
@@ -42,10 +42,9 @@
 {{- $toc = trim (partial "toc.html" .) " \n\r\t" | safeHTML }}
 {{- end }}
 
-{{- /* Article first, TOC second: natural LTR grid (title | TOC) without
-       grid-column swaps that can fall back to stacked DOM order. */ -}}
+{{- /* Title block, article, TOC in DOM order; 40-reading.css places the
+       rail beside the article. */ -}}
 <div class="post-shell{{ if not $toc }} post-shell--no-toc{{ end }}">
-<article class="post-single">
   <header class="post-header">
     {{ partial "breadcrumbs.html" . }}
     <h1 class="post-title entry-hint-parent">
@@ -73,6 +72,7 @@
     </div>
     {{- end }}
   </header>
+<article class="post-single">
   {{- $isHidden := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
   {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $isHidden) }}
 

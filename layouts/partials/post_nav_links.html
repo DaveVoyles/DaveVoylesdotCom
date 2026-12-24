@@ -3,7 +3,7 @@
   theme (listed posts in the main section, so unlisted posts are skipped and
   get no links themselves), but labelled by time: the older post sits on the
   left, the newer one on the right. The theme calls the newer post "Prev",
-  which reads backwards on a dated blog. Styles: custom.css, "Older / newer".
+  which reads backwards on a dated blog. Styles: 40-reading.css, "Older on the left".
 */ -}}
 {{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
 {{- if and (gt (len $pages) 1) (in $pages .) }}
