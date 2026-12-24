@@ -9,7 +9,7 @@ tags = ['Pattern', 'Build-log', 'agents', 'role-split', 'Hermes', 'OpenClaw', 'C
 topics = ['Tech', 'AI and Agents']
 aliases = ['/posts/two-brains-bender-maya/']
 stop = "delegate"
-kind = "story"
+post_kind = "story"
 cover_object = "pager"
 [cover]
 image = "/images/posts/two-brains-bender-maya-cover.png"

@@ -8,7 +8,7 @@ categories = ['Programming', 'AI']
 tags = ['How-to', 'CI', 'automation', 'AI agents']
 topics = ['Tech', 'AI and Agents']
 stop = "check"
-kind = "story"
+post_kind = "story"
 cover_object = "checklist"
 [cover]
 image = "/images/posts/green-before-it-started-cover.png"

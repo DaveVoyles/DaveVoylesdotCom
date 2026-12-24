@@ -3,6 +3,6 @@ date = '{{ .Date }}'
 draft = true
 title = '{{ replace .File.ContentBaseName "-" " " | title }}'
 stop = ""
-kind = "story"
+post_kind = "story"
 cover_object = ""
 +++

@@ -9,7 +9,7 @@ tags = ['Build-log', 'CI', 'fleet', 'fail-closed', 'LaunchAgents', 'self-hosted 
 topics = ['Tech', 'AI and Agents']
 aliases = ['/posts/green-suites-that-hid-holes/']
 stop = "check"
-kind = "story"
+post_kind = "story"
 cover_object = "fire-alarm"
 [cover]
 image = "/images/posts/green-suites-that-hid-holes-cover.png"

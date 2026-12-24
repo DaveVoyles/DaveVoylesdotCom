@@ -49,7 +49,6 @@ hand-maintain “Next → (scheduled)” tables at the bottom of posts.
 `static/images/posts/`; `make check` fails if the path is missing.
 
 ## Stop, kind and cover object (plan 0009)
-
 Every post dated 2026 or later records where it sits on the line of eight
 stops, drafts and scheduled posts included. Put the three fields with the other
 top-level keys, **above** `[cover]` or any other table. A key written under a
@@ -57,14 +56,14 @@ table belongs to that table and does not count.
 
 ```toml
 stop = "check"
-kind = "story"
+post_kind = "story"
 cover_object = "padlock"
 ```
 
 | Field | Values |
 |---|---|
 | `stop` | `meet`, `brief`, `remember`, `equip`, `delegate`, `check`, `control`, `run` (stops 1 to 8 in that order). These are ids, not wording shown to readers. |
-| `kind` | `guide` (explains how something works; at most one per stop) or `story` (everything else). |
+| `post_kind` | `guide` (explains how something works; at most one per stop) or `story` (everything else). Not `kind`: Hugo reserves that key and the build fails on it. |
 | `cover_object` | One simple thing that can be drawn, lowercase, one word or two joined by a hyphen. No two posts share one. |
 
 Place a post by what its body is about, not by its title. The first placement,
@@ -265,7 +264,7 @@ date = '2026-07-18T11:20:30-04:00'
 draft = true
 title = 'My Post Slug'
 stop = ""
-kind = "story"
+post_kind = "story"
 cover_object = ""
 +++
 ```
@@ -279,7 +278,7 @@ Edit the front matter as needed:
   required for publish; combined with a future `date`, Hugo still
   withholds it until that time (see auto-publish below).
 - `tags` — optional, add as a TOML array, e.g. `tags = ['hugo', 'meta']`.
-- `stop`, `kind`, `cover_object` — required; see
+- `stop`, `post_kind`, `cover_object` — required; see
   [Stop, kind and cover object](#stop-kind-and-cover-object-plan-0009).
 
 Write the post body as Markdown below the closing `+++`.

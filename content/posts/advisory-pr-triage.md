@@ -8,7 +8,7 @@ categories = ['Programming', 'AI']
 tags = ['Pattern', 'PR triage', 'advisory', 'fail-open', 'CI', 'agents', 'confidence floor']
 topics = ['Tech', 'AI and Agents']
 stop = "check"
-kind = "story"
+post_kind = "story"
 cover_object = "wristband"
 [cover]
 image = "/images/posts/advisory-pr-triage-cover.png"

@@ -8,7 +8,7 @@ categories = ['Programming', 'AI']
 tags = ['Pattern', 'CI', 'testing', 'automation', 'AI agents']
 topics = ['Tech', 'AI and Agents']
 stop = "check"
-kind = "story"
+post_kind = "story"
 cover_object = "bookmark"
 [cover]
 image = "/images/posts/ci-that-only-checked-what-you-touched-cover.png"

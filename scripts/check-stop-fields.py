@@ -44,17 +44,20 @@ def main(posts_dir):
     count = 0
     for path in sorted(Path(posts_dir).rglob("*.md")):
         fields = top_level_fields(path.read_text(encoding="utf-8-sig"))
+        # The pinned Hugo stops the build on this key, whatever the post's date.
+        if "kind" in fields:
+            errors.append(f"'kind' is reserved by Hugo, use post_kind, in {path}")
         if fields.get("date", "")[:4] < "2026":
             continue
         count += 1
-        stop, kind, obj = (fields.get(k, "") for k in ("stop", "kind", "cover_object"))
-        for name, value in (("stop", stop), ("kind", kind), ("cover_object", obj)):
+        stop, kind, obj = (fields.get(k, "") for k in ("stop", "post_kind", "cover_object"))
+        for name, value in (("stop", stop), ("post_kind", kind), ("cover_object", obj)):
             if not value:
                 errors.append(f"{name} is missing in {path}")
         if stop and stop not in STOPS:
             errors.append(f"stop '{stop}' is not one of {', '.join(STOPS)} in {path}")
         if kind and kind not in KINDS:
-            errors.append(f"kind '{kind}' is not one of {', '.join(KINDS)} in {path}")
+            errors.append(f"post_kind '{kind}' is not one of {', '.join(KINDS)} in {path}")
         if obj:
             if not OBJECT.fullmatch(obj):
                 errors.append(f"cover_object '{obj}' must be lowercase, one word "
@@ -70,7 +73,7 @@ def main(posts_dir):
     for message in errors:
         print(f"ERROR: {message}", file=sys.stderr)
     if not errors:
-        print(f"OK:    stop, kind and cover_object ({count} agent posts)")
+        print(f"OK:    stop, post_kind and cover_object ({count} agent posts)")
     return 1 if errors else 0
 
 

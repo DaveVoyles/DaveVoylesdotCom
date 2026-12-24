@@ -8,7 +8,7 @@ categories = ['Programming', 'AI']
 tags = ['Build-log', 'privacy', 'automation', 'AI agents', 'checks']
 topics = ['Tech', 'AI and Agents']
 stop = "control"
-kind = "story"
+post_kind = "story"
 cover_object = "folder"
 [cover]
 image = '/images/posts/private-repo-not-private-work-cover.png'

@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def toml_post(date='"2026-05-01T09:00:00-04:00"', stop="check", kind="story",
               obj="padlock", table="", body="Body."):
-    fields = {"stop": stop, "kind": kind, "cover_object": obj}
+    fields = {"stop": stop, "post_kind": kind, "cover_object": obj}
     lines = [f'{k} = "{v}"' for k, v in fields.items() if v is not None]
     head = "\n".join(['title = "T"', f"date = {date}", *lines])
     return f"+++\n{head}\n{table}+++\n\n{body}\n"
@@ -52,13 +52,13 @@ class StopFields(unittest.TestCase):
                 self.assert_fails("stop is missing", toml_post(date=date, stop=None))
 
     def test_each_missing_field_fails(self):
-        for field, arg in (("stop", "stop"), ("kind", "kind"), ("cover_object", "obj")):
+        for field, arg in (("stop", "stop"), ("post_kind", "kind"), ("cover_object", "obj")):
             with self.subTest(field=field):
                 self.assert_fails(f"{field} is missing", toml_post(**{arg: None}))
 
     def test_values_outside_the_allowed_set_fail(self):
         self.assert_fails("stop 'ship' is not one of", toml_post(stop="ship"))
-        self.assert_fails("kind 'essay' is not one of", toml_post(kind="essay"))
+        self.assert_fails("post_kind 'essay' is not one of", toml_post(kind="essay"))
         self.assert_fails("cover_object 'Pad Lock' must be", toml_post(obj="Pad Lock"))
 
     def test_drafts_need_the_fields_too(self):
@@ -78,11 +78,17 @@ class StopFields(unittest.TestCase):
 
     def test_yaml_front_matter(self):
         good = ('---\ntitle: "T"\ndate: 2026-05-01T09:00:00-04:00\nstop: "meet"\n'
-                'kind: story\ncover_object: \'welcome-mat\'\n---\n\nBody.\n')
+                'post_kind: story\ncover_object: \'welcome-mat\'\n---\n\nBody.\n')
         self.assert_passes(good)
         self.assert_fails("stop is missing", good.replace('stop: "meet"\n', ""))
         nested = good.replace('stop: "meet"\n', 'cover:\n  stop: "meet"\n')
         self.assert_fails("stop is missing", nested)
+
+    def test_kind_key_fails_because_the_pinned_hugo_rejects_it(self):
+        for date in ('"2026-05-01"', "'2014-05-01'"):
+            with self.subTest(date=date):
+                post = toml_post(date=date).replace('title = "T"', 'title = "T"\nkind = "story"')
+                self.assert_fails("'kind' is reserved by Hugo", post)
 
     def test_post_before_2026_needs_nothing(self):
         self.assert_passes(toml_post(date="'2014-05-01'", stop=None, kind=None, obj=None))

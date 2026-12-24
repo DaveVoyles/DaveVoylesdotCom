@@ -10,7 +10,7 @@ topics = ["Tech", "AI and Agents"]
 series = ["Agent production system"]
 series_weight = 6
 stop = "control"
-kind = "guide"
+post_kind = "guide"
 cover_object = "stop-sign"
 [cover]
 image = "/images/posts/boundaries-irreversible-action-gate.jpg"

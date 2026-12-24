@@ -8,7 +8,7 @@ categories = ['Programming', 'AI']
 tags = ['automation', 'ops', 'code review', 'Build log']
 topics = ['Tech', 'AI and Agents']
 stop = "control"
-kind = "story"
+post_kind = "story"
 cover_object = "pinned-note"
 [cover]
 image = "/images/posts/one-rule-eight-copies-cover.png"

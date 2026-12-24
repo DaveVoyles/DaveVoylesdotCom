@@ -8,7 +8,7 @@ categories = ['Programming', 'AI']
 tags = ['Build-log', 'AI agents', 'agent tooling', 'NATS', 'automation']
 topics = ['Tech', 'AI and Agents']
 stop = "equip"
-kind = "story"
+post_kind = "story"
 cover_object = "telephone"
 [cover]
 image = '/images/posts/i-gave-my-agents-a-phone-system-cover.png'

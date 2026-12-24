@@ -9,7 +9,7 @@ categories = ['Programming', 'AI']
 tags = ['AI agents', 'automation', 'agent tooling', 'ops', 'Build-log']
 topics = ['Tech', 'AI and Agents']
 stop = "control"
-kind = "story"
+post_kind = "story"
 cover_object = "fuel-gauge"
 [cover]
 image = "/images/posts/cheap-tokens-still-count-cover.png"

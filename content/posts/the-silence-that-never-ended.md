@@ -8,7 +8,7 @@ categories = ['Programming', 'AI']
 tags = ['Build-log', 'ffmpeg', 'timeouts', 'ops', 'AI agents']
 topics = ['Tech', 'AI and Agents']
 stop = "run"
-kind = "story"
+post_kind = "story"
 cover_object = "hourglass"
 [cover]
 image = '/images/posts/the-silence-that-never-ended-cover.png'

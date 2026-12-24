@@ -9,7 +9,7 @@ categories = ['Programming', 'AI']
 tags = ['AI agents', 'Muse', 'Grok Bot', 'MainVault', 'second brain']
 topics = ['Tech', 'AI and Agents']
 stop = "meet"
-kind = "story"
+post_kind = "story"
 cover_object = "front-door"
 [cover]
 image = "/images/posts/muse-second-brain-hub.png"

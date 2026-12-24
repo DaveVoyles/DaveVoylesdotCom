@@ -9,7 +9,7 @@ tags = ['Build-log', 'bash', 'shell', 'guards', 'ops', 'AI agents']
 topics = ['Tech', 'AI and Agents']
 thumb = '/images/posts/the-match-that-came-back-no-thumb.png'
 stop = "check"
-kind = "story"
+post_kind = "story"
 cover_object = "velvet-rope"
 [cover]
 image = '/images/posts/the-match-that-came-back-no-cover.png'

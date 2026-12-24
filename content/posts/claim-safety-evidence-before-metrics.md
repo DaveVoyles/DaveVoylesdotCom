@@ -10,7 +10,7 @@ topics = ["Tech", "AI and Agents"]
 series = ["Agent production system"]
 series_weight = 5
 stop = "check"
-kind = "story"
+post_kind = "story"
 cover_object = "balance-scale"
 [cover]
 image = "/images/posts/claim-safety-fluent-not-true.jpg"

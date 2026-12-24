@@ -8,7 +8,7 @@ categories = ['Programming', 'AI']
 tags = ['automation', 'ops', 'macOS', 'How-to']
 topics = ['Tech', 'AI and Agents']
 stop = "run"
-kind = "story"
+post_kind = "story"
 cover_object = "motion-sensor"
 [cover]
 image = "/images/posts/the-watcher-that-read-zero-cover.png"

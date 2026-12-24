@@ -8,7 +8,7 @@ categories = ['Programming']
 tags = ['Build-log', 'AI agents', 'code review', 'testing']
 topics = ['Tech']
 stop = "check"
-kind = "story"
+post_kind = "story"
 cover_object = "report-card"
 [cover]
 image = '/images/posts/tested-my-reviewer-cover.png'

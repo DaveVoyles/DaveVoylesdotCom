@@ -8,7 +8,7 @@ categories = ['Programming']
 tags = ['Build-log', 'AI agents', 'automation']
 topics = ['Tech']
 stop = "brief"
-kind = "guide"
+post_kind = "guide"
 cover_object = "folded-map"
 [cover]
 image = '/images/posts/give-your-agent-a-map-cover.png'

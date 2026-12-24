@@ -8,7 +8,7 @@ categories = ['Programming', 'AI']
 tags = ['Build-log', 'AI agents', 'agent tooling', 'Hermes', 'automation']
 topics = ['Tech', 'AI and Agents']
 stop = "check"
-kind = "story"
+post_kind = "story"
 cover_object = "window"
 [cover]
 image = '/images/posts/if-i-cant-watch-it-it-didnt-run-cover.png'

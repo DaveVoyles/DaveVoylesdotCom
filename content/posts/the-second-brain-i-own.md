@@ -8,7 +8,7 @@ categories = ['Programming', 'AI']
 tags = ['AI agents', 'second brain', 'MainVault', 'Grok Bot', 'knowledge management']
 topics = ['Tech', 'AI and Agents']
 stop = "remember"
-kind = "guide"
+post_kind = "guide"
 cover_object = "notebook"
 [cover]
 image = "/images/posts/second-brain-rented-vs-owned.png"

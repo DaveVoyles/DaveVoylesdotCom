@@ -10,7 +10,7 @@ topics = ["Tech", "AI and Agents"]
 series = ["Agent production system"]
 series_weight = 8
 stop = "control"
-kind = "story"
+post_kind = "story"
 cover_object = "rubber-stamp"
 [cover]
 image = "/images/posts/landing-floor-locked-hatch.jpg"

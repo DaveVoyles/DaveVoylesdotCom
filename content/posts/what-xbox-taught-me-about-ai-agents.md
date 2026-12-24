@@ -11,7 +11,7 @@ topics = ["Tech", "Career and Students", "AI and Agents"]
 series = ["Agent production system"]
 series_weight = 4
 stop = "delegate"
-kind = "story"
+post_kind = "story"
 cover_object = "game-controller"
 [cover]
 image = "/images/posts/xbox-monolithic-slas-to-agent-fleets.jpg"

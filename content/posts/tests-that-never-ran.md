@@ -8,7 +8,7 @@ categories = ['Programming', 'AI']
 tags = ['Build-log', 'CI', 'testing', 'film', 'ops', 'AI agents']
 topics = ['Tech', 'AI and Agents']
 stop = "check"
-kind = "story"
+post_kind = "story"
 cover_object = "clipboard"
 [cover]
 image = '/images/posts/tests-that-never-ran-cover.png'

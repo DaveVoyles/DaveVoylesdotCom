@@ -8,7 +8,7 @@ categories = ['Programming', 'AI']
 tags = ['Build-log', 'automation', 'agent tooling', 'ops', 'AI agents']
 topics = ['Tech', 'AI and Agents']
 stop = "delegate"
-kind = "story"
+post_kind = "story"
 cover_object = "parcel"
 [cover]
 image = "/images/posts/the-brief-that-never-landed-cover.png"

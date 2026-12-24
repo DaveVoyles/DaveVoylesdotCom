@@ -8,7 +8,7 @@ categories = ["Programming", "AI"]
 tags = ["AI agents", "evals", "security", "ops", "TPM"]
 topics = ["Tech", "AI and Agents"]
 stop = "check"
-kind = "story"
+post_kind = "story"
 cover_object = "padlock"
 [cover]
 image = "/images/posts/prove-hook-before-floor-sticky-vs-lock.jpg"

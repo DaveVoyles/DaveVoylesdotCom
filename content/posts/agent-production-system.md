@@ -10,7 +10,7 @@ topics = ["Tech", "AI and Agents"]
 series = ["Agent production system"]
 series_weight = 0
 stop = "delegate"
-kind = "guide"
+post_kind = "guide"
 cover_object = "conveyor-belt"
 [cover]
 image = "/images/posts/agent-system-ops-floor.jpg"

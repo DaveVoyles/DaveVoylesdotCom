@@ -38,7 +38,7 @@ topics = ["Tech"]
 series = ["Agent production system"]
 series_weight = ${weight}
 stop = ""
-kind = "story"
+post_kind = "story"
 cover_object = ""
 [cover]
 image = "/images/posts/${slug}.jpg"

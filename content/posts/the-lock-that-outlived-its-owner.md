@@ -8,7 +8,7 @@ categories = ['Programming', 'AI']
 tags = ['AI agents', 'automation', 'agent tooling', 'ops', 'Pattern']
 topics = ['Tech', 'AI and Agents']
 stop = "run"
-kind = "story"
+post_kind = "story"
 cover_object = "door-sign"
 [cover]
 image = "/images/posts/the-lock-that-outlived-its-owner-cover.png"

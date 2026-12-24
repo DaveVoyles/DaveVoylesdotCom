@@ -9,7 +9,7 @@ tags = ['Pattern', 'pull requests', 'git', 'automation', 'AI agents']
 topics = ['Tech', 'AI and Agents']
 aliases = ['/posts/landing-closed-the-next-pr/']
 stop = "run"
-kind = "story"
+post_kind = "story"
 cover_object = "moving-box"
 [cover]
 image = '/images/posts/landing-closed-the-next-pr-cover-direction-2.gif'
