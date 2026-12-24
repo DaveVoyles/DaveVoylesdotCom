@@ -130,25 +130,10 @@ show_topic_rails = true
 # named follows by post count.
 topic_order = ["AI and Agents", "Tech", "Career and Students", "Gaming", "Journalism and Marketing and PR"]
 show_building = true
-# One line under the home title: what the reader gets (plan 0008 / D7).
-# One line above it: who is writing. Wording must come from docs/claim-safe-facts.md
-# (past tense for Xbox / Microsoft). Empty or missing = not shown.
-who_line = "Former senior TPM at Xbox and Microsoft, now an evangelist at Salesforce."
-hero_line = "What breaks when AI agents run real work, and the rules that kept it safe."
-
-# "Start here" row: three posts for a first-time reader, by file name under
-# content/posts/. Titles come from the posts. Does not count toward the
-# featured/recent caps above (ADR 0010).
-# `why` is one plain line under the title: the reason a newcomer should click.
-[[params.home.start_here]]
-page = "agent-production-system"
-why = "The whole system in one walkthrough: who does the work, what checks it, and where I still sign off."
-[[params.home.start_here]]
-page = "the-match-that-came-back-no"
-why = "A safety check found the problem and still reported all clear. One bash setting was the reason."
-[[params.home.start_here]]
-page = "what-i-will-not-automate"
-why = "Where I keep the last say: things I can't undo, stories about people, and talks that need a human."
+# "Who is writing" on the home page: the two approved sentences
+# (docs/design/0009-brief.md). Past tense for Xbox / Microsoft
+# (docs/claim-safe-facts.md). Empty or missing = the section is not shown.
+who_line = "Former senior TPM at Xbox and Microsoft, now an evangelist at Salesforce. I write about what happens when AI agents do real work, and what I changed so they do it well."
 
 # "Currently building" strip on the homepage — hand-edited, keep honest.
 [[params.home.building]]
@@ -200,8 +185,8 @@ blurb = "Head coach at Harriton High School (Lower Merion, PA). Team site for sc
 url = "https://harritonlacrosse.com/"
 url_label = "Team site"
 
-# Who is writing: the home page reads the photo and, without a hero_line, the
-# text (layouts/index.html). Post and list pages carry no bio rail.
+# The home page's "Who is writing" reads the photo from here
+# (layouts/index.html). Post and list pages carry no bio rail.
 [params.homeInfoParams]
 Title = "Hi, I'm Dave 👋"
 Content = "I'm a software engineer and TPM who has worked at Comcast, Microsoft, and Xbox — now an evangelist at Salesforce helping developers get the most out of AI tooling. Head lacrosse coach at Harriton High School (Lower Merion, PA). I write about AI/agents, cloud, games — plus whatever I'm building on the side."

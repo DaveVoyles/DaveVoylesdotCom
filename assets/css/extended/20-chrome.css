@@ -10,7 +10,8 @@
   max-width: calc(var(--nav-width) + var(--gap) * 2);
   min-height: 72px;
   margin: 0 auto;
-  padding: var(--ds-space-2) var(--gap);
+  /* narrower sides on the smallest phones, so Menu stays on the name's row */
+  padding: var(--ds-space-2) clamp(var(--ds-space-3), 100vw - 20.5rem, var(--gap));
 }
 
 .brand {

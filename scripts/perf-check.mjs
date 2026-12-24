@@ -7,7 +7,7 @@
  * and the slow-4G throttle Lighthouse's mobile test applies. Every number is
  * the median of five runs. It exits 1 when a number is missed.
  *
- *   node scripts/perf-check.mjs                     the demo scene, three levels
+ *   node scripts/perf-check.mjs                     the demo scene at three levels, and the home page
  *   node scripts/perf-check.mjs --path /about/      another page, as a phone picks it
  *   --runs N          fewer runs while working (the gate is 5)
  *   --shots DIR       also save screenshots at 390 and 1440, and measure motion
@@ -388,6 +388,9 @@ try {
     await gate("full", `${DEMO}?scene=full`, "full");
     await gate("lite (what a phone gets)", DEMO, "lite");
     await gate("still", `${DEMO}?scene=still`, "still");
+    // The full level is not reachable on a phone until the backdrop passes its real-phone check.
+    await gate("home page (what a phone gets)", "/", "lite");
+    await gate("home page, still", "/?scene=still", "still");
     console.log("\nQuieter settings, each asking for the full scene");
     await quiet("reduced motion", { reducedMotion: "reduce" }, ["still"]);
     await quiet("data-saver", { init: `Object.defineProperty(navigator,"connection",{value:{saveData:true}})` }, ["still"]);
