@@ -26,17 +26,18 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 }
 .post-shell > .post-header,
 .post-single { min-width: 0; margin-block: 0; }
-.post-toc-rail { display: none; }
+.post-toc-rail { min-width: 0; margin-bottom: var(--ds-space-5); }
 
 @media (min-width: 1024px) {
   .post-shell:not(.post-shell--no-toc) { grid-template-columns: minmax(0, var(--ds-column)) minmax(0, 16rem); }
+  .post-shell > .post-single { grid-column: 1; grid-row: 2; }
   /* The title block is wider than the prose and starts on the same edge. */
   .post-shell > .post-header { grid-column: 1 / -1; width: var(--ds-column-head); }
   .post-shell--no-toc > .post-header { margin-right: calc(var(--ds-column) - var(--ds-column-head)); }
   .post-toc-rail {
     grid-column: 2;
     grid-row: 2;
-    display: block;
+    margin-bottom: 0;
     position: sticky;
     top: var(--gap);
     max-height: calc(100vh - var(--gap) * 2);
@@ -77,6 +78,7 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 }
 .post-title,
 .page-header h1 { margin: 0; font-size: var(--ds-fs-title); line-height: 1.08; overflow-wrap: break-word; }
+.post-shell .post-title--long { font-size: var(--ds-fs-title-long); line-height: 1.14; }
 .page-header h1 a,
 .page-header h1 > svg { display: none; }
 .post-description {
@@ -359,7 +361,7 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
   color: var(--ds-ink-muted);
 }
 
-/* ---- Table of contents rail ---- */
+/* ---- Table of contents: a fold-out below 1024px, a rail from there ---- */
 .post-toc-rail details.toc {
   margin: 0;
   padding: var(--ds-space-2) 0;
@@ -368,15 +370,18 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
   background: var(--ds-surface);
 }
 .post-toc-rail details.toc summary {
-  padding: var(--ds-space-2) var(--ds-space-4);
-  list-style: none;
+  min-height: 44px;
+  padding: var(--ds-space-3) var(--ds-space-4);
   font-size: var(--ds-fs-3);
   font-weight: 700;
   color: var(--ds-ink);
-  pointer-events: none;
 }
-.post-toc-rail details.toc summary::-webkit-details-marker { display: none; }
-.post-toc-rail details.toc summary::marker { content: ""; }
+/* The rail stays open (toc-active.js), so it shows no disclosure mark. */
+@media (min-width: 1024px) {
+  .post-toc-rail details.toc summary { list-style: none; }
+  .post-toc-rail details.toc summary::-webkit-details-marker { display: none; }
+  .post-toc-rail details.toc summary::marker { content: ""; }
+}
 .post-toc-rail details.toc .inner { margin: 0; padding: 0 var(--ds-space-2); }
 .post-toc-rail details.toc .inner ul { list-style: none; margin: 0; padding: 0; }
 .post-toc-rail details.toc .inner ul ul { padding-inline-start: var(--ds-space-3); }
@@ -547,4 +552,8 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 .onward a:hover { border-color: var(--ds-primary); color: var(--ds-link-hover); }
 .onward a.onward-main { border-color: var(--ds-btn); background: var(--ds-btn); color: var(--ds-on-btn); }
 .onward a.onward-main:hover { border-color: var(--ds-btn-hover); background: var(--ds-btn-hover); color: var(--ds-on-btn); }
-.not-found + .onward { justify-content: center; }
+.onward-note { margin-top: var(--ds-space-5); font-size: var(--ds-fs-4); color: var(--ds-ink-secondary); overflow-wrap: anywhere; }
+.onward-note:empty { display: none; }
+.not-found { padding-bottom: 0; }
+.not-found ~ .onward-note { margin-top: var(--ds-space-3); text-align: center; }
+.not-found ~ .onward { justify-content: center; }

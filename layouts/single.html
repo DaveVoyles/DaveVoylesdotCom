@@ -5,9 +5,8 @@
   wraps the title block and article in a .post-shell so the TOC gets a right-hand
   rail on desktop widths instead of rendering inline above the content
   (plan 0004 D2, ADR 0006). Below ~1024px .post-shell collapses to one
-  column and the TOC rail (still the same <details class="toc"> markup
-  toc.html always emits) is hidden by CSS: stacked after the article it
-  sat below the tags as a closed, empty-looking box. Plan 0004 D3 adds sticky positioning (CSS,
+  column and the same <details class="toc"> that toc.html emits is a
+  closed fold-out between the title and the article. Plan 0004 D3 adds sticky positioning (CSS,
   assets/css/extended/40-reading.css) and scroll-spy active-link highlighting
   (assets/js/toc-active.js, IntersectionObserver) to the rail. Plan 0004
   D5 routes the article body through partials/render-wikilink-content.html
@@ -42,12 +41,13 @@
 {{- $toc = trim (partial "toc.html" .) " \n\r\t" | safeHTML }}
 {{- end }}
 
-{{- /* Title block, article, TOC in DOM order; 40-reading.css places the
-       rail beside the article. */ -}}
+{{- /* DOM order: title block, table of contents, article. Below 1024px
+       the contents are a closed fold-out under the title; above it
+       40-reading.css moves the same element into a rail. */ -}}
 <div class="post-shell{{ if not $toc }} post-shell--no-toc{{ end }}">
   <header class="post-header">
     {{ partial "breadcrumbs.html" . }}
-    <h1 class="post-title entry-hint-parent">
+    <h1 class="post-title entry-hint-parent{{ if gt (strings.RuneCount .Title) 60 }} post-title--long{{ end }}">
       {{ .Title }}
       {{- if .Draft }}
       <span class="entry-hint" title="Draft">
@@ -72,6 +72,11 @@
     </div>
     {{- end }}
   </header>
+{{- with $toc }}
+<aside class="post-toc-rail" aria-label="Table of contents">
+  {{- . }}
+</aside>
+{{- end }}
 <article class="post-single">
   {{- $isHidden := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
   {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $isHidden) }}
@@ -116,11 +121,6 @@
   {{- partial "comments.html" . }}
   {{- end }}
 </article>
-{{- with $toc }}
-<aside class="post-toc-rail" aria-label="Table of contents">
-  {{- . }}
-</aside>
-{{- end }}
 </div>
 
 {{- /* Scroll-spy JS only loads on pages that actually have a TOC rail --

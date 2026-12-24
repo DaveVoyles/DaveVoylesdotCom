@@ -59,6 +59,7 @@
           aria-label="{{ .label }} ({{ .cluster }})"
           aria-controls="about-node-detail"
         >
+          <circle class="about-constellation-hit" cx="{{ .x }}" cy="{{ .y }}" r="7" />
           <circle class="about-constellation-halo" cx="{{ .x }}" cy="{{ .y }}" r="5.5" fill="url(#about-node-glow)" />
           <circle class="about-constellation-dot" cx="{{ .x }}" cy="{{ .y }}" r="2.1" />
           <text class="about-constellation-label" x="{{ .x }}" y="{{ add .y 5.2 }}" text-anchor="middle">{{ .label }}</text>

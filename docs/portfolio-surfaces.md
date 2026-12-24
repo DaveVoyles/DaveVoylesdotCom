@@ -211,7 +211,8 @@ One light theme ("Daylight Ribbon", [`design/0009-brief.md`](design/0009-brief.m
 - Post and list layouts: `40-reading.css`; About and figures: `custom.css`; home: `30-home.css`
 - Home classes: `.ledger-*`
 - About classes: `.about-*`
-- Post and list pages are one centred column; posts add a TOC rail from 1024px
+- Post and list pages are one centred column; a post's table of contents is a
+  closed fold-out under the title, and a rail from 1024px
 
 ---
 

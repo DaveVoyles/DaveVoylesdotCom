@@ -1,8 +1,9 @@
-{{- /* Site override of PaperMod's 404.html: the number, and two ways on. */ -}}
+{{- /* Site override of PaperMod's 404.html: the number, what happened, and two ways on. */ -}}
 {{- define "main" }}
 <div class="not-found">404</div>
+<p class="onward-note">Page not found</p>
 <nav class="onward">
-    <a class="onward-main" href="{{ "start-here/" | relURL }}">See the whole map</a>
+    <a class="onward-main" href="{{ "start-here/" | relURL }}">{{ partial "start-here-label.html" . }}</a>
     <a href="{{ "" | relURL }}">{{ i18n "home" | default "Home" }}</a>
 </nav>
 {{- end }}{{/* end main */ -}}

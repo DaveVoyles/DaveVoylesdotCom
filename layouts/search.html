@@ -1,6 +1,6 @@
 {{- /*
-  Site override of PaperMod's search.html: the same page, plus the links shown
-  when a search finds nothing (assets/js/fastsearch.js).
+  Site override of PaperMod's search.html: the same page, plus the line and links
+  shown when a search finds nothing (assets/js/fastsearch.js).
 */ -}}
 {{- define "main" }}
 
@@ -30,8 +30,10 @@
     <ul id="searchResults" class="searchResults" aria-label="search results"></ul>
 </div>
 
+<p id="searchStatus" class="onward-note" role="status"></p>
+
 <nav id="searchNone" class="onward" hidden>
-    <a class="onward-main" href="{{ "start-here/" | relURL }}">See the whole map</a>
+    <a class="onward-main" href="{{ "start-here/" | relURL }}">{{ partial "start-here-label.html" . }}</a>
     <a href="{{ "archives/" | relURL }}">Archives</a>
     <a href="{{ "tags/" | relURL }}">Tags</a>
 </nav>

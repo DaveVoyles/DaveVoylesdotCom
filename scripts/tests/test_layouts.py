@@ -33,7 +33,7 @@ def page(front, body="Some words.\n"):
 
 FIXTURE = {
     "posts/first.md": page('title = "First"\ndate = "2020-01-01"', AWKWARD),
-    "posts/second.md": page('title = "Second"\ndate = "2020-01-02"\ntags = ["One"]'),
+    "posts/second.md": page('title = "Second"\ndate = "2020-01-02"\ntags = ["One"]', "## A heading\n\nWords.\n"),
     "posts/third.md": page('title = "Third"\ndate = "2020-01-03"\nShowPostNavLinks = false'),
     "vault/note.md": page('title = "Note"'),
     "start-here.md": page('title = "Start"\nurl = "/start-here/"'),
@@ -96,6 +96,14 @@ class LayoutTest(unittest.TestCase):
         self.assertIn("graph/index.html", self.pages)
         for name, html in self.pages.items():
             self.assertIsNone(remote.search(html), name)
+
+    def test_table_of_contents_is_one_closed_fold_out_above_the_article(self):
+        html = self.pages["posts/second/index.html"]
+        self.assertEqual(html.count('<details class="toc"'), 1)
+        self.assertNotRegex(html, r'<details class="toc"[^>]*\bopen\b')
+        # One element for every width: under the title, and CSS moves it aside.
+        self.assertLess(html.index("</header>\n<aside"), html.index('<details class="toc"'))
+        self.assertLess(html.index('<details class="toc"'), html.index('<article class="post-single">'))
 
     def test_head_icons_exist(self):
         icons = re.findall(

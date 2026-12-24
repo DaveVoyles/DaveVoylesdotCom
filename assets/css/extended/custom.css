@@ -423,6 +423,9 @@ kbd {
   outline: none;
 }
 
+/* Unseen, and wider than the dot: the tap area. */
+.about-constellation-hit { fill: transparent; }
+
 .about-constellation-dot {
   fill: var(--accent);
   stroke: var(--theme);
