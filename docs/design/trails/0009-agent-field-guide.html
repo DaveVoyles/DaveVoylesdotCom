@@ -1,0 +1,1263 @@
+<!doctype html>
+<html lang="en" data-palette="terminal" data-pp-src="0009-agent-field-guide.json">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress</title>
+<style id="pp-theme">
+/* visual-kit tokens. Eight palettes x light/dark (chalk, linen, cobalt are light-first) on the --ds-* vocabulary.
+   Pick a palette with <html data-palette="graphite|harbor|terminal|paper|ember|chalk|linen|cobalt">.
+   DARK IS THE DEFAULT (internal pages are dark-first, web-design-standards section 5), whatever the OS says.
+   <html data-theme="light"> switches to light; data-theme="dark" is explicit dark.
+   Canonical token names are the web-design-standards ones (--ds-space-N, --ds-radius-*, --ds-bg-elevated,
+   --ds-success, --ds-error, --ds-accent-fg, --ds-link); the old visual-kit names (--ds-sp-N, --ds-r-*, --ds-surface-2,
+   --ds-ok, --ds-bad, --ds-accent-text) stay as aliases or data holders.
+   Status hues (ok/warn/bad/info) and diagram-2..5 are shared across palettes;
+   only the mode changes them. Each palette also sets character tokens (radius, display and
+   label fonts, weights, header band/rule) so the five read as different, not just recoloured. palettes.json is rebuilt from this file by
+   scripts/build-palettes.mjs and every pair is checked by scripts/check-contrast.mjs. */
+
+:root {
+  /* type: house ramp = exactly six sizes, 12/14/16/21/26/32 px (Dave, 2026-10-20). Use --ds-fs-12/14/16/21/26/32.
+     Weights: --ds-w-regular 400, --ds-w-strong 600 (nothing else). */
+  --ds-fs-12: 0.75rem; --ds-fs-14: 0.875rem; --ds-fs-16: 1rem;
+  --ds-fs-21: 1.3125rem; --ds-fs-26: 1.625rem; --ds-fs-32: 2rem;
+  --ds-w-regular: 400; --ds-w-strong: 600;
+  /* role steps (kept literal: check-token-drift.sh compares them to the shared template). Steps 4 and 8 are retired: components use the six above */
+  --ds-fs-1: 0.75rem; --ds-fs-2: 0.875rem; --ds-fs-3: 1rem; --ds-fs-4: 1.125rem;
+  --ds-fs-5: 1.3125rem; --ds-fs-6: 1.625rem; --ds-fs-7: 2rem; --ds-fs-8: 3rem;
+  /* legacy pixel names for the retired steps (literal for the drift check); no component uses them */
+  --ds-fs-18: 1.125rem; --ds-fs-48: 3rem;
+  --ds-lh-tight: 1.2; --ds-lh-body: 1.55;
+  --ds-font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --ds-font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --ds-font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --ds-font-display: var(--ds-font-sans);
+  --ds-font-label: var(--ds-font-sans);
+  /* character tokens: every palette overrides these in its own block below */
+  --ds-text-xs: 0.75rem; /* type floor: nothing renders smaller than 12px */
+  --ds-display-weight: var(--ds-w-strong); --ds-display-tracking: -0.01em;
+  --ds-label-case: uppercase; --ds-label-tracking: 0.08em;
+  --ds-header-bg: transparent; --ds-header-pad: 0; --ds-header-border: 0;
+  --ds-header-rule: 1px solid var(--ds-border);
+  /* space: 4px grid. Canonical names match web-design-standards (check-token-drift.sh enforces it) */
+  --ds-space-1: 4px; --ds-space-2: 8px; --ds-space-3: 12px; --ds-space-4: 16px;
+  --ds-space-5: 24px; --ds-space-6: 32px; --ds-space-7: 48px; --ds-space-8: 64px;
+  /* legacy aliases (kept so existing pages keep rendering): --ds-sp-N */
+  --ds-sp-1: var(--ds-space-1); --ds-sp-2: var(--ds-space-2); --ds-sp-3: var(--ds-space-3); --ds-sp-4: var(--ds-space-4);
+  --ds-sp-5: var(--ds-space-5); --ds-sp-6: var(--ds-space-6); --ds-sp-7: var(--ds-space-7); --ds-sp-8: var(--ds-space-8);
+  /* radius: sm/md/lg values are per-palette character tokens (--ds-r-*, set in each palette block); canonical names alias them */
+  --ds-r-sm: 5px; --ds-r-md: 8px; --ds-r-lg: 12px;
+  --ds-radius-sm: var(--ds-r-sm); --ds-radius-md: var(--ds-r-md); --ds-radius-lg: var(--ds-r-lg);
+  --ds-radius-full: 999px; --ds-r-pill: var(--ds-radius-full); /* legacy alias */
+  /* canonical colour-role names (web-design-standards). The values live in the old-named tokens below, per palette and mode;
+     these resolve on the same element, so every palette and theme gets them. --ds-accent-fg is its own token (text ON accent). */
+  --ds-bg-elevated: var(--ds-surface-2);
+  --ds-success: var(--ds-ok);
+  --ds-error: var(--ds-bad);
+  --ds-link: var(--ds-accent-text);
+  /* motion */
+  --ds-dur-fast: 120ms; --ds-dur-base: 200ms; --ds-dur-slow: 350ms;
+  --ds-ease: cubic-bezier(0.2, 0, 0, 1); /* crisp: hover, toggles */
+  --ds-ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* snappy: entrances */
+  --ds-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* page-turn: scene and page moves */
+  --ds-measure: 68ch; --ds-page-max: 1120px;
+}
+@media (prefers-reduced-motion: reduce) { :root { --ds-dur-fast: 0ms; --ds-dur-base: 0ms; --ds-dur-slow: 0ms; } }
+
+/* shared status + diagram colours: light (only under data-theme="light" or a light-pinned root), then default dark, then explicit dark (order matters) */
+:root, [data-theme="light"] { color-scheme: light;
+  --ds-ok: #166534;
+  --ds-ok-bg: #dcfce7;
+  --ds-warn: #854d0e;
+  --ds-warn-bg: #fef3c7;
+  --ds-bad: #b91c1c;
+  --ds-bad-bg: #fee2e2;
+  --ds-info: #1d4ed8;
+  --ds-info-bg: #dbeafe;
+  --ds-diagram-2: #0e7490;
+  --ds-diagram-3: #b45309;
+  --ds-diagram-4: #be185d;
+  --ds-diagram-5: #4d7c0f;
+}
+:root:not([data-theme="light"]) { color-scheme: dark;
+  --ds-ok: #4ade80;
+  --ds-ok-bg: #0f2a1a;
+  --ds-warn: #fbbf24;
+  --ds-warn-bg: #2b2008;
+  --ds-bad: #f87171;
+  --ds-bad-bg: #2d1114;
+  --ds-info: #60a5fa;
+  --ds-info-bg: #0f1f3a;
+  --ds-diagram-2: #22d3ee;
+  --ds-diagram-3: #fbbf24;
+  --ds-diagram-4: #f472b6;
+  --ds-diagram-5: #a3e635;
+}
+[data-theme="dark"] { color-scheme: dark;
+  --ds-ok: #4ade80;
+  --ds-ok-bg: #0f2a1a;
+  --ds-warn: #fbbf24;
+  --ds-warn-bg: #2b2008;
+  --ds-bad: #f87171;
+  --ds-bad-bg: #2d1114;
+  --ds-info: #60a5fa;
+  --ds-info-bg: #0f1f3a;
+  --ds-diagram-2: #22d3ee;
+  --ds-diagram-3: #fbbf24;
+  --ds-diagram-4: #f472b6;
+  --ds-diagram-5: #a3e635;
+}
+
+/* graphite */
+:root, [data-palette="graphite"] {
+  --ds-bg: #f5f5f7;
+  --ds-surface: #ffffff;
+  --ds-surface-2: #ececf0;
+  --ds-border: #d4d4dc;
+  --ds-text: #17171b;
+  --ds-text-muted: #575762;
+  --ds-accent: #6a57e3;
+  --ds-accent-text: #5642d1;
+  --ds-accent-fg: #ffffff;
+  --ds-accent-bg: #eeebfd;
+  --ds-diagram-1: #6a57e3;
+}
+[data-palette="graphite"]:not([data-theme="light"]), :root:not([data-theme="light"]):not([data-palette]) {
+  --ds-bg: #0a0a0c;
+  --ds-surface: #15151a;
+  --ds-surface-2: #1d1c26;
+  --ds-border: #2c2c36;
+  --ds-text: #f2f2f5;
+  --ds-text-muted: #9a9aa4;
+  --ds-accent: #8b7cf6;
+  --ds-accent-text: #a99cff;
+  --ds-accent-fg: #0b0b0c;
+  --ds-accent-bg: #1f1b36;
+  --ds-diagram-1: #8b7cf6;
+}
+[data-theme="dark"][data-palette="graphite"], :root[data-theme="dark"]:not([data-palette]) {
+  --ds-bg: #0a0a0c;
+  --ds-surface: #15151a;
+  --ds-surface-2: #1d1c26;
+  --ds-border: #2c2c36;
+  --ds-text: #f2f2f5;
+  --ds-text-muted: #9a9aa4;
+  --ds-accent: #8b7cf6;
+  --ds-accent-text: #a99cff;
+  --ds-accent-fg: #0b0b0c;
+  --ds-accent-bg: #1f1b36;
+  --ds-diagram-1: #8b7cf6;
+}
+[data-palette="graphite"] {
+  --ds-font-display: var(--ds-font-sans);
+  --ds-header-bg: transparent;
+  --ds-header-pad: 0;
+  --ds-header-border: 0;
+  --ds-header-rule: 1px solid var(--ds-border);
+  --ds-r-sm: 5px;
+  --ds-r-md: 8px;
+  --ds-r-lg: 12px;
+  --ds-font-label: var(--ds-font-sans);
+  --ds-label-case: uppercase;
+  --ds-label-tracking: 0.08em;
+  --ds-display-weight: var(--ds-w-strong);
+  --ds-display-tracking: -0.01em;
+}
+
+/* harbor */
+[data-palette="harbor"] {
+  --ds-bg: #eef2f7;
+  --ds-surface: #ffffff;
+  --ds-surface-2: #e2e9f2;
+  --ds-border: #c9d4e1;
+  --ds-text: #101820;
+  --ds-text-muted: #435062;
+  --ds-accent: #2f6a9e;
+  --ds-accent-text: #245a88;
+  --ds-accent-fg: #ffffff;
+  --ds-accent-bg: #dbe9f6;
+  --ds-diagram-1: #2f6a9e;
+}
+[data-palette="harbor"]:not([data-theme="light"]) {
+  --ds-bg: #0f151d;
+  --ds-surface: #17212d;
+  --ds-surface-2: #1f2c3b;
+  --ds-border: #2f4054;
+  --ds-text: #f1f5f9;
+  --ds-text-muted: #9fb0c2;
+  --ds-accent: #6d9cc8;
+  --ds-accent-text: #8dbbe3;
+  --ds-accent-fg: #0b0b0c;
+  --ds-accent-bg: #1a3350;
+  --ds-diagram-1: #6d9cc8;
+}
+[data-theme="dark"][data-palette="harbor"] {
+  --ds-bg: #0f151d;
+  --ds-surface: #17212d;
+  --ds-surface-2: #1f2c3b;
+  --ds-border: #2f4054;
+  --ds-text: #f1f5f9;
+  --ds-text-muted: #9fb0c2;
+  --ds-accent: #6d9cc8;
+  --ds-accent-text: #8dbbe3;
+  --ds-accent-fg: #0b0b0c;
+  --ds-accent-bg: #1a3350;
+  --ds-diagram-1: #6d9cc8;
+}
+[data-palette="harbor"] {
+  --ds-font-display: var(--ds-font-sans);
+  --ds-header-bg: var(--ds-surface-2);
+  --ds-header-pad: var(--ds-sp-5);
+  --ds-header-border: 1px solid var(--ds-border);
+  --ds-header-rule: 1px solid var(--ds-border);
+  --ds-r-sm: 6px;
+  --ds-r-md: 10px;
+  --ds-r-lg: 16px;
+  --ds-font-label: var(--ds-font-sans);
+  --ds-label-case: uppercase;
+  --ds-label-tracking: 0.06em;
+  --ds-display-weight: var(--ds-w-strong);
+  --ds-display-tracking: -0.01em;
+}
+
+/* terminal */
+[data-palette="terminal"] {
+  --ds-bg: #eef3f9;
+  --ds-surface: #ffffff;
+  --ds-surface-2: #e1e9f3;
+  --ds-border: #c2cfde;
+  --ds-text: #0f172a;
+  --ds-text-muted: #43526a;
+  --ds-accent: #0891b2;
+  --ds-accent-text: #0e6f8a;
+  --ds-accent-fg: #0b0b0c;
+  --ds-accent-bg: #d4f3fa;
+  --ds-diagram-1: #0891b2;
+}
+[data-palette="terminal"]:not([data-theme="light"]) {
+  --ds-bg: #040a1c;
+  --ds-surface: #09132e;
+  --ds-surface-2: #0f1c40;
+  --ds-border: #1c2f5e;
+  --ds-text: #eef2f8;
+  --ds-text-muted: #9aa8c8;
+  --ds-accent: #22d3ee;
+  --ds-accent-text: #67e8f9;
+  --ds-accent-fg: #0b0b0c;
+  --ds-accent-bg: #08303a;
+  --ds-diagram-1: #22d3ee;
+}
+[data-theme="dark"][data-palette="terminal"] {
+  --ds-bg: #040a1c;
+  --ds-surface: #09132e;
+  --ds-surface-2: #0f1c40;
+  --ds-border: #1c2f5e;
+  --ds-text: #eef2f8;
+  --ds-text-muted: #9aa8c8;
+  --ds-accent: #22d3ee;
+  --ds-accent-text: #67e8f9;
+  --ds-accent-fg: #0b0b0c;
+  --ds-accent-bg: #08303a;
+  --ds-diagram-1: #22d3ee;
+}
+[data-palette="terminal"] {
+  --ds-font-display: var(--ds-font-mono);
+  --ds-header-bg: transparent;
+  --ds-header-pad: 0;
+  --ds-header-border: 0;
+  --ds-header-rule: 1px solid var(--ds-border);
+  --ds-r-sm: 2px;
+  --ds-r-md: 4px;
+  --ds-r-lg: 6px;
+  --ds-font-label: var(--ds-font-mono);
+  --ds-label-case: uppercase;
+  --ds-label-tracking: 0.04em;
+  --ds-display-weight: 600;
+  --ds-display-tracking: -0.02em;
+}
+
+/* paper */
+[data-palette="paper"] {
+  --ds-bg: #f6f0e0;
+  --ds-surface: #fffaf0;
+  --ds-surface-2: #ede5cf;
+  --ds-border: #d5cbae;
+  --ds-text: #1f1b13;
+  --ds-text-muted: #5a523c;
+  --ds-accent: #2b4a7a;
+  --ds-accent-text: #2b4a7a;
+  --ds-accent-fg: #ffffff;
+  --ds-accent-bg: #e4e7ec;
+  --ds-diagram-1: #2b4a7a;
+}
+[data-palette="paper"]:not([data-theme="light"]) {
+  --ds-bg: #1e1d15;
+  --ds-surface: #26251b;
+  --ds-surface-2: #2e2c20;
+  --ds-border: #4a4838;
+  --ds-text: #e6dfbe;
+  --ds-text-muted: #aaa488;
+  --ds-accent: #bfae86;
+  --ds-accent-text: #d6c6a0;
+  --ds-accent-fg: #0b0b0c;
+  --ds-accent-bg: #36321f;
+  --ds-diagram-1: #bfae86;
+}
+[data-theme="dark"][data-palette="paper"] {
+  --ds-bg: #1e1d15;
+  --ds-surface: #26251b;
+  --ds-surface-2: #2e2c20;
+  --ds-border: #4a4838;
+  --ds-text: #e6dfbe;
+  --ds-text-muted: #aaa488;
+  --ds-accent: #bfae86;
+  --ds-accent-text: #d6c6a0;
+  --ds-accent-fg: #0b0b0c;
+  --ds-accent-bg: #36321f;
+  --ds-diagram-1: #bfae86;
+}
+[data-palette="paper"] {
+  --ds-font-display: var(--ds-font-serif);
+  --ds-header-bg: transparent;
+  --ds-header-pad: 0;
+  --ds-header-border: 0;
+  --ds-header-rule: 3px double var(--ds-border);
+  --ds-r-sm: 2px;
+  --ds-r-md: 3px;
+  --ds-r-lg: 4px;
+  --ds-font-label: var(--ds-font-serif);
+  --ds-label-case: none;
+  --ds-label-tracking: 0.02em;
+  --ds-display-weight: 500;
+  --ds-display-tracking: 0;
+}
+
+/* ember */
+[data-palette="ember"] {
+  --ds-bg: #fbf5ef;
+  --ds-surface: #ffffff;
+  --ds-surface-2: #f3e8de;
+  --ds-border: #e0cdbd;
+  --ds-text: #1f1714;
+  --ds-text-muted: #66564c;
+  --ds-accent: #ea580c;
+  --ds-accent-text: #b83f08;
+  --ds-accent-fg: #0b0b0c;
+  --ds-accent-bg: #ffe7d6;
+  --ds-diagram-1: #ea580c;
+}
+[data-palette="ember"]:not([data-theme="light"]) {
+  --ds-bg: #151010;
+  --ds-surface: #1f1816;
+  --ds-surface-2: #2a201d;
+  --ds-border: #43332d;
+  --ds-text: #f8f1eb;
+  --ds-text-muted: #b3a59b;
+  --ds-accent: #ff6a2b;
+  --ds-accent-text: #ff8c5a;
+  --ds-accent-fg: #0b0b0c;
+  --ds-accent-bg: #3d1a0e;
+  --ds-diagram-1: #ff6a2b;
+}
+[data-theme="dark"][data-palette="ember"] {
+  --ds-bg: #151010;
+  --ds-surface: #1f1816;
+  --ds-surface-2: #2a201d;
+  --ds-border: #43332d;
+  --ds-text: #f8f1eb;
+  --ds-text-muted: #b3a59b;
+  --ds-accent: #ff6a2b;
+  --ds-accent-text: #ff8c5a;
+  --ds-accent-fg: #0b0b0c;
+  --ds-accent-bg: #3d1a0e;
+  --ds-diagram-1: #ff6a2b;
+}
+[data-palette="ember"] {
+  --ds-font-display: var(--ds-font-sans);
+  --ds-header-bg: transparent;
+  --ds-header-pad: 0;
+  --ds-header-border: 0;
+  --ds-header-rule: 3px solid var(--ds-accent);
+  --ds-r-sm: 8px;
+  --ds-r-md: 12px;
+  --ds-r-lg: 18px;
+  --ds-font-label: var(--ds-font-sans);
+  --ds-label-case: uppercase;
+  --ds-label-tracking: 0.1em;
+  --ds-display-weight: 800;
+  --ds-display-tracking: -0.03em;
+}
+
+
+/* chalk (light-first) */
+[data-palette="chalk"] {
+  --ds-bg: #fcfcfc;
+  --ds-surface: #ffffff;
+  --ds-surface-2: #f1f1f3;
+  --ds-border: #dadadf;
+  --ds-text: #111114;
+  --ds-text-muted: #55555e;
+  --ds-accent: #111114;
+  --ds-accent-text: #111114;
+  --ds-accent-fg: #ffffff;
+  --ds-accent-bg: #ececf0;
+  --ds-diagram-1: #111114;
+}
+[data-palette="chalk"]:not([data-theme="light"]) {
+  --ds-bg: #0b0b0c;
+  --ds-surface: #151517;
+  --ds-surface-2: #1e1e21;
+  --ds-border: #2e2e33;
+  --ds-text: #f5f5f7;
+  --ds-text-muted: #a0a0aa;
+  --ds-accent: #f5f5f7;
+  --ds-accent-text: #f5f5f7;
+  --ds-accent-fg: #0b0b0c;
+  --ds-accent-bg: #26262a;
+  --ds-diagram-1: #f5f5f7;
+}
+[data-theme="dark"][data-palette="chalk"] {
+  --ds-bg: #0b0b0c;
+  --ds-surface: #151517;
+  --ds-surface-2: #1e1e21;
+  --ds-border: #2e2e33;
+  --ds-text: #f5f5f7;
+  --ds-text-muted: #a0a0aa;
+  --ds-accent: #f5f5f7;
+  --ds-accent-text: #f5f5f7;
+  --ds-accent-fg: #0b0b0c;
+  --ds-accent-bg: #26262a;
+  --ds-diagram-1: #f5f5f7;
+}
+[data-palette="chalk"] {
+  --ds-font-display: var(--ds-font-sans);
+  --ds-header-bg: transparent;
+  --ds-header-pad: 0;
+  --ds-header-border: 0;
+  --ds-header-rule: 1px solid var(--ds-border);
+  --ds-r-sm: 4px;
+  --ds-r-md: 6px;
+  --ds-r-lg: 10px;
+  --ds-font-label: var(--ds-font-sans);
+  --ds-label-case: uppercase;
+  --ds-label-tracking: 0.1em;
+  --ds-display-weight: 600;
+  --ds-display-tracking: -0.02em;
+}
+
+/* linen (light-first) */
+[data-palette="linen"] {
+  --ds-bg: #faf6ee;
+  --ds-surface: #fffdf8;
+  --ds-surface-2: #f1ebdd;
+  --ds-border: #ddd3bf;
+  --ds-text: #231f18;
+  --ds-text-muted: #5e564a;
+  --ds-accent: #9a3b1f;
+  --ds-accent-text: #8a3219;
+  --ds-accent-fg: #ffffff;
+  --ds-accent-bg: #f6e4dc;
+  --ds-diagram-1: #9a3b1f;
+}
+[data-palette="linen"]:not([data-theme="light"]) {
+  --ds-bg: #17140f;
+  --ds-surface: #1f1b15;
+  --ds-surface-2: #28231b;
+  --ds-border: #3b3428;
+  --ds-text: #f2ead9;
+  --ds-text-muted: #b0a58f;
+  --ds-accent: #e08a5f;
+  --ds-accent-text: #eba07a;
+  --ds-accent-fg: #0b0b0c;
+  --ds-accent-bg: #3a2418;
+  --ds-diagram-1: #e08a5f;
+}
+[data-theme="dark"][data-palette="linen"] {
+  --ds-bg: #17140f;
+  --ds-surface: #1f1b15;
+  --ds-surface-2: #28231b;
+  --ds-border: #3b3428;
+  --ds-text: #f2ead9;
+  --ds-text-muted: #b0a58f;
+  --ds-accent: #e08a5f;
+  --ds-accent-text: #eba07a;
+  --ds-accent-fg: #0b0b0c;
+  --ds-accent-bg: #3a2418;
+  --ds-diagram-1: #e08a5f;
+}
+[data-palette="linen"] {
+  --ds-font-display: var(--ds-font-serif);
+  --ds-header-bg: transparent;
+  --ds-header-pad: 0;
+  --ds-header-border: 0;
+  --ds-header-rule: 1px solid var(--ds-border);
+  --ds-r-sm: 2px;
+  --ds-r-md: 4px;
+  --ds-r-lg: 6px;
+  --ds-font-label: var(--ds-font-serif);
+  --ds-label-case: none;
+  --ds-label-tracking: 0.02em;
+  --ds-display-weight: 600;
+  --ds-display-tracking: -0.005em;
+}
+
+/* cobalt (light-first) */
+[data-palette="cobalt"] {
+  --ds-bg: #f4f7ff;
+  --ds-surface: #ffffff;
+  --ds-surface-2: #e6ecfb;
+  --ds-border: #cdd8f2;
+  --ds-text: #0c1226;
+  --ds-text-muted: #424d6b;
+  --ds-accent: #2552e8;
+  --ds-accent-text: #1d44c9;
+  --ds-accent-fg: #ffffff;
+  --ds-accent-bg: #e0e8ff;
+  --ds-diagram-1: #2552e8;
+}
+[data-palette="cobalt"]:not([data-theme="light"]) {
+  --ds-bg: #090d1c;
+  --ds-surface: #111830;
+  --ds-surface-2: #18214a;
+  --ds-border: #26336b;
+  --ds-text: #eef2ff;
+  --ds-text-muted: #9fabd0;
+  --ds-accent: #6b8cff;
+  --ds-accent-text: #8aa5ff;
+  --ds-accent-fg: #0b0b0c;
+  --ds-accent-bg: #16224f;
+  --ds-diagram-1: #6b8cff;
+}
+[data-theme="dark"][data-palette="cobalt"] {
+  --ds-bg: #090d1c;
+  --ds-surface: #111830;
+  --ds-surface-2: #18214a;
+  --ds-border: #26336b;
+  --ds-text: #eef2ff;
+  --ds-text-muted: #9fabd0;
+  --ds-accent: #6b8cff;
+  --ds-accent-text: #8aa5ff;
+  --ds-accent-fg: #0b0b0c;
+  --ds-accent-bg: #16224f;
+  --ds-diagram-1: #6b8cff;
+}
+[data-palette="cobalt"] {
+  --ds-font-display: var(--ds-font-sans);
+  --ds-header-bg: var(--ds-surface-2);
+  --ds-header-pad: var(--ds-sp-5);
+  --ds-header-border: 1px solid var(--ds-border);
+  --ds-header-rule: 1px solid var(--ds-border);
+  --ds-r-sm: 6px;
+  --ds-r-md: 10px;
+  --ds-r-lg: 16px;
+  --ds-font-label: var(--ds-font-sans);
+  --ds-label-case: uppercase;
+  --ds-label-tracking: 0.06em;
+  --ds-display-weight: 700;
+  --ds-display-tracking: -0.02em;
+}
+
+/* ===== materials: <html|element data-material="flat|glass|soft|metal"> + class "ds-material" =====
+   Surface fill, border, highlight, blur and elevation, all derived from the palette roles above, so every palette works in light and dark.
+   Tokens: --ds-mat-bg (background), --ds-mat-border, --ds-mat-hl (inset highlight), --ds-mat-blur (backdrop-filter), --ds-mat-shadow (elevation stack).
+   --ds-mat-a / --ds-mat-b are the two gradient stops; scripts/materials.test.mjs checks text on them (composited over bg, surface, surface-2, accent-bg) at AA.
+   The elevation stack follows scripts/elevation.mjs: three layers, offsets doubling outward, alpha higher in dark. Mode helpers first (light, then dark). */
+:root, [data-theme="light"] {
+  --ds-mat-s1: rgb(20 20 40 / 0.06); --ds-mat-s2: rgb(20 20 40 / 0.08); --ds-mat-s3: rgb(20 20 40 / 0.10);
+  --ds-mat-lit: rgb(255 255 255 / 0.7); --ds-mat-dim: rgb(20 20 40 / 0.14); --ds-mat-sheen: 55%;
+}
+:root:not([data-theme="light"]), [data-theme="dark"] {
+  --ds-mat-s1: rgb(0 0 0 / 0.28); --ds-mat-s2: rgb(0 0 0 / 0.30); --ds-mat-s3: rgb(0 0 0 / 0.34);
+  --ds-mat-lit: rgb(255 255 255 / 0.10); --ds-mat-dim: rgb(0 0 0 / 0.5); --ds-mat-sheen: 5%;
+}
+:root, [data-material="flat"] {
+  --ds-mat-a: var(--ds-surface); --ds-mat-b: var(--ds-surface);
+  --ds-mat-bg: linear-gradient(var(--ds-mat-a), var(--ds-mat-b));
+  --ds-mat-border: var(--ds-border);
+  --ds-mat-hl: inset 0 0 0 0 transparent;
+  --ds-mat-blur: none;
+  --ds-mat-shadow: 0 1px 2px var(--ds-mat-s1), 0 2px 6px var(--ds-mat-s2);
+}
+[data-material="glass"] {
+  --ds-mat-a: color-mix(in srgb, var(--ds-surface) 78%, transparent);
+  --ds-mat-b: color-mix(in srgb, var(--ds-surface) 60%, transparent);
+  --ds-mat-bg: linear-gradient(145deg, var(--ds-mat-a), var(--ds-mat-b));
+  --ds-mat-border: color-mix(in srgb, var(--ds-text) 16%, transparent);
+  --ds-mat-hl: inset 0 1px 0 var(--ds-mat-lit), inset 0 0 0 1px color-mix(in srgb, var(--ds-text) 5%, transparent);
+  --ds-mat-blur: blur(18px) saturate(1.5);
+  --ds-mat-shadow: 0 2px 4px var(--ds-mat-s1), 0 8px 20px var(--ds-mat-s2), 0 20px 48px var(--ds-mat-s3);
+}
+[data-material="soft"] {
+  --ds-mat-a: color-mix(in srgb, var(--ds-surface) 55%, var(--ds-bg));
+  --ds-mat-b: var(--ds-bg);
+  --ds-mat-bg: linear-gradient(145deg, var(--ds-mat-a), var(--ds-mat-b));
+  --ds-mat-border: transparent;
+  --ds-mat-hl: inset 1px 1px 0 var(--ds-mat-lit);
+  --ds-mat-blur: none;
+  --ds-mat-shadow: -6px -6px 14px var(--ds-mat-lit), 6px 6px 16px var(--ds-mat-dim);
+}
+[data-material="metal"] {
+  --ds-mat-a: color-mix(in srgb, white var(--ds-mat-sheen), var(--ds-surface));
+  --ds-mat-b: color-mix(in srgb, var(--ds-bg) 60%, var(--ds-surface));
+  --ds-mat-bg: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.03) 0 1px, transparent 1px 3px), linear-gradient(180deg, var(--ds-mat-a), var(--ds-mat-b));
+  --ds-mat-border: color-mix(in srgb, var(--ds-text) 24%, var(--ds-surface-2));
+  --ds-mat-hl: inset 0 1px 0 var(--ds-mat-lit), inset 0 -1px 0 var(--ds-mat-dim);
+  --ds-mat-blur: none;
+  --ds-mat-shadow: 0 1px 1px var(--ds-mat-s1), 0 3px 8px var(--ds-mat-s2), 0 10px 24px var(--ds-mat-s3);
+}
+.ds-material {
+  background: var(--ds-mat-bg); border: 1px solid var(--ds-mat-border); border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-mat-hl), var(--ds-mat-shadow);
+  -webkit-backdrop-filter: var(--ds-mat-blur); backdrop-filter: var(--ds-mat-blur); color: var(--ds-text);
+}
+
+/* ===== theme packs: <html data-pack="name" data-palette="..." data-material="...">; GENERATED from theme-packs.json by scripts/build-theme-packs.mjs ===== */
+/* packs:begin */
+[data-pack="terminal-ops"] {
+  --ds-font-display: ui-monospace, "SF Mono", Menlo, Consolas, monospace; --ds-font-sans: ui-sans-serif, -apple-system, "Segoe UI", Arial, sans-serif; --ds-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ds-r-sm: 2px; --ds-r-md: 4px; --ds-r-lg: 6px;
+  --ds-pack-pad: var(--ds-space-2); --ds-pack-gap: var(--ds-space-3);
+  --ds-ease: cubic-bezier(0.2, 0, 0, 1);
+  --ds-dur-fast: 80ms; --ds-dur-base: 140ms; --ds-dur-slow: 200ms;
+}
+[data-pack="editorial-paper"] {
+  --ds-font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; --ds-font-sans: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; --ds-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --ds-r-sm: 2px; --ds-r-md: 3px; --ds-r-lg: 6px;
+  --ds-pack-pad: var(--ds-space-3); --ds-pack-gap: var(--ds-space-4);
+  --ds-ease: cubic-bezier(0.3, 0, 0.2, 1);
+  --ds-dur-fast: 140ms; --ds-dur-base: 245ms; --ds-dur-slow: 350ms;
+}
+[data-pack="cinematic-dark"] {
+  --ds-font-display: "Avenir Next Condensed", "Arial Narrow", ui-sans-serif, sans-serif; --ds-font-sans: ui-sans-serif, -apple-system, "Segoe UI", Arial, sans-serif; --ds-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --ds-r-sm: 6px; --ds-r-md: 10px; --ds-r-lg: 14px;
+  --ds-pack-pad: var(--ds-space-3); --ds-pack-gap: var(--ds-space-4);
+  --ds-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ds-dur-fast: 240ms; --ds-dur-base: 420ms; --ds-dur-slow: 600ms;
+}
+[data-pack="kinetic-playful"] {
+  --ds-font-display: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", ui-sans-serif, sans-serif; --ds-font-sans: ui-rounded, "SF Pro Rounded", ui-sans-serif, -apple-system, "Segoe UI", sans-serif; --ds-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --ds-r-sm: 8px; --ds-r-md: 14px; --ds-r-lg: 22px;
+  --ds-pack-pad: var(--ds-space-3); --ds-pack-gap: var(--ds-space-4);
+  --ds-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ds-dur-fast: 180ms; --ds-dur-base: 315ms; --ds-dur-slow: 450ms;
+}
+[data-pack="glass-product"] {
+  --ds-font-display: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; --ds-font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; --ds-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --ds-r-sm: 8px; --ds-r-md: 12px; --ds-r-lg: 20px;
+  --ds-pack-pad: var(--ds-space-3); --ds-pack-gap: var(--ds-space-4);
+  --ds-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ds-dur-fast: 160ms; --ds-dur-base: 280ms; --ds-dur-slow: 400ms;
+}
+[data-pack="minimal-chalk"] {
+  --ds-font-display: ui-sans-serif, -apple-system, "Helvetica Neue", Arial, sans-serif; --ds-font-sans: ui-sans-serif, -apple-system, "Helvetica Neue", Arial, sans-serif; --ds-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --ds-r-sm: 2px; --ds-r-md: 4px; --ds-r-lg: 8px;
+  --ds-pack-pad: var(--ds-space-3); --ds-pack-gap: var(--ds-space-4);
+  --ds-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ds-dur-fast: 100ms; --ds-dur-base: 175ms; --ds-dur-slow: 250ms;
+}
+@media (prefers-reduced-motion: reduce) { [data-pack] { --ds-dur-fast: 0ms; --ds-dur-base: 0ms; --ds-dur-slow: 0ms; } }
+/* packs:end */
+
+</style>
+<style id="pp-css">
+/* progress-page styles. Tokens only (--ds-*). Eases: --ds-ease-out is "snappy". Animation is transform and opacity only. */
+.pp { margin: 0; background: var(--ds-bg); color: var(--ds-text); font-family: var(--ds-font-sans); font-size: var(--ds-fs-16); line-height: var(--ds-lh-body); -webkit-text-size-adjust: 100%; }
+.pp *, .pp *::before, .pp *::after { box-sizing: border-box; }
+.pp h1, .pp h2, .pp p, .pp ol, .pp ul { margin: 0; padding: 0; }
+.pp a { color: var(--ds-link); overflow-wrap: break-word; }
+.pp-wrap { width: 100%; max-width: var(--ds-page-max); margin: 0 auto; padding-inline: var(--ds-space-4); }
+.pp-hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--ds-border); isolation: isolate; }
+[data-pp-mode="steps"] .pp-hero { display: none; }
+.pp-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
+.pp-hero__body { display: grid; gap: var(--ds-space-4); padding-block: var(--ds-space-6) var(--ds-space-5); }
+.pp-title { font-family: var(--ds-font-display); font-weight: var(--ds-display-weight); letter-spacing: var(--ds-display-tracking); font-size: clamp(var(--ds-fs-26), 6vw, 3rem); line-height: 1.1; text-wrap: balance; overflow-wrap: break-word; }
+.pp-goal { font-size: var(--ds-fs-18); max-width: 56ch; text-wrap: pretty; }
+.pp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3); }
+.pp-pill { display: inline-flex; align-items: center; gap: var(--ds-space-2); padding: 2px var(--ds-space-3); font-size: var(--ds-fs-14); font-weight: var(--ds-w-strong); border-radius: var(--ds-r-pill); color: var(--st, var(--ds-text-muted)); background: var(--st-bg, var(--ds-surface-2)); border: 1px solid color-mix(in srgb, var(--st, var(--ds-text-muted)) 45%, transparent); white-space: nowrap; width: fit-content; }
+.pp-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--st, var(--ds-text-muted)); flex: none; }
+[data-state="done"], [data-status="done"] { --st: var(--ds-ok); --st-bg: var(--ds-ok-bg); }
+[data-state="now"], [data-status="running"], [data-status="plan"] { --st: var(--ds-accent-text); --st-bg: var(--ds-accent-bg); }
+[data-state="blocked"], [data-status="blocked"] { --st: var(--ds-bad); --st-bg: var(--ds-bad-bg); }
+.pp-stamp { color: var(--ds-text-muted); font-size: var(--ds-fs-14); }
+.pp-pct { font-weight: var(--ds-w-strong); font-variant-numeric: tabular-nums; }
+/* the bar fills by transform, so it never triggers layout */
+.pp-bar { height: 10px; border-radius: var(--ds-r-pill); background: var(--ds-surface-2); border: 1px solid var(--ds-border); overflow: hidden; }
+.pp-bar > i { display: block; height: 100%; width: 100%; background: var(--ds-accent); border-radius: inherit; transform-origin: left center; transform: scaleX(var(--p, 0)); transition: transform 900ms var(--ds-ease-out); }
+.pp-main { display: grid; gap: var(--ds-space-6); padding-block: var(--ds-space-5) var(--ds-space-8); }
+#pp-app { display: grid; gap: var(--ds-space-6); min-width: 0; }
+.pp-sec { display: grid; gap: var(--ds-space-3); min-width: 0; }
+.pp-h { font-size: var(--ds-fs-14); text-transform: var(--ds-label-case); letter-spacing: var(--ds-label-tracking); color: var(--ds-text-muted); font-weight: var(--ds-w-strong); }
+.pp-eyebrow { font-size: var(--ds-fs-14); text-transform: var(--ds-label-case); letter-spacing: var(--ds-label-tracking); color: var(--ds-text-muted); font-weight: var(--ds-w-strong); }
+.pp-detail > p, .pp-detail > ul { margin: 0 0 var(--ds-space-3); }
+.pp-links { list-style: none; display: flex; flex-wrap: wrap; gap: var(--ds-space-2); }
+.pp-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--ds-space-3); border: 1px solid var(--ds-border); border-radius: var(--ds-r-pill); text-decoration: none; font-size: var(--ds-fs-14); }
+.pp-shot { margin: 0 0 var(--ds-space-3); }
+.pp-shot img { max-width: 100%; height: auto; border: 1px solid var(--ds-border); border-radius: var(--ds-r-md); display: block; }
+.pp-shot figcaption { color: var(--ds-text-muted); font-size: var(--ds-fs-14); }
+.pp-ba { display: grid; gap: var(--ds-space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.pp-ba > div { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-r-md); padding: var(--ds-space-3) var(--ds-space-4); }
+.pp-ba b { display: block; font-size: var(--ds-fs-14); color: var(--ds-text-muted); text-transform: var(--ds-label-case); letter-spacing: var(--ds-label-tracking); }
+.pp-ba--after { border-color: var(--ds-ok); }
+.pp-card { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-r-lg); padding: var(--ds-space-4); display: grid; gap: var(--ds-space-3); }
+.pp-card ul { padding-left: 1.2em; }
+.pp-ask { display: grid; gap: 2px; }
+.pp-ask small { color: var(--ds-text-muted); font-size: var(--ds-fs-14); }
+.pp-line-note { color: var(--ds-text-muted); font-size: var(--ds-fs-14); }
+.pp :focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 2px; }
+
+/* ---- step pages: stat strip, sticky brief, ledger spine ---- */
+.pp-strip { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 1.6fr); gap: var(--ds-space-4); }
+.pp-kpi { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-r-lg); padding: var(--ds-space-4); display: grid; gap: var(--ds-space-2); align-content: start; min-width: 0; }
+.pp-kpi__n { font-size: var(--ds-fs-32); line-height: 1; font-weight: var(--ds-w-strong); font-variant-numeric: tabular-nums; }
+.pp-kpi__n small { font-size: var(--ds-fs-16); color: var(--ds-text-muted); font-weight: var(--ds-w-regular); margin-left: 2px; }
+.pp-kpi__sub { color: var(--ds-text-muted); font-size: var(--ds-fs-14); }
+.pp-kpi__text { overflow-wrap: break-word; }
+.pp-kpi--next { border-color: color-mix(in srgb, var(--ds-accent) 50%, var(--ds-border)); background: color-mix(in srgb, var(--ds-accent-bg) 55%, var(--ds-surface)); }
+.pp-kpi--next strong { font-size: var(--ds-fs-21); line-height: 1.3; font-weight: var(--ds-w-strong); overflow-wrap: break-word; }
+.pp-layout { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: var(--ds-space-7); align-items: start; }
+.pp-brief { display: grid; gap: var(--ds-space-4); position: sticky; top: var(--ds-space-5); min-width: 0; }
+.pp-brief .pp-title { font-size: var(--ds-fs-21); line-height: 1.25; color: var(--ds-text-muted); font-weight: var(--ds-w-strong); letter-spacing: 0; }
+.pp-brief .pp-goal { font-size: var(--ds-fs-26); line-height: 1.25; font-weight: var(--ds-w-strong); letter-spacing: -0.01em; text-wrap: balance; overflow-wrap: break-word; max-width: none; }
+.pp-qa { display: grid; gap: var(--ds-space-4); border-top: 1px solid var(--ds-border); padding-top: var(--ds-space-4); }
+.pp-spend { display: grid; gap: var(--ds-space-3); border-top: 1px solid var(--ds-border); padding-top: var(--ds-space-4); min-width: 0; }
+.pp-spend__rows, .pp-spend__flags { list-style: none; display: grid; gap: var(--ds-space-2); padding: 0; }
+.pp-spend__row { display: grid; grid-template-columns: minmax(5rem, auto) 1fr auto; column-gap: var(--ds-space-3); row-gap: 4px; align-items: baseline; font-size: var(--ds-fs-14); min-width: 0; }
+.pp-spend__tier { font-weight: var(--ds-w-strong); overflow-wrap: anywhere; }
+.pp-spend__n { font-variant-numeric: tabular-nums; text-align: right; }
+.pp-spend__a { color: var(--ds-text-muted); white-space: nowrap; }
+.pp-spend__bar { grid-column: 1 / -1; height: 4px; border-radius: var(--ds-r-pill); background: var(--ds-surface-2); overflow: hidden; }
+.pp-spend__bar > i { display: block; height: 100%; background: var(--ds-accent); transform-origin: left center; transform: scaleX(var(--p, 0)); }
+.pp-spend__row[data-tier="deep"] .pp-spend__bar > i { background: var(--ds-diagram-3); }
+.pp-spend__row[data-tier="unmapped"] .pp-spend__bar > i { background: var(--ds-text-muted); }
+.pp-spend__note { color: var(--ds-text-muted); font-size: var(--ds-fs-14); overflow-wrap: break-word; }
+.pp-spend__info { color: var(--ds-text); font-size: var(--ds-fs-14); overflow-wrap: anywhere; }
+.pp-spend__flags { font-size: var(--ds-fs-14); color: var(--ds-text); }
+.pp-spend__flags li { border-left: 2px solid var(--ds-diagram-4); padding-left: var(--ds-space-3); overflow-wrap: anywhere; }
+.pp-qa:empty { display: none; }
+.pp-qa > div { display: grid; gap: var(--ds-space-1); }
+.pp-qa p { overflow-wrap: break-word; text-wrap: pretty; }
+.pp-right { display: grid; gap: var(--ds-space-6); min-width: 0; }
+.pp-spine { display: grid; gap: var(--ds-space-4); min-width: 0; }
+.pp-spine__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-space-2) var(--ds-space-4); }
+.pp-h2 { font-size: var(--ds-fs-21); font-weight: var(--ds-w-strong); }
+.pp-tools { display: flex; gap: var(--ds-space-2); }
+.pp-tool { min-height: 44px; padding: 0 var(--ds-space-3); border: 1px solid var(--ds-border); border-radius: var(--ds-r-pill); background: transparent; color: var(--ds-text-muted); font: inherit; font-size: var(--ds-fs-14); cursor: pointer; }
+.pp-tool:hover { color: var(--ds-text); border-color: var(--ds-text-muted); }
+.pp-key { list-style: none; display: flex; flex-wrap: wrap; gap: var(--ds-space-2) var(--ds-space-4); color: var(--ds-text-muted); font-size: var(--ds-fs-14); }
+.pp-key li { display: inline-flex; align-items: center; gap: var(--ds-space-2); }
+.pp-key i { width: 14px; height: 4px; border-radius: 2px; background: var(--lc); }
+
+/* The spine. Every row has the same grid: L fixed lane tracks, then the text. --ny is the node centre, measured from the row top, and equals
+   the first title line's centre (10px padding + half of the 24px line). A connector is a bar inside the lane's own cell, top edge to node and node to
+   bottom edge, so a title that wraps to five lines only lengthens the bars. */
+.pp-rows { --lw: 36px; --n: 24px; --ny: 22px; list-style: none; border: 1px solid var(--ds-border); border-radius: var(--ds-r-lg); background: var(--ds-surface); overflow: clip; }
+.pp-row { position: relative; display: grid; grid-template-columns: repeat(var(--L, 1), var(--lw)) minmax(0, 1fr); padding-left: var(--ds-space-3); }
+.pp-row[data-state="now"] { background: color-mix(in srgb, var(--ds-accent-bg) 60%, var(--ds-surface)); }
+.pp-row[data-state="blocked"] { background: color-mix(in srgb, var(--ds-bad-bg) 60%, var(--ds-surface)); }
+.pp-row:not(:first-child) > .pp-d { box-shadow: inset 0 1px 0 var(--ds-border); } /* a rule that takes no height, so it cannot shift the title off the node */
+.pp-lc { position: relative; }
+.pp-lc::before, .pp-lc::after { content: ""; position: absolute; left: 50%; width: 4px; margin-left: -2px; background: color-mix(in srgb, var(--ds-text-muted) 45%, var(--ds-bg)); display: none; }
+.pp-lc::before { top: 0; height: var(--ny); }
+.pp-lc::after { top: var(--ny); bottom: 0; }
+.pp-lc[data-up]::before, .pp-lc[data-down]::after { display: block; }
+.pp-lc[data-kind="pass"]::before { height: 100%; }
+.pp-lc[data-cu="done"]::before, .pp-lc[data-cu="now"]::before { background: var(--lc); }
+.pp-lc[data-cd="done"]::after, .pp-lc[data-cd="now"]::after { background: var(--lc); }
+.pp-node { --st: var(--ds-text-muted); position: absolute; left: 50%; top: var(--ny); width: var(--n); height: var(--n); margin: calc(var(--n) / -2) 0 0 calc(var(--n) / -2); border-radius: 50%; border: 3px solid var(--st); background: var(--ds-bg); color: var(--st); display: grid; place-items: center; font-size: 11px; font-weight: var(--ds-w-strong); line-height: 1; font-variant-numeric: tabular-nums; z-index: 1; }
+.pp-d--flat > .pp-sum { cursor: default; }
+.pp-d--flat .pp-chev { visibility: hidden; }
+.pp-node[data-state="done"], .pp-node[data-state="blocked"] { background: var(--st); color: var(--ds-bg); }
+.pp-node[data-state="now"]::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 2px solid var(--st); opacity: 0; transform: scale(.6); animation: pp-ring 2s var(--ds-ease-out) infinite; pointer-events: none; }
+@keyframes pp-ring { 0% { opacity: .8; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.15); } }
+
+/* the whole row is the tap target: the summary's overlay covers the row (the row is the nearest positioned ancestor) */
+.pp-d { grid-column: calc(var(--L, 1) + 1); min-width: 0; }
+.pp-sum { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--ds-space-3); align-content: start; padding: 10px var(--ds-space-4) 12px var(--ds-space-2); cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.pp-sum::-webkit-details-marker { display: none; }
+.pp-sum::before { content: ""; position: absolute; inset: 0; z-index: 2; }
+.pp-sum:focus-visible::before { outline: 2px solid var(--ds-accent-text); outline-offset: -2px; }
+.pp-row:hover { background-color: color-mix(in srgb, var(--ds-text) 4%, var(--ds-surface)); }
+.pp-row[data-state="now"]:hover { background-color: color-mix(in srgb, var(--ds-accent-bg) 75%, var(--ds-surface)); }
+.pp-rt { grid-column: 1; font-weight: var(--ds-w-strong); line-height: 24px; overflow-wrap: break-word; min-width: 0; }
+.pp-rm { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-1) var(--ds-space-3); color: var(--ds-text-muted); font-size: var(--ds-fs-14); margin-top: var(--ds-space-1); }
+.pp-rn { grid-column: 1; color: var(--ds-text-muted); font-size: var(--ds-fs-14); margin-top: var(--ds-space-1); overflow-wrap: break-word; }
+.pp-row[data-state="now"] .pp-rn, .pp-row[data-state="blocked"] .pp-rn { color: var(--ds-text); }
+.pp-row[data-state="done"] .pp-rt { font-weight: var(--ds-w-regular); }
+.pp-row[data-state="done"] .pp-rn { display: none; }
+.pp-row[data-state="done"] .pp-rm .pp-pill { background: none; border: 0; padding: 0; }
+.pp-chev { grid-column: 2; grid-row: 1; width: 24px; height: 24px; display: grid; place-items: center; }
+.pp-chev::before { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--ds-text-muted); border-bottom: 2px solid var(--ds-text-muted); transform: translateY(-2px) rotate(45deg); transition: transform 200ms var(--ds-ease-out); }
+.pp-d[open] .pp-chev::before { transform: translateY(2px) rotate(-135deg); }
+.pp-body { position: relative; z-index: 3; padding: 0 var(--ds-space-4) var(--ds-space-4) var(--ds-space-2); min-width: 0; overflow-wrap: break-word; }
+.pp-detail:empty { display: none; }
+.pp-rise { opacity: 0; transform: translateY(8px); animation: pp-rise 520ms var(--ds-ease-out) forwards; animation-delay: calc(var(--i, 0) * 40ms); }
+@keyframes pp-rise { to { opacity: 1; transform: none; } }
+.pp-row::after { content: ""; position: absolute; inset: 0; background: var(--ds-accent-bg); opacity: 0; pointer-events: none; }
+.pp-flash::after { animation: pp-flash 1.4s var(--ds-ease-out); }
+@keyframes pp-flash { from { opacity: .9; } }
+@keyframes pp-flash-bg { from { background: var(--ds-accent-bg); } }
+
+@media (max-width: 1000px) {
+  .pp-strip { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-3); }
+  .pp-layout { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-6); }
+  .pp-brief { position: static; }
+}
+@media (max-width: 600px) {
+  .pp-kpi { padding: var(--ds-space-3); }
+  .pp-main { padding-block: var(--ds-space-4) var(--ds-space-7); }
+  .pp-rows { --lw: 30px; --n: 22px; }
+  .pp-node { border-width: 2px; }
+  .pp-node[data-state="now"]::after { inset: -5px; }
+  .pp-row { padding-left: var(--ds-space-2); }
+  .pp-sum { padding-right: var(--ds-space-3); }
+  .pp-body { padding-right: var(--ds-space-3); }
+  .pp-brief .pp-goal { font-size: var(--ds-fs-21); }
+}
+@media (max-width: 480px) { .pp-hero__body { padding-block: var(--ds-space-5) var(--ds-space-4); } }
+@media (prefers-reduced-motion: reduce) {
+  .pp *, .pp *::before, .pp *::after { transition: none !important; animation: none !important; }
+  .pp-rise { opacity: 1; transform: none; }
+  .pp-node[data-state="now"]::after { opacity: .5; transform: scale(1); }
+}
+.pp-plain .pp-bg { display: none; }
+
+/* trail mode: stats strip, verified facts, decision tree */
+[data-state="locked"] { --st: var(--ds-ok); --st-bg: var(--ds-ok-bg); }
+[data-state="pending"] { --st: var(--ds-warn); --st-bg: var(--ds-warn-bg); }
+[data-state="fact"] { --st: var(--ds-info); --st-bg: var(--ds-info-bg); }
+.pp-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-space-3); }
+.pp-stat { display: grid; gap: 2px; padding: var(--ds-space-3) var(--ds-space-4); background: var(--ds-surface); border: 1px solid var(--ds-border); border-top: 3px solid var(--st); border-radius: var(--ds-r-md); min-width: 0; }
+.pp-stat__n { font-size: var(--ds-fs-32); font-weight: var(--ds-w-strong); line-height: 1; font-variant-numeric: tabular-nums; color: var(--st); }
+.pp-stat__l { color: var(--ds-text-muted); font-size: var(--ds-fs-14); overflow-wrap: break-word; }
+.pp .pp-facts { list-style: none; display: grid; gap: var(--ds-space-2); padding: var(--ds-space-4); background: var(--ds-info-bg); border: 1px solid var(--ds-info); border-radius: var(--ds-r-lg); }
+.pp-facts li { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--ds-space-2) var(--ds-space-3); }
+.pp-facts li > span { flex: 1 1 18ch; min-width: 0; }
+.pp-facts__from { font-size: var(--ds-fs-14); min-height: 44px; display: inline-flex; align-items: center; }
+.pp-tree { list-style: none; display: grid; gap: var(--ds-space-3); }
+.pp-tree .pp-tree { margin-top: var(--ds-space-3); margin-left: var(--ds-space-4); padding-left: var(--ds-space-4); border-left: 2px solid var(--ds-border); }
+.pp-tn { min-width: 0; position: relative; }
+.pp-tree .pp-tree > .pp-tn::before { content: ""; position: absolute; left: calc(-1 * var(--ds-space-4)); top: 22px; width: var(--ds-space-3); border-top: 2px solid var(--ds-border); }
+.pp-tn__card { display: grid; gap: var(--ds-space-2); padding: var(--ds-space-3) var(--ds-space-4); background: var(--ds-surface); border: 1px solid var(--ds-border); border-left: 4px solid var(--st); border-radius: var(--ds-r-md); }
+.pp-tn:target > .pp-tn__card { animation: pp-flash-bg 1.4s var(--ds-ease-out); }
+.pp-tn__top { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-3); }
+.pp-tn__pill { padding: 1px var(--ds-space-3); border-radius: var(--ds-r-pill); font-size: var(--ds-fs-12); font-weight: var(--ds-w-strong); color: var(--st); background: var(--st-bg); border: 1px solid color-mix(in srgb, var(--st) 45%, transparent); text-transform: var(--ds-label-case); letter-spacing: var(--ds-label-tracking); }
+.pp-tn__id { color: var(--ds-text-muted); font-size: var(--ds-fs-12); overflow-wrap: anywhere; }
+.pp-tn__q { margin: 0; font-size: var(--ds-fs-18); line-height: 1.3; overflow-wrap: break-word; }
+.pp-tn__a { overflow-wrap: break-word; }
+.pp-tn__a--wait { color: var(--ds-text-muted); font-style: italic; }
+.pp-tn__f { color: var(--ds-text-muted); font-size: var(--ds-fs-14); overflow-wrap: break-word; }
+.pp-tn__f b { color: var(--ds-info); }
+@media (max-width: 480px) {
+  .pp-stats { gap: var(--ds-space-2); }
+  .pp-stat { padding: var(--ds-space-3); }
+  .pp-tree .pp-tree { margin-left: var(--ds-space-2); padding-left: var(--ds-space-3); }
+  .pp-tree .pp-tree > .pp-tn::before { left: calc(-1 * var(--ds-space-3)); width: var(--ds-space-2); }
+}
+
+/* plan phase: the proposal blocks (scope, decisions, irreversible steps, roster) above the ledger, and the size tag on a row */
+.pp-plan { display: grid; gap: var(--ds-space-3); }
+.pp-plan__b { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-r-lg); padding: var(--ds-space-4); display: grid; gap: var(--ds-space-2); min-width: 0; }
+.pp-plan__b ul { padding-left: 1.2em; display: grid; gap: var(--ds-space-1); }
+.pp-plan__b li { overflow-wrap: break-word; }
+.pp-plan__t { overflow-x: auto; }
+.pp-plan__t table { border-collapse: collapse; width: 100%; font-size: var(--ds-fs-14); }
+.pp-plan__t th, .pp-plan__t td { text-align: left; vertical-align: top; padding: var(--ds-space-2) var(--ds-space-3) var(--ds-space-2) 0; border-bottom: 1px solid var(--ds-border); overflow-wrap: break-word; }
+.pp-plan__t th { color: var(--ds-text-muted); font-weight: var(--ds-w-strong); white-space: nowrap; }
+.pp-size { font-weight: var(--ds-w-strong); color: var(--ds-text); border: 1px solid var(--ds-border); border-radius: var(--ds-r-pill); padding: 0 var(--ds-space-2); }
+@media (max-width: 640px) { .pp-plan__t th, .pp-plan__t td { padding-right: var(--ds-space-2); } .pp-plan__t th { white-space: normal; } }
+
+</style>
+</head>
+<body class="pp">
+<header class="pp-hero" id="pp-hero">
+  <canvas class="pp-bg" id="pp-bg" aria-hidden="true"></canvas>
+  <div class="pp-wrap pp-hero__body" id="pp-hero-body"><h1 class="pp-title">Loading progress</h1></div>
+</header>
+<main class="pp-wrap pp-main" id="pp-main">
+  <div id="pp-app"></div>
+  <noscript><!--PP:STATIC--><section><h1>Blog agent guide</h1><p>Turn davevoyles.com into a clear, good-looking guide to getting the most out of AI agents</p><p>running, 31 locked, 0 pending, 25 verified facts. Updated 2026-12-24T13:28:10Z.</p></section><section><h2>Decision tree</h2><ul><li id="node-reader"><b>Who is the reader?</b> (locked) Curious people who are not engineers: executives, PMs, people new to agents. Depth stays, in optional boxes. Verified: Already decided by Dave on 2026-12-01 and 2026-12-08; not asked again.</li><li id="node-engine"><b>Does the site engine change?</b> (locked) No. Hugo static site on GitHub Pages stays; the look on top of it can change. Verified: ADR 0001. The daily rebuild that publishes scheduled posts depends on it.</li><li id="node-promise"><b>What does the site promise a new reader?</b> (locked) A plain-English field guide to getting more out of AI agents. Each stop opens with one how-it-works guide; the failure stories sit under it as proof. Verified: Today the hero says: What breaks when AI agents run real work, and the rules that kept it safe. Of 37 posts from 2026, 21 are failure stories and 11 explain how something works.<ul><li id="node-map"><b>How is the map drawn?</b> (locked) One line with a start and an end: eight stops from Meet your agent to Let it run. Every post shows its stop and what to read next. Verified: The live map has 7 themed areas as a text page. Plotted as a journey, the first four stops hold 2 posts and the last four hold 34.<ul><li id="node-gaps"><b>Launch with empty stops, or write the missing guides first?</b> (locked) No empty stop at launch. Three new guides (stops 1, 4, 8) are drafted and five existing ones tuned while the design is built. Posts still go out only on Dave's go. Verified: No post today on what an agent is or on skills and tools; stop 8 has stories but no how-to.<ul><li id="node-newguides"><b>How do the three missing guides get written?</b> (locked) The plan writes a one-page outline per guide. Rex's pipeline drafts from Dave's real files and notes, and Dave reads and approves each. Three reads, no interviews.</li></ul></li><li id="node-stops"><b>Which stops, in what order?</b> (locked) Eight: Meet, Brief (AGENTS.md), Remember (second brain), Equip (skills and tools), Delegate, Check, Control (approvals and cost), Let it run. Stop 1 includes one safe first job. Verified: Posts per stop today: 0, 1, 1, 0, 8, 11, 8, 7.</li><li id="node-mapmotion"><b>How does the map behave?</b> (locked) The line draws as you scroll, each stop opens to its guide and stories, and the browser remembers which stops you have read (no account, nothing sent anywhere). A small you-are-here version rides on every post. Verified: The live map is a static picture about 360px wide that cannot be tapped.</li><li id="node-hero"><b>What does a new visitor see first?</b> (locked) One line of promise, then the living eight-stop map as the first screen, with Start at stop 1 as the main button. The particle field goes. Verified: The home Start Here row is three post links that do not lead to the map.</li><li id="node-wayfinding"><b>What happens to tags, graph, vault and the series?</b> (locked) Menu becomes The Guide, Stories, About, Earlier work, Search. Graph and Vault leave with their addresses redirected, the series folds into the stops, agent posts use a short fixed tag list. Verified: 157 tags, 4 stub vault notes, one 9-part series.</li></ul></li><li id="node-oldposts"><b>What happens to the posts from 2011 to 2024?</b> (locked) Every address keeps working. They leave the home page, topic chips and the map, and sit in one Earlier work section. About tells the Xbox and games story. Verified: 56 of the 93 listed posts are from 2011 to 2024.</li><li id="node-look"><b>How do we choose the new look?</b> (locked) Three live, clickable mocks (home, the map, one guide) with real content on a phone-first page. One grows out of the Night Console, two are new. Dave picks or mixes; two revision rounds at most. Verified: The 37 covers come in 9 looks. Taste file names Linear, Stripe, Mercury and HQ.<ul><li id="node-pictures"><b>How much of the old picture set gets redone?</b> (locked) At launch: all 37 covers, and new animated, tappable figures in the eight cornerstone guides. The other story posts are re-skinned stop by stop afterwards. Verified: 128 body pictures from at least 5 pipelines with 3 font stacks; only 5 posts use the figure kit.</li><li id="node-build"><b>Who runs the build?</b> (locked) This session runs the design and build with builder agents, each piece reviewed by someone other than its author. Rex keeps the writing pipeline, drafts the three guides from the plan's outlines and keeps the board. Verified: Rex has owned the blog pipeline and board since 2026-12-01.</li><li id="node-theme"><b>Which themes?</b> (locked) One theme on the site, so every picture is built once. The mocks include at least one light and one dark direction, and Dave chooses by looking. Verified: The site is dark-only today; 25 body pictures are light cards.</li><li id="node-covers"><b>What is every cover from now on?</b> (locked) One simple object drawn from the diagram kit, tinted by its stop on the map, with subtle motion. Built in code, no image generator. Verified: Cover sizes vary and 16 posts have no share image.</li><li id="node-figures"><b>How interactive are the figures?</b> (locked) Each of the eight guides gets two or three figures you can operate. Story posts get simpler figures that animate once on scroll. GIFs are retired. Verified: 14 looping animations today; 5 ignore the reduced-motion setting.</li><li id="node-motion"><b>How bold is motion overall?</b> (locked) Showpiece everywhere: 3D scenes, pinned scroll sequences and shader backdrops on every guide. Dave chose this over the calmer recommended option. Verified: Current site rules ban autoplay motion and new fonts; they get rewritten. Taste file: motion wanted, million-dollar bar, no bouncy motion.<ul><li id="node-phones"><b>With showpiece motion, what is the rule on phones?</b> (locked) Full show on desktop and recent phones. Older phones, data-saver and reduced-motion get a lighter animated version of the same scene. Text is readable within about 2.5 seconds everywhere and the show loads after it. Verified: Readers arrive mostly from X and LinkedIn, which open links in an in-app phone browser.</li><li id="node-showscope"><b>Where do the big scenes go?</b> (locked) Home, the map, and one signature scene per stop shared by its stop page and its guide: eight scenes plus the map. The 29 story posts inherit their stop's backdrop and keep lighter figures.</li></ul></li><li id="node-rollout"><b>How does it go live?</b> (locked) Stage by stage on the live site, each piece shipping when finished. Dave chose this over one switch on a preview address. Verified: Open point: this has to be squared with no empty stop at launch.<ul><li id="node-stageorder"><b>Stage by stage, yet no empty stop: when does the map go live?</b> (locked) Stage 1 new look, new home and quick fixes. Stage 2 all 37 covers. Stage 3 the map, on the day the three missing guides are out. Then one stop's scene and figures at a time; story posts re-skinned after.</li><li id="node-pace"><b>Is there a date?</b> (locked) No date. Mocks first, then each stage when it passes its gates. The map's timing is set mostly by how fast the three guides get approved.</li></ul></li><li id="node-video"><b>Is video part of this revamp?</b> (locked) Every guide page has a slot for a 2 to 3 minute video, shown only when one exists. Making the videos is a separate project after launch. Verified: Dave asked for a video per post on 2026-12-07; not started.</li><li id="node-refs"><b>Which reference sites steer the mocks?</b> (locked) Stripe and Mercury: light, colourful, editorial, warm and refined, with moving gradient backdrops. Dave passed over Linear and the explainer sites, so two of the three mocks are light and one is dark. Verified: Taste file lists Linear, Stripe, Mercury and HQ.</li></ul></li><li id="node-tools"><b>How does the guide treat tools?</b> (locked) Teach the idea so it holds for any agent, show it in Dave's real setup, and add a small in-your-tool box for Claude Code, Codex and Cursor. Verified: The big published guides are tied to one vendor and written for developers; none is a tool-neutral plain-language path.</li><li id="node-depth"><b>How is deeper material carried?</b> (locked) One plain main line an executive reads in about 6 minutes, with marked Go deeper fold-outs for the real file, the command and the edge case. One page, one link.</li><li id="node-name"><b>What is it called?</b> (locked) The site stays Dave Voyles at davevoyles.com. The eight-stop path gets its own short name and mark for covers and share images; three name options come with the mocks.</li><li id="node-cta"><b>What does the end of every page ask?</b> (locked) The main button is always the next stop. Under it, one line to follow Dave on LinkedIn or X. No new service. Verified: Posts today end with older / newer links; the feed is the only way to subscribe.</li><li id="node-proof"><b>How do we know the guide works for a non-engineer?</b> (locked) Before each guide ships, a fresh AI reader with no background answers five plain questions from the page alone and must get four right; every page reaches its next stop in one tap. Once counting is on: 30 days after the map launches, the share of home visitors who open a stop. Under 200 visits extends the window; it does not pass. Verified: The site has no visitor counting today; it waits on Dave signing up for GoatCounter from his phone.</li><li id="node-never"><b>What counts as failure even if it ships?</b> (locked) Pretty but still lost (a newcomer cannot tell where to start within ten seconds). Dumbed down (an engineer learns nothing, or the real files are removed instead of folded away). Reads like a vendor pitch (a tutorial for one product or an advert for any company). Verified: Dave did not tick motion beats reading; the phone rule above still sets the floor.</li></ul></li></ul></section><!--/PP:STATIC--></noscript>
+</main>
+<script id="pp-data" type="application/json">{"meta":{"slug":"blog-agent-guide","title":"Blog agent guide","goal":"Turn davevoyles.com into a clear, good-looking guide to getting the most out of AI agents","status":"running","refreshSeconds":15,"updated":"2026-12-24T13:28:10Z","kind":"trail"},"nodes":[{"id":"reader","state":"locked","q":"Who is the reader?","answer":"Curious people who are not engineers: executives, PMs, people new to agents. Depth stays, in optional boxes.","fact":"Already decided by Dave on 2026-12-01 and 2026-12-08; not asked again."},{"id":"engine","state":"locked","q":"Does the site engine change?","answer":"No. Hugo static site on GitHub Pages stays; the look on top of it can change.","fact":"ADR 0001. The daily rebuild that publishes scheduled posts depends on it."},{"id":"promise","state":"locked","q":"What does the site promise a new reader?","fact":"Today the hero says: What breaks when AI agents run real work, and the rules that kept it safe. Of 37 posts from 2026, 21 are failure stories and 11 explain how something works.","answer":"A plain-English field guide to getting more out of AI agents. Each stop opens with one how-it-works guide; the failure stories sit under it as proof."},{"id":"map","state":"locked","q":"How is the map drawn?","parent":"promise","fact":"The live map has 7 themed areas as a text page. Plotted as a journey, the first four stops hold 2 posts and the last four hold 34.","answer":"One line with a start and an end: eight stops from Meet your agent to Let it run. Every post shows its stop and what to read next."},{"id":"oldposts","state":"locked","q":"What happens to the posts from 2011 to 2024?","parent":"promise","fact":"56 of the 93 listed posts are from 2011 to 2024.","answer":"Every address keeps working. They leave the home page, topic chips and the map, and sit in one Earlier work section. About tells the Xbox and games story."},{"id":"look","state":"locked","q":"How do we choose the new look?","parent":"promise","fact":"The 37 covers come in 9 looks. Taste file names Linear, Stripe, Mercury and HQ.","answer":"Three live, clickable mocks (home, the map, one guide) with real content on a phone-first page. One grows out of the Night Console, two are new. Dave picks or mixes; two revision rounds at most."},{"id":"pictures","state":"locked","q":"How much of the old picture set gets redone?","parent":"look","fact":"128 body pictures from at least 5 pipelines with 3 font stacks; only 5 posts use the figure kit.","answer":"At launch: all 37 covers, and new animated, tappable figures in the eight cornerstone guides. The other story posts are re-skinned stop by stop afterwards."},{"id":"gaps","state":"locked","q":"Launch with empty stops, or write the missing guides first?","parent":"map","fact":"No post today on what an agent is or on skills and tools; stop 8 has stories but no how-to.","answer":"No empty stop at launch. Three new guides (stops 1, 4, 8) are drafted and five existing ones tuned while the design is built. Posts still go out only on Dave's go."},{"id":"build","state":"locked","q":"Who runs the build?","parent":"look","fact":"Rex has owned the blog pipeline and board since 2026-12-01.","answer":"This session runs the design and build with builder agents, each piece reviewed by someone other than its author. Rex keeps the writing pipeline, drafts the three guides from the plan's outlines and keeps the board."},{"id":"stops","state":"locked","q":"Which stops, in what order?","parent":"map","answer":"Eight: Meet, Brief (AGENTS.md), Remember (second brain), Equip (skills and tools), Delegate, Check, Control (approvals and cost), Let it run. Stop 1 includes one safe first job.","fact":"Posts per stop today: 0, 1, 1, 0, 8, 11, 8, 7."},{"id":"tools","state":"locked","q":"How does the guide treat tools?","parent":"promise","answer":"Teach the idea so it holds for any agent, show it in Dave's real setup, and add a small in-your-tool box for Claude Code, Codex and Cursor.","fact":"The big published guides are tied to one vendor and written for developers; none is a tool-neutral plain-language path."},{"id":"depth","state":"locked","q":"How is deeper material carried?","parent":"promise","answer":"One plain main line an executive reads in about 6 minutes, with marked Go deeper fold-outs for the real file, the command and the edge case. One page, one link."},{"id":"theme","state":"locked","q":"Which themes?","parent":"look","answer":"One theme on the site, so every picture is built once. The mocks include at least one light and one dark direction, and Dave chooses by looking.","fact":"The site is dark-only today; 25 body pictures are light cards."},{"id":"covers","state":"locked","q":"What is every cover from now on?","parent":"look","answer":"One simple object drawn from the diagram kit, tinted by its stop on the map, with subtle motion. Built in code, no image generator.","fact":"Cover sizes vary and 16 posts have no share image."},{"id":"mapmotion","state":"locked","q":"How does the map behave?","parent":"map","answer":"The line draws as you scroll, each stop opens to its guide and stories, and the browser remembers which stops you have read (no account, nothing sent anywhere). A small you-are-here version rides on every post.","fact":"The live map is a static picture about 360px wide that cannot be tapped."},{"id":"figures","state":"locked","q":"How interactive are the figures?","parent":"look","answer":"Each of the eight guides gets two or three figures you can operate. Story posts get simpler figures that animate once on scroll. GIFs are retired.","fact":"14 looping animations today; 5 ignore the reduced-motion setting."},{"id":"hero","state":"locked","q":"What does a new visitor see first?","parent":"map","answer":"One line of promise, then the living eight-stop map as the first screen, with Start at stop 1 as the main button. The particle field goes.","fact":"The home Start Here row is three post links that do not lead to the map."},{"id":"motion","state":"locked","q":"How bold is motion overall?","parent":"look","answer":"Showpiece everywhere: 3D scenes, pinned scroll sequences and shader backdrops on every guide. Dave chose this over the calmer recommended option.","fact":"Current site rules ban autoplay motion and new fonts; they get rewritten. Taste file: motion wanted, million-dollar bar, no bouncy motion."},{"id":"phones","state":"locked","q":"With showpiece motion, what is the rule on phones?","parent":"motion","fact":"Readers arrive mostly from X and LinkedIn, which open links in an in-app phone browser.","answer":"Full show on desktop and recent phones. Older phones, data-saver and reduced-motion get a lighter animated version of the same scene. Text is readable within about 2.5 seconds everywhere and the show loads after it."},{"id":"showscope","state":"locked","q":"Where do the big scenes go?","parent":"motion","answer":"Home, the map, and one signature scene per stop shared by its stop page and its guide: eight scenes plus the map. The 29 story posts inherit their stop's backdrop and keep lighter figures."},{"id":"rollout","state":"locked","q":"How does it go live?","parent":"look","answer":"Stage by stage on the live site, each piece shipping when finished. Dave chose this over one switch on a preview address.","fact":"Open point: this has to be squared with no empty stop at launch."},{"id":"name","state":"locked","q":"What is it called?","parent":"promise","answer":"The site stays Dave Voyles at davevoyles.com. The eight-stop path gets its own short name and mark for covers and share images; three name options come with the mocks."},{"id":"stageorder","state":"locked","q":"Stage by stage, yet no empty stop: when does the map go live?","parent":"rollout","answer":"Stage 1 new look, new home and quick fixes. Stage 2 all 37 covers. Stage 3 the map, on the day the three missing guides are out. Then one stop's scene and figures at a time; story posts re-skinned after."},{"id":"cta","state":"locked","q":"What does the end of every page ask?","parent":"promise","answer":"The main button is always the next stop. Under it, one line to follow Dave on LinkedIn or X. No new service.","fact":"Posts today end with older / newer links; the feed is the only way to subscribe."},{"id":"wayfinding","state":"locked","q":"What happens to tags, graph, vault and the series?","parent":"map","answer":"Menu becomes The Guide, Stories, About, Earlier work, Search. Graph and Vault leave with their addresses redirected, the series folds into the stops, agent posts use a short fixed tag list.","fact":"157 tags, 4 stub vault notes, one 9-part series."},{"id":"video","state":"locked","q":"Is video part of this revamp?","parent":"look","answer":"Every guide page has a slot for a 2 to 3 minute video, shown only when one exists. Making the videos is a separate project after launch.","fact":"Dave asked for a video per post on 2026-12-07; not started."},{"id":"refs","state":"locked","q":"Which reference sites steer the mocks?","parent":"look","answer":"Stripe and Mercury: light, colourful, editorial, warm and refined, with moving gradient backdrops. Dave passed over Linear and the explainer sites, so two of the three mocks are light and one is dark.","fact":"Taste file lists Linear, Stripe, Mercury and HQ."},{"id":"proof","state":"locked","q":"How do we know the guide works for a non-engineer?","parent":"promise","answer":"Before each guide ships, a fresh AI reader with no background answers five plain questions from the page alone and must get four right; every page reaches its next stop in one tap. Once counting is on: 30 days after the map launches, the share of home visitors who open a stop. Under 200 visits extends the window; it does not pass.","fact":"The site has no visitor counting today; it waits on Dave signing up for GoatCounter from his phone."},{"id":"newguides","state":"locked","q":"How do the three missing guides get written?","parent":"gaps","answer":"The plan writes a one-page outline per guide. Rex's pipeline drafts from Dave's real files and notes, and Dave reads and approves each. Three reads, no interviews."},{"id":"pace","state":"locked","q":"Is there a date?","parent":"rollout","answer":"No date. Mocks first, then each stage when it passes its gates. The map's timing is set mostly by how fast the three guides get approved."},{"id":"never","state":"locked","q":"What counts as failure even if it ships?","parent":"promise","answer":"Pretty but still lost (a newcomer cannot tell where to start within ten seconds). Dumbed down (an engineer learns nothing, or the real files are removed instead of folded away). Reads like a vendor pitch (a tutorial for one product or an advert for any company).","fact":"Dave did not tick motion beats reading; the phone rule above still sets the floor."}]}</script>
+<script>
+/* progress-page model: the pure part of the page, shared by page.js (browser), pp-render.mjs (JS-off copy) and the tests.
+   derive(d)  -> the executive top block: progress, plain-words status, what/why, next milestone. Every field is optional in data.json;
+                 a missing one falls back (goal for summary, first upcoming step for next, a sentence built from the step counts for status).
+   layout(steps) -> the ledger spine as data: one column per lane, and for each row what each lane cell draws.
+                 Lane geometry comes from the steps' own lane numbers, never from a step's neighbours in the list. */
+(function (root, make) {
+  var api = make();
+  if (typeof module === 'object' && module.exports) module.exports = api; else root.PPModel = api;
+})(typeof self !== 'undefined' ? self : this, function () {
+  var LABEL = { done: 'Done', now: 'Now', next: 'Next', blocked: 'Blocked' };
+  function st(s) { return LABEL[s] ? s : 'next'; }
+  function lc(t) { t = String(t || ''); return t.charAt(0).toLowerCase() + t.slice(1); }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+
+  function derive(d) {
+    var m = d.meta || {}, s = d.steps || [], n = s.length;
+    var done = s.filter(function (x) { return x.state === 'done'; }).length;
+    var now = s.filter(function (x) { return x.state === 'now'; });
+    var blocked = s.filter(function (x) { return x.state === 'blocked'; });
+    var up = s.filter(function (x) { return x.state === 'next'; });
+    var pct = typeof m.percent === 'number' ? m.percent : (n ? Math.round(100 * done / n) : 0);
+    var plan = m.phase === 'plan';
+    var key = plan ? 'plan' : blocked.length ? 'blocked' : (m.status === 'done' || (n && done === n)) ? 'done' : 'running';
+    var word = key === 'plan' ? 'Awaiting approval' : key === 'blocked' ? 'Needs attention' : key === 'done' ? 'Finished' : 'On track';
+    var text = m.statusText;
+    if (!text) {
+      if (plan) text = (n ? plural(n, 'deliverable is', 'deliverables are') + ' proposed' : 'No deliverables are proposed yet') + '. Nothing is built until the plan is approved.';
+      else if (!n) text = 'No steps have been added yet.';
+      else if (key === 'done') text = 'Every step is finished.';
+      else if (blocked.length) text = (blocked.length === 1 ? 'One step is blocked: ' + lc(blocked[0].title || blocked[0].id) + '.' : plural(blocked.length, 'step is', 'steps are') + ' blocked, starting with ' + lc(blocked[0].title || blocked[0].id) + '.') + (now.length ? ' ' + plural(now.length, 'other step is', 'other steps are') + ' still moving.' : '');
+      else if (now.length) text = plural(now.length, 'step is', 'steps are') + ' in progress right now, and nothing is blocked.';
+      else text = 'Nothing is blocked, and the next step has not started yet.';
+    }
+    var first = up[0] || now[0];
+    if (plan && !m.next) first = up[0] || s[0];
+    var next = m.next || (first ? first.title || first.id : (n && key === 'done' ? 'Nothing is left to do.' : 'No further steps are planned yet.'));
+    return {
+      plan: plan, n: n, done: done, left: n - done, pct: pct, now: now, blocked: blocked, key: key, status: word, text: text,
+      summary: m.summary || m.goal || '', why: m.why || '', next: next, nextWhen: m.nextWhen || ''
+    };
+  }
+
+  function laneNames(d, used) {
+    var given = (d.meta && d.meta.lanes) || [];
+    return used.map(function (l) { return given[l] || (l === 0 ? 'Main line' : 'Parallel lane ' + l); });
+  }
+
+  /* layout: used = the lane numbers present, ascending (a lane column exists only if a step sits in it).
+     rows[i] = one cell per used lane: {kind: 'node'|'pass'|'empty', up, down, cu, cd}.
+       up / down: a connector bar reaches the cell's top / bottom edge from the node (or all the way through for a 'pass' cell).
+       cu / cd: the lane's state colour for the upper / lower half ('done', 'now', or 'x' for not started). */
+  function layout(steps) {
+    var used = [], byLane = {};
+    steps.forEach(function (s, i) { var l = s.lane || 0; if (used.indexOf(l) < 0) used.push(l); (byLane[l] = byLane[l] || []).push(i); });
+    used.sort(function (a, b) { return a - b; });
+    var g = function (s) { return s && (s.state === 'done' ? 'done' : s.state === 'now' ? 'now' : 'x'); };
+    var rows = steps.map(function (s, i) {
+      return used.map(function (l) {
+        var idx = byLane[l], first = idx[0], last = idx[idx.length - 1], own = (s.lane || 0) === l, at = idx.indexOf(i);
+        if (own) return { kind: 'node', up: i !== first, down: i !== last, cu: g(s), cd: i !== last ? g(steps[idx[at + 1]]) : 'x' };
+        if (i > first && i < last) {
+          var nxt = idx.filter(function (k) { return k > i; })[0];
+          return { kind: 'pass', up: true, down: false, cu: g(steps[nxt]), cd: 'x' };
+        }
+        return { kind: 'empty', up: false, down: false, cu: 'x', cd: 'x' };
+      });
+    });
+    return { used: used, rows: rows, names: null };
+  }
+
+  return { LABEL: LABEL, st: st, derive: derive, layout: layout, laneNames: laneNames };
+});
+
+</script>
+<script>
+/* progress-page node graph. PPGraph.mount(canvas, {interactive, onPick}) returns {set(steps), destroy()}.
+   rAF drift; edges pulse on the active node; reduced motion or hidden tab = one static frame. Colours come from --ds-* tokens. */
+(function () {
+  var reduced = function () { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; };
+  function mount(canvas, opts) {
+    opts = opts || {};
+    var ctx = canvas.getContext('2d'), steps = [], nodes = [], W = 0, H = 0, dpr = 1, raf = 0, t0 = performance.now(), col = {}, visible = true;
+    function readColors() {
+      var cs = getComputedStyle(document.documentElement);
+      ['ok', 'bad', 'accent', 'text', 'text-muted', 'border', 'surface'].forEach(function (k) { col[k] = cs.getPropertyValue('--ds-' + k).trim() || '#888'; });
+    }
+    function size() {
+      var r = canvas.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = Math.max(1, r.width); H = Math.max(1, r.height);
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); layout();
+    }
+    function layout() {
+      var n = steps.length, lanes = 1; steps.forEach(function (s) { lanes = Math.max(lanes, (s.lane || 0) + 1); });
+      var padX = opts.interactive ? 36 : 24, padY = opts.interactive ? 44 : 30;
+      nodes = steps.map(function (s, i) {
+        var fx = n > 1 ? i / (n - 1) : 0.5, fy = lanes > 1 ? (s.lane || 0) / (lanes - 1) : 0.5;
+        if (!opts.interactive) { fy = 0.5 + 0.4 * Math.sin(i * 1.7); }
+        return { s: s, i: i, bx: padX + fx * (W - 2 * padX), by: padY + fy * (H - 2 * padY), ph: i * 1.3, x: 0, y: 0 };
+      });
+    }
+    function color(st) { return st === 'done' ? col.ok : st === 'blocked' ? col.bad : st === 'now' ? col.accent : col['text-muted']; }
+    function frame(now) {
+      raf = 0; var t = reduced() ? 0 : (now - t0) / 1000;
+      ctx.clearRect(0, 0, W, H);
+      var amp = opts.interactive ? 0 : 9; /* the map holds still so each lane reads as a straight row */
+      nodes.forEach(function (n) { n.x = n.bx + Math.sin(t * 0.6 + n.ph) * amp; n.y = n.by + Math.cos(t * 0.5 + n.ph * 1.4) * amp; });
+      ctx.globalAlpha = opts.interactive ? 1 : 0.32; ctx.lineWidth = 2;
+      for (var i = 1; i < nodes.length; i++) {
+        var a = nodes[i - 1], b = nodes[i], active = b.s.state === 'now' || a.s.state === 'now';
+        ctx.strokeStyle = a.s.state === 'done' && b.s.state !== 'next' ? col.ok : col.border;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        if (active && !reduced()) { /* a pulse travelling along the edge into the active node */
+          var p = (t * 0.55) % 1, px = a.x + (b.x - a.x) * p, py = a.y + (b.y - a.y) * p;
+          ctx.fillStyle = col.accent; ctx.beginPath(); ctx.arc(px, py, 3.5, 0, 6.283); ctx.fill();
+        }
+      }
+      nodes.forEach(function (n) {
+        var c = color(n.s.state), r = opts.interactive ? 11 : 7;
+        if (n.s.state === 'now') { var k = reduced() ? 0.5 : (Math.sin(t * 3) + 1) / 2; ctx.strokeStyle = c; ctx.globalAlpha = (opts.interactive ? 0.5 : 0.3) * (1 - k); ctx.beginPath(); ctx.arc(n.x, n.y, r + 4 + k * 9, 0, 6.283); ctx.stroke(); ctx.globalAlpha = opts.interactive ? 1 : 0.32; }
+        ctx.fillStyle = n.s.state === 'next' ? col.surface : c; ctx.strokeStyle = c; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 6.283); ctx.fill(); ctx.stroke();
+      });
+      if (opts.interactive) drawLabels();
+      ctx.globalAlpha = 1;
+      if (!reduced() && visible && !document.hidden) raf = requestAnimationFrame(frame);
+    }
+    /* labels: greedy placement below, then above, a node's own circle included; a label that fits nowhere is skipped (tap the node).
+       Placement is judged on the resting positions (bx, by), then drawn with the node's drift, so a label never flips spots mid-float. */
+    function drawLabels() {
+      var placed = [], lim = W <= 480 ? 11 : 14;
+      ctx.fillStyle = col.text; ctx.font = '600 12px ui-sans-serif, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      nodes.forEach(function (n) { placed.push({ l: n.bx - 13, r: n.bx + 13, t: n.by - 13, b: n.by + 13 }); });
+      var hit = function (a) { return placed.some(function (p) { return a.l < p.r + 3 && a.r > p.l - 3 && a.t < p.b + 2 && a.b > p.t - 2; }); };
+      nodes.forEach(function (n) {
+        var label = String(n.s.title || n.s.id); if (label.length > lim) label = label.slice(0, lim - 1) + '\u2026';
+        var w = ctx.measureText(label).width, cx = Math.min(Math.max(n.bx, w / 2 + 8), W - w / 2 - 8); /* 4px edge gap + 4px drift */
+        var spots = [n.by + 11 + 15, n.by - 11 - 6, n.by + 11 + 30, n.by - 11 - 21];
+        for (var i = 0; i < spots.length; i++) {
+          var y = spots[i], box = { l: cx - w / 2, r: cx + w / 2, t: y - 11, b: y + 3 };
+          if (box.t < 4 || box.b > H - 4 || hit(box)) continue;
+          ctx.fillText(label, cx + n.x - n.bx, y + n.y - n.by); placed.push(box); return;
+        }
+      });
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+    function pick(e) {
+      var r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, best = null, bd = 28 * 28;
+      nodes.forEach(function (n) { var d = (n.x - x) * (n.x - x) + (n.y - y) * (n.y - y); if (d < bd) { bd = d; best = n; } });
+      if (best && opts.onPick) opts.onPick(best.s.id);
+    }
+    if (opts.interactive) { canvas.addEventListener('click', pick); canvas.style.cursor = 'pointer'; }
+    var ro = window.ResizeObserver ? new ResizeObserver(function () { size(); kick(); }) : null; if (ro) ro.observe(canvas);
+    var io = window.IntersectionObserver ? new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) kick(); }) : null; if (io) io.observe(canvas);
+    document.addEventListener('visibilitychange', kick);
+    if (window.matchMedia) matchMedia('(prefers-color-scheme: light)').addEventListener('change', function () { readColors(); kick(); });
+    readColors(); size();
+    return {
+      set: function (s) { steps = s || []; readColors(); layout(); kick(); },
+      destroy: function () { if (raf) cancelAnimationFrame(raf); if (ro) ro.disconnect(); if (io) io.disconnect(); }
+    };
+  }
+  window.PPGraph = { mount: mount };
+})();
+
+</script>
+<script>
+/* progress-page engine. Reads data.json and draws the page, then re-reads it every meta.refreshSeconds (default 15, min 5), rebuilding in place and
+   keeping the rows the reader opened. Step pages: a stat strip, a sticky brief and the ledger spine. Trail pages: hero, stats and decision tree.
+   Needs model.js (PPModel) first; graph.js (PPGraph) is used by trail pages only. No dependencies. */
+(function () {
+  var root = document.documentElement, src = root.getAttribute('data-pp-src') || 'data.json';
+  var state = { raw: '', data: null, opened: null, bg: null, first: true };
+  var $ = function (s) { return document.querySelector(s); };
+  var SAFE = /^(https:\/\/|(?![a-z][a-z0-9+.-]*:)(?![/\\]))/i;
+  function safe(u) { return typeof u === 'string' && SAFE.test(u) ? u : ''; }
+  function el(tag, attrs) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { if (k === 'text') n.textContent = attrs[k]; else if (attrs[k] !== null && attrs[k] !== undefined && attrs[k] !== false) n.setAttribute(k, attrs[k]); });
+    for (var i = 2; i < arguments.length; i++) { var c = arguments[i]; if (c === null || c === undefined) continue; [].concat(c).forEach(function (x) { if (x !== null && x !== undefined) n.appendChild(typeof x === 'string' ? document.createTextNode(x) : x); }); }
+    return n;
+  }
+  var LABEL = PPModel.LABEL, st = PPModel.st;
+  function fmt(iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }
+  function trail(d) { return d.meta && d.meta.kind === 'trail'; }
+  function pct(d) { if (trail(d)) { var nn = d.nodes.length; return nn ? Math.round(100 * d.nodes.filter(function (x) { return x.state === 'locked'; }).length / nn) : 0; } return PPModel.derive(d).pct; }
+  function prep(d) { d.meta = d.meta || {}; d.steps = (d.steps || []).map(function (s) { s.state = st(s.state); return s; }); d.nodes = (d.nodes || []).map(function (x) { x.state = x.state === 'locked' ? 'locked' : 'pending'; return x; }); return d; }
+  function links(list) { var ok = (list || []).filter(function (l) { return safe(l.url); }); return ok.length ? el('ul', { class: 'pp-links' }, ok.map(function (l) { return el('li', null, el('a', { href: l.url, rel: 'noopener' }, l.label || l.url)); })) : null; }
+  function paras(t) { return t ? String(t).split(/\n+/).map(function (p) { return el('p', { text: p }); }) : []; }
+  function bar(p, still) { var i = el('i'); i.style.setProperty('--p', still ? String(p / 100) : '0'); if (!still) requestAnimationFrame(function () { requestAnimationFrame(function () { i.style.setProperty('--p', String(p / 100)); }); }); return el('div', { class: 'pp-bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(p), 'aria-label': 'Progress' }, i); }
+  function sec(cls, h, body) { return el('section', { class: 'pp-sec ' + (cls || '') }, h ? el('h2', { class: 'pp-h', text: h }) : null, body); }
+
+  /* trail pages keep the original hero */
+  function hero(d) {
+    var m = d.meta, status = m.status || 'running', p = pct(d), host = $('#pp-hero-body'); host.textContent = '';
+    host.appendChild(el('h1', { class: 'pp-title', text: m.title || m.slug || 'Progress' }));
+    if (m.goal) host.appendChild(el('p', { class: 'pp-goal', text: m.goal }));
+    host.appendChild(el('div', { class: 'pp-meta' },
+      el('span', { class: 'pp-pill', 'data-status': status, text: status === 'running' ? 'Open' : status === 'done' ? 'Settled' : 'Blocked' }),
+      el('span', { class: 'pp-pct', text: p + '% locked' }),
+      el('span', { class: 'pp-stamp', text: m.updated ? 'Updated ' + fmt(m.updated) : 'Live page' })));
+    host.appendChild(bar(p));
+    document.title = (m.title || m.slug || 'Progress') + ' · ' + p + '%';
+  }
+
+  /* ledger spine: one grid per row (L fixed lane columns, then the text). A lane cell draws its own connector bars from the row's top and
+     bottom edges to its node, so a tall wrapped title only makes the bars longer. Nothing is positioned from a neighbouring element. */
+  function laneCell(c, li, s, n) {
+    var a = { class: 'pp-lc', 'data-kind': c.kind, style: '--lc:var(--ds-diagram-' + (2 + (li % 4)) + ')' };
+    if (c.up) { a['data-up'] = ''; a['data-cu'] = c.cu; }
+    if (c.down) { a['data-down'] = ''; a['data-cd'] = c.cd; }
+    return el('span', a, c.kind === 'node' ? el('span', { class: 'pp-node', 'data-state': s.state, 'aria-hidden': 'true', text: String(n) }) : null);
+  }
+  function row(s, i, geo, open, first) {
+    var body = el('div', { class: 'pp-detail' }, s.state === 'done' && s.note ? el('p', { text: s.note }) : null, paras(s.detail));
+    if (s.before || s.after) body.appendChild(el('div', { class: 'pp-ba' }, el('div', null, el('b', { text: 'Before' }), s.before || ''), el('div', { class: 'pp-ba--after' }, el('b', { text: 'After' }), s.after || '')));
+    var pr = links(s.prs), pf = links(s.proof);
+    if (pr) body.appendChild(el('div', null, el('p', { class: 'pp-h', text: 'Pull requests' }), pr));
+    if (pf) body.appendChild(el('div', null, el('p', { class: 'pp-h', text: 'Proof' }), pf));
+    (s.shots || []).forEach(function (x) { if (safe(x.src)) body.appendChild(el('figure', { class: 'pp-shot' }, el('img', { src: x.src, alt: x.caption || s.title || '', loading: 'lazy' }), x.caption ? el('figcaption', { text: x.caption }) : null)); });
+    var flat = !body.firstChild; /* nothing to reveal: the row stays a plain row, with no chevron */
+    var det = el('details', { class: 'pp-d' + (flat ? ' pp-d--flat' : ''), id: 'step-' + s.id, open: open ? '' : false },
+      el('summary', { class: 'pp-sum', 'aria-current': s.state === 'now' ? 'step' : false },
+        el('span', { class: 'pp-rt', text: s.title || s.id }),
+        el('span', { class: 'pp-rm' }, el('span', { class: 'pp-pill', 'data-state': s.state, text: LABEL[s.state] }), s.size ? el('span', { class: 'pp-size', title: 'Size', text: s.size }) : null, el('span', { text: geo.names[geo.used.indexOf(s.lane || 0)] })),
+        s.note ? el('span', { class: 'pp-rn', text: s.note }) : null,
+        el('span', { class: 'pp-chev', 'aria-hidden': 'true' })),
+      el('div', { class: 'pp-body' }, body));
+    return el('li', { class: 'pp-row' + (first ? ' pp-rise' : ''), 'data-state': s.state, style: first ? '--i:' + Math.min(i, 12) : false }, geo.rows[i].map(function (c, li) { return laneCell(c, li, s, i + 1); }), det);
+  }
+  function spine(d, keep, first) {
+    var geo = PPModel.layout(d.steps); geo.names = PPModel.laneNames(d, geo.used);
+    var key = geo.used.length > 1 ? el('ul', { class: 'pp-key', 'aria-label': 'Lanes' }, geo.used.map(function (l, li) { return el('li', { style: '--lc:var(--ds-diagram-' + (2 + (li % 4)) + ')' }, el('i'), geo.names[li]); })) : null;
+    var list = el('ol', { class: 'pp-rows', style: '--L:' + geo.used.length }, d.steps.map(function (s, i) { return row(s, i, geo, keep[s.id], first); }));
+    var tools = el('div', { class: 'pp-tools' }, el('button', { class: 'pp-tool', type: 'button', 'data-act': 'expand', text: 'Expand all' }), el('button', { class: 'pp-tool', type: 'button', 'data-act': 'collapse', text: 'Collapse all' }));
+    tools.addEventListener('click', function (e) { var b = e.target.closest('[data-act]'); if (!b) return; var o = b.getAttribute('data-act') === 'expand'; [].forEach.call(list.querySelectorAll('details'), function (x) { x.open = o; }); });
+    return el('section', { class: 'pp-spine', 'aria-label': 'Steps' }, el('div', { class: 'pp-spine__head' }, el('h2', { class: 'pp-h2', text: 'Every step, in order' }), tools), key, list);
+  }
+
+  /* optional data.plan: blocks {title, items[]} or {title, head[], rows[][]}. Scope, locked decisions, irreversible steps, roster. Absent = nothing drawn. */
+  function planBlocks(list) {
+    var blocks = (Array.isArray(list) ? list : []).filter(function (b) { return b && (b.title || b.items || b.rows); });
+    if (!blocks.length) return null;
+    return sec('', 'The plan', el('div', { class: 'pp-plan' }, blocks.map(function (b) {
+      var body;
+      if (Array.isArray(b.rows) && b.rows.length) {
+        var head = Array.isArray(b.head) && b.head.length ? el('thead', null, el('tr', null, b.head.map(function (h) { return el('th', { scope: 'col', text: String(h) }); }))) : null;
+        body = el('div', { class: 'pp-plan__t' }, el('table', null, head, el('tbody', null, b.rows.map(function (r) { return el('tr', null, [].concat(r).map(function (c) { return el('td', { text: String(c) }); })); }))));
+      } else body = el('ul', null, (b.items || []).map(function (t) { return el('li', { text: String(t) }); }));
+      return el('div', { class: 'pp-plan__b' }, b.title ? el('h3', { class: 'pp-h', text: b.title }) : null, body);
+    })));
+  }
+
+  /* optional data.spend: tier -> tokens and agents, flags. Absent = nothing drawn. Tokens only; the page never shows a price. */
+  function spendPanel(sp) {
+    if (!sp || typeof sp !== 'object') return null;
+    var head = el('h2', { class: 'pp-h', text: 'What this run used' });
+    if (sp.measured === false) return el('section', { class: 'pp-spend', 'aria-label': 'What this run used' }, head, el('p', { class: 'pp-spend__note', text: 'Not measured: ' + (sp.reason || 'no reason recorded') + (sp.session ? ' (session ' + String(sp.session).slice(0, 8) + (sp.sessionInferred ? ', inferred: newest transcript' : '') + ')' : '') }));
+    var tiers = sp.tiers || {}, names = Object.keys(tiers), top = 0;
+    names.forEach(function (k) { top = Math.max(top, Number(tiers[k].tokens) || 0); });
+    var nf = function (v) { return Number(v || 0).toLocaleString('en-US'); };
+    var rows = names.map(function (k) {
+      var t = tiers[k], i = el('i'); i.style.setProperty('--p', top ? String((Number(t.tokens) || 0) / top) : '0');
+      return el('li', { class: 'pp-spend__row', 'data-tier': /^(cheap|standard|deep)$/.test(k) ? k : 'unmapped' }, el('span', { class: 'pp-spend__tier', text: k }), el('span', { class: 'pp-spend__n', text: nf(t.tokens) }), el('span', { class: 'pp-spend__a', text: (t.agents || 0) + (t.agents === 1 ? ' agent' : ' agents') }), el('span', { class: 'pp-spend__bar', 'aria-hidden': 'true' }, i));
+    });
+    var fl = (sp.flags || []).map(function (f) { return el('li', { text: String(f) }); });
+    var sess = sp.session ? 'Session ' + String(sp.session).slice(0, 8) + (sp.sessionInferred ? ' (inferred: newest transcript)' : '') + '. ' : '';
+    return el('section', { class: 'pp-spend', 'aria-label': 'What this run used' }, head,
+      el('ul', { class: 'pp-spend__rows' }, rows),
+      el('p', { class: 'pp-spend__note', text: 'Tokens only, no prices. ' + nf(sp.total) + ' in all' + (sp.agents ? ' across ' + sp.agents + ' agents. ' : '. ') + sess }),
+      sp.largest ? el('p', { class: 'pp-spend__info', text: String(sp.largest) }) : null,
+      fl.length ? el('ul', { class: 'pp-spend__flags' }, fl) : null);
+  }
+
+  function openPanel(id) {
+    var p = document.getElementById('step-' + id); if (!p) return;
+    p.open = true;
+    var r = p.closest('.pp-row'); if (r) { r.classList.remove('pp-flash'); void r.offsetWidth; r.classList.add('pp-flash'); }
+    p.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+
+  /* trail mode: a decision tree. Locked nodes carry an answer, pending ones wait for one; verified facts and a stats strip sit above the tree. */
+  function trailBuild() {
+    var d = state.data, app = $('#pp-app'), nodes = d.nodes, by = {}, kids = {}, roots = [], seen = {};
+    root.removeAttribute('data-pp-mode');
+    nodes.forEach(function (n) { by[n.id] = n; });
+    nodes.forEach(function (n) { if (n.parent && by[n.parent] && n.parent !== n.id) (kids[n.parent] = kids[n.parent] || []).push(n); else roots.push(n); });
+    var locked = nodes.filter(function (n) { return n.state === 'locked'; }).length, facts = nodes.filter(function (n) { return n.fact; });
+    hero(d); app.textContent = '';
+    var stat = function (label, n, st) { return el('div', { class: 'pp-stat', 'data-state': st }, el('span', { class: 'pp-stat__n', text: String(n) }), el('span', { class: 'pp-stat__l', text: label })); };
+    app.appendChild(el('div', { class: 'pp-stats', role: 'list', 'aria-label': 'Trail totals' }, stat('Locked', locked, 'locked'), stat('Pending', nodes.length - locked, 'pending'), stat('Verified facts', facts.length, 'fact')));
+    if (facts.length) app.appendChild(sec('pp-sec--facts', 'Verified facts', el('ul', { class: 'pp-facts' }, facts.map(function (n) { return el('li', null, el('span', { text: n.fact }), el('a', { href: '#node-' + n.id, class: 'pp-facts__from', text: 'from ' + n.id })); }))));
+    function one(n) {
+      seen[n.id] = 1;
+      var body = [el('div', { class: 'pp-tn__top' }, el('span', { class: 'pp-tn__pill', text: n.state === 'locked' ? 'Locked' : 'Pending' }), el('code', { class: 'pp-tn__id', text: n.id })), el('h3', { class: 'pp-tn__q', text: n.q || n.id })];
+      body.push(n.state === 'locked' ? el('p', { class: 'pp-tn__a', text: n.answer || '' }) : el('p', { class: 'pp-tn__a pp-tn__a--wait', text: 'Waiting for an answer.' }));
+      if (n.fact) body.push(el('p', { class: 'pp-tn__f' }, el('b', { text: 'Verified: ' }), n.fact));
+      var li = el('li', { class: 'pp-tn', id: 'node-' + n.id, 'data-state': n.state }, el('div', { class: 'pp-tn__card' }, body));
+      var ch = (kids[n.id] || []).filter(function (c) { return !seen[c.id]; });
+      if (ch.length) li.appendChild(el('ul', { class: 'pp-tree' }, ch.map(one)));
+      return li;
+    }
+    var tree = nodes.length ? el('ul', { class: 'pp-tree pp-tree--root' }, roots.map(one)) : el('p', { class: 'pp-line-note', text: 'No questions yet.' });
+    app.appendChild(sec('', 'Decision tree', tree));
+    if (!(d.meta.plain || root.hasAttribute('data-plain')) && window.PPGraph) {
+      if (!state.bg) state.bg = PPGraph.mount($('#pp-bg'), {});
+      state.bg.set(nodes.map(function (n) { return { id: n.id, state: n.state === 'locked' ? 'done' : 'next', lane: 0 }; }));
+    }
+    root.setAttribute('data-pp-ready', 'true');
+  }
+
+  function build() {
+    if (trail(state.data)) return trailBuild();
+    var d = state.data, app = $('#pp-app'), steps = d.steps, m = d.meta, x = PPModel.derive(d), first = state.first;
+    var keep = state.opened;
+    if (!keep) { keep = {}; steps.forEach(function (s) { if (s.state === 'now' || s.state === 'blocked') keep[s.id] = 1; }); }
+    else [].forEach.call(document.querySelectorAll('.pp-d'), function (n) { keep[n.id.slice(5)] = n.open ? 1 : 0; });
+    state.opened = keep; state.first = false;
+    root.setAttribute('data-pp-mode', 'steps');
+    $('#pp-hero-body').textContent = ''; if (state.bg) { state.bg.destroy(); state.bg = null; }
+    app.textContent = '';
+    var rise = function (i) { return first ? ' pp-rise' : ''; };
+
+    var title = m.title || m.slug || 'Progress';
+    document.title = title + ' · ' + (x.plan ? 'plan' : x.pct + '%');
+    var kpi = function (cls, label, kids) { return el('div', { class: 'pp-kpi ' + cls + rise() }, el('span', { class: 'pp-eyebrow', text: label }), kids); };
+    app.appendChild(el('div', { class: 'pp-strip', role: 'group', 'aria-label': 'Where things stand' },
+      x.plan ? kpi('pp-kpi--progress', 'Phase', [el('span', { class: 'pp-kpi__n' }, String(x.n), el('small', { text: x.n === 1 ? 'deliverable' : 'deliverables' })), el('span', { class: 'pp-kpi__sub', text: 'Plan, not started' })])
+        : kpi('pp-kpi--progress', 'Progress', [el('span', { class: 'pp-kpi__n' }, String(x.pct), el('small', { text: '%' })), el('span', { class: 'pp-kpi__sub', text: x.done + ' of ' + x.n + ' steps done' }), bar(x.pct, !first)]),
+      kpi('pp-kpi--status', 'Status', [el('span', { class: 'pp-pill', 'data-status': x.key, text: x.status }), el('p', { class: 'pp-kpi__text', text: x.text })]),
+      kpi('pp-kpi--next', x.plan ? 'Starts with' : 'Next milestone', [el('strong', { text: x.next }), x.nextWhen ? el('span', { class: 'pp-kpi__sub', text: x.nextWhen }) : null])));
+
+    var brief = el('aside', { class: 'pp-brief' + rise(), 'aria-label': 'Project brief' },
+      el('p', { class: 'pp-stamp', text: m.updated ? 'Updated ' + fmt(m.updated) : 'Live page' }),
+      el('h1', { class: 'pp-title', text: title }),
+      m.goal ? el('p', { class: 'pp-goal', text: m.goal }) : null,
+      el('div', { class: 'pp-qa' },
+        x.summary && x.summary !== m.goal ? el('div', null, el('h2', { class: 'pp-h', text: 'What this project is' }), el('p', { text: x.summary })) : null,
+        x.why ? el('div', null, el('h2', { class: 'pp-h', text: 'Why it matters' }), el('p', { text: x.why })) : null),
+      spendPanel(d.spend));
+
+    var right = [planBlocks(d.plan), steps.length ? spine(d, keep, first) : sec('', 'Steps', el('p', { class: 'pp-line-note', text: 'No steps yet. Each step appears here the moment the agent adds it.' }))];
+    if (d.asks && d.asks.length) right.push(sec('', 'Asks (the default applies unless you say otherwise)', el('div', { class: 'pp-card' }, d.asks.map(function (a) { return el('div', { class: 'pp-ask' }, el('span', { text: a.q }), el('small', { text: 'Default: ' + (a.default || 'none') })); }))));
+    var dn = d.done;
+    if (dn && (dn.before || dn.after || (dn.proof || []).length || (dn.left || []).length)) {
+      var body = [];
+      if (dn.before || dn.after) body.push(el('div', { class: 'pp-ba' }, el('div', null, el('b', { text: 'Before' }), dn.before || ''), el('div', { class: 'pp-ba--after' }, el('b', { text: 'After' }), dn.after || '')));
+      var pf = links(dn.proof); if (pf) body.push(el('div', null, el('p', { class: 'pp-h', text: 'Proof' }), pf));
+      if ((dn.left || []).length) body.push(el('div', null, el('p', { class: 'pp-h', text: 'Left for Dave' }), el('ul', null, dn.left.map(function (x) { return el('li', { text: x }); }))));
+      right.push(sec('', 'Done', el('div', { class: 'pp-card' }, body)));
+    }
+    app.appendChild(el('div', { class: 'pp-layout' }, brief, el('div', { class: 'pp-right' }, right.filter(Boolean))));
+    root.setAttribute('data-pp-ready', 'true');
+  }
+
+  function load() {
+    return fetch(src + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(src + ' ' + r.status); return r.text(); }).then(function (t) { return { raw: t, data: JSON.parse(t) }; });
+  }
+  function poll() { if (document.hidden) return; load().then(function (r) { if (r.raw === state.raw) return; state.raw = r.raw; state.data = prep(r.data); var y = scrollY; build(); scrollTo(0, y); }).catch(function () { }); }
+  function theme() {
+    var q = new URLSearchParams(location.search).get('theme');
+    if (q === 'light' || q === 'dark') root.setAttribute('data-theme', q);
+    else if (q === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) root.setAttribute('data-theme', 'light');
+  }
+  theme();
+  if (new URLSearchParams(location.search).has('plain')) root.setAttribute('data-plain', '');
+  function inline() { var n = document.getElementById('pp-data'); if (!n || !n.textContent.trim()) throw new Error('no inline data'); return { raw: '', data: JSON.parse(n.textContent) }; }
+  load().catch(function () { return inline(); }).then(function (r) {
+    state.raw = r.raw; state.data = prep(r.data);
+    if (state.data.meta.plain) root.setAttribute('data-plain', '');
+    if (root.hasAttribute('data-plain')) document.body.classList.add('pp-plain');
+    build();
+    var secs = Number(state.data.meta.refreshSeconds); if (!secs) secs = 15;
+    setInterval(poll, Math.max(5, secs) * 1000);
+    var go = function () { if (location.hash.indexOf('#step-') === 0) openPanel(decodeURIComponent(location.hash.slice(6))); };
+    go(); addEventListener('hashchange', go);
+  }).catch(function (e) { $('#pp-hero-body').textContent = ''; $('#pp-hero-body').appendChild(el('h1', { class: 'pp-title', text: 'Could not load ' + src })); });
+})();
+
+</script>
+</body>
+</html>
