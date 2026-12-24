@@ -1,14 +1,16 @@
 ---
 title: "Wikilink support introduces the site's first custom markdown render hook"
-status: accepted
+status: superseded
 date: 2026-07-19
 ---
 
 # 0008 — Wikilink support introduces the site's first custom markdown render hook
 
+> Superseded by [ADR 0013](0013-one-line-of-stops-is-the-way-in.md) (plan 0009).
+
 ## Status
 
-Accepted
+Superseded by ADR 0013. Before that: accepted
 
 ## Context and Problem Statement
 

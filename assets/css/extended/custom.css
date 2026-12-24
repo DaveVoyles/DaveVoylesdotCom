@@ -69,8 +69,7 @@ kbd {
 
 /* Links are ink, so the underline is what marks them. */
 .post-content a:not(.post-figure-link),
-.entry-content a,
-.vault-note .post-content a {
+.entry-content a {
   color: var(--ds-link);
   font-weight: 500;
   text-decoration: underline;

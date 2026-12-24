@@ -42,8 +42,9 @@ Series scaffold:
 ./scripts/new-series-post.sh <slug> <weight> <ISO-date> [<stop> <cover_object>]
 ```
 
-Series prev/next is **automatic** from `series` + `series_weight` — do not
-hand-maintain “Next → (scheduled)” tables at the bottom of posts.
+Posts no longer carry series navigation: a series post links to its stop on
+`/stories/`. Do not hand-maintain “Next → (scheduled)” tables at the bottom of
+posts.
 
 **Covers:** an agent post's cover is drawn in code from its `stop` and
 `cover_object` ([image playbook](image-playbook.md#the-cover-rule)); `make check`
@@ -73,6 +74,18 @@ with the objects reserved for the planned guides, is in
 or unknown value, a repeated object, or a second guide at a stop. It also fails
 on a post whose date it cannot read (use TOML or YAML front matter). Posts dated
 before 2026 need none of the three.
+
+## Tags shown on a post
+
+A post dated 2026 or later shows only the tags on this list, at most twelve,
+kept in [`data/post_tags.yaml`](../data/post_tags.yaml):
+
+`AI agents`, `automation`, `agent tooling`, `ops`, `CI`, `testing`,
+`code review`, `security`, `GitHub`, `Build-log`, `Pattern`, `How-to`.
+
+Add new tags from this list. A tag that is not on it stays in front matter and
+keeps its `/tags/` page; it is just not shown on the post. Never remove a tag
+from a published post.
 
 ## Option A: have an agent draft it (fastest)
 
@@ -171,7 +184,7 @@ It is not an outline. Never use its items as headings.
   has started, and declares the exemption in its front matter.
 - Titles a stranger would click: plain words, some curiosity, no jargon
   nouns.
-- Tags from the existing vocabulary (`make list-tags`), and the
+- Tags from [the shown list](#tags-shown-on-a-post), and the
   "AI and Agents" topic on posts about agents.
 - About 800-1300 words; a teaching post may go to 1800. Count the body
   after the closing `+++`. Do not pad.

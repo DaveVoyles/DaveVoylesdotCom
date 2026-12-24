@@ -64,7 +64,7 @@ cover_object = "${object}"${1:-}
 
 This is **part ${weight}** of the [Agent production system](/posts/agent-production-system/) series.
 
-<!-- Series prev/next is injected automatically from series + series_weight. -->
+<!-- No series navigation: the post links to its stop on /stories/. -->
 
 ## TODO
 

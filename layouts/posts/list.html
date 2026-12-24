@@ -1,0 +1,19 @@
+{{- /*
+  /posts/: the posts dated 2026 or later. It used to page through every post, so
+  the pager is still run over all of them to keep each /posts/page/N/ address
+  answering; those pages send the reader on to Stories.
+*/ -}}
+{{- define "main" }}
+{{- $paginator := .Paginate .RegularPages }}
+{{- if eq $paginator.PageNumber 1 }}
+<header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+</header>
+{{- partial "year-list.html" (partial "agent-posts.html" .) }}
+<p class="onward"><a href="{{ "earlier-work/" | relURL }}">Earlier work</a></p>
+{{- else }}
+<meta http-equiv="refresh" content="0; url={{ "stories/" | relURL }}">
+<p class="onward"><a href="{{ "stories/" | relURL }}">Stories</a></p>
+{{- end }}
+{{- end }}

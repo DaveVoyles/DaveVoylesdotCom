@@ -1,0 +1,16 @@
+# The tags shown at the foot of a post dated 2026 or later: at most twelve
+# (docs/authoring-guide.md). A post's other tags stay in its front matter and
+# keep their /tags/ pages; they are just not shown on the post.
+shown:
+  - AI agents
+  - automation
+  - agent tooling
+  - ops
+  - CI
+  - testing
+  - code review
+  - security
+  - GitHub
+  - Build-log
+  - Pattern
+  - How-to

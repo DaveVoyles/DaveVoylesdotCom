@@ -1,6 +1,20 @@
 +++
 title = "Start Here: a map of agents, in plain English"
 url = "/start-here/"
+# The graph and the vault are retired; their addresses redirect here (plan 0009).
+aliases = [
+  "/graph/",
+  "/vault/",
+  "/vault/hello-vault/",
+  "/vault/unity/",
+  "/vault/uwp/",
+  "/vault/wikilinks/",
+  "/vaulttopics/",
+  "/vaulttopics/meta/",
+  "/vaulttopics/meta/page/1/",
+  "/vaulttopics/reference/",
+  "/vaulttopics/reference/page/1/",
+]
 description = "Every post on this site about AI agents, organised into one numbered map: where to start, what each neighbourhood covers, and what to read next. No programming background needed."
 +++
 

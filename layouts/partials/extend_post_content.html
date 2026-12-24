@@ -1,10 +1,17 @@
 {{- /*
-  After post body: series nav (if series front matter) then Related Posts
-  (plan 0002 / D4). Relatedness uses curated `topics` (plan 0002 / D1-D3).
+  After post body: a post that belonged to the nine-part series links to its
+  stop on the Stories page, then Related Posts (plan 0002 / D4). Relatedness
+  uses curated `topics` (plan 0002 / D1-D3), kept to the post's side of 2026.
 */ -}}
-{{- partial "series_nav.html" . -}}
-{{- $related := first 5 (.Site.RegularPages.Related .) }}
-{{- with $related }}
+{{- if .Params.series }}
+{{- with where hugo.Data.stops "id" .Params.stop }}
+{{- range . }}
+<p class="stop-link"><a href="{{ printf "stories/#%s" .id | relURL }}">{{ .name }} · {{ .subtitle }}</a></p>
+{{- end }}
+{{- end }}
+{{- end }}
+{{- $related := partial "same-era.html" (dict "page" . "pages" (.Site.RegularPages.Related .)) }}
+{{- with first 5 $related }}
 <aside class="related-posts">
   <h2 class="related-posts-title">Related Posts</h2>
   <ul class="related-posts-list">

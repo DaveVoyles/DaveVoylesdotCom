@@ -1,0 +1,8 @@
+{{- /*
+  The posts of the field guide: everything dated 2026 or later, newest first.
+  Older posts are listed only under Earlier work (plan 0009 D9). Unlisted posts
+  are left out.
+*/ -}}
+{{- $posts := where site.RegularPages "Type" "posts" -}}
+{{- $posts = where $posts "Date" "ge" (time.AsTime "2026-01-01") -}}
+{{- return where $posts "Params.hiddenInHomeList" "!=" "true" -}}

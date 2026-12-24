@@ -11,17 +11,19 @@ homepage projects, or anything under `assets/js/about-constellation*`.
 
 ## Mental model
 
-The site is still **Hugo + PaperMod + GitHub Pages**. On top of that, three
+The site is still **Hugo + PaperMod + GitHub Pages**. On top of that, these
 **first-party surfaces** diverge from stock PaperMod:
 
 | Surface | URL | Role |
 |---------|-----|------|
 | **Home dashboard** | `/` | Ops + magazine front door — *not* a dump of all posts |
 | **About portfolio** | `/about/` | Builder/TPM identity, skills, impact, agent system map |
-| **Graph** | `/graph/` | Post connection explorer (older; force-graph) |
+| **Stories** | `/stories/` | Posts dated 2026 or later, grouped by stop (`layouts/stories.html`, `data/stops.yaml`) |
+| **Earlier work** | `/earlier-work/` | Every post dated before 2026 (`layouts/earlier-work.html`) |
 
-Everything else (posts, tags, archives, vault) stays mostly theme/list
-behavior plus site CSS.
+The menu is The Guide (`/start-here/`), Stories, About, Earlier work and Search.
+`/graph/`, `/vault/` and the vault's notes are redirects to `/start-here/`
+(`aliases` in `content/start-here.md`).
 
 **Design rule:** home = command center; About = deep identity + system map;
 posts = calm reading. Don’t put About-level WebGL noise on every post page.
@@ -39,11 +41,10 @@ posts = calm reading. Don’t put About-level WebGL noise on every post page.
 | [`layouts/about.html`](../layouts/about.html) | About portfolio layout |
 | [`layouts/partials/about-constellation.html`](../layouts/partials/about-constellation.html) | SVG constellation + JSON blob for the detail panel |
 | [`assets/css/extended/00-tokens.css`](../assets/css/extended/00-tokens.css) | Shared `--ds-*` color/type/space/motion tokens |
-| [`assets/css/extended/40-reading.css`](../assets/css/extended/40-reading.css) | Post, vault and list layouts |
+| [`assets/css/extended/40-reading.css`](../assets/css/extended/40-reading.css) | Post, Stories and list layouts |
 | [`assets/css/extended/custom.css`](../assets/css/extended/custom.css) | Type, About and post figures (PaperMod aliases) |
 | [`assets/js/home.js`](../assets/js/home.js) | Home thumbnail fade-in |
 | [`assets/js/about-constellation.js`](../assets/js/about-constellation.js) | About cluster highlight and node detail |
-| [`layouts/graph.html`](../layouts/graph.html) | Post graph page (force-graph, kept in `static/vendor/`) |
 
 Theme files live in `themes/PaperMod` (**git submodule**). Prefer site-level
 overrides under `layouts/` and `assets/` — don’t edit the submodule for
@@ -69,10 +70,10 @@ Home **does not paginate the full post archive**. It shows:
 
 1. **Hero** — the promise line, the sub line and one button to the map page (`/start-here/`), over the `backdrop` scene ([`scenes.md`](scenes.md)). The words are the approved ones ([`design/0009-brief.md`](design/0009-brief.md)) and live in `layouts/index.html`  
 2. **Ribbon** — the eight stop colours, stop 1 tagged Start and stop 8 End; a click or tap anywhere on it opens the map page, and it is not a tab stop (`layouts/partials/home-ribbon.html`)  
-3. **Latest** — newest `featured_count` post with summary, then `recent_count` posts as a dated index, then a link to `/archives/`. Each row has a 16 by 9 WebP thumbnail (480 by 270, centre crop of the cover). A post can set `thumb = "/images/posts/<file>"` in front matter to override a cover that crops badly; a post with no image gets a token-coloured tile (`layouts/partials/home-thumb.html`)  
+3. **Latest** — newest `featured_count` post with summary, then `recent_count` posts as a dated index, then a link to `/stories/`. Only posts dated 2026 or later appear. Each row has a 16 by 9 WebP thumbnail (480 by 270, centre crop of the cover). A post can set `thumb = "/images/posts/<file>"` in front matter to override a cover that crops badly; a post with no image gets a token-coloured tile (`layouts/partials/home-thumb.html`)  
 4. **Who is writing** — `params.home.who_line` and the avatar from `[params.homeInfoParams]`  
 5. **Currently building** — `[[params.home.building]]`  
-6. **Topics** — chips from the `topics` taxonomy  
+6. **Topics** — chips from the `topics` taxonomy, counting posts dated 2026 or later  
 
 Post shortcodes: `{{< summary >}}…{{< /summary >}}` (callout of three lines at most, for posts over 1,200 words) and `{{< define term="x" >}}meaning{{< /define >}}` (a term defined inline where first used).
 
@@ -188,7 +189,6 @@ Hard rules that have already bitten agents:
 | Page | Script | Library | Purpose |
 |------|--------|---------|---------|
 | About | `about-constellation.js` | none | SVG system map and detail panel |
-| Graph | inline in `graph.html` | force-graph 1.51.4, `static/vendor/force-graph/` | 2D force layout of posts |
 
 **Patterns we use:**
 
@@ -262,7 +262,7 @@ edit the projects loop in `layouts/index.html`.
 These slowed the 2026-07 portfolio work; keep them in mind:
 
 1. **Home was still a full paginated archive** until the dashboard rewrite —
-   don’t reintroduce “list all 76 posts on `/`”. Full history is `/archives/`.  
+   don’t reintroduce “list all 76 posts on `/`”. Older posts are under `/earlier-work/`.  
 2. **`custom.css` already exists** — platform-guide used to say it didn’t.  
 3. **About is data-driven front matter**, not long markdown — editing body
    prose alone does nothing useful.  
@@ -282,7 +282,7 @@ These slowed the 2026-07 portfolio work; keep them in mind:
 
 | Doc | Relevance |
 |-----|-----------|
-| [ADR 0005](decisions/0005-graph-view-introduces-first-client-side-js.md) | First interactive JS (graph) — sets progressive-enhancement tone |
+| [ADR 0013](decisions/0013-one-line-of-stops-is-the-way-in.md) | One line of stops; graph and vault retired |
 | [ADR 0006](decisions/0006-sidebar-based-page-shell.md) | Persistent sidebar shell (superseded by plan 0009: no rail) |
 | [plan 0004](design/0004-ssp-inspired-sidebar-toc-vault.md) | Sidebar, TOC, vault |
 | [ADR 0010](decisions/0010-home-dashboard-not-full-archive.md) | Home is dashboard, not full archive |

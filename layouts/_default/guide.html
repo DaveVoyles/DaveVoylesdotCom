@@ -27,7 +27,7 @@
   {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $isHidden) }}
 
   <div class="post-content md-content guide-body"{{ with .File }} data-post="{{ .ContentBaseName }}"{{ end }}>
-    {{- partial "render-wikilink-content.html" . }}
+    {{- partial "post-body.html" . }}
   </div>
 
   {{- /* The video slot: nothing at all unless the page has one or asks for the placeholder. */}}
