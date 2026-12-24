@@ -7,6 +7,9 @@ description = "A safety check that nobody has tested is a sticky note with bette
 categories = ["Programming", "AI"]
 tags = ["AI agents", "evals", "security", "ops", "TPM"]
 topics = ["Tech", "AI and Agents"]
+stop = "check"
+kind = "story"
+cover_object = "padlock"
 [cover]
 image = "/images/posts/prove-hook-before-floor-sticky-vs-lock.jpg"
 alt = "Crumpled sticky note beside a real keyed lock on a steel panel"

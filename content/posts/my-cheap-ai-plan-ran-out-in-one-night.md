@@ -8,6 +8,9 @@ aliases = ["/posts/cheap-tokens-still-count/"]
 categories = ['Programming', 'AI']
 tags = ['AI agents', 'automation', 'agent tooling', 'ops', 'Build-log']
 topics = ['Tech', 'AI and Agents']
+stop = "control"
+kind = "story"
+cover_object = "fuel-gauge"
 [cover]
 image = "/images/posts/cheap-tokens-still-count-cover.png"
 social = "/images/posts/cheap-tokens-still-count-cover-social.png"

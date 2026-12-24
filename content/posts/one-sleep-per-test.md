@@ -7,6 +7,9 @@ description = "A per-test timeout fixed an automatic-check job on my home server
 categories = ['Programming']
 tags = ['Build-log', 'CI', 'testing', 'homelab', 'macOS', 'ops']
 topics = ['Tech']
+stop = "run"
+kind = "story"
+cover_object = "alarm-clock"
 [cover]
 image = '/images/posts/one-sleep-per-test-cover.png'
 social = '/images/posts/one-sleep-per-test-cover-social.png'

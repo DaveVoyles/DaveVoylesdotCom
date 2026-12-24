@@ -7,6 +7,9 @@ description = 'The first time my nightly recap ran on its own, it marked 10 of i
 categories = ['Programming', 'AI']
 tags = ['Build-log', 'privacy', 'automation', 'AI agents', 'checks']
 topics = ['Tech', 'AI and Agents']
+stop = "control"
+kind = "story"
+cover_object = "folder"
 [cover]
 image = '/images/posts/private-repo-not-private-work-cover.png'
 social = '/images/posts/private-repo-not-private-work-cover-social.png'

@@ -8,6 +8,9 @@ cover:
   image: "/images/posts/were-back-dinosaur-story.jpg"
   alt: "We're Back! A Dinosaur's Story"
   caption: "Yes, this is a real 1993 movie. No, I'm not sorry."
+stop: "meet"
+kind: "story"
+cover_object: "welcome-mat"
 ---
 
 It's been about six years since the last post here — heads-down at Xbox/Microsoft will do that to a blog.

@@ -10,6 +10,9 @@ topics = ["Tech", "AI and Agents"]
 series = ["Agent production system"]
 series_weight = 7
 aliases = ["/posts/github-tokens-for-agent-fleets/"]
+stop = "control"
+kind = "story"
+cover_object = "key"
 [cover]
 image = "/images/posts/github-tokens-pat-in-chat.jpg"
 alt = "A long-lived access key left exposed on an open laptop in a dark ops room"

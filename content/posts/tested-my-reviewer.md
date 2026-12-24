@@ -7,6 +7,9 @@ description = "My AI reviewer reads every change my assistants make, and for mon
 categories = ['Programming']
 tags = ['Build-log', 'AI agents', 'code review', 'testing']
 topics = ['Tech']
+stop = "check"
+kind = "story"
+cover_object = "report-card"
 [cover]
 image = '/images/posts/tested-my-reviewer-cover.png'
 social = '/images/posts/tested-my-reviewer-cover-social.png'

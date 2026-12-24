@@ -8,6 +8,9 @@ aliases = ['/posts/piloting-muse-beside-grok-bot/']
 categories = ['Programming', 'AI']
 tags = ['AI agents', 'Muse', 'Grok Bot', 'MainVault', 'second brain']
 topics = ['Tech', 'AI and Agents']
+stop = "meet"
+kind = "story"
+cover_object = "front-door"
 [cover]
 image = "/images/posts/muse-second-brain-hub.png"
 alt = "Second brain hub across Grok Bot and Muse"

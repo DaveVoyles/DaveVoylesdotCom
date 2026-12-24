@@ -9,6 +9,9 @@ tags = ["AI agents", "GitHub", "code review", "automation", "TPM"]
 topics = ["Tech", "AI and Agents"]
 series = ["Agent production system"]
 series_weight = 8
+stop = "control"
+kind = "story"
+cover_object = "rubber-stamp"
 [cover]
 image = "/images/posts/landing-floor-locked-hatch.jpg"
 alt = "Locked steel hatch in a dark factory floor, the landing gate that will not lift without a stamp"

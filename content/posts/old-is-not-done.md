@@ -7,6 +7,9 @@ description = 'My dashboard was crying wolf about two old alarms and one idle ch
 categories = ['Programming', 'AI']
 tags = ['Build-log', 'dashboards', 'alerts', 'ops', 'AI agents']
 topics = ['Tech', 'AI and Agents']
+stop = "run"
+kind = "story"
+cover_object = "envelope"
 [cover]
 image = '/images/posts/old-is-not-done-cover.png'
 social = '/images/posts/old-is-not-done-cover-social.png'

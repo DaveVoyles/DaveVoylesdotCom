@@ -10,6 +10,9 @@ topics = ["Tech", "AI and Agents"]
 series = ["Agent production system"]
 series_weight = 3
 aliases = ["/posts/docker-homelab-agent-ops/"]
+stop = "run"
+kind = "story"
+cover_object = "house"
 [cover]
 image = "/images/posts/docker-homelab-hosts.jpg"
 alt = "Mac Mini and NAS on a dark rack with container canisters, the computers at home where the helpers run"

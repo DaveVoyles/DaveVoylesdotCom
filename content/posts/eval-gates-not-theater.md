@@ -9,6 +9,9 @@ tags = ["AI agents", "evals", "CI", "claim safety", "TPM"]
 topics = ["Tech", "AI and Agents"]
 series = ["Agent production system"]
 series_weight = 1
+stop = "check"
+kind = "guide"
+cover_object = "gate"
 [cover]
 image = "/images/posts/agent-eval-gates.jpg"
 alt = "Illustration of checkpoint arches with a person still in control"

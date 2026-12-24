@@ -37,6 +37,9 @@ tags = ["AI agents", "TPM"]
 topics = ["Tech"]
 series = ["Agent production system"]
 series_weight = ${weight}
+stop = ""
+kind = "story"
+cover_object = ""
 [cover]
 image = "/images/posts/${slug}.jpg"
 alt = "TODO: cover alt text — unique to this post, do not reuse another part's cover"
@@ -56,7 +59,7 @@ EOF
 
 echo "Created: $file"
 echo "Next:"
-echo "  1. Edit title/description/body (claim-safe)."
+echo "  1. Edit title/description/body (claim-safe); fill stop and cover_object (docs/authoring-guide.md)."
 echo "  2. Add a unique [cover] — do not copy another part's image."
 echo "  3. Add a slug/date row to docs/series/agent-production-system.md (no Status column)."
 echo "  4. python3 scripts/sync-series-schedule.py"

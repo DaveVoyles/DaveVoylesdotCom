@@ -7,6 +7,9 @@ description = "One rule, whose approval counts before a change can merge, had be
 categories = ['Programming', 'AI']
 tags = ['automation', 'ops', 'code review', 'Build log']
 topics = ['Tech', 'AI and Agents']
+stop = "control"
+kind = "story"
+cover_object = "pinned-note"
 [cover]
 image = "/images/posts/one-rule-eight-copies-cover.png"
 alt = "Eight gold check badges in two columns on a dark background, meant to be identical, each slightly different: one thinner, one offset, one faded, one doubled."

@@ -7,6 +7,9 @@ description = 'A test failed on my main branch for about six hours while every c
 categories = ['Programming', 'AI']
 tags = ['Build-log', 'CI', 'testing', 'film', 'ops', 'AI agents']
 topics = ['Tech', 'AI and Agents']
+stop = "check"
+kind = "story"
+cover_object = "clipboard"
 [cover]
 image = '/images/posts/tests-that-never-ran-cover.png'
 alt = 'A tray of four round lamps: three lit green with check marks, and one dark with a dashed outline. It stands for green checks that say nothing about the test nobody scheduled.'

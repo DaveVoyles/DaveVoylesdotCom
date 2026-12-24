@@ -9,6 +9,9 @@ tags = ["AI agents", "governance", "TPM", "risk"]
 topics = ["Tech", "AI and Agents"]
 series = ["Agent production system"]
 series_weight = 2
+stop = "control"
+kind = "story"
+cover_object = "push-button"
 [cover]
 image = "/images/posts/approve-and-merge-to-prod.jpg"
 alt = "An engineer reviewing a deployment authorization screen showing Approve & Merge to Production and Reject Deployment options, awaiting human review"

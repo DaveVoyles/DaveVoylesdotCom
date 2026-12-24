@@ -8,6 +8,9 @@ categories = ['Programming', 'AI']
 tags = ['AI agents', 'isolation', 'worktrees', 'agent tooling', 'ops', 'Pattern']
 topics = ['Tech', 'AI and Agents']
 aliases = ['/posts/per-checkout-isolation/']
+stop = "delegate"
+kind = "story"
+cover_object = "whiteboard"
 [cover]
 image = "/images/posts/per-checkout-isolation-cover.png"
 social = "/images/posts/per-checkout-isolation-cover-social.png"

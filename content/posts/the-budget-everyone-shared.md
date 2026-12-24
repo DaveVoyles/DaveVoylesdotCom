@@ -7,6 +7,9 @@ description = "On the Tuesday before Thanksgiving, none of my coding assistants 
 categories = ["Programming", "AI"]
 tags = ["AI agents", "GitHub", "rate limits", "automation", "Pattern"]
 topics = ["Tech", "AI and Agents"]
+stop = "control"
+kind = "story"
+cover_object = "credit-card"
 [cover]
 image = "/images/posts/the-budget-everyone-shared-cover.png"
 social = "/images/posts/the-budget-everyone-shared-cover-social.png"

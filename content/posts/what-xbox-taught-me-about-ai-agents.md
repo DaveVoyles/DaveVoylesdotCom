@@ -10,6 +10,9 @@ tags = ["Xbox", "TPM", "AI agents", "SLA", "platform"]
 topics = ["Tech", "Career and Students", "AI and Agents"]
 series = ["Agent production system"]
 series_weight = 4
+stop = "delegate"
+kind = "story"
+cover_object = "game-controller"
 [cover]
 image = "/images/posts/xbox-monolithic-slas-to-agent-fleets.jpg"
 alt = "Fixed capacity held for the deadline promise, beside helpers sized to the work."
