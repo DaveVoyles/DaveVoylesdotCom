@@ -5,7 +5,7 @@
 // <slug>-drawn-social.png (1200 by 630 share image). The PNG needs Chrome;
 // set CHROME to its binary if it is not in the usual macOS place.
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -48,26 +48,35 @@ g.art{fill:none;stroke:${ink};stroke-width:3;stroke-linecap:round;stroke-linejoi
 `;
 }
 
-/** stop and cover_object from a post's top-level front matter. */
-export function readPost(slug) {
-  const text = readFileSync(join(ROOT, "content/posts", `${slug}.md`), "utf8");
+/** stop and cover_object from the top-level front matter of a post's text. */
+export function readFields(text) {
   const [, front = ""] = text.split(/^(?:\+\+\+|---)[ \t]*$/m);
   const top = front.split(/^\[/m)[0];
-  const value = (key) => top.match(new RegExp(`^${key}[ \\t]*[=:][ \\t]*["']?([a-z-]*)`, "m"))?.[1] ?? "";
+  // The whole value, so that a typo such as `notebook2` is not read as `notebook`.
+  const value = (key) => top.match(new RegExp(`^${key}[ \\t]*[=:][ \\t]*["']?([^"'#\\s]*)`, "m"))?.[1] ?? "";
   return { stop: value("stop"), object: value("cover_object") };
 }
 
 export const altText = (object) => object.charAt(0).toUpperCase() + object.slice(1).replaceAll("-", " ");
 
-function screenshot(svg, out) {
+/**
+ * Writes `<base>.svg` and `<base>-social.png`, or neither: the PNG is shot in a
+ * scratch folder first, so a failed browser cannot leave a new SVG beside a
+ * stale share image.
+ */
+export function writeCover(base, stop, object) {
+  const svg = coverSvg(stop, object);
   const chrome = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
   const dir = mkdtempSync(join(tmpdir(), "cover-"));
   try {
     const source = join(dir, "cover.svg");
-    writeFileSync(source, svg);
+    const shot = join(dir, "social.png");
+    writeFileSync(source, coverSvg(stop, object, { social: true }));
     execFileSync(chrome, ["--headless", "--hide-scrollbars", "--force-device-scale-factor=1", `--user-data-dir=${join(dir, "profile")}`,
-      "--window-size=1200,630", `--screenshot=${out}`, pathToFileURL(source).href],
+      "--window-size=1200,630", `--screenshot=${shot}`, pathToFileURL(source).href],
       { stdio: "ignore", timeout: 60_000 });
+    copyFileSync(shot, `${base}-social.png`); // throws if the browser wrote nothing
+    writeFileSync(`${base}.svg`, svg);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -76,10 +85,9 @@ function screenshot(svg, out) {
 function main(slugs) {
   if (!slugs.length) throw new Error("usage: node scripts/render-covers.mjs <slug> [<slug> ...]");
   for (const slug of slugs) {
-    const { stop, object } = readPost(slug);
+    const { stop, object } = readFields(readFileSync(join(ROOT, "content/posts", `${slug}.md`), "utf8"));
     const base = `/images/posts/${slug}-drawn`;
-    writeFileSync(join(ROOT, `static${base}.svg`), coverSvg(stop, object));
-    screenshot(coverSvg(stop, object, { social: true }), join(ROOT, `static${base}-social.png`));
+    writeCover(join(ROOT, `static${base}`), stop, object);
     console.log(`${slug}: drew ${object} (${stop}). Its front matter needs:
 [cover]
 image = "${base}.svg"

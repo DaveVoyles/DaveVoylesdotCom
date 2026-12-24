@@ -54,6 +54,12 @@ export const OBJECTS = {
 <path class="w" d="M231 34v-4a9 9 0 0 1 18 0v4z"/>
 </g>`,
 
+  "padlock": `
+<path class="w" d="M118 86V60a42 42 0 0 1 84 0v26h-18V60a24 24 0 0 0-48 0v26z"/>
+<rect class="a" x="100" y="78" width="120" height="78" rx="14"/>
+<path class="s" d="M153 114l-5 24h24l-5-24z"/>
+<circle class="s" cx="160" cy="108" r="12"/>`,
+
   "report-card": `
 <rect class="w" x="96" y="20" width="128" height="138" rx="10"/>
 <path class="a" d="M96 30a10 10 0 0 1 10-10h108a10 10 0 0 1 10 10v20H96z"/>
@@ -71,4 +77,15 @@ export const OBJECTS = {
 <circle class="a" cx="160" cy="118" r="9"/>
 <path d="M160 100h.1M173 105h.1M178 118h.1M173 131h.1M147 105h.1M142 118h.1M147 131h.1M160 136h.1" stroke-width="8"/>
 <path d="M86 134c-12-2-10-18-22-16s-4 20-16 20-6-20-18-18"/>`,
+
+  "whiteboard": `
+<path d="M96 134l-14 24M224 134l14 24" stroke-width="6"/>
+<rect class="a" x="68" y="24" width="184" height="112" rx="10"/>
+<rect class="w" x="78" y="34" width="164" height="92" rx="4"/>
+<rect x="94" y="52" width="38" height="28" rx="5"/>
+<rect class="a" x="188" y="80" width="38" height="28" rx="5"/>
+<path class="route" d="M134 66c30 0 22 28 50 28"/>
+<path class="tick" d="M179 87l8 7-8 7"/>
+<path d="M96 96h30M96 108h20"/>
+<rect class="s" x="182" y="130" width="34" height="11" rx="4"/>`,
 };

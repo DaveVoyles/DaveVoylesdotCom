@@ -46,7 +46,7 @@ make build        # production build
 make check        # content gates (run before push)
 make list-future  # posts waiting on date
 make list-tags    # existing tag vocabulary
-./scripts/new-series-post.sh <slug> <weight> <ISO-date>
+./scripts/new-series-post.sh <slug> <weight> <ISO-date> [<stop> <cover_object>]
 ```
 
 ## Cursor Cloud

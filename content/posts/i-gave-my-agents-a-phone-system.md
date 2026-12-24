@@ -11,9 +11,9 @@ stop = "delegate"
 post_kind = "story"
 cover_object = "telephone"
 [cover]
-image = "/images/posts/i-gave-my-agents-a-phone-system-drawn.svg"
-social = "/images/posts/i-gave-my-agents-a-phone-system-drawn-social.png"
-alt = "Telephone"
+image = '/images/posts/i-gave-my-agents-a-phone-system-cover.png'
+social = '/images/posts/i-gave-my-agents-a-phone-system-cover-social.png'
+alt = 'Two desk phones on different desks connected by a single glowing cable that passes through a small server, standing for two agents on two machines finally able to call each other'
 caption = 'Two agents, two machines, one cable they did not have until that weekend.'
 +++
 

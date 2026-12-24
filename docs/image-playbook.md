@@ -78,10 +78,10 @@ keep their old covers.
    object's name.
 
 Colours come from `assets/css/extended/00-tokens.css`. After changing a
-drawing or a stop colour, render the affected posts again; `make test`
-fails while a committed cover differs from what the code draws. It cannot
-check the PNG's pixels, so always render both together. A cover never
-also appears in the body.
+drawing or a stop colour, render the affected posts again; nothing checks
+that for you. A cover never also appears in the body. The series script
+(`scripts/new-series-post.sh`) does steps 3 and 4 itself when you pass it
+a stop and an object that is already drawn.
 
 ## One real artifact per post
 

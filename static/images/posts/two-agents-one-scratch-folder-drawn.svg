@@ -9,12 +9,14 @@ g.art{fill:none;stroke:#0a2540;stroke-width:3;stroke-linecap:round;stroke-linejo
 <path d="M0 138L320 50" stroke="#ffffff" stroke-width="1.5"/>
 <ellipse cx="160" cy="161" rx="86" ry="5" fill="#a31f9e" opacity=".16"/>
 <g class="art">
-<path class="a" d="M112 78h96l30 66a9 9 0 0 1-8 13H90a9 9 0 0 1-8-13z"/>
-<path d="M126 80V66M194 80V66" stroke-width="12"/>
-<path class="s" d="M76 66c0-28 38-42 84-42s84 14 84 42v4a9 9 0 0 1-9 9h-25a9 9 0 0 1-9-9V58c-18-8-64-8-82 0v12a9 9 0 0 1-9 9H85a9 9 0 0 1-9-9z"/>
-<circle class="w" cx="160" cy="118" r="29"/>
-<circle class="a" cx="160" cy="118" r="9"/>
-<path d="M160 100h.1M173 105h.1M178 118h.1M173 131h.1M147 105h.1M142 118h.1M147 131h.1M160 136h.1" stroke-width="8"/>
-<path d="M86 134c-12-2-10-18-22-16s-4 20-16 20-6-20-18-18"/>
+<path d="M96 134l-14 24M224 134l14 24" stroke-width="6"/>
+<rect class="a" x="68" y="24" width="184" height="112" rx="10"/>
+<rect class="w" x="78" y="34" width="164" height="92" rx="4"/>
+<rect x="94" y="52" width="38" height="28" rx="5"/>
+<rect class="a" x="188" y="80" width="38" height="28" rx="5"/>
+<path class="route" d="M134 66c30 0 22 28 50 28"/>
+<path class="tick" d="M179 87l8 7-8 7"/>
+<path d="M96 96h30M96 108h20"/>
+<rect class="s" x="182" y="130" width="34" height="11" rx="4"/>
 </g>
 </svg>

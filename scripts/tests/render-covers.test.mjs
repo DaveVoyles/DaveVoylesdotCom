@@ -1,16 +1,12 @@
 // Covers drawn in code (plan 0009 D10). Node only: no browser, no dependencies.
+// Fixtures only: this runs in the daily publish job, so no post can fail it.
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
-import { fileURLToPath } from "node:url";
 import { OBJECTS } from "../cover-objects.mjs";
-import { STOPS, altText, coverSvg, readPost } from "../render-covers.mjs";
-
-const at = (path) => fileURLToPath(new URL(`../../${path}`, import.meta.url));
-const drawn = readdirSync(at("content/posts"))
-  .filter((file) => file.endsWith(".md"))
-  .map((file) => ({ slug: file.slice(0, -3), text: readFileSync(at(`content/posts/${file}`), "utf8") }))
-  .filter(({ slug, text }) => text.includes(`/images/posts/${slug}-drawn`));
+import { STOPS, altText, coverSvg, readFields, writeCover } from "../render-covers.mjs";
 
 test("every object draws at every stop, small, self-contained and wordless", () => {
   for (const object of Object.keys(OBJECTS)) {
@@ -35,23 +31,40 @@ test("an unknown object or stop fails loudly", () => {
   assert.throws(() => coverSvg("", "notebook"), /unknown stop/);
 });
 
-test("alt text is the object's name", () => {
+test("front matter values are read whole, from TOML or YAML, above any table", () => {
+  const toml = '+++\nstop = "check"\ncover_object = \'notebook2\'\n[cover]\nstop = "run"\n+++\n';
+  assert.deepEqual(readFields(toml), { stop: "check", object: "notebook2" });
+  const yaml = "---\nstop: meet\ncover_object: \"welcome-mat\"\n---\n";
+  assert.deepEqual(readFields(yaml), { stop: "meet", object: "welcome-mat" });
   assert.equal(altText("folded-map"), "Folded map");
 });
 
-test("committed covers match what the code draws", () => {
-  assert.ok(drawn.length >= 6, `only ${drawn.length} posts use a drawn cover`);
-  for (const { slug, text } of drawn) {
-    const { stop, object } = readPost(slug);
-    const base = `/images/posts/${slug}-drawn`;
-    assert.ok(text.includes(`image = "${base}.svg"`), `${slug}: image`);
-    assert.ok(text.includes(`social = "${base}-social.png"`), `${slug}: social`);
-    assert.ok(text.includes(`alt = "${altText(object)}"`), `${slug}: alt`);
-    assert.equal(readFileSync(at(`static${base}.svg`), "utf8"), coverSvg(stop, object), `${slug}: run render-covers`);
+test("a cover is written whole or not at all", () => {
+  const dir = mkdtempSync(join(tmpdir(), "covers-test-"));
+  const chrome = process.env.CHROME;
+  try {
+    const base = join(dir, "post-drawn");
+    const working = join(dir, "browser");
+    writeFileSync(working, '#!/bin/sh\nfor a; do case $a in --screenshot=*) echo new >"${a#*=}";; esac; done\n');
+    const silent = join(dir, "silent");
+    writeFileSync(silent, "#!/bin/sh\nexit 0\n");
+    const broken = join(dir, "broken");
+    writeFileSync(broken, "#!/bin/sh\nexit 1\n");
+    [working, silent, broken].forEach((file) => chmodSync(file, 0o755));
 
-    const png = readFileSync(at(`static${base}-social.png`));
-    assert.equal(png.toString("ascii", 1, 4), "PNG", slug);
-    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], slug);
-    assert.ok(png.length < 1024 * 1024, `${slug}: share image over 1 MB`);
+    for (const failing of [broken, silent]) {
+      process.env.CHROME = failing;
+      assert.throws(() => writeCover(base, "check", "notebook"));
+      assert.ok(!existsSync(`${base}.svg`) && !existsSync(`${base}-social.png`), failing);
+    }
+
+    process.env.CHROME = working;
+    writeCover(base, "check", "notebook");
+    assert.equal(readFileSync(`${base}.svg`, "utf8"), coverSvg("check", "notebook"));
+    assert.equal(readFileSync(`${base}-social.png`, "utf8"), "new\n");
+  } finally {
+    if (chrome === undefined) delete process.env.CHROME;
+    else process.env.CHROME = chrome;
+    rmSync(dir, { recursive: true, force: true });
   }
 });

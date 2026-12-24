@@ -39,7 +39,7 @@ make check            # topics, covers, claims, internal links, stop fields
 Series scaffold:
 
 ```bash
-./scripts/new-series-post.sh <slug> <weight> <ISO-date>
+./scripts/new-series-post.sh <slug> <weight> <ISO-date> [<stop> <cover_object>]
 ```
 
 Series prev/next is **automatic** from `series` + `series_weight` — do not
@@ -268,11 +268,8 @@ title = 'My Post Slug'
 stop = ""
 post_kind = "story"
 cover_object = ""
-[cover]
-# Drawn from stop and cover_object: node scripts/render-covers.mjs my-post-slug
-image = "/images/posts/my-post-slug-drawn.svg"
-social = "/images/posts/my-post-slug-drawn-social.png"
-alt = ""
+# Cover: set stop and cover_object, run the next line, paste the [cover] lines it prints below them.
+# node scripts/render-covers.mjs my-post-slug
 +++
 ```
 
@@ -287,7 +284,7 @@ Edit the front matter as needed:
 - `tags` — optional, add as a TOML array, e.g. `tags = ['hugo', 'meta']`.
 - `stop`, `post_kind`, `cover_object` — required; see
   [Stop, kind and cover object](#stop-kind-and-cover-object-plan-0009).
-- `[cover]` — fill `stop` and `cover_object`, then run the command in its
+- `[cover]` — fill `stop` and `cover_object`, then run the command in the
   comment. `alt` is the object's name.
 
 Write the post body as Markdown below the closing `+++`.

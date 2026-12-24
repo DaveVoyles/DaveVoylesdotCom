@@ -12,9 +12,9 @@ stop = "delegate"
 post_kind = "story"
 cover_object = "whiteboard"
 [cover]
-image = "/images/posts/per-checkout-isolation-cover.png"
-social = "/images/posts/per-checkout-isolation-cover-social.png"
-alt = 'One receipt card sitting in its own teal tray with a check mark beside it, for a receipt that says which working copy it came from'
+image = "/images/posts/two-agents-one-scratch-folder-drawn.svg"
+social = "/images/posts/two-agents-one-scratch-folder-drawn-social.png"
+alt = "Whiteboard"
 caption = 'Give each working copy its own scratch space. A shared folder is where two assistants overwrite each other.'
 +++
 
