@@ -1,12 +1,14 @@
 // The guide page (plan 0009 D12), inlined by layouts/_default/guide.html after
 // the article, so it runs before the first paint. Without it every fold-out,
-// figure state and pinned step is still there to read.
+// figure state and pinned step is still there to read. The animate-once figure
+// is assets/js/once.js, which works on any page.
 (() => {
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-
   // A link to something inside a fold-out opens it.
   const reveal = (hash) => {
-    const target = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+    let name = hash.slice(1);
+    // A badly formed address (#%) is taken as written, not a reason to stop.
+    try { name = decodeURIComponent(name); } catch {}
+    const target = name && document.getElementById(name);
     if (!target) return;
     for (let box = target.closest("details"); box; box = box.parentElement.closest("details")) box.open = true;
     return target;
@@ -42,7 +44,14 @@
         }, 2000);
       }, select);
     });
-    box.prepend(button, said);
+    // A header row: what the block is (the fence's title, else its language).
+    const head = document.createElement("div");
+    head.className = "copy-head";
+    const name = document.createElement("span");
+    name.textContent = box.title || code.dataset.lang;
+    box.removeAttribute("title");
+    head.append(name, button, said);
+    box.prepend(head);
   }
 
   // Stepper, toggle and scrubber: one state at a time.
@@ -73,18 +82,6 @@
     // A browser may bring the slider back where the reader left it.
     show(+(fig.querySelector('input[type="range"]')?.value ?? 0));
     addEventListener("pageshow", () => show(+(fig.querySelector('input[type="range"]')?.value ?? at)));
-  }
-
-  // Story figures: the rows arrive once, when first seen.
-  if (!reduced.matches && window.IntersectionObserver) {
-    for (const fig of document.querySelectorAll("[data-once]")) {
-      fig.classList.add("is-waiting");
-      new IntersectionObserver((entries, observer) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        observer.disconnect();
-        fig.classList.replace("is-waiting", "is-playing");
-      }, { rootMargin: "0px 0px -15% 0px" }).observe(fig);
-    }
   }
 
   // Pinned sequences: from 1024px one picture stays put and the steps change it.

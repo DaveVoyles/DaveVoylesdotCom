@@ -1,11 +1,14 @@
 {{- /*
   One state of a figure: {{< step label="..." >}} markdown {{< /step >}}
-  Only inside stepper, toggle, scrubber or pinned. `still` (markdown, usually an
-  image) is the picture for a pinned step. The parent writes the HTML.
+  Only directly inside stepper, toggle, scrubber or pinned. `still` (markdown,
+  usually an image; may run over lines in backticks) is the picture for a
+  pinned step. The parent writes the HTML.
 */ -}}
 {{- if not (and .Parent (.Get "label")) -}}{{- errorf "step: needs a figure around it and a label, at %s" .Position -}}{{- end -}}
+{{- if not (in (slice "stepper" "toggle" "scrubber" "pinned") .Parent.Name) -}}{{- errorf "step: only a stepper, toggle, scrubber or pinned can hold it, not %s, at %s" .Parent.Name .Position -}}{{- end -}}
 {{- $body := .Inner | .Page.RenderString (dict "display" "block") -}}
-{{- if in (string $body) "raw HTML omitted" -}}{{- errorf "step: a shortcode or raw HTML inside would be dropped, at %s" .Position -}}{{- end -}}
 {{- $still := "" -}}
 {{- with .Get "still" -}}{{- $still = . | $.Page.RenderString (dict "display" "block") -}}{{- end -}}
-{{- .Parent.Store.Add "steps" (slice (dict "label" (.Get "label") "body" $body "still" $still)) -}}
+{{- if in (printf "%s%s" $body $still) "raw HTML omitted" -}}{{- errorf "step: a shortcode or raw HTML inside would be dropped, at %s" .Position -}}{{- end -}}
+{{- with $still -}}{{- $still = partial "state-rows.html" . -}}{{- end -}}
+{{- .Parent.Store.Add "steps" (slice (dict "label" (.Get "label") "body" (partial "state-rows.html" $body) "still" $still)) -}}

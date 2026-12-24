@@ -1,10 +1,16 @@
 {{- /*
   {{< deeper title="..." id="..." >}} markdown {{< /deeper >}}
-  A "Go deeper" fold-out. Its address is id, else the title, else its number on
-  the page. The id sits inside the fold-out so a link can open it by itself.
+  A "Go deeper" fold-out. Its address is id, else "deeper-" and the title, else
+  "deeper-" and its number on the page. A second fold-out asking for a taken
+  address gets its number added. The id sits inside the fold-out so a link can
+  open it by itself.
 */ -}}
 {{- $title := .Get "title" -}}
-{{- $id := .Get "id" | default (anchorize $title) | default (printf "go-deeper-%d" .Ordinal) -}}
+{{- $id := .Get "id" | default (printf "deeper-%s" (anchorize $title | default (string .Ordinal))) -}}
+{{- /* Claimed by number, so rendering the page a second time gives the same ids. */ -}}
+{{- $claim := printf "deeper-id-%s" $id -}}
+{{- if eq (.Page.Store.Get $claim) nil -}}{{- .Page.Store.Set $claim .Ordinal -}}{{- end -}}
+{{- if ne (.Page.Store.Get $claim) .Ordinal -}}{{- $id = printf "%s-%d" $id .Ordinal -}}{{- end -}}
 {{- $body := .Inner | .Page.RenderString (dict "display" "block") -}}
 {{- if in (string $body) "raw HTML omitted" -}}{{- errorf "deeper: a shortcode or raw HTML inside would be dropped, at %s" .Position -}}{{- end -}}
 <details class="deeper">

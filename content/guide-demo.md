@@ -13,7 +13,7 @@ video_coming = true
 ShowPostNavLinks = false
 +++
 
-Placeholder text for the main line. Placeholder text for the main line. A link to [a fold-out](#placeholder-file).
+Placeholder text for the main line. Placeholder text for the main line. A link to [a fold-out](#deeper-placeholder-file).
 
 ## Placeholder heading
 
@@ -68,13 +68,25 @@ In src/legacy, the Nested file is closest, so it wins: indent with tabs.
 {{< /scrubber >}}
 
 {{< pinned >}}
-{{< step label="At the project root" still="**Project** · Wins" >}}
+{{< step label="At the project root" still=`**At the project root**
+
+- Global: Overridden
+- Project: Wins
+- Nested: Does not apply` >}}
 At the project root, Project beats Global: indent with 4 spaces.
 {{< /step >}}
-{{< step label="In the src folder" still="**Project** · Wins" >}}
+{{< step label="In the src folder" still=`**In the src folder**
+
+- Global: Overridden
+- Project: Wins
+- Nested: Does not apply` >}}
 In the src folder, Project still wins: indent with 4 spaces.
 {{< /step >}}
-{{< step label="In src/legacy" still="**Nested** · Wins" >}}
+{{< step label="In src/legacy" still=`**In src/legacy**
+
+- Global: Overridden
+- Project: Overridden
+- Nested: Wins` >}}
 In src/legacy, the Nested file is closest, so it wins: indent with tabs.
 {{< /step >}}
 {{< /pinned >}}
@@ -88,7 +100,7 @@ In src/legacy, the Nested file is closest, so it wins: indent with tabs.
 {{< deeper title="Placeholder file" >}}
 Placeholder text inside a fold-out.
 
-```text {class="copy"}
+```text {class="copy" title="AGENTS.md"}
 Placeholder line one
 Placeholder line two
 ```

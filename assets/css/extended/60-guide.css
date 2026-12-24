@@ -40,7 +40,17 @@
 .guide-header h1 { text-wrap: balance; }
 
 /* ---- Go deeper ---- */
-.guide-body details.deeper summary { font-size: var(--ds-fs-4); cursor: pointer; }
+/* The summary fills the card's width, so its focus ring sits inside the card
+   and clear of the words below. */
+.guide-body details.deeper summary {
+  width: auto;
+  margin-inline: calc(-1 * var(--ds-space-5));
+  padding-inline: var(--ds-space-5);
+  border-radius: 12px;
+  font-size: var(--ds-fs-4);
+  cursor: pointer;
+}
+.guide-body details.deeper summary:focus-visible { outline-offset: -4px; }
 .deeper-label {
   margin-right: var(--ds-space-2);
   color: var(--ds-stop-text);
@@ -49,6 +59,7 @@
 /* A link to the fold-out lands with its heading still in view. The theme grows
    an opening fold-out from no height, so a link would not scroll to it. */
 .deeper-body { scroll-margin-top: 6rem; }
+.guide-body .deeper-body > :last-child { margin-bottom: 0; }
 .guide-body details.deeper::details-content { height: auto; opacity: 1; transition: none; }
 
 /* ---- In your tool, Try it today ---- */
@@ -80,14 +91,21 @@
 .guide-body .try-it h2 { color: var(--ds-stop-text); }
 .try-it > :last-child { margin-bottom: 0; }
 
-/* ---- Code meant to be copied ---- */
-.guide-body .highlight.copy { position: relative; }
-.guide-body .highlight.copy:has(.copy-btn) { padding-top: 48px; background: var(--ds-code-bg); }
-.guide-body .highlight.copy:has(.copy-btn) pre code { padding-top: var(--ds-space-2); }
+/* ---- Code meant to be copied: a header row over the block ---- */
+.guide-body .highlight.copy:has(.copy-head) { background: var(--ds-code-bg); }
+.copy-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-1) var(--ds-space-2) var(--ds-space-1) var(--ds-space-4);
+  border-bottom: 1px solid var(--ds-code-mark);
+  font: 500 var(--ds-fs-3) var(--ds-font-mono);
+  color: var(--ds-code-dim);
+}
+/* Inside the button and light, so it shows on navy and nothing paints over it. */
+.copy-btn:focus-visible { outline-color: var(--ds-code-text); outline-offset: -4px; }
 .copy-btn {
-  position: absolute;
-  top: var(--ds-space-1);
-  right: var(--ds-space-2);
   min-width: 72px;
   min-height: 44px;
   padding: 0 var(--ds-space-4);
@@ -119,7 +137,8 @@
 .guide-next:not(:empty) { margin: var(--ds-space-7) 0; text-align: center; }
 
 /* ---- Figure kit ---- */
-.guide-body .fig {
+/* .post-content, not .guide-body: the animate-once figure is for story posts. */
+.post-content .fig {
   margin: var(--ds-space-7) 0;
   padding: var(--ds-space-5);
   border: 1px solid var(--ds-line-strong);
@@ -128,7 +147,7 @@
   color: var(--ds-ink);
 }
 .guide-body .fig h3 { margin: 0; font-size: var(--ds-fs-5); }
-.guide-body .fig figcaption { font-family: var(--ds-font-display); font-size: var(--ds-fs-5); font-weight: 700; color: var(--ds-ink); text-align: start; }
+.post-content .fig > figcaption { margin: 0; font-family: var(--ds-font-display); font-size: var(--ds-fs-5); font-weight: 700; color: var(--ds-ink); text-align: start; }
 .fig-ask { color: var(--ds-ink-muted); font-size: var(--ds-fs-3); }
 .guide-body .fig-top .fig-ask { margin: var(--ds-space-1) 0 0; }
 .fig-controls { display: none; }
@@ -178,30 +197,115 @@
 .fig-count { min-width: 4rem; text-align: center; font-size: var(--ds-fs-3); }
 .fig-controls input[type="range"] {
   flex: 1 1 100%;
-  min-height: 44px;
+  height: 44px;
   margin: 0;
-  accent-color: var(--ds-stop-text);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  appearance: none;
   touch-action: pan-y; /* a finger moving down still scrolls the page */
   cursor: pointer;
 }
-.fig-controls output { font-weight: 700; font-size: var(--ds-fs-3); }
+.fig-controls input[type="range"]::-webkit-slider-runnable-track {
+  height: 12px;
+  border: 1px solid var(--ds-stop);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-stop-tint);
+}
+.fig-controls input[type="range"]::-moz-range-track {
+  height: 10px;
+  border: 1px solid var(--ds-stop);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-stop-tint);
+}
+.fig-controls input[type="range"]::-webkit-slider-thumb {
+  width: 30px;
+  height: 30px;
+  margin-top: -10px;
+  border: 3px solid var(--ds-surface);
+  border-radius: 50%;
+  background: var(--ds-stop-text);
+  box-shadow: var(--ds-shadow-1);
+  appearance: none;
+}
+.fig-controls input[type="range"]::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--ds-surface);
+  border-radius: 50%;
+  background: var(--ds-stop-text);
+  box-shadow: var(--ds-shadow-1);
+}
+.fig-ends {
+  display: flex;
+  flex: 1 1 100%;
+  justify-content: space-between;
+  gap: var(--ds-space-4);
+  font-size: var(--ds-fs-3);
+  color: var(--ds-ink-muted);
+}
+.fig-ends > :last-child { text-align: end; }
+.fig-controls output {
+  flex: 1 1 100%;
+  font-weight: 700;
+  font-size: var(--ds-fs-4);
+  text-align: center;
+  color: var(--ds-stop-text);
+}
+
+/* A list item written "Name: Wins" (layouts/partials/state-rows.html). */
+.post-content ul:has(> .state) { margin-inline: 0; padding: 0; list-style: none; }
+.post-content li.state {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-3);
+  margin: var(--ds-space-2) 0 0;
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: var(--ds-canvas);
+  color: var(--ds-ink);
+  font-size: var(--ds-fs-3);
+  line-height: 1.4;
+  text-align: start;
+}
+.state-name { font-weight: 700; }
+.state-chip {
+  flex: none;
+  padding: var(--ds-space-1) var(--ds-space-3);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-surface);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.post-content li.state--win { border-color: var(--ds-stop); background: var(--ds-stop-tint); }
+.state--win .state-chip { background: var(--ds-stop-text); color: var(--ds-on-btn); }
+.state--over .state-name { text-decoration: line-through 2px; }
+.post-content li.state--over,
+.post-content li.state--off { color: var(--ds-ink-muted); }
+.post-content li.state--off { border-style: dashed; border-color: var(--ds-line-strong); background: var(--ds-surface); }
+.state--off .state-name { font-weight: 500; }
+.state--off .state-chip { background: var(--ds-canvas); }
 @media not all and (min-width: 640px) {
   .fig--toggle.is-live .fig-controls { flex-direction: column; align-items: stretch; }
 }
 
 /* ---- Animate once (stories) ---- */
 .fig-once-body { margin-top: var(--ds-space-4); }
-.fig-once.is-waiting .fig-once-body > p,
-.fig-once.is-waiting .fig-once-body > :is(ul, ol) > li { opacity: 0; }
+@media screen {
+  .fig--once.is-waiting .fig-once-body > p,
+  .fig--once.is-waiting .fig-once-body > :is(ul, ol) > li { opacity: 0; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .fig-once.is-playing .fig-once-body > p,
-  .fig-once.is-playing .fig-once-body > :is(ul, ol) > li { animation: fig-arrive var(--ds-dur-slow) var(--ds-ease) backwards; }
-  .fig-once.is-playing .fig-once-body > :is(ul, ol) > li:nth-child(2),
-  .fig-once.is-playing .fig-once-body > p:nth-child(2) { animation-delay: 200ms; }
-  .fig-once.is-playing .fig-once-body > :is(ul, ol) > li:nth-child(3),
-  .fig-once.is-playing .fig-once-body > p:nth-child(3) { animation-delay: 400ms; }
-  .fig-once.is-playing .fig-once-body > :is(ul, ol) > li:nth-child(n+4),
-  .fig-once.is-playing .fig-once-body > p:nth-child(n+4) { animation-delay: 600ms; }
+  .fig--once.is-playing .fig-once-body > p,
+  .fig--once.is-playing .fig-once-body > :is(ul, ol) > li { animation: fig-arrive var(--ds-dur-slow) var(--ds-ease) backwards; }
+  .fig--once.is-playing .fig-once-body > :is(ul, ol) > li:nth-child(2),
+  .fig--once.is-playing .fig-once-body > p:nth-child(2) { animation-delay: 200ms; }
+  .fig--once.is-playing .fig-once-body > :is(ul, ol) > li:nth-child(3),
+  .fig--once.is-playing .fig-once-body > p:nth-child(3) { animation-delay: 400ms; }
+  .fig--once.is-playing .fig-once-body > :is(ul, ol) > li:nth-child(n+4),
+  .fig--once.is-playing .fig-once-body > p:nth-child(n+4) { animation-delay: 600ms; }
 }
 @keyframes fig-arrive {
   from { opacity: 0; transform: translateY(8px); }
@@ -240,7 +344,14 @@
     grid-row: 1;
     align-self: start;
     position: sticky;
-    top: 30vh;
+    /* Half the stage's own height above the middle, where the words are read. */
+    top: calc(50vh - 9.5rem);
+  }
+  .pin-stage > .pin-still {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 14rem;
   }
   .pin-stage > .pin-still { grid-area: 1 / 1; visibility: hidden; }
   .pin-stage > .pin-still.is-current { visibility: visible; }
@@ -248,7 +359,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: 60vh;
+    min-height: 45vh;
     margin: 0;
     padding-left: var(--ds-space-4);
     border-left: 3px solid var(--ds-line);

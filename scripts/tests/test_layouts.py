@@ -245,7 +245,7 @@ class GuideTest(unittest.TestCase):
 
     def test_fold_out_is_native_closed_and_has_an_address(self):
         self.assertRegex(self.html, r'<details class="deeper">\s*<summary><span class="deeper-label">Go deeper</span> <span>The real file</span></summary>')
-        self.assertIn('<div class="deeper-body" id="the-real-file">', self.html)
+        self.assertIn('<div class="deeper-body" id="deeper-the-real-file">', self.html)
         self.assertIn("<strong>the fold</strong>", self.html)
         self.assertIn('<div class="highlight copy">', self.html)
 
@@ -279,11 +279,53 @@ class GuideTest(unittest.TestCase):
         self.assertIn("Video for this stop: coming", self.pages["soon"])
         self.assertNotIn("<iframe", self.pages["soon"])
 
+    def test_ids_never_repeat_and_state_rows_and_once_work_on_any_post(self):
+        fold = '{{< deeper title="Same" >}}\nx\n{{< /deeper >}}\n'
+        body = (
+            "## Same\n\n" + fold + fold
+            + '{{< toggle title="T" >}}{{< step label="a" >}}\n- Global: Overridden\n- Project: Wins\n'
+            '- Nested: Does not apply\n- Other words\n{{< /step >}}{{< step label="b" >}}x{{< /step >}}{{< /toggle >}}\n'
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            result, out = build(tmp, {
+                "posts/ids.md": page('title = "Ids"\nlayout = "guide"', body),
+                "posts/story.md": page('title = "Story"', "{{< once >}}\n- One\n{{< /once >}}\n"),
+                "posts/none.md": page('title = "None"'),
+            })
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            html = (out / "posts/ids/index.html").read_text(encoding="utf-8")
+            story = (out / "posts/story/index.html").read_text(encoding="utf-8")
+            none = (out / "posts/none/index.html").read_text(encoding="utf-8")
+        ids = re.findall(r'\sid="?([^" >]+)', html)
+        self.assertEqual(sorted({i for i in ids if ids.count(i) > 1}), [])
+        self.assertIn('id="deeper-same"', html)
+        for kind, name, word in (("over", "Global", "Overridden"), ("win", "Project", "Wins"),
+                                 ("off", "Nested", "Does not apply")):
+            self.assertIn(f'<li class="state state--{kind}"><span class="state-name">{name}</span> '
+                          f'<span class="state-chip">{word}</span></li>', html)
+        self.assertIn("<li>Other words</li>", html)
+        self.assertIn("/js/once.", story)
+        self.assertIn('class="fig fig--once"', story)
+        self.assertNotIn("/js/once.", none)
+
     def test_mistakes_stop_the_build(self):
+        step = '{{< step label="a" >}}x{{< /step >}}'
+        pin = '{{< step label="a" still="s" >}}x{{< /step >}}'
         for name, body, said in (
             ("nested", '{{< deeper >}}\n{{< try-it >}}x{{< /try-it >}}\n{{< /deeper >}}', "would be dropped"),
-            ("one-step", '{{< toggle title="T" >}}{{< step label="a" >}}x{{< /step >}}{{< /toggle >}}', "at least two steps"),
+            ("one-step", '{{< toggle title="T" >}}' + step + '{{< /toggle >}}', "at least two steps"),
             ("no-tool", '{{< in-your-tool claude="x" >}}', "are required"),
+            ("name-in-try-it", '{{< try-it >}}Open <name> now.{{< /try-it >}}', "would be dropped"),
+            ("shortcode-in-try-it", '{{< try-it >}}{{< in-your-tool claude="a" codex="b" cursor="c" >}}{{< /try-it >}}', "would be dropped"),
+            ("name-in-tool", '{{< in-your-tool claude="run <name>" codex="b" cursor="c" >}}', "would be dropped"),
+            ("name-in-still", '{{< pinned >}}{{< step label="a" still="<name>" >}}x{{< /step >}}' + pin + '{{< /pinned >}}', "would be dropped"),
+            ("prose-in-stepper", '{{< stepper title="T" >}}' + step + ' lost words ' + step + '{{< /stepper >}}', "only steps go inside"),
+            ("prose-in-toggle", '{{< toggle title="T" >}}lost words' + step + step + '{{< /toggle >}}', "only steps go inside"),
+            ("prose-in-scrubber", '{{< scrubber title="T" >}}' + step + step + 'lost words{{< /scrubber >}}', "only steps go inside"),
+            ("prose-in-pinned", '{{< pinned >}}' + pin + 'lost words' + pin + '{{< /pinned >}}', "only steps go inside"),
+            ("step-in-deeper", '{{< deeper >}}' + step + '{{< /deeper >}}', "can hold it"),
+            ("step-in-once", '{{< once >}}' + step + '{{< /once >}}', "can hold it"),
+            ("step-in-try-it", '{{< try-it >}}' + step + '{{< /try-it >}}', "can hold it"),
         ):
             with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
                 result, _ = build(tmp, {"posts/bad.md": page('title = "Bad"\nlayout = "guide"', body)})

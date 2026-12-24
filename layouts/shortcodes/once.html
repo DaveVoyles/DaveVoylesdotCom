@@ -1,7 +1,8 @@
 {{- /*
   {{< once title="..." >}} a list or paragraphs {{< /once >}}
-  A story figure: its rows arrive once, when it scrolls into view. At rest, with
-  no script and under reduced motion every row is simply there.
+  A story figure for any post: its rows arrive once, when it scrolls into view.
+  At rest, with no script and under reduced motion every row is simply there.
+  It brings its own script, so only a page that uses it loads one.
 */ -}}
 {{- $body := .Inner | .Page.RenderString (dict "display" "block") -}}
 {{- if in (string $body) "raw HTML omitted" -}}{{- errorf "once: a shortcode or raw HTML inside would be dropped, at %s" .Position -}}{{- end -}}
@@ -11,3 +12,5 @@
 {{- end }}
 <div class="fig-once-body">{{ $body }}</div>
 </figure>
+{{- $js := resources.Get "js/once.js" | resources.Minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>

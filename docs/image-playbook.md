@@ -111,11 +111,16 @@ Markdown.
 ```
 
 A closed "Go deeper" fold-out. `id` is its address (`#starter-file`);
-without it the title makes one, and without either it is numbered by
-position, which moves when the page changes. A link to it opens it. The
-reader test skips it; site search reads it. It takes markdown and code
-fences, **not another shortcode or raw HTML**: the build stops and says
-so.
+without it the address is `deeper-` and the title
+(`#deeper-the-real-file`), and without either it is numbered by
+position, which moves when the page changes. A second fold-out with the
+same address gets its number added. A link to it opens it. The reader
+test skips it; site search reads it.
+
+No shortcode takes **another shortcode or raw HTML** inside it, or in
+`in-your-tool` or `still` text: Hugo would drop it, so the build stops
+and says so. Write a placeholder such as `<name>` in backticks. The
+figures take nothing but steps between their tags.
 
 ```
 {{< in-your-tool claude="..." codex="..." cursor="..." >}}
@@ -126,10 +131,11 @@ Markdown.
 ```
 
 Code a reader should copy takes `{class="copy"}` after a language (use
-`text` if it has none). It gets a "Copy" button.
+`text` if it has none). It gets a header row with a "Copy" button. The
+row names the block by its `title`, or else its language.
 
 ````
-```text {class="copy"}
+```text {class="copy" title="AGENTS.md"}
 the line to copy
 ```
 ````
@@ -149,6 +155,10 @@ What is true in this one.
 {{< /toggle >}}
 ```
 
+Inside a step or a `still`, a list item written `Name: Wins`,
+`Name: Overridden` or `Name: Does not apply` is drawn as a state row:
+highlighted, struck through or dashed. Other items stay plain.
+
 | Shortcode | Controls | Use it for |
 |---|---|---|
 | `toggle` | One button per step | Choosing between a few named cases |
@@ -160,8 +170,9 @@ What is true in this one.
 `pinned` steps also need `still`, the picture for that step, usually
 `still="![what it shows](/images/posts/x.svg)"`. From 1024px the picture
 stays put and scrolling changes it; below that, and with no script, each
-step shows its own still above its words. `once` takes a `title` and
-plain markdown, no steps.
+step shows its own still above its words. A `still` may run over
+several lines inside backticks. `once` takes a `title` and plain
+markdown, no steps, and works on any post, not only a guide.
 
 Write every step so it reads on its own. With no script the page shows
 all of them, one under the other, and that is also what search reads.

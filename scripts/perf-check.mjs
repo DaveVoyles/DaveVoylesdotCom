@@ -382,6 +382,26 @@ async function shots(dir) {
   }
 }
 
+// An animate-once figure really animates: with its rows scrolled into view, the
+// browser is running the animation on every one. The guide demo must have one.
+async function arrives(url) {
+  const { context, page } = await open({ url, throttle: false });
+  const figure = page.locator("[data-once]").first();
+  if (await figure.count()) {
+    await figure.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    const ran = await page
+      .waitForFunction(() => {
+        const rows = [...document.querySelector("[data-once]").querySelectorAll(".fig-once-body > p, .fig-once-body li")];
+        return rows.length && rows.every((row) => row.getAnimations().some((a) => a.animationName === "fig-arrive"));
+      }, null, { timeout: 5000 })
+      .then(() => true, () => false);
+    check(ran, "the animate-once figure animates every row once it is seen");
+  } else if (url === "/guide-demo/") {
+    fail("no animate-once figure on the guide demo");
+  }
+  await context.close();
+}
+
 try {
   console.log(`load average ${loadavg().map((n) => n.toFixed(1)).join(" ")}${args.break ? `, breaking "${args.break}" on purpose` : ""}`);
   if (args.path === DEMO) {
@@ -396,6 +416,7 @@ try {
     await offScreen();
   } else {
     await gate("as a phone picks it", args.path);
+    await arrives(args.path);
   }
   if (args.shots) await shots(args.shots);
 } finally {

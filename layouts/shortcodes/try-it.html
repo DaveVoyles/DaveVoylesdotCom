@@ -1,5 +1,7 @@
 {{- /* {{< try-it >}} markdown {{< /try-it >}} */ -}}
+{{- $body := .Inner | .Page.RenderString (dict "display" "block") -}}
+{{- if in (string $body) "raw HTML omitted" -}}{{- errorf "try-it: a shortcode or raw HTML inside would be dropped, at %s" .Position -}}{{- end -}}
 <aside class="try-it">
 <h2>Try it today</h2>
-{{ .Inner | .Page.RenderString (dict "display" "block") }}
+{{ $body }}
 </aside>

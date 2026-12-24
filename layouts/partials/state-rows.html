@@ -1,0 +1,11 @@
+{{- /*
+  A list item written "Name: Wins", "Name: Overridden" or "Name: Does not apply"
+  becomes a state row. Argument: rendered HTML. Returns HTML.
+*/ -}}
+{{- $html := string . -}}
+{{- range slice (slice "Wins" "win") (slice "Overridden" "over") (slice "Does not apply" "off") -}}
+{{- $find := printf `<li>((?:[^<]|</?(?:strong|em|code)>)*?): %s</li>` (index . 0) -}}
+{{- $put := printf `<li class="state state--%s"><span class="state-name">${1}</span> <span class="state-chip">%s</span></li>` (index . 1) (index . 0) -}}
+{{- $html = replaceRE $find $put $html -}}
+{{- end -}}
+{{- return (safeHTML $html) -}}

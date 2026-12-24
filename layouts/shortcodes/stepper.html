@@ -1,4 +1,4 @@
 {{- /* {{< stepper title="..." ask="..." >}} two or more {{< step >}} {{< /stepper >}} */ -}}
-{{- /* Hugo wants .Inner named here; reading it also runs the steps. */ -}}
-{{- $_ := .Inner -}}
+{{- /* Reading .Inner runs the steps; anything else left in it would be lost. */ -}}
+{{- if trim .Inner " \r\n\t" -}}{{- errorf "stepper: only steps go inside; other words would be dropped, at %s" .Position -}}{{- end -}}
 {{- partial "figure-kit.html" (dict "kind" "stepper" "sc" .) -}}

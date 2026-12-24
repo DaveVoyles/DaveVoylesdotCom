@@ -4,7 +4,7 @@
   and with no script; from 1024px assets/js/guide.js copies the stills into one
   picture that stays put while the words scroll past.
 */ -}}
-{{- $_ := .Inner -}}
+{{- if trim .Inner " \r\n\t" -}}{{- errorf "pinned: only steps go inside; other words would be dropped, at %s" .Position -}}{{- end -}}
 {{- $steps := .Store.Get "steps" -}}
 {{- if lt (len $steps) 2 -}}{{- errorf "pinned: needs at least two steps, at %s" .Position -}}{{- end -}}
 <div class="pinned" data-pinned>
