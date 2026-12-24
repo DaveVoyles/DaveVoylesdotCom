@@ -220,8 +220,8 @@ detail = "Automated checks before merge: tests, lint, claim safety, policy gates
 id = "mcp"
 label = "MCP"
 cluster = "agents"
-x = 65
-y = 58
+x = 68
+y = 59
 detail = "Model Context Protocol interfaces — structured tools so agents share one contract for vault search, boards, and external systems instead of ad-hoc scrapes."
 
 [[about.constellation.nodes]]

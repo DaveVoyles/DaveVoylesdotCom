@@ -3,8 +3,8 @@
 // at PaperMod commit 154d006e0182dfc7da38008323976b02e6bfab4a. Three
 // intentional changes from that vendored copy: the initSearch() trigger at
 // the bottom of this file (see the comment there), the query kept in the
-// address as ?q= so Back and reload show the same results, and the line and links shown
-// when nothing matches (layouts/search.html). If PaperMod's own
+// address as ?q= so Back and reload show the same results, and the line shown when
+// nothing matches, with links on while no results are listed (layouts/search.html). If PaperMod's own
 // fastsearch.js changes upstream, re-diff against the new version and
 // re-apply them rather than assuming this fork is still current.
 import * as params from '@params';
@@ -66,10 +66,11 @@ const reset = () => {
     showNoMatch(false);
 };
 
-// The same words as the Ctrl/Cmd-K palette (cmdk.js).
+// The links on show whenever no results are listed; `show` adds the no-match
+// line, in the same words as the Ctrl/Cmd-K palette (cmdk.js).
 const showNoMatch = (show) => {
     if (noMatch) {
-        noMatch.hidden = !show;
+        noMatch.hidden = resList.childElementCount > 0;
     }
     if (status) {
         status.textContent = show ? `No posts match “${sInput.value.trim()}”` : '';

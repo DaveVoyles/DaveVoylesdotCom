@@ -70,6 +70,11 @@ class LayoutTest(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
+    def test_search_offers_ways_on_before_anything_is_typed(self):
+        nav = re.search(r'<nav id="?searchNone"?[^>]*>', self.pages["search/index.html"])
+        self.assertIsNotNone(nav)
+        self.assertNotIn("hidden", nav.group(0))
+
     def test_every_post_ends_with_the_follow_line_above_older_and_newer(self):
         for name in self.posts:
             with self.subTest(post=name):

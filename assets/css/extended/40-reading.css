@@ -534,7 +534,7 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 .searchResults li:hover,
 .searchResults li:focus-within { transform: none; border-color: var(--ds-primary); }
 
-/* ---- Ways on: the 404 page and a search with no match ---- */
+/* ---- Ways on: the 404 page and a search with no results ---- */
 .onward { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3); margin-top: var(--ds-space-5); }
 .onward[hidden] { display: none; }
 .onward a {
@@ -554,6 +554,21 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 .onward a.onward-main:hover { border-color: var(--ds-btn-hover); background: var(--ds-btn-hover); color: var(--ds-on-btn); }
 .onward-note { margin-top: var(--ds-space-5); font-size: var(--ds-fs-4); color: var(--ds-ink-secondary); overflow-wrap: anywhere; }
 .onward-note:empty { display: none; }
-.not-found { padding-bottom: 0; }
-.not-found ~ .onward-note { margin-top: var(--ds-space-3); text-align: center; }
+.not-found { flex-direction: column; padding-bottom: 0; line-height: 1; }
+/* The eight stop colours in order, under the number. */
+.not-found::after {
+  content: "";
+  display: block;
+  width: 12rem;
+  height: var(--ds-space-2);
+  margin: var(--ds-space-5) auto 0;
+  border-radius: var(--ds-radius-full);
+  background: linear-gradient(90deg, var(--ds-stop-1), var(--ds-stop-2), var(--ds-stop-3), var(--ds-stop-4), var(--ds-stop-5), var(--ds-stop-6), var(--ds-stop-7), var(--ds-stop-8));
+}
+.not-found ~ .onward-note { margin-top: var(--ds-space-4); text-align: center; }
 .not-found ~ .onward { justify-content: center; }
+/* A phone with its toolbars up: the whole page fits without a scroll. */
+@media (max-height: 760px) {
+  .not-found { padding-top: var(--ds-space-5); font-size: var(--ds-fs-display); }
+  .main:has(> .not-found) ~ .site-foot { margin-top: var(--ds-space-5); }
+}
