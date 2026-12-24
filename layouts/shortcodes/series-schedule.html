@@ -6,7 +6,7 @@
   draft vs now, so the daily Pages rebuild flips a row without a commit.
   Future parts are listed but not linked (those URLs 404 until their date).
 */ -}}
-{{- $data := index .Site.Data.series "agent-production-system" -}}
+{{- $data := index hugo.Data.series "agent-production-system" -}}
 {{- if not $data -}}
 {{- errorf "series-schedule: missing data/series/agent-production-system.yaml — run scripts/sync-series-schedule.py" -}}
 {{- end -}}

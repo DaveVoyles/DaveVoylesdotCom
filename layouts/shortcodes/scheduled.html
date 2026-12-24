@@ -1,0 +1,10 @@
+{{- /* {{< scheduled "10.6" "slug" "coming Month D" >}}Title{{< /scheduled >}}
+   One map entry for a scheduled post. Links the title to /posts/slug/ once
+   that post is in the build. Before its date a production build leaves future
+   posts out, so the title stays plain text with the note, and the daily
+   rebuild turns it into a link. */ -}}
+{{- with site.GetPage (printf "/posts/%s" (.Get 1)) -}}
+<strong>{{ $.Get 0 }} · <a href="{{ .RelPermalink }}">{{ $.Inner }}</a></strong>
+{{- else -}}
+<strong>{{ .Get 0 }} · {{ .Inner }}</strong> <em>({{ .Get 2 }})</em>
+{{- end -}}

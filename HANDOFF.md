@@ -12,5 +12,5 @@
 
 - `make check` runs in the deploy job, so a new content gate must land in the same pull request as the change that makes every existing and scheduled post pass it. Otherwise publishing stops.
 - `make check` requires an internal `/posts/` link to have a real `content/posts/<slug>.md`. An alias is not enough for that gate.
-- The hosted build pins the site engine at one version, and a newer local version fails on two templates. Build with the pinned version.
+- The site builds on the hosted build's pinned engine (0.164.0) and on the newer local one (0.173). The pin stays; do not use a template field that only one of them has.
 - `make test` and the hosted build list test files by name; a new test file runs only once it is added to both.

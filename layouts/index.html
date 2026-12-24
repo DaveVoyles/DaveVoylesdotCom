@@ -38,7 +38,7 @@
 
   {{- with $home.start_here }}
   <section class="ledger-section ledger-start" aria-labelledby="ledger-start">
-    <h2 class="ledger-kicker" id="ledger-start">Start here</h2>
+    <h2 class="ledger-kicker" id="ledger-start"><a href="{{ "start-here/" | relURL }}">Start here</a></h2>
     <ol class="ledger-start-list">
       {{- range . }}
       {{- $pick := . }}
