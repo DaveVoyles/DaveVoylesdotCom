@@ -1,6 +1,6 @@
 {{- /*
-  Home: "Ledger". The writing is the product, so the home page is a hero with one
-  quiet motion look (shader-loop, a contour field) over a typographic index of posts.
+  Home: "Ledger". The writing is the product, so the home page is a hero over a
+  still backdrop (30-home.css) and a typographic index of posts.
   No full archive here (ADR 0010): featured + a short recent run + a link to /archives/.
   Config: params.home in hugo.toml.
 */ -}}
@@ -18,8 +18,6 @@
 <div class="ledger" id="home">
 
   <header class="ledger-hero">
-    {{- $heroJS := resources.Get "js/home-hero-webgl.js" | resources.Minify | fingerprint }}
-    <div class="ledger-look" data-webgl-src="{{ $heroJS.RelPermalink }}" aria-hidden="true"></div>
     <div class="ledger-hero-in">
       <h1 class="ledger-title">{{ site.Title }}</h1>
       <div class="ledger-intro">

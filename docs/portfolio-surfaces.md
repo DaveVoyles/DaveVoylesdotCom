@@ -5,7 +5,7 @@ For writing posts, see [`authoring-guide.md`](authoring-guide.md). For
 platform basics (static hosting, images), see [`platform-guide.md`](platform-guide.md).
 
 **Read this before changing** `/`, `/about/`, constellation topology,
-homepage projects, or anything under `assets/js/*webgl*` / `about-constellation*`.
+homepage projects, or anything under `assets/js/about-constellation*`.
 
 ---
 
@@ -35,13 +35,13 @@ posts = calm reading. Don’t put About-level WebGL noise on every post page.
 | [`hugo.toml`](../hugo.toml) → `[params.home]` / `[[params.home.projects]]` | Home counts, toggles, status line, **projects cards** |
 | [`hugo.toml`](../hugo.toml) → `[params.homeInfoParams]` | Sidebar bio (every page), avatar |
 | [`content/about.md`](../content/about.md) | About copy + structured data under `[about]` front matter |
-| [`layouts/index.html`](../layouts/index.html) | Home "Ledger" (hero with one motion look, writing index, building, topics) |
+| [`layouts/index.html`](../layouts/index.html) | Home "Ledger" (hero, writing index, building, topics) |
 | [`layouts/about.html`](../layouts/about.html) | About portfolio layout |
 | [`layouts/partials/about-constellation.html`](../layouts/partials/about-constellation.html) | SVG constellation + JSON blob for WebGL |
 | [`layouts/partials/sidebar.html`](../layouts/partials/sidebar.html) | Persistent bio rail |
 | [`assets/css/extended/00-tokens.css`](../assets/css/extended/00-tokens.css) | Shared `--ds-*` color/type/space/motion tokens |
-| [`assets/css/extended/custom.css`](../assets/css/extended/custom.css) | Console theme + home + About styles (PaperMod aliases) |
-| [`assets/js/home.js`](../assets/js/home.js) | Mounts the shader-loop look (`static/motion/looks/shader-loop/`) behind the hero |
+| [`assets/css/extended/custom.css`](../assets/css/extended/custom.css) | Post, list and About styles (PaperMod aliases) |
+| [`assets/js/home.js`](../assets/js/home.js) | Home thumbnail fade-in |
 | [`assets/js/about-constellation.js`](../assets/js/about-constellation.js) | About cluster highlight + Three.js constellation |
 | [`layouts/graph.html`](../layouts/graph.html) | Post graph page (separate stack: force-graph CDN) |
 
@@ -67,7 +67,7 @@ layout dir is `_partials/` on current PaperMod).
 
 Home **does not paginate the full post archive**. It shows:
 
-1. **Hero** — name, the avatar from `[params.homeInfoParams]` and one line (`params.home.hero_line`) over one quiet motion look (shader-loop contour field; paused off-screen, one still frame under reduced motion)  
+1. **Hero** — name, the avatar from `[params.homeInfoParams]` and one line (`params.home.hero_line`) over a still CSS backdrop (`30-home.css`)  
 2. **Start here** — three posts from `[[params.home.start_here]]` (`page` is the file name under `content/posts/`); not counted in the caps  
 3. **Writing** — newest `featured_count` post with summary, then `recent_count` posts as a dated index, then a link to `/archives/`. Each row has a 16 by 9 WebP thumbnail (480 by 270, centre crop of the cover). A post can set `thumb = "/images/posts/<file>"` in front matter to override a cover that crops badly; a post with no image gets a token-coloured tile (`layouts/partials/home-thumb.html`)  
 4. **Currently building** — `[[params.home.building]]`  
@@ -85,7 +85,6 @@ Config: `[params.home]` in `hugo.toml`.
 | Currently building strip | `[[params.home.building]]` — `label`, `note`, optional `url`; toggle `show_building` |
 | Add/edit a project card | `[[params.home.projects]]` — `title`, `badge`, `blurb`, `url`, `url_label`, optional `secondary_url` / `secondary_label` |
 | Show more/fewer recent posts | `params.home.recent_count` |
-| Turn off WebGL hero | `params.home.show_webgl_hero = false` |
 | Turn off projects section | `params.home.show_projects = false` |
 | Case study post | `content/posts/agent-production-system.md` (feeds Featured/Recent as newest) |
 | Agent production **series** | `docs/series/agent-production-system.md` + 6 draft posts; release with `./scripts/release-series-post.sh <slug>` |
@@ -188,7 +187,6 @@ Hard rules that have already bitten agents:
 
 | Page | Script | Library | Purpose |
 |------|--------|---------|---------|
-| Home | `static/motion/looks/shader-loop/` (iframe, own tiny engine) | none | Contour-line field behind hero; no CDN |
 | About | `about-constellation.js` | Three.js r170 CDN (UMD) | 3D system map + orbit drag |
 | Graph | inline in `graph.html` | force-graph CDN | 2D force layout of posts |
 
@@ -197,7 +195,7 @@ Hard rules that have already bitten agents:
 - Load Three via dynamic `<script>` only when the host element exists and
   WebGL is available  
 - Fingerprint + minify site JS through Hugo `resources.Get`  
-- Read `--accent` from CSS for palette alignment  
+- Read colours from the CSS tokens for palette alignment  
 - No React/bundler — keep the static Hugo pipeline  
 
 **Do not** add a webpack/Vite app for these surfaces unless Dave
@@ -205,18 +203,16 @@ explicitly wants a stack change (would be an ADR).
 
 ---
 
-## Console theme / CSS
+## Theme / CSS
 
-Site styling is **not** stock PaperMod defaults anymore.
+One light theme ("Daylight Ribbon", [`design/0009-brief.md`](design/0009-brief.md)).
 
-- File: `assets/css/extended/custom.css` (exists; loads after theme CSS)  
-- Light + dark CSS variables, green accent (`--accent`), monospace chrome  
-- Home classes: `.home-*`  
-- About classes: `.about-*`  
-- Sidebar/shell: plan 0004 (`.page-shell`, `.sidebar-bio`, TOC rail)  
-
-Prefer theme tokens (`var(--accent)`, `var(--entry)`, …) over hard-coded
-colors so light/dark stay coherent.
+- Tokens and fonts: `assets/css/extended/00-tokens.css` (colours live only there)
+- Header, menu, footer, search palette: `assets/css/extended/20-chrome.css`
+- Components: `assets/css/extended/custom.css`; home: `30-home.css`
+- Home classes: `.ledger-*`
+- About classes: `.about-*`
+- Sidebar/shell: plan 0004 (`.page-shell`, `.sidebar-bio`, TOC rail)
 
 ---
 
@@ -306,6 +302,6 @@ hugo server -D
 - [ ] `/about/` — former TPM framing; constellation labels make sense  
 - [ ] Pills/nodes highlight clusters; reduced-motion still usable  
 - [ ] Project links open correctly  
-- [ ] Light + dark still readable with console accent  
+- [ ] Readable in the one light theme  
 
 Ship via branch + PR (or repo’s usual land path); never force-push `main`.
