@@ -9,6 +9,9 @@ tags = ["claim safety", "AI agents", "resume", "TPM", "writing"]
 topics = ["Tech", "AI and Agents"]
 series = ["Agent production system"]
 series_weight = 5
+stop = "check"
+post_kind = "story"
+cover_object = "balance-scale"
 [cover]
 image = "/images/posts/claim-safety-fluent-not-true.jpg"
 alt = "Two steel plates on a bench, one honestly stamped, one only shiny"

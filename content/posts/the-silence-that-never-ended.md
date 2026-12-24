@@ -7,6 +7,9 @@ description = "About one render in 25 just stopped talking: no error, no finish.
 categories = ['Programming', 'AI']
 tags = ['Build-log', 'ffmpeg', 'timeouts', 'ops', 'AI agents']
 topics = ['Tech', 'AI and Agents']
+stop = "run"
+post_kind = "story"
+cover_object = "hourglass"
 [cover]
 image = '/images/posts/the-silence-that-never-ended-cover.png'
 social = '/images/posts/the-silence-that-never-ended-cover-social.png'

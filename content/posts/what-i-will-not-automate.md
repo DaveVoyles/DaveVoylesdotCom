@@ -9,6 +9,9 @@ tags = ["AI agents", "governance", "TPM", "ethics", "leadership"]
 topics = ["Tech", "AI and Agents"]
 series = ["Agent production system"]
 series_weight = 6
+stop = "control"
+post_kind = "guide"
+cover_object = "stop-sign"
 [cover]
 image = "/images/posts/boundaries-irreversible-action-gate.jpg"
 alt = "Hand on a red irreversible-action gate control, with force-push, prod-destroying ops, and legal/compliance locked out"

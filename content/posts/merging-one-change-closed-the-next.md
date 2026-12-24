@@ -8,6 +8,9 @@ categories = ['Programming', 'AI']
 tags = ['Pattern', 'pull requests', 'git', 'automation', 'AI agents']
 topics = ['Tech', 'AI and Agents']
 aliases = ['/posts/landing-closed-the-next-pr/']
+stop = "run"
+post_kind = "story"
+cover_object = "dominoes"
 [cover]
 image = '/images/posts/landing-closed-the-next-pr-cover-direction-2.gif'
 still = '/images/posts/landing-closed-the-next-pr-cover-direction-2-final.png'

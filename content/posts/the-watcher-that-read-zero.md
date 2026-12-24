@@ -7,6 +7,9 @@ description = "A small script meant to hand my laptop to the test machinery when
 categories = ['Programming', 'AI']
 tags = ['automation', 'ops', 'macOS', 'How-to']
 topics = ['Tech', 'AI and Agents']
+stop = "run"
+post_kind = "story"
+cover_object = "motion-sensor"
 [cover]
 image = "/images/posts/the-watcher-that-read-zero-cover.png"
 alt = "A single dark monitor alone on a desk edge, its readout a flat bar with no fill, standing for a watcher that measured nothing"

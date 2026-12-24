@@ -44,6 +44,7 @@ test:
 	./scripts/tests/test-sync-series-schedule.sh
 	python3 scripts/tests/test_topics_mapping.py
 	python3 scripts/tests/test_triage_stale_content.py
+	python3 scripts/tests/test_stop_fields.py
 
 list-future: submodules
 	hugo list future
