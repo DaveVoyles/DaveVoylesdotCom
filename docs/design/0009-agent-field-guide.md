@@ -244,7 +244,7 @@ These steps make words public under Dave's name, or need something only he can d
 
 - **Every gate lands with its fix.** The deploy job runs the content gate, so each new gate is turned on in the pull request that makes every existing and scheduled post pass it (D8, D11, D17).
 - **Every new test is added by name.** `make test` and the hosted build list tests one by one; each card that adds a test file adds it to both.
-- **Builders use the pinned site engine.** The hosted build pins one version and a newer one fails on two templates. Moving to a newer version is out of scope.
+- **The site builds on both site engines.** It builds on the hosted build's pinned version (0.164.0) and on the newer local one (0.173). The pin stays; moving it is out of scope.
 - **D3.** `scripts/reader-test.py` with `scripts/tests/test_reader_test.py`, which scores recorded answers so the test suite needs no model. Question files live in `data/reader-tests/`. A live run needs a model login, so it happens on a fleet machine through the fleet's launcher, and only the scores go into a pull request.
 - **D6.** `scripts/perf-check.mjs` drives a headless browser on the phone profile; `make perf` runs it. The author and the reviewer both run it, and the output is attached to the pull request, because the hosted build cannot give steady timings. `scripts/tests/scene-level.test.mjs` tests the level-picking rules without a browser.
 - **D8.** The stop, kind and object gate is in `scripts/check-content.sh`, tested by `scripts/tests/test_stop_fields.py`.
