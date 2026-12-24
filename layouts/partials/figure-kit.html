@@ -23,8 +23,12 @@
 <button type="button" data-move="1">Next</button>
 {{- else -}}
 <input type="range" min="0" max="{{ sub (len $steps) 1 }}" step="1" value="0" aria-label="{{ $ask | default $title }}" aria-valuetext="{{ (index $steps 0).label }}">
-<span class="fig-ends" aria-hidden="true"><span>{{ (index $steps 0).label }}</span><span>{{ (index $steps (sub (len $steps) 1)).label }}</span></span>
-<output>{{ (index $steps 0).label }}</output>
+{{- end -}}
+{{- /* Every label under the control, the current one marked; a tap jumps to it. */ -}}
+{{- if ne $kind "toggle" }}
+<span class="fig-rail">
+{{- range $i, $s := $steps }}<button type="button" data-show="{{ $i }}" aria-pressed="{{ if $i }}false{{ else }}true{{ end }}">{{ $s.label }}</button>{{ end -}}
+</span>
 {{- end -}}
 </div>
 </div>

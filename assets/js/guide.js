@@ -70,9 +70,17 @@
       if (range) {
         range.value = at;
         range.setAttribute("aria-valuetext", panels[at].dataset.label);
-        fig.querySelector("output").textContent = panels[at].dataset.label;
       }
     };
+    // On a stepper the arrow keys step too, and Home and End go to the ends.
+    if (fig.dataset.fig === "stepper") {
+      fig.querySelector(".fig-controls").addEventListener("keydown", (e) => {
+        const to = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: panels.length - 1 }[e.key];
+        if (to === undefined || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        show(to);
+      });
+    }
     fig.addEventListener("click", (e) => {
       const button = e.target.closest(".fig-controls button");
       if (button) show(button.dataset.show ? +button.dataset.show : at + +button.dataset.move);
@@ -108,6 +116,10 @@
     wide.addEventListener("change", links);
     links();
     pinned.prepend(stage);
+    // Stick with the picture's middle level with the middle of the screen.
+    if (window.ResizeObserver) {
+      new ResizeObserver(() => stage.style.setProperty("--ds-pin-half", `${stage.offsetHeight / 2}px`)).observe(stage);
+    }
     pinned.classList.add("is-live");
     show(0);
     const observer = new IntersectionObserver((entries) => {

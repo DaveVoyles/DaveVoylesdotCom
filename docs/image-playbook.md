@@ -155,15 +155,33 @@ What is true in this one.
 {{< /toggle >}}
 ```
 
-Inside a step or a `still`, a list item written `Name: Wins`,
-`Name: Overridden` or `Name: Does not apply` is drawn as a state row:
-highlighted, struck through or dashed. Other items stay plain.
+Inside a step or a `still`, three things are drawn specially, all in
+plain markdown:
+
+```
+- project/
+  - **src/**
+    - legacy/
+
+* Project\
+  indent with 4 spaces: Wins
+
+> The one sentence that says what happens here.
+```
+
+- **Folder list:** list items ending in `/`, nested as the folders are.
+  The bold one is the current folder.
+- **State row:** an item written `Name: Wins`, `Name: Overridden` or
+  `Name: Does not apply`, drawn highlighted, struck through or dashed. A
+  trailing backslash puts a rule under the name. Start this list with
+  `*` when it follows a folder list, or markdown joins the two.
+- **Result bar:** a quote (`>`).
 
 | Shortcode | Controls | Use it for |
 |---|---|---|
 | `toggle` | One button per step | Choosing between a few named cases |
-| `stepper` | "Prev" and "Next" | A sequence read in order |
-| `scrubber` | A slider | A range with a direction: less to more, early to late |
+| `stepper` | "Prev", "Next", the step names, arrow keys | A sequence read in order |
+| `scrubber` | A slider and the step names | A range with a direction: less to more, early to late |
 | `pinned` | Scrolling | A picture that stays while the words change it |
 | `once` | None | Story pages: a list whose rows arrive once, on first sight |
 

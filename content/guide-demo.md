@@ -21,72 +21,99 @@ Placeholder text for the main line. Placeholder text for the main line. Placehol
 
 {{< toggle title="Near beats far" ask="Where is the agent working?" >}}
 {{< step label="At the project root" >}}
-- Global: Overridden
-- Project: Wins
-- Nested: Does not apply
+- **project/**
+  - src/
+    - legacy/
 
-At the project root, Project beats Global: indent with 4 spaces.
+* Global\
+  Placeholder rule: Overridden
+* Project\
+  indent with 4 spaces: Wins
+* Nested\
+  indent with tabs: Does not apply
+
+> At the project root, Project beats Global: indent with 4 spaces.
 {{< /step >}}
 {{< step label="In the src folder" >}}
-- Global: Overridden
-- Project: Wins
-- Nested: Does not apply
+- project/
+  - **src/**
+    - legacy/
 
-In the src folder, Project still wins: indent with 4 spaces.
+* Global\
+  Placeholder rule: Overridden
+* Project\
+  indent with 4 spaces: Wins
+* Nested\
+  indent with tabs: Does not apply
+
+> In the src folder, Project still wins: indent with 4 spaces.
 {{< /step >}}
 {{< step label="In src/legacy" >}}
-- Global: Overridden
-- Project: Overridden
-- Nested: Wins
+- project/
+  - src/
+    - **legacy/**
 
-In src/legacy, the Nested file is closest, so it wins: indent with tabs.
+* Global\
+  Placeholder rule: Overridden
+* Project\
+  indent with 4 spaces: Overridden
+* Nested\
+  indent with tabs: Wins
+
+> In src/legacy, the Nested file is closest, so it wins: indent with tabs.
 {{< /step >}}
 {{< /toggle >}}
 
 {{< stepper title="Near beats far" ask="Where is the agent working?" >}}
 {{< step label="At the project root" >}}
-At the project root, Project beats Global: indent with 4 spaces.
+> At the project root, Project beats Global: indent with 4 spaces.
 {{< /step >}}
 {{< step label="In the src folder" >}}
-In the src folder, Project still wins: indent with 4 spaces.
+> In the src folder, Project still wins: indent with 4 spaces.
 {{< /step >}}
 {{< step label="In src/legacy" >}}
-In src/legacy, the Nested file is closest, so it wins: indent with tabs.
+> In src/legacy, the Nested file is closest, so it wins: indent with tabs.
 {{< /step >}}
 {{< /stepper >}}
 
 {{< scrubber title="Near beats far" ask="Where is the agent working?" >}}
 {{< step label="At the project root" >}}
-At the project root, Project beats Global: indent with 4 spaces.
+> At the project root, Project beats Global: indent with 4 spaces.
 {{< /step >}}
 {{< step label="In the src folder" >}}
-In the src folder, Project still wins: indent with 4 spaces.
+> In the src folder, Project still wins: indent with 4 spaces.
 {{< /step >}}
 {{< step label="In src/legacy" >}}
-In src/legacy, the Nested file is closest, so it wins: indent with tabs.
+> In src/legacy, the Nested file is closest, so it wins: indent with tabs.
 {{< /step >}}
 {{< /scrubber >}}
 
 {{< pinned >}}
-{{< step label="At the project root" still=`**At the project root**
+{{< step label="At the project root" still=`- **project/**
+  - src/
+    - legacy/
 
-- Global: Overridden
-- Project: Wins
-- Nested: Does not apply` >}}
+* Global: Overridden
+* Project: Wins
+* Nested: Does not apply` >}}
 At the project root, Project beats Global: indent with 4 spaces.
 {{< /step >}}
-{{< step label="In the src folder" still=`**In the src folder**
+{{< step label="In the src folder" still=`- project/
+  - **src/**
+    - legacy/
 
-- Global: Overridden
-- Project: Wins
-- Nested: Does not apply` >}}
+* Global: Overridden
+* Project: Wins
+* Nested: Does not apply` >}}
 In the src folder, Project still wins: indent with 4 spaces.
 {{< /step >}}
-{{< step label="In src/legacy" still=`**In src/legacy**
+{{< step label="In src/legacy" still=`- project/
+  - src/
+    - **legacy/**
 
-- Global: Overridden
-- Project: Overridden
-- Nested: Wins` >}}
+* Global: Overridden
+* Project: Overridden
+* Nested: Wins` >}}
 In src/legacy, the Nested file is closest, so it wins: indent with tabs.
 {{< /step >}}
 {{< /pinned >}}

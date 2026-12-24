@@ -10,6 +10,14 @@
   --ds-stop-tint: var(--ds-surface);
   max-width: var(--ds-column);
   margin-inline: auto;
+  font-family: "Inter Tight", "Inter Tight Fallback", var(--ds-font-body);
+}
+/* Arial set to Inter Tight's width, so a guide's lines do not rewrap (and the
+   page jump) when the web font arrives. */
+@font-face {
+  font-family: "Inter Tight Fallback";
+  src: local("Arial");
+  size-adjust: 95.8%;
 }
 .guide.stop-1 { --ds-stop: var(--ds-stop-1); --ds-stop-text: var(--ds-stop-1-text); --ds-stop-tint: var(--ds-stop-1-tint); }
 .guide.stop-2 { --ds-stop: var(--ds-stop-2); --ds-stop-text: var(--ds-stop-2-text); --ds-stop-tint: var(--ds-stop-2-tint); }
@@ -38,6 +46,8 @@
   transform: rotate(45deg);
 }
 .guide-header h1 { text-wrap: balance; }
+/* A guide's first paragraph reads like the rest, not as a lead. */
+.post-content.guide-body > p:first-child { font-size: inherit; line-height: inherit; color: inherit; }
 
 /* ---- Go deeper ---- */
 /* The summary fills the card's width, so its focus ring sits inside the card
@@ -147,7 +157,7 @@
   color: var(--ds-ink);
 }
 .guide-body .fig h3 { margin: 0; font-size: var(--ds-fs-5); }
-.post-content .fig > figcaption { margin: 0; font-family: var(--ds-font-display); font-size: var(--ds-fs-5); font-weight: 700; color: var(--ds-ink); text-align: start; }
+.post-content .fig > figcaption { margin: 0; line-height: 1.12; font-family: var(--ds-font-display); font-size: var(--ds-fs-5); font-weight: 700; color: var(--ds-ink); text-align: start; }
 .fig-ask { color: var(--ds-ink-muted); font-size: var(--ds-fs-3); }
 .guide-body .fig-top .fig-ask { margin: var(--ds-space-1) 0 0; }
 .fig-controls { display: none; }
@@ -169,9 +179,8 @@
 .fig.is-live .fig-panels { display: grid; grid-template-columns: minmax(0, 1fr); }
 .fig.is-live .fig-panel { grid-area: 1 / 1; visibility: hidden; }
 .fig.is-live .fig-panel.is-current { visibility: visible; }
-/* The chosen button or the slider's value already says the name. */
-.fig--toggle.is-live .fig-panel > .fig-label,
-.fig--scrubber.is-live .fig-panel > .fig-label {
+/* The marked button already says the name. */
+.fig.is-live .fig-panel > .fig-label {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -236,22 +245,65 @@
   background: var(--ds-stop-text);
   box-shadow: var(--ds-shadow-1);
 }
-.fig-ends {
-  display: flex;
-  flex: 1 1 100%;
-  justify-content: space-between;
-  gap: var(--ds-space-4);
-  font-size: var(--ds-fs-3);
+/* Stepper and scrubber: every label under the control, the current one marked.
+   Three fit a phone side by side; more wrap. */
+.fig-rail { display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: var(--ds-space-2); }
+.fig-controls .fig-rail button {
+  flex: 1 1 5rem;
+  min-width: 0;
+  padding-inline: 2px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: transparent;
   color: var(--ds-ink-muted);
+  text-wrap: balance;
 }
-.fig-ends > :last-child { text-align: end; }
-.fig-controls output {
-  flex: 1 1 100%;
-  font-weight: 700;
+.fig-controls .fig-rail button[aria-pressed="true"] {
+  border-color: var(--ds-stop);
+  background: var(--ds-stop-tint);
+  color: var(--ds-stop-text); /* same weight as the rest, or a tap would rewrap */
+}
+
+/* A quote inside a figure is the result bar. */
+.post-content .fig blockquote {
+  margin: var(--ds-space-4) 0 0;
+  padding: var(--ds-space-4);
+  border: 0;
+  border-radius: 12px;
+  background: var(--ds-ink);
+  color: var(--ds-on-btn);
   font-size: var(--ds-fs-4);
-  text-align: center;
-  color: var(--ds-stop-text);
+  font-weight: 600;
+  line-height: 1.45;
 }
+.post-content .fig blockquote > p { margin: 0; }
+
+/* A list item ending in "/" (layouts/partials/state-rows.html). */
+.post-content .folder { margin: 0; list-style: none; }
+.post-content ul:has(> .folder) { margin: 0; padding: var(--ds-space-2); border-radius: 12px; background: var(--ds-canvas); text-align: start; }
+.post-content .folder > ul { padding: 0 0 0 var(--ds-space-5); }
+.folder-name {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  min-height: 36px;
+  padding: 0 var(--ds-space-2);
+  border: 2px solid transparent;
+  border-radius: var(--ds-radius-md);
+  font: 500 var(--ds-fs-3) var(--ds-font-mono);
+  color: var(--ds-ink);
+}
+.folder-name::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 4h6l2 2h8v10H2z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 4h6l2 2h8v10H2z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.folder.is-current > .folder-name { border-color: var(--ds-stop); background: var(--ds-surface); font-weight: 700; }
+.fig-panel ul:has(> .folder) + ul { margin-top: var(--ds-space-2); }
 
 /* A list item written "Name: Wins" (layouts/partials/state-rows.html). */
 .post-content ul:has(> .state) { margin-inline: 0; padding: 0; list-style: none; }
@@ -271,6 +323,7 @@
   text-align: start;
 }
 .state-name { font-weight: 700; }
+.state-text > span { display: block; text-wrap: balance; }
 .state-chip {
   flex: none;
   padding: var(--ds-space-1) var(--ds-space-3);
@@ -281,7 +334,9 @@
 }
 .post-content li.state--win { border-color: var(--ds-stop); background: var(--ds-stop-tint); }
 .state--win .state-chip { background: var(--ds-stop-text); color: var(--ds-on-btn); }
-.state--over .state-name { text-decoration: line-through 2px; }
+/* Overridden strikes the rule, or the name when there is no rule. */
+.state--over > .state-name,
+.state--over .state-rule { text-decoration: line-through 1px; }
 .post-content li.state--over,
 .post-content li.state--off { color: var(--ds-ink-muted); }
 .post-content li.state--off { border-style: dashed; border-color: var(--ds-line-strong); background: var(--ds-surface); }
@@ -344,8 +399,9 @@
     grid-row: 1;
     align-self: start;
     position: sticky;
-    /* Half the stage's own height above the middle, where the words are read. */
-    top: calc(50vh - 9.5rem);
+    /* Half the stage's own height above the middle, where the words are read;
+       guide.js measures it. */
+    top: max(var(--ds-space-4), calc(50vh - var(--ds-pin-half, 9.5rem)));
   }
   .pin-stage > .pin-still {
     display: flex;

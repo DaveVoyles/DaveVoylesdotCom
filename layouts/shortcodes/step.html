@@ -6,6 +6,7 @@
 */ -}}
 {{- if not (and .Parent (.Get "label")) -}}{{- errorf "step: needs a figure around it and a label, at %s" .Position -}}{{- end -}}
 {{- if not (in (slice "stepper" "toggle" "scrubber" "pinned") .Parent.Name) -}}{{- errorf "step: only a stepper, toggle, scrubber or pinned can hold it, not %s, at %s" .Parent.Name .Position -}}{{- end -}}
+{{- if and (.Get "still") (ne .Parent.Name "pinned") -}}{{- errorf "step: still is only for pinned; %s would drop it, at %s" .Parent.Name .Position -}}{{- end -}}
 {{- $body := .Inner | .Page.RenderString (dict "display" "block") -}}
 {{- $still := "" -}}
 {{- with .Get "still" -}}{{- $still = . | $.Page.RenderString (dict "display" "block") -}}{{- end -}}

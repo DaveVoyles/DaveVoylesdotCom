@@ -308,6 +308,20 @@ class GuideTest(unittest.TestCase):
         self.assertIn('class="fig fig--once"', story)
         self.assertNotIn("/js/once.", none)
 
+    def test_folder_list_layer_rule_result_bar_and_step_labels(self):
+        state = ("- **project/**\n  - src/\n\n* Project\\\n  indent with 4 spaces: Wins\n\n> Result.\n")
+        body = ('{{< stepper title="S" >}}{{< step label="a" >}}\n' + state
+                + '{{< /step >}}{{< step label="b" >}}x{{< /step >}}{{< /stepper >}}\n')
+        with tempfile.TemporaryDirectory() as tmp:
+            result, out = build(tmp, {"posts/rows.md": page('title = "Rows"\nlayout = "guide"', body)})
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            html = (out / "posts/rows/index.html").read_text(encoding="utf-8")
+        self.assertIn('<li class="folder is-current" aria-current="true"><span class="folder-name">project/</span>', html)
+        self.assertIn('<li class="folder"><span class="folder-name">src/</span></li>', html)
+        self.assertIn('<span class="state-name">Project</span><span class="state-rule">indent with 4 spaces</span>', html)
+        self.assertRegex(html, r"<blockquote>\s*<p>Result.</p>")
+        self.assertIn('<button type="button" data-show="1" aria-pressed="false">b</button>', html)
+
     def test_mistakes_stop_the_build(self):
         step = '{{< step label="a" >}}x{{< /step >}}'
         pin = '{{< step label="a" still="s" >}}x{{< /step >}}'
@@ -326,6 +340,10 @@ class GuideTest(unittest.TestCase):
             ("step-in-deeper", '{{< deeper >}}' + step + '{{< /deeper >}}', "can hold it"),
             ("step-in-once", '{{< once >}}' + step + '{{< /once >}}', "can hold it"),
             ("step-in-try-it", '{{< try-it >}}' + step + '{{< /try-it >}}', "can hold it"),
+            ("still-on-toggle", '{{< toggle title="T" >}}' + pin + step + '{{< /toggle >}}', "still is only for pinned"),
+            ("still-on-stepper", '{{< stepper title="T" >}}' + pin + step + '{{< /stepper >}}', "still is only for pinned"),
+            ("still-on-scrubber", '{{< scrubber title="T" >}}' + pin + step + '{{< /scrubber >}}', "still is only for pinned"),
+            ("unknown-tool", '{{< in-your-tool claude="a" codex="b" cursor="c" copilot="d" >}}', "would be dropped"),
         ):
             with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
                 result, _ = build(tmp, {"posts/bad.md": page('title = "Bad"\nlayout = "guide"', body)})
