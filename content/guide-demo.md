@@ -32,7 +32,7 @@ Placeholder text for the main line. Placeholder text for the main line. Placehol
 * Nested\
   indent with tabs: Does not apply
 
-> At the project root, Project beats Global: indent with 4 spaces.
+> At the project root, **Project** beats [*Global*](#deeper-placeholder-file): indent with `4 spaces`.
 {{< /step >}}
 {{< step label="In the src folder" >}}
 - project/

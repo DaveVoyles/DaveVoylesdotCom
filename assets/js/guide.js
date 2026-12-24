@@ -79,6 +79,8 @@
         if (to === undefined || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
         e.preventDefault();
         show(to);
+        // From a step name, the focus ring goes where the mark went.
+        if (e.target.dataset.show) fig.querySelector(`[data-show="${at}"]`).focus();
       });
     }
     fig.addEventListener("click", (e) => {

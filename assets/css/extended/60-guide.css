@@ -250,7 +250,9 @@
 .fig-rail { display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: var(--ds-space-2); }
 .fig-controls .fig-rail button {
   flex: 1 1 5rem;
-  min-width: 0;
+  min-width: min-content; /* never narrower than its longest word, */
+  word-break: normal; /* which the theme would otherwise split */
+  overflow-wrap: normal;
   padding-inline: 2px;
   border: 2px solid transparent;
   border-radius: 12px;
@@ -277,6 +279,17 @@
   line-height: 1.45;
 }
 .post-content .fig blockquote > p { margin: 0; }
+/* Prose colours links, bold and code navy: on the navy bar they take its own. */
+.post-content .fig blockquote :is(a, strong, em, code, del, li, h2, h3, h4),
+.post-content .fig blockquote li::marker { color: inherit; }
+.post-content .fig blockquote code { background: transparent; border-color: var(--ds-code-mark); }
+.post-content .fig blockquote a { box-shadow: none; text-decoration: underline; text-underline-offset: 0.2em; }
+.post-content .fig blockquote a:focus-visible { outline-color: var(--ds-on-btn); }
+/* A narrow row: tighter, so a rule does not wrap when the longer word arrives. */
+@media not all and (min-width: 640px) {
+  .post-content li.state { gap: var(--ds-space-2); padding-inline: var(--ds-space-3); }
+  .post-content li.state .state-chip { padding-inline: var(--ds-space-2); }
+}
 
 /* A list item ending in "/" (layouts/partials/state-rows.html). */
 .post-content .folder { margin: 0; list-style: none; }
