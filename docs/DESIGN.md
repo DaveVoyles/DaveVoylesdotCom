@@ -57,12 +57,12 @@ Scale `--ds-fs-1` to `--ds-fs-8` = 12, 14, 16, 18, 21, 26, 32, 48px, plus `--ds-
 ## Spacing & Layout
 - **Columns:** post prose `--ds-column` 35rem (60 to 75 characters), title block `--ds-column-head` 48rem, lists `--ds-column-list` 56rem, home 62rem, About 58rem, header and wide pages `--nav-width` 1440px.
 - **No sidebar or bio rail.** Every page is one centred column.
-- **Posts:** contents are a closed fold-out under the title below 1024px, a sticky rail from 1024px, and the article centres between two rails from 1440px.
+- **Posts:** contents are a closed fold-out under the title below 1024px, a sticky rail from 1024px, and from 1440px an empty column on the left balances the rail so the article sits at the centre.
 - **Lists:** post cards sit two to a row from 640px.
 - **Breakpoints:** 640 / 1024 / 1440. **Spacing:** `--ds-space-1..8` = 4, 8, 12, 16, 24, 32, 48, 64px; `--gap` is 24px.
 
 ## Shapes & Elevation
-- **Radii in use:** 4px (tags, inline code; `--ds-radius-sm`), 8px (`--ds-radius-md`), 12px (code boxes, fold-outs, list rows), 14px (cards, panels, tables, rails, plates), 16px (menu sheet, search palette), pills (`--ds-radius-full`) for buttons, chips and header controls.
+- **Radii in use:** 4px (inline code, role labels, contents links; `--ds-radius-sm`), 8px (`--ds-radius-md`), 12px (code boxes, fold-outs, list rows), 14px (cards, panels, tables, rails, plates), 16px (menu sheet, search palette), pills (`--ds-radius-full`) for buttons, chips and header controls.
 - **Cards:** white with a 1px border and no shadow.
 - **Shadows:** `--ds-shadow-1` (header menu, menu and search buttons, go-to-top), `--ds-shadow-2` (menu sheet, search palette, lightbox). The About photo and node panel have faint rings.
 
@@ -83,7 +83,7 @@ Scale `--ds-fs-1` to `--ds-fs-8` = 12, 14, 16, 18, 21, 26, 32, 48px, plus `--ds-
 ## Imagery
 - **Figures and covers:** most older ones are dark. `.post-figure`, `.motion-figure` and a post's cover sit in a navy plate with 12px padding and a light caption. New ones: [image-playbook.md](image-playbook.md).
 - **Files:** committed under `static/images/` ([ADR 0002](decisions/0002-images-committed-to-repo.md)).
-- **Mark and icons:** the guide mark (`layouts/partials/guide-mark.html`) is also the favicon set in `static/`. Social icons are PaperMod's.
+- **Mark and icons:** the guide mark (`layouts/partials/guide-mark.html`) is also the favicon set in `static/`. `hugo.toml` lists `socialIcons`, but no page shows them.
 
 ## Accessibility Notes
 - `:focus-visible` is a 3px `--ds-primary` outline, 3px offset. A skip link leads to `#main-content`.
@@ -106,7 +106,7 @@ No script, style or font loads from another site. Libraries are pinned in `stati
 - `assets/css/extended/10-visual-grammar.css`: role labels and patterns
 - `assets/css/extended/20-chrome.css`: header, menu, footer, search palette, graph filters
 - `assets/css/extended/30-home.css`, `40-reading.css`, `custom.css`: home; posts and lists; aliases, About, figures
-- `layouts/_default/baseof.html`, `layouts/_default/single.html`, `layouts/index.html`, `layouts/partials/header.html`, `footer.html`
+- `layouts/_default/baseof.html`, `layouts/single.html`, `layouts/index.html`, `layouts/partials/header.html`, `footer.html`
 - `scripts/check-ds-tokens.sh`: token checker (`make check`)
 - [`DESIGN.md`](../DESIGN.md) (short record), [`portfolio-surfaces.md`](portfolio-surfaces.md), [`platform-guide.md`](platform-guide.md)
 - `~/.claude/skills/web-design-standards/SKILL.md`: shared structural standard

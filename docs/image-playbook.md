@@ -23,11 +23,14 @@ Everything lives in [`figure-kit/`](figure-kit/).
 | `figure-kit/posts/` | The sources of the figures that ship, one HTML file per image. |
 
 **Old and new.** Most shipped figures are dark PNGs from before the
-light look. Leave them; the site frames each in a navy plate. Their
+light look. Leave them; the site frames each in a navy plate. Most
 sources link the live tokens, so rendering one again now gives a light
-picture. `kit.css` also still names `--ds-text-muted`, `--ds-content`,
-`--ds-border` and `--ds-accent`, which no longer exist: check any new
-render for missing borders, fills or muted text.
+picture. Two hard-code the old dark values and still render dark:
+`green-before-it-started-fig1-three-mistakes.html` and
+`green-before-it-started-fig2-queued-then-green.html`. `kit.css` and
+several sources also name `--ds-text-muted`, `--ds-content`,
+`--ds-border` or `--ds-accent`, which the live tokens no longer define:
+check any new render for missing borders, fills or muted text.
 
 Rules for a new figure:
 

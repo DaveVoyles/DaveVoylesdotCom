@@ -83,7 +83,7 @@ Single centred column. Lists are 56rem, the home page 62rem, the header up to 14
 
 ## Elevation, shapes, motion
 
-Cards and panels are white on the canvas with a border **or** a shadow, never both on a card. Shadows: `--ds-shadow-1` (header pills, top button) and `--ds-shadow-2` (menu sheet, search palette, lightbox). Radii in use: 4px tags and code, 8px (`--ds-radius-md`), 12px code boxes and rows, 14px cards, plates and rails, 16px menu and palette, pills for buttons and chips. Motion is 200 / 250 / 500ms on `--ds-ease`, no overshoot, with the reduced-motion floor in `00-tokens.css`. Bigger motion follows [ADR 0014](docs/decisions/0014-showpiece-motion-with-a-step-down.md).
+Cards and panels are white on the canvas with a border **or** a shadow, never both on a card. Shadows: `--ds-shadow-1` (header pills, top button) and `--ds-shadow-2` (menu sheet, search palette, lightbox). Radii in use: 4px inline code and labels, 8px (`--ds-radius-md`), 12px code boxes and rows, 14px cards, plates and rails, 16px menu and palette, pills for buttons and chips. Motion is 200 / 250 / 500ms on `--ds-ease`, no overshoot, with the reduced-motion floor in `00-tokens.css`. Bigger motion follows [ADR 0014](docs/decisions/0014-showpiece-motion-with-a-step-down.md).
 
 ## Legacy figures
 
