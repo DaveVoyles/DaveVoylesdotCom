@@ -28,9 +28,8 @@
     </section>
 
     <div class="home-wrap home-ribbon">
-      <a href="{{ "start-here/" | relURL }}" aria-label="See the whole map">
-        {{- partial "home-ribbon.html" . }}
-      </a>
+      <a class="ribbon-link" href="{{ "start-here/" | relURL }}" tabindex="-1" aria-hidden="true"></a>
+      {{- partial "home-ribbon.html" . }}
     </div>
   </div>
 

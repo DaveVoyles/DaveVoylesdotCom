@@ -68,7 +68,7 @@ layout dir is `_partials/` on current PaperMod).
 Home **does not paginate the full post archive**. It shows:
 
 1. **Hero** — the promise line, the sub line and one button to the map page (`/start-here/`), over the `backdrop` scene ([`scenes.md`](scenes.md)). The words are the approved ones ([`design/0009-brief.md`](design/0009-brief.md)) and live in `layouts/index.html`  
-2. **Ribbon** — the eight stop colours, stop 1 tagged Start and stop 8 End; the whole ribbon is one link to the map page (`layouts/partials/home-ribbon.html`)  
+2. **Ribbon** — the eight stop colours, stop 1 tagged Start and stop 8 End; a click or tap anywhere on it opens the map page, and it is not a tab stop (`layouts/partials/home-ribbon.html`)  
 3. **Latest** — newest `featured_count` post with summary, then `recent_count` posts as a dated index, then a link to `/archives/`. Each row has a 16 by 9 WebP thumbnail (480 by 270, centre crop of the cover). A post can set `thumb = "/images/posts/<file>"` in front matter to override a cover that crops badly; a post with no image gets a token-coloured tile (`layouts/partials/home-thumb.html`)  
 4. **Who is writing** — `params.home.who_line` and the avatar from `[params.homeInfoParams]`  
 5. **Currently building** — `[[params.home.building]]`  

@@ -2,14 +2,14 @@
    latest posts and who is writing. Tokens only. */
 
 /* The backdrop runs edge to edge, so this page takes the frame's width off. */
-.main:has(> .home) { max-width: none; padding: 0 0 var(--ds-space-8); }
+.main:has(> .home) { max-width: none; padding: 0 0 var(--ds-space-8); background: var(--ds-surface); }
+.main:has(> .home) ~ .site-foot { margin-top: 0; }
 .home-wrap,
 .ledger { max-width: 77rem; margin: 0 auto; padding: 0 var(--gap); }
 
-/* --- Hero and ribbon: white, with the backdrop from the top of the page behind
+/* --- Hero and ribbon on the white page, with the backdrop from the top of the page behind
    header and hero, cut on one angled edge. These beat the backdrop's own box
    rules in 50-scene.css. --- */
-.home-top { padding-bottom: var(--ds-space-5); background: var(--ds-surface); }
 .home-hero.scene-host--backdrop { min-height: 0; padding: 3.5rem 0 0; }
 /* On a phone it reaches up past the header, one row or two, and ends just above
    the headline. */
@@ -72,12 +72,17 @@
 
 /* --- The ribbon: one link, one drawing per width, numbers placed on it --- */
 .home-ribbon { position: relative; z-index: 1; margin-top: var(--ds-space-3); }
-.home-ribbon > a { display: block; border-radius: var(--ds-radius-md); color: inherit; }
-.ribbon { position: relative; width: 100%; }
+/* a pointer target over the whole ribbon; the button above is the keyboard's way */
+.ribbon-link { position: absolute; z-index: 1; inset: 0 var(--gap); }
+.ribbon { position: relative; width: 100%; transition: translate var(--ds-dur-fast) var(--ds-ease), scale var(--ds-dur-fast) var(--ds-ease); }
+.ribbon-link:hover ~ .ribbon { translate: 0 -4px; }
+.ribbon-link:active ~ .ribbon { translate: 0; scale: 0.985; }
+.ribbon-link:hover ~ .ribbon .ribbon-glow,
+.ribbon-link:active ~ .ribbon .ribbon-glow { opacity: 0.7; }
 .ribbon--phone { max-width: 26rem; margin: 0 auto; }
 .ribbon--tablet, .ribbon--desktop { display: none; }
 .ribbon svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.ribbon-glow { opacity: 0.35; translate: 0 8px; filter: blur(8px); }
+.ribbon-glow { opacity: 0.35; translate: 0 8px; filter: blur(8px); transition: opacity var(--ds-dur-fast) var(--ds-ease); }
 .ribbon-shine { fill: none; stroke: var(--ds-surface); stroke-width: 1.5; stroke-linecap: round; opacity: 0.6; }
 .ribbon-stops { list-style: none; margin: 0; padding: 0; }
 .ribbon-stops li { position: absolute; width: 0; height: 0; }
@@ -246,12 +251,17 @@
   transition: border-color var(--ds-dur-fast), color var(--ds-dur-fast);
 }
 .ledger-chips a:hover, .ledger-chips a:focus-visible { border-color: var(--accent); color: var(--primary); }
-.ledger-chips b { font-weight: 500; color: var(--accent); }
+.ledger-chips b { flex: none; font-weight: 500; color: var(--accent); }
+@media not all and (min-width: 640px) {
+  /* a long label wraps as text does, so its count stays beside the last word */
+  .ledger-chips a { display: block; padding: var(--ds-space-3); line-height: 1.4; }
+  .ledger-chips b { margin-left: var(--ds-space-2); }
+}
 
 @media (max-width: 640px) {
   .ledger-row { grid-template-columns: 1fr; gap: var(--ds-space-1); }
   .ledger-date { padding-top: 0; }
-  .ledger-thumb { width: 4.5rem; }
+  .ledger-thumb { width: 5rem; }
   .ledger-post { font-size: var(--ds-fs-4); }
   .ledger-row--lead .ledger-post { font-size: var(--ds-fs-6); }
   .ledger-topic { justify-self: start; margin-top: var(--ds-space-1); }
