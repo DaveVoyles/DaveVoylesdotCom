@@ -2,7 +2,7 @@
 
 Status: approved 2026-12-24 by Dave (standing rule, plan 0077; the publishing steps are held for his go under Held for Dave; he has not reviewed this plan)
 Supersedes: none   Superseded by: none   (amends plan 0008's motion and script limits; see ADR 0014)
-Model roster: cheap, standard, deep; caps: builders<=4 concurrent, deep=orchestrator+critic only
+Model roster (proposed on the plan page 2026-12-24): cheap, standard, deep; caps: builders<=4 concurrent, deep=orchestrator+critic only
 Sources: a grilling session with Dave on 2026-12-24 (thirty decisions, archived as the [decision trail](trails/0009-agent-field-guide.html)); a content inventory and a visuals inventory of this repository on the same day; screenshots of the live site at 390 and 1440 pixels; a prior-art scan of learning maps and interactive explainers ([roadmap.sh](https://roadmap.sh/ai-agents), [Linear Method](https://linear.app/method), [samwho.dev](https://samwho.dev/load-balancing/), [The Pudding on scrollytelling](https://pudding.cool/process/how-to-implement-scrollytelling/), [web.dev on reduced motion](https://web.dev/articles/prefers-reduced-motion) and [Core Web Vitals](https://web.dev/articles/vitals)); [plan 0008](0008-blog-voice-and-visuals.md); the blog revamp hand-off note of 2026-12-23 in MainVault `10-Projects/Blog/`; a five-lens review and a critic premortem of this draft on 2026-12-24.
 
 ## Executive Summary
@@ -272,4 +272,4 @@ These steps make words public under Dave's name, or need something only he can d
 
 ## Execution Tracking
 
-Written by the exporter once the plan is approved: the repository's issues carrying the label `plan:0009`.
+The cards are this repository's issues carrying the label `plan:0009`: [open and closed cards for plan 0009](https://github.com/DaveVoyles/DaveVoylesdotCom/issues?q=label%3Aplan%3A0009). Each is titled `[0009/Dn]` and carries its blockers as native links, so the open, unblocked, unassigned cards are the work that can start. D2 (the mock-ups) and D4 (the outlines for Rex) belong to the planner; a single orchestrator works the rest.
