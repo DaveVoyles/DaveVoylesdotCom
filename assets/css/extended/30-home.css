@@ -73,7 +73,7 @@
 /* --- The ribbon: one link, one drawing per width, numbers placed on it --- */
 .home-ribbon { position: relative; z-index: 1; margin-top: var(--ds-space-3); }
 /* a pointer target over the whole ribbon; the button above is the keyboard's way */
-.ribbon-link { position: absolute; z-index: 1; inset: 0 var(--gap); }
+.ribbon-link { position: absolute; z-index: 1; inset: -3rem var(--gap); } /* reaches the tags outside the drawing */
 .ribbon { position: relative; width: 100%; transition: translate var(--ds-dur-fast) var(--ds-ease), scale var(--ds-dur-fast) var(--ds-ease); }
 .ribbon-link:hover ~ .ribbon { translate: 0 -4px; }
 .ribbon-link:active ~ .ribbon { translate: 0; scale: 0.985; }
