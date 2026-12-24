@@ -2,7 +2,9 @@
 
 **State (2026-12-24, Claude MBP-2):** [Plan 0009](docs/design/0009-agent-field-guide.md) is approved under the standing rule and its cards are the repository's issues labelled `plan:0009`. It turns the site into a field guide to AI agents: one line of eight stops, one look that Dave picks from three live mock-ups, covers drawn in code, and showpiece motion. Read the plan's "What a visitor sees at each stage" table before touching the menu, the home page or the map.
 
-**Cards:** D1 (quick fixes, pull request 327) and D8 (stop, kind and cover object, 326) are done. D3 (reader test, 325) is done once 325 merges. D2 (mock-ups) and D4 (outlines) belong to the planner. All other cards wait on Dave's pick in D2.
+**Cards:** D1 (quick fixes, pull request 327), D2 (mock-ups and the pick), D3 (reader test, 325) and D8 (stop, kind and cover object, 326) are done. D4 (outlines) is the planner's and waits on Rex's reply. D5 (tokens and page shell) is next and runs alone; the cards behind it follow the plan's Parallel execution section.
+
+**The look:** direction B, "Daylight Ribbon", light theme. Build to [`docs/design/0009-brief.md`](docs/design/0009-brief.md): tokens, approved wording, four changes to try, and the checks every page card runs before review.
 
 **Post fields:** every agent post carries `stop`, `post_kind` and `cover_object` (see `docs/authoring-guide.md`).
 
@@ -12,7 +14,7 @@
 
 **Scheduled, not live until the date:** `the-brief-that-never-landed` on 2026-12-27 at 00:05 ET and `green-before-it-started` on 2026-12-31 at 00:05 ET. A production build hides future posts.
 
-**Waiting for Dave under plan 0009:** his pick among the three mock-ups (D2), and his read of each guide on a private preview before it is pushed (the plan's Held for Dave table). Guide text is never pushed to this public repository before his go.
+**Waiting for Dave under plan 0009:** his read of each guide on a private preview before it is pushed (the plan's Held for Dave table). Guide text is never pushed to this public repository before his go.
 
 **Open small items:**
 
