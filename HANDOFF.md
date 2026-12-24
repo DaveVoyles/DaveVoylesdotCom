@@ -1,11 +1,16 @@
 # HANDOFF — davevoyles.com
 
-**State (2026-12-23, Hermes):** Batches 2, 3 and 4 are on main and published. [#285](https://github.com/DaveVoyles/DaveVoylesdotCom/pull/285) merged earlier, [#287](https://github.com/DaveVoyles/DaveVoylesdotCom/pull/287) merged earlier, [#288](https://github.com/DaveVoyles/DaveVoylesdotCom/pull/288) landed at `f22be95` (9:57 AM ET, dave-bender-bot via `bin/land`, after Dave marked it ready).
+**State (2026-12-24, Claude MBP-2):** [Plan 0009](docs/design/0009-agent-field-guide.md) is approved under the standing rule and its cards are the repository's issues labelled `plan:0009`. It turns the site into a field guide to AI agents: one line of eight stops, one look that Dave picks from three live mock-ups, covers drawn in code, and showpiece motion. Read the plan's "What a visitor sees at each stage" table before touching the menu, the home page or the map.
 
-**Waiting for Dave, still drafts:** Batch 1 [#284](https://github.com/DaveVoyles/DaveVoylesdotCom/pull/284) (`rex/blog-batch1-revamp`, not merged, not live). Start Here guide [#283](https://github.com/DaveVoyles/DaveVoylesdotCom/pull/283). Give Your Agent a Map [#282](https://github.com/DaveVoyles/DaveVoylesdotCom/pull/282). Do not merge 284. Dave approves and merges. Merging 284 publishes the posts whose dates have passed.
+**December revamp, closed:** the plain-language batches, the Start Here page and "Give Your Agent a Map" are all on main and live (pull requests 282 to 291). Nothing from that work is waiting.
 
-**Scheduled, not live until the date:** the 27-minute brief (`the-brief-that-never-landed`) on 2026-12-27 at 00:05 ET, and `green-before-it-started` on 2026-12-31 at 00:05 ET. A production build hides future posts. The shared-budget post dated 2026-12-23 00:05 ET publishes with Batch 2 ([#287](https://github.com/DaveVoyles/DaveVoylesdotCom/pull/287)), not Batch 3.
+**Scheduled, not live until the date:** `the-brief-that-never-landed` on 2026-12-27 at 00:05 ET and `green-before-it-started` on 2026-12-31 at 00:05 ET. A production build hides future posts.
 
-**On 284, not on main:** the four Batch 1 renames and their aliases, the 480px cap on SVG figures, and main merged through Batch 4. The second-brain post keeps Batch 4's paragraph, with the Muse link pointed at `/posts/trying-a-new-ai-assistant-beside-my-old-one/`. Start Here still links the old slugs until 283 is updated.
+**Waiting for Dave under plan 0009:** his pick among the three mock-ups (D2), and his read of each guide on a private preview before it is pushed (the plan's Held for Dave table). Guide text is never pushed to this public repository before his go.
 
-**Lesson (standing):** `make check` requires an internal `/posts/` link to have a real `content/posts/<slug>.md`. An alias is not enough for that gate.
+**Standing lessons:**
+
+- `make check` runs in the deploy job, so a new content gate must land in the same pull request as the change that makes every existing and scheduled post pass it. Otherwise publishing stops.
+- `make check` requires an internal `/posts/` link to have a real `content/posts/<slug>.md`. An alias is not enough for that gate.
+- The hosted build pins the site engine at one version, and a newer local version fails on two templates. Build with the pinned version.
+- `make test` and the hosted build list test files by name; a new test file runs only once it is added to both.

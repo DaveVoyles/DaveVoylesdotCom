@@ -1,0 +1,252 @@
+{
+  "meta": {
+    "slug": "blog-agent-guide",
+    "title": "Blog agent guide",
+    "goal": "Turn davevoyles.com into a clear, good-looking guide to getting the most out of AI agents",
+    "status": "running",
+    "refreshSeconds": 15,
+    "updated": "2026-12-24T13:28:10Z",
+    "kind": "trail"
+  },
+  "nodes": [
+    {
+      "id": "reader",
+      "state": "locked",
+      "q": "Who is the reader?",
+      "answer": "Curious people who are not engineers: executives, PMs, people new to agents. Depth stays, in optional boxes.",
+      "fact": "Already decided by Dave on 2026-12-01 and 2026-12-08; not asked again."
+    },
+    {
+      "id": "engine",
+      "state": "locked",
+      "q": "Does the site engine change?",
+      "answer": "No. Hugo static site on GitHub Pages stays; the look on top of it can change.",
+      "fact": "ADR 0001. The daily rebuild that publishes scheduled posts depends on it."
+    },
+    {
+      "id": "promise",
+      "state": "locked",
+      "q": "What does the site promise a new reader?",
+      "fact": "Today the hero says: What breaks when AI agents run real work, and the rules that kept it safe. Of 37 posts from 2026, 21 are failure stories and 11 explain how something works.",
+      "answer": "A plain-English field guide to getting more out of AI agents. Each stop opens with one how-it-works guide; the failure stories sit under it as proof."
+    },
+    {
+      "id": "map",
+      "state": "locked",
+      "q": "How is the map drawn?",
+      "parent": "promise",
+      "fact": "The live map has 7 themed areas as a text page. Plotted as a journey, the first four stops hold 2 posts and the last four hold 34.",
+      "answer": "One line with a start and an end: eight stops from Meet your agent to Let it run. Every post shows its stop and what to read next."
+    },
+    {
+      "id": "oldposts",
+      "state": "locked",
+      "q": "What happens to the posts from 2011 to 2024?",
+      "parent": "promise",
+      "fact": "56 of the 93 listed posts are from 2011 to 2024.",
+      "answer": "Every address keeps working. They leave the home page, topic chips and the map, and sit in one Earlier work section. About tells the Xbox and games story."
+    },
+    {
+      "id": "look",
+      "state": "locked",
+      "q": "How do we choose the new look?",
+      "parent": "promise",
+      "fact": "The 37 covers come in 9 looks. Taste file names Linear, Stripe, Mercury and HQ.",
+      "answer": "Three live, clickable mocks (home, the map, one guide) with real content on a phone-first page. One grows out of the Night Console, two are new. Dave picks or mixes; two revision rounds at most."
+    },
+    {
+      "id": "pictures",
+      "state": "locked",
+      "q": "How much of the old picture set gets redone?",
+      "parent": "look",
+      "fact": "128 body pictures from at least 5 pipelines with 3 font stacks; only 5 posts use the figure kit.",
+      "answer": "At launch: all 37 covers, and new animated, tappable figures in the eight cornerstone guides. The other story posts are re-skinned stop by stop afterwards."
+    },
+    {
+      "id": "gaps",
+      "state": "locked",
+      "q": "Launch with empty stops, or write the missing guides first?",
+      "parent": "map",
+      "fact": "No post today on what an agent is or on skills and tools; stop 8 has stories but no how-to.",
+      "answer": "No empty stop at launch. Three new guides (stops 1, 4, 8) are drafted and five existing ones tuned while the design is built. Posts still go out only on Dave's go."
+    },
+    {
+      "id": "build",
+      "state": "locked",
+      "q": "Who runs the build?",
+      "parent": "look",
+      "fact": "Rex has owned the blog pipeline and board since 2026-12-01.",
+      "answer": "This session runs the design and build with builder agents, each piece reviewed by someone other than its author. Rex keeps the writing pipeline, drafts the three guides from the plan's outlines and keeps the board."
+    },
+    {
+      "id": "stops",
+      "state": "locked",
+      "q": "Which stops, in what order?",
+      "parent": "map",
+      "answer": "Eight: Meet, Brief (AGENTS.md), Remember (second brain), Equip (skills and tools), Delegate, Check, Control (approvals and cost), Let it run. Stop 1 includes one safe first job.",
+      "fact": "Posts per stop today: 0, 1, 1, 0, 8, 11, 8, 7."
+    },
+    {
+      "id": "tools",
+      "state": "locked",
+      "q": "How does the guide treat tools?",
+      "parent": "promise",
+      "answer": "Teach the idea so it holds for any agent, show it in Dave's real setup, and add a small in-your-tool box for Claude Code, Codex and Cursor.",
+      "fact": "The big published guides are tied to one vendor and written for developers; none is a tool-neutral plain-language path."
+    },
+    {
+      "id": "depth",
+      "state": "locked",
+      "q": "How is deeper material carried?",
+      "parent": "promise",
+      "answer": "One plain main line an executive reads in about 6 minutes, with marked Go deeper fold-outs for the real file, the command and the edge case. One page, one link."
+    },
+    {
+      "id": "theme",
+      "state": "locked",
+      "q": "Which themes?",
+      "parent": "look",
+      "answer": "One theme on the site, so every picture is built once. The mocks include at least one light and one dark direction, and Dave chooses by looking.",
+      "fact": "The site is dark-only today; 25 body pictures are light cards."
+    },
+    {
+      "id": "covers",
+      "state": "locked",
+      "q": "What is every cover from now on?",
+      "parent": "look",
+      "answer": "One simple object drawn from the diagram kit, tinted by its stop on the map, with subtle motion. Built in code, no image generator.",
+      "fact": "Cover sizes vary and 16 posts have no share image."
+    },
+    {
+      "id": "mapmotion",
+      "state": "locked",
+      "q": "How does the map behave?",
+      "parent": "map",
+      "answer": "The line draws as you scroll, each stop opens to its guide and stories, and the browser remembers which stops you have read (no account, nothing sent anywhere). A small you-are-here version rides on every post.",
+      "fact": "The live map is a static picture about 360px wide that cannot be tapped."
+    },
+    {
+      "id": "figures",
+      "state": "locked",
+      "q": "How interactive are the figures?",
+      "parent": "look",
+      "answer": "Each of the eight guides gets two or three figures you can operate. Story posts get simpler figures that animate once on scroll. GIFs are retired.",
+      "fact": "14 looping animations today; 5 ignore the reduced-motion setting."
+    },
+    {
+      "id": "hero",
+      "state": "locked",
+      "q": "What does a new visitor see first?",
+      "parent": "map",
+      "answer": "One line of promise, then the living eight-stop map as the first screen, with Start at stop 1 as the main button. The particle field goes.",
+      "fact": "The home Start Here row is three post links that do not lead to the map."
+    },
+    {
+      "id": "motion",
+      "state": "locked",
+      "q": "How bold is motion overall?",
+      "parent": "look",
+      "answer": "Showpiece everywhere: 3D scenes, pinned scroll sequences and shader backdrops on every guide. Dave chose this over the calmer recommended option.",
+      "fact": "Current site rules ban autoplay motion and new fonts; they get rewritten. Taste file: motion wanted, million-dollar bar, no bouncy motion."
+    },
+    {
+      "id": "phones",
+      "state": "locked",
+      "q": "With showpiece motion, what is the rule on phones?",
+      "parent": "motion",
+      "fact": "Readers arrive mostly from X and LinkedIn, which open links in an in-app phone browser.",
+      "answer": "Full show on desktop and recent phones. Older phones, data-saver and reduced-motion get a lighter animated version of the same scene. Text is readable within about 2.5 seconds everywhere and the show loads after it."
+    },
+    {
+      "id": "showscope",
+      "state": "locked",
+      "q": "Where do the big scenes go?",
+      "parent": "motion",
+      "answer": "Home, the map, and one signature scene per stop shared by its stop page and its guide: eight scenes plus the map. The 29 story posts inherit their stop's backdrop and keep lighter figures."
+    },
+    {
+      "id": "rollout",
+      "state": "locked",
+      "q": "How does it go live?",
+      "parent": "look",
+      "answer": "Stage by stage on the live site, each piece shipping when finished. Dave chose this over one switch on a preview address.",
+      "fact": "Open point: this has to be squared with no empty stop at launch."
+    },
+    {
+      "id": "name",
+      "state": "locked",
+      "q": "What is it called?",
+      "parent": "promise",
+      "answer": "The site stays Dave Voyles at davevoyles.com. The eight-stop path gets its own short name and mark for covers and share images; three name options come with the mocks."
+    },
+    {
+      "id": "stageorder",
+      "state": "locked",
+      "q": "Stage by stage, yet no empty stop: when does the map go live?",
+      "parent": "rollout",
+      "answer": "Stage 1 new look, new home and quick fixes. Stage 2 all 37 covers. Stage 3 the map, on the day the three missing guides are out. Then one stop's scene and figures at a time; story posts re-skinned after."
+    },
+    {
+      "id": "cta",
+      "state": "locked",
+      "q": "What does the end of every page ask?",
+      "parent": "promise",
+      "answer": "The main button is always the next stop. Under it, one line to follow Dave on LinkedIn or X. No new service.",
+      "fact": "Posts today end with older / newer links; the feed is the only way to subscribe."
+    },
+    {
+      "id": "wayfinding",
+      "state": "locked",
+      "q": "What happens to tags, graph, vault and the series?",
+      "parent": "map",
+      "answer": "Menu becomes The Guide, Stories, About, Earlier work, Search. Graph and Vault leave with their addresses redirected, the series folds into the stops, agent posts use a short fixed tag list.",
+      "fact": "157 tags, 4 stub vault notes, one 9-part series."
+    },
+    {
+      "id": "video",
+      "state": "locked",
+      "q": "Is video part of this revamp?",
+      "parent": "look",
+      "answer": "Every guide page has a slot for a 2 to 3 minute video, shown only when one exists. Making the videos is a separate project after launch.",
+      "fact": "Dave asked for a video per post on 2026-12-07; not started."
+    },
+    {
+      "id": "refs",
+      "state": "locked",
+      "q": "Which reference sites steer the mocks?",
+      "parent": "look",
+      "answer": "Stripe and Mercury: light, colourful, editorial, warm and refined, with moving gradient backdrops. Dave passed over Linear and the explainer sites, so two of the three mocks are light and one is dark.",
+      "fact": "Taste file lists Linear, Stripe, Mercury and HQ."
+    },
+    {
+      "id": "proof",
+      "state": "locked",
+      "q": "How do we know the guide works for a non-engineer?",
+      "parent": "promise",
+      "answer": "Before each guide ships, a fresh AI reader with no background answers five plain questions from the page alone and must get four right; every page reaches its next stop in one tap. Once counting is on: 30 days after the map launches, the share of home visitors who open a stop. Under 200 visits extends the window; it does not pass.",
+      "fact": "The site has no visitor counting today; it waits on Dave signing up for GoatCounter from his phone."
+    },
+    {
+      "id": "newguides",
+      "state": "locked",
+      "q": "How do the three missing guides get written?",
+      "parent": "gaps",
+      "answer": "The plan writes a one-page outline per guide. Rex's pipeline drafts from Dave's real files and notes, and Dave reads and approves each. Three reads, no interviews."
+    },
+    {
+      "id": "pace",
+      "state": "locked",
+      "q": "Is there a date?",
+      "parent": "rollout",
+      "answer": "No date. Mocks first, then each stage when it passes its gates. The map's timing is set mostly by how fast the three guides get approved."
+    },
+    {
+      "id": "never",
+      "state": "locked",
+      "q": "What counts as failure even if it ships?",
+      "parent": "promise",
+      "answer": "Pretty but still lost (a newcomer cannot tell where to start within ten seconds). Dumbed down (an engineer learns nothing, or the real files are removed instead of folded away). Reads like a vendor pitch (a tutorial for one product or an advert for any company).",
+      "fact": "Dave did not tick motion beats reading; the phone rule above still sets the floor."
+    }
+  ]
+}
