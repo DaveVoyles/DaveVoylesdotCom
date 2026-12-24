@@ -184,6 +184,7 @@
   .ledger-lede { font-size: var(--ds-fs-5); }
 }
 @media (min-width: 1024px) {
+  .is-home::before { height: 400px; -webkit-mask-image: linear-gradient(90deg, transparent 62%, var(--ds-mask) 92%); mask-image: linear-gradient(90deg, transparent 62%, var(--ds-mask) 92%); }
   .ledger-start-list { grid-template-columns: repeat(3, 1fr); gap: var(--ds-space-4); }
   .ledger-building { grid-template-columns: repeat(3, 1fr); column-gap: var(--ds-space-6); border-top: 0; }
   .ledger-building li { border-top: 1px solid var(--border); }
