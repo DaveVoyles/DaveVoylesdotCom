@@ -15,6 +15,8 @@ comments, shortcodes, and fold-outs. A fold-out is a <details> block or a
 {{< deeper >}}...{{< /deeper >}} pair ({{% deeper %}} too). An optional code box
 must be a fenced block or sit inside a fold-out to be left out.
 
+A reply without one readable letter for every question is "not run".
+
 Question file: {"questions": [five of {"question": str,
 "choices": {"A": str, ...}, "answer": "A"}]}. The reader never sees "answer".
 
@@ -43,7 +45,6 @@ QUESTIONS = 5
 PASS_SCORE = 4
 PASS_RUNS = 2
 EXIT_PASS, EXIT_FAIL, EXIT_BAD_INPUT, EXIT_NOT_RUN, EXIT_INVALID = 0, 1, 2, 3, 4
-REPO = Path(__file__).resolve().parent.parent
 
 # Set from the calibration in docs/reader-test.md. While True, a result is
 # advice and gates nothing.
@@ -77,21 +78,34 @@ def main_line(source):
     if front:
         text = text[front.end():]
 
-    kept, fence = [], None
+    kept, fence, quoted = [], None, False
     for line in text.split("\n"):
-        mark = re.match(r"[ \t]*(`{3,}|~{3,})(.*)", line)
         if fence:
-            if mark and mark[1].startswith(fence) and not mark[2].strip():
+            end = re.match(r"([ \t>]*)(`{3,}|~{3,})[ \t]*$", line)
+            if end and end[2].startswith(fence) and (quoted or ">" not in end[1]):
                 fence = None
-        elif mark:
-            fence = mark[1]
+            continue
+        # A fence may open on a list-item or quote line, such as "- ```bash".
+        mark = re.match(r"((?:[ \t]|>|(?:[-*+]|\d{1,9}[.)])[ \t])*)(`{3,}|~{3,})(.*)", line)
+        if mark and not (mark[2][0] == "`" and "`" in mark[3]):
+            fence, quoted = mark[2], ">" in mark[1]
         else:
             kept.append(line)
     if fence:
         raise BadInput("a code fence is never closed")
     text = "\n".join(kept)
 
-    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    # Comments go; "<!--" written as inline code is text, not the start of one.
+    code = r"(?<!`)(`+)(?!`)(?:(?!\n[ \t]*\n).)+?(?<!`)\1(?!`)"
+
+    def drop(found):
+        if found[1]:
+            return found[0]
+        if "<!--" in found[2]:
+            raise BadInput('a "<!--" comes before another comment opens: it would hide text')
+        return ""
+
+    text = re.sub(f"{code}|<!--(.*?)-->", drop, text, flags=re.S)
     folds = (
         (r"<details\b", r"</details\s*>"),
         (r"\{\{[<%]\s*deeper\b", r"\{\{[<%]\s*/\s*deeper\s*[%>]\}\}"),
@@ -104,7 +118,7 @@ def main_line(source):
             text, found = inner.subn("", text)
         if re.search(f"{opening}|{closing}", text, re.I):
             raise BadInput("a fold-out is not opened and closed in pairs")
-    if "<!--" in text:
+    if "<!--" in re.sub(code, "", text, flags=re.S):
         raise BadInput("an HTML comment is never closed")
 
     text = re.sub(r"!\[(?:[^\[\]]|\[[^\]]*\])*\](\((?:[^()]|\([^()]*\))*\)|\[[^\]]*\])", "", text)
@@ -121,15 +135,18 @@ def main_line(source):
 def load_questions(path):
     try:
         questions = json.loads(Path(path).read_text(encoding="utf-8"))["questions"]
-        if len(questions) != QUESTIONS:
-            raise BadInput(f"the question file needs exactly {QUESTIONS} questions")
+        if not isinstance(questions, list) or len(questions) != QUESTIONS:
+            raise BadInput(f"invalid question file: it needs a list of exactly {QUESTIONS} questions")
         for q in questions:
-            letters = list(q["choices"])
-            if not (isinstance(q["question"], str) and q["answer"] in letters
-                    and letters == list("ABCD"[:len(letters)]) and len(letters) >= 2):
-                raise BadInput("each question needs text, choices A, B, ... (up to D) and an answer among them")
+            choices = q["choices"]
+            if not (isinstance(q["question"], str) and isinstance(choices, dict)
+                    and 2 <= len(choices) <= 4 and list(choices) == list("ABCD"[:len(choices)])
+                    and all(isinstance(c, str) for c in choices.values())
+                    and isinstance(q["answer"], str) and q["answer"] in choices):
+                raise BadInput('invalid question file: each question needs text, "choices" as an object '
+                               "keyed A, B, ... (up to D) and an answer among them")
     except (OSError, ValueError, KeyError, TypeError) as error:
-        raise BadInput(f"cannot read the question file ({type(error).__name__})")
+        raise BadInput(f"invalid question file: cannot read it ({type(error).__name__})")
     return questions
 
 
@@ -156,14 +173,24 @@ def build_prompt(text, questions):
     return "\n".join(lines) + "\n"
 
 
-def score(reply, questions):
-    """Count right answers. A missing, unclear or contradicted answer is wrong."""
+def read_answers(reply, questions, unsure=""):
+    """One letter per question, or NotRun if any has none. unsure: letters also allowed."""
     given = {}
     for line in reply.splitlines():
         found = re.fullmatch(r"[\s*]*([1-9])\s*[:.)\-][\s*]*\(?([A-Za-z])\b[).*\s]*", line)
         if found:
             given.setdefault(int(found[1]), set()).add(found[2].upper())
-    return sum(given.get(n) == {q["answer"]} for n, q in enumerate(questions, 1))
+    letters = []
+    for number, q in enumerate(questions, 1):
+        found = given.get(number, set())
+        if len(found) != 1 or not found <= set(q["choices"]) | set(unsure):
+            raise NotRun("unreadable reply: not one readable letter for each question")
+        letters += found
+    return letters
+
+
+def score(letters, questions):
+    return sum(letter == q["answer"] for letter, q in zip(letters, questions))
 
 
 def passes(scores):
@@ -231,20 +258,21 @@ def run(args):
 
     debug = Path(args.debug_dir).resolve() if args.debug_dir else None
     if debug:
-        if debug == REPO or REPO in debug.parents:
-            raise BadInput("--debug-dir must be outside the repository: it holds model answers")
+        # Ask the disk, not the spelling: macOS ignores case, and any checkout counts.
+        if any((folder / ".git").exists() for folder in (debug, *debug.parents)):
+            raise BadInput("--debug-dir must be outside every git work tree: it holds model answers")
         debug.mkdir(parents=True, exist_ok=True)
 
     models = set()
 
-    def three_runs(label, prompt):
+    def three_runs(label, prompt, unsure=""):
         scores = []
         for number in range(1, RUNS + 1):
             model, reply = ask(args.runner, prompt, args.timeout)
             if debug:
                 name = f"{Path(args.post).stem}-{label.replace(' ', '-')}{number}.txt"
                 (debug / name).write_text(reply, encoding="utf-8")
-            scores.append(score(reply, questions))
+            scores.append(score(read_answers(reply, questions, unsure), questions))
             models.add(model)
             print(f"{label} {number}: {scores[-1]}/{QUESTIONS}  model: {model}", flush=True)
         return scores
@@ -255,7 +283,7 @@ def run(args):
               f"  model: {', '.join(sorted(models))}")
         return EXIT_INVALID
 
-    passed = passes(three_runs("run", build_prompt(text, questions)))
+    passed = passes(three_runs("run", build_prompt(text, questions), unsure="X"))
     print(f"result: {'pass' if passed else 'fail'}{note}  model: {', '.join(sorted(models))}")
     return EXIT_PASS if passed else EXIT_FAIL
 

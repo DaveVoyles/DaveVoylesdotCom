@@ -16,9 +16,11 @@ It first runs a blind control: three fresh readers get the five questions with n
 |-----------|---------|
 | 0 | pass |
 | 1 | fail |
-| 2 | bad post, question file or option |
-| 3 | not run: the model could not be reached. Never a pass |
+| 2 | bad post, malformed question file or bad option |
+| 3 | not run: the model could not be reached, or a reply could not be read. Never a pass |
 | 4 | invalid question file: the questions are answerable without the article |
+
+A reply is read only if it has one letter for each of the five questions, one per line. The blind control takes choice letters only; a reader with the article may also answer X ("the article does not say"), which counts as wrong.
 
 `make test` covers the stripping and scoring with recorded answers and needs no model. A live run needs a model login.
 
@@ -39,7 +41,7 @@ The reader does not get front matter, fenced code, images, HTML comments, shortc
 
 The default runs the `claude` command at its Haiku tier in an empty temporary directory, with customizations (instruction files, memory, skills, hooks, connectors) and tools switched off. To use something else, pass `--runner '<command>'` or set `READER_TEST_RUNNER`. The command reads the prompt on standard input, prints `{"model": "<name>", "text": "<reply>"}` and exits 0. It runs in an empty directory, so give absolute paths, and it must give the model no memory, tools or instructions of its own.
 
-`--debug-dir <folder outside the repository>` saves the model's answers for a local look. Do not paste them into a pull request.
+`--debug-dir <folder outside any git work tree>` saves the model's answers for a local look. Do not paste them into a pull request.
 
 To check the default runner is still fresh after a `claude` update, ask it something only your own instruction files contain; it should say it does not know.
 
