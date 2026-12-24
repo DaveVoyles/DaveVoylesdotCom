@@ -123,11 +123,15 @@ class Scoring(unittest.TestCase):
         self.assertNotIn("answer X", prompt)
         self.assertIn("best guess", prompt)
 
-    def test_repo_question_files_are_valid(self):
-        files = sorted((ROOT / "data" / "reader-tests").glob("*.json"))
-        self.assertTrue(files)
-        for path in files:
-            self.assertEqual(len(rt.load_questions(path)), 5)
+    def test_question_files_are_valid(self):
+        with tempfile.TemporaryDirectory() as folder:
+            fixture = Path(folder) / "q.json"
+            fixture.write_text(json.dumps({"questions": QUESTIONS}))
+            self.assertEqual(rt.load_questions(fixture), QUESTIONS)
+        # Every question file in the repository, once there is one.
+        for path in sorted((ROOT / "data" / "reader-tests").glob("*.json")):
+            with self.subTest(path=path.name):
+                self.assertEqual(len(rt.load_questions(path)), 5)
 
 
 class EndToEnd(unittest.TestCase):

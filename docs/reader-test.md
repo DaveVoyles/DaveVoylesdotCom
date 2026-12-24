@@ -2,7 +2,7 @@
 
 Can a fresh, cheap model understand a guide from its plain main line alone? (Plan 0009, card D3.)
 
-**Status: advisory.** It gates nothing: calibration could not tell a plain post from its technical version, and the calibration questions are invalid by the blind control below.
+**Status: advisory. Nothing is gated on this test.** Calibration on 2026-12-24 could not tell the plain lock post from its technical version, and the first question set passed with no article and is withdrawn.
 
 ## Run it
 
@@ -26,7 +26,13 @@ A reply is read only if it has one letter for each of the five questions, one pe
 
 ## Question files
 
-`data/reader-tests/<slug>.json` holds exactly five multiple-choice questions, each with its right answer. Copy the shape of the lock post's file.
+`data/reader-tests/<slug>.json` holds exactly five multiple-choice questions, each with two to four choices keyed from A and the right answer. There is none in the repository yet. The shape, with one question of the five shown:
+
+```json
+{"questions": [
+  {"question": "...", "choices": {"A": "...", "B": "...", "C": "...", "D": "..."}, "answer": "B"}
+]}
+```
 
 - Someone other than the guide's drafter writes it, and it is never shown to the drafter.
 - Ask what a non-engineer should take away, in plain words.
@@ -47,7 +53,7 @@ To check the default runner is still fresh after a `claude` update, ask it somet
 
 ## Calibration, 2026-12-24
 
-Model reported by the runner: `claude-haiku-5-5`. Post: `the-lock-that-outlived-its-owner`.
+Calibration could not tell the plain lock post from its technical version. Model reported by the runner: `claude-haiku-5-5`. Post: `the-lock-that-outlived-its-owner`.
 
 | What the reader got | Run 1 | Run 2 | Run 3 | Would pass |
 |---------------------|-------|-------|-------|------------|
@@ -56,4 +62,4 @@ Model reported by the runner: `claude-haiku-5-5`. Post: `the-lock-that-outlived-
 | Technical version (`dba1ae8~1`) | 5 | 5 | 5 | yes |
 | An unrelated one-line article, not told to guess | 0 | 0 | 0 | no |
 
-**The current calibration questions are invalid.** A model picks the right choices from general knowledge, so the script now reports exit code 4 for them, and their 5s on both versions prove nothing about either text. The last two versions' scores were taken before the blind control was built. The questions were left as they were written. The test stays advisory: a new question set has to pass the blind control and then tell the two versions apart. Until then a guide's plain reading rests on an independent human-style read.
+The first question set passed with no article: a model picked the right choices from general knowledge, so the 5s on both versions prove nothing about either text. It is withdrawn and was not rewritten to force a result. A new set has to pass the blind control and then tell the two versions apart before the test can gate anything. Until then a guide's plain reading rests on an independent human-style read.
