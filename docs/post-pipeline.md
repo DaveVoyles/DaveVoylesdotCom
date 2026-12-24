@@ -42,9 +42,9 @@ flowchart LR
 |------|------|-------|----------|
 | 1. Ask | Say what you want in plain language (“propose ideas”, “draft X”, “propose covers”, “ship it”) | Read [`AGENTS.md`](../AGENTS.md), then **only** the matching doc | — |
 | 2. Ideas | — | [`idea-playbook.md`](idea-playbook.md): Chat-Agents mission → recent docs → existing slugs. 8–12 titles + angles. **Stop.** | Dave picks a title |
-| 3. Draft | Voice notes if you have them | [`authoring-guide.md`](authoring-guide.md) + [`claim-safe-facts.md`](claim-safe-facts.md). Series: [`series/README.md`](series/README.md) + `./scripts/new-series-post.sh`. Unique cover path. `make series-schedule` | Dave edits voice in the PR |
-| 4. Images | Review the pick packet in the Engineering room only if the Engineer and Roberto cannot settle it; Dave can override | [`image-playbook.md`](image-playbook.md): Blog writes **3 briefs**, Engineer builds them from the kit (a generated cover comes from a local image CLI, never Imagine), three options are posted in the Engineering room, then **stop** | Engineer + Roberto name cover + any body shots |
-| 5. Wire art | — | Thesis → `[cover]`. Other picks under the matching H2. Never inline the cover. `make check` | — |
+| 3. Draft | Voice notes if you have them | [`authoring-guide.md`](authoring-guide.md) + [`claim-safe-facts.md`](claim-safe-facts.md). Series: [`series/README.md`](series/README.md) + `./scripts/new-series-post.sh`. Cover: `node scripts/render-covers.mjs <slug>`. `make series-schedule` | Dave edits voice in the PR |
+| 4. Images | Review the pick packet in the Engineering room only if the Engineer and Roberto cannot settle it; Dave can override | [`image-playbook.md`](image-playbook.md): covers are drawn in code with no pick. For figures, Blog writes **3 briefs**, Engineer builds them from the kit, three options are posted in the Engineering room, then **stop** | Engineer + Roberto name any body shots |
+| 5. Wire art | — | The drawn cover → `[cover]`. Picks under the matching H2. Never inline the cover. `make check` | — |
 | 6. Review | Read the PR / `make preview` | `make check`, branch, open PR. Do not change `date`/`draft` unless asked | Merge is Dave’s (or “land it” in chat) |
 | 7. Live | Hard-refresh after Pages (~1 min) | — | Daily cron (≈10:00 ET) ships `draft=false` + future `date`. Status on the series overview is computed at build time |
 | 8. Video (opt-in) | Watch the MP4 | [`video-guide.md`](video-guide.md): preview, **stop**, then publish only if asked | Dave says the render is good |
@@ -74,8 +74,8 @@ Close-out (every session that changes the repo): one line on
 |---------|------------|------------|
 | “Propose some blog ideas” | Idea playbook | A pick-list is in chat |
 | “Draft a post about X, angle Y” | Authoring guide, new branch, PR | You can read the draft |
-| “Propose covers” | Image playbook: 3 briefs, options posted in the Engineering room | The three options are in the room |
-| “Use 1 as cover, 3 in that section” | Wires files, `make check`, PR | PR is open |
+| “Draw the cover” | Image playbook, cover rule: `render-covers.mjs`, then the `[cover]` lines | The post shows its cover |
+| “Use 3 in that section” | Wires files, `make check`, PR | PR is open |
 | “Land it” / “push to remote” | Merge to `main` (or push the branch you named) | Pages rebuild has started |
 | “Make a video” | Preview render only | You have watched the MP4 |
 

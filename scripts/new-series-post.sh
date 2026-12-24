@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Scaffold a series post for "Agent production system".
-# Usage: ./scripts/new-series-post.sh <slug> <series_weight> <ISO-date>
-# Example: ./scripts/new-series-post.sh my-topic 9 2026-09-25T09:00:00-04:00
+# Usage: ./scripts/new-series-post.sh <slug> <series_weight> <ISO-date> [<stop> <cover_object>]
+# Example: ./scripts/new-series-post.sh my-topic 9 2026-09-25T09:00:00-04:00 check kite
+# With a stop and an object drawn in scripts/cover-objects.mjs, the cover is
+# drawn too. Otherwise the post gets no [cover] and the command to run is printed.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -10,9 +12,11 @@ cd "$ROOT"
 slug="${1:-}"
 weight="${2:-}"
 date_val="${3:-}"
+stop="${4:-}"
+object="${5:-}"
 
 if [[ -z "$slug" || -z "$weight" || -z "$date_val" ]]; then
-  echo "Usage: $0 <slug> <series_weight> <ISO-date>" >&2
+  echo "Usage: $0 <slug> <series_weight> <ISO-date> [<stop> <cover_object>]" >&2
   echo "Example: $0 my-topic 9 2026-09-25T09:00:00-04:00" >&2
   exit 1
 fi
@@ -23,8 +27,24 @@ if [[ -f "$file" ]]; then
   exit 1
 fi
 
+case "$stop" in
+  ""|meet|brief|remember|equip|delegate|check|control|run) ;;
+  *) echo "Unknown stop '$stop': use meet, brief, remember, equip, delegate, check, control or run" >&2; exit 1 ;;
+esac
+if [[ -n "$object" ]]; then
+  if [[ ! "$object" =~ ^[a-z]+(-[a-z]+)?$ ]]; then
+    echo "cover_object '$object' must be lowercase, one word or two joined by a hyphen" >&2
+    exit 1
+  fi
+  if grep -qE "^cover_object *[=:] *[\"']?${object}[\"']? *$" content/posts/*.md; then
+    echo "cover_object '$object' is already used by another post" >&2
+    exit 1
+  fi
+fi
+
 title="$(echo "$slug" | tr '-' ' ' | awk '{for(i=1;i<=NF;i++) $i=toupper(substr($i,1,1)) substr($i,2)}1')"
 
+write_post() { # $1: the [cover] block, or nothing
 cat > "$file" <<EOF
 +++
 title = "${title}"
@@ -37,13 +57,9 @@ tags = ["AI agents", "TPM"]
 topics = ["Tech"]
 series = ["Agent production system"]
 series_weight = ${weight}
-stop = ""
+stop = "${stop}"
 post_kind = "story"
-cover_object = ""
-[cover]
-image = "/images/posts/${slug}.jpg"
-alt = "TODO: cover alt text — unique to this post, do not reuse another part's cover"
-caption = "TODO: cover caption"
+cover_object = "${object}"${1:-}
 +++
 
 This is **part ${weight}** of the [Agent production system](/posts/agent-production-system/) series.
@@ -56,12 +72,35 @@ Write the body. Follow \`docs/claim-safe-facts.md\` and \`docs/series/README.md\
 
 **Bottom line:** TODO.
 EOF
+}
+
+write_post
+drawn=""
+if [[ -n "$stop" && -n "$object" ]] && node -e \
+  'import("./scripts/cover-objects.mjs").then((m) => process.exit(Object.hasOwn(m.OBJECTS, process.argv[1]) ? 0 : 1))' \
+  "$object"; then
+  # Draw first: the post only names the files once they exist.
+  node scripts/render-covers.mjs "$slug" >/dev/null
+  alt="$(tr '-' ' ' <<<"$object" | awk '{ $0 = toupper(substr($0,1,1)) substr($0,2) } 1')"
+  write_post "
+[cover]
+image = \"/images/posts/${slug}-drawn.svg\"
+social = \"/images/posts/${slug}-drawn-social.png\"
+alt = \"${alt}\""
+  drawn=1
+fi
+python3 scripts/sync-series-schedule.py
 
 echo "Created: $file"
 echo "Next:"
-echo "  1. Edit title/description/body (claim-safe); fill stop and cover_object (docs/authoring-guide.md)."
-echo "  2. Add a unique [cover] — do not copy another part's image."
+echo "  1. Edit title/description/body (claim-safe)."
+if [[ -n "$drawn" ]]; then
+  echo "  2. Cover drawn: static/images/posts/${slug}-drawn.svg"
+else
+  echo "  2. Fill stop and cover_object (docs/authoring-guide.md), draw the object in scripts/cover-objects.mjs, then run:"
+  echo "       node scripts/render-covers.mjs ${slug}"
+  echo "     and paste the [cover] lines it prints at the end of the front matter."
+fi
 echo "  3. Add a slug/date row to docs/series/agent-production-system.md (no Status column)."
-echo "  4. python3 scripts/sync-series-schedule.py"
-echo "  5. make check && make preview"
-echo "  6. Commit when ready (auto-publishes after date via daily rebuild)."
+echo "  4. make check && make preview"
+echo "  5. Commit when ready (auto-publishes after date via daily rebuild)."

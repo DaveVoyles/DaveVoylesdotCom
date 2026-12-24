@@ -11,9 +11,9 @@ stop = "control"
 post_kind = "story"
 cover_object = "credit-card"
 [cover]
-image = "/images/posts/the-budget-everyone-shared-cover.png"
-social = "/images/posts/the-budget-everyone-shared-cover-social.png"
-alt = "Rows of small assistant tiles, each with a thin line running into one shared gauge that is almost empty, with a greyed-out merge button beside it, standing for every assistant spending from the same budget."
+image = "/images/posts/the-budget-everyone-shared-drawn.svg"
+social = "/images/posts/the-budget-everyone-shared-drawn-social.png"
+alt = "Credit card"
 caption = "Every agent was spending from it."
 +++
 

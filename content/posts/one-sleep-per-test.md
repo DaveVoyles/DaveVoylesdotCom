@@ -11,9 +11,9 @@ stop = "run"
 post_kind = "story"
 cover_object = "alarm-clock"
 [cover]
-image = '/images/posts/one-sleep-per-test-cover.png'
-social = '/images/posts/one-sleep-per-test-cover-social.png'
-alt = 'A busy, cheerful little computer juggling chores while a crowd of tiny dozing figures piles up on its desk'
+image = "/images/posts/one-sleep-per-test-drawn.svg"
+social = "/images/posts/one-sleep-per-test-drawn-social.png"
+alt = "Alarm clock"
 caption = 'Every test went home. Its timer stayed behind and took a nap.'
 +++
 

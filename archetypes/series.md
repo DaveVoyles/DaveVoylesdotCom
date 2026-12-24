@@ -12,10 +12,8 @@ series_weight = 0
 stop = ""
 post_kind = "story"
 cover_object = ""
-[cover]
-image = "/images/posts/agent-system-ops-floor.jpg"
-alt = ""
-caption = ""
+# Cover: set stop and cover_object, run the next line, paste the [cover] lines it prints below them.
+# node scripts/render-covers.mjs {{ .File.ContentBaseName }}
 +++
 
 This is **part N** of the [Agent production system](/posts/agent-production-system/) series.
