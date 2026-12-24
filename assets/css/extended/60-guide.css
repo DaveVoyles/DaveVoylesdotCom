@@ -359,6 +359,33 @@
   .fig--toggle.is-live .fig-controls { flex-direction: column; align-items: stretch; }
 }
 
+/* ---- Sorter: safe or not yet (layouts/shortcodes/sorter.html) ---- */
+.sort-jobs { display: grid; gap: var(--ds-space-2); margin-top: var(--ds-space-5); }
+.post-content details.sort-job {
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--ds-line);
+  background: var(--ds-canvas);
+}
+.post-content details.sort-job summary {
+  width: auto;
+  padding: var(--ds-space-4);
+  border-radius: var(--ds-radius-md);
+  font-size: var(--ds-fs-3);
+  line-height: 1.4;
+  cursor: pointer;
+}
+.post-content details.sort-job[open] summary { padding-bottom: var(--ds-space-2); }
+.post-content details.sort-job summary:focus-visible { outline-offset: -3px; }
+.post-content details.sort-job::details-content { height: auto; opacity: 1; transition: none; }
+.post-content details.sort-job--safe[open] { border-color: var(--ds-stop, var(--ds-ink)); background: var(--ds-stop-tint, var(--ds-surface)); }
+.post-content details.sort-job--not-yet[open] { border-style: dashed; border-color: var(--ds-ink-muted); background: var(--ds-surface); }
+.sort-answer { padding: 0 var(--ds-space-4) var(--ds-space-4); font-size: var(--ds-fs-3); }
+.sort-answer > :last-child { margin-bottom: 0; }
+.guide-body .sort-answer > .state-chip { display: inline-block; margin-bottom: var(--ds-space-2); }
+.sort-job--safe .state-chip { background: var(--ds-stop-text, var(--ds-ink)); color: var(--ds-on-btn); }
+.sort-job--not-yet .state-chip { border: 1px solid var(--ds-line-strong); background: var(--ds-canvas); }
+
 /* ---- Animate once (stories) ---- */
 .fig-once-body { margin-top: var(--ds-space-4); }
 @media screen {

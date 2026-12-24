@@ -362,5 +362,42 @@ class GuideTest(unittest.TestCase):
                 self.assertIn(said, result.stdout + result.stderr)
 
 
+class SorterTest(unittest.TestCase):
+    """The "safe or not yet" sorter (plan 0009 D13)."""
+
+    SAFE = '{{< job label="Job A" verdict="safe" >}}Because **one**.{{< /job >}}'
+    WAIT = '{{< job label="Job B" verdict="not-yet" >}}Because two.{{< /job >}}'
+
+    def test_each_job_is_a_closed_native_fold_out_with_its_verdict_in_words(self):
+        body = '{{< sorter title="T" ask="Which?" >}}\n' + self.SAFE + "\n" + self.WAIT + "\n{{< /sorter >}}\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            result, out = build(tmp, {"posts/sort.md": page('title = "Sort"\nlayout = "guide"', body)})
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            html = (out / "posts/sort/index.html").read_text(encoding="utf-8")
+        self.assertIn('class="fig fig--sorter"', html)
+        self.assertIn('<p class="fig-ask">Which?</p>', html)
+        for kind, label, verdict, why in (("safe", "Job A", "Safe", "Because <strong>one</strong>."),
+                                          ("not-yet", "Job B", "Not yet", "Because two.")):
+            self.assertRegex(html, rf'<details class="sort-job sort-job--{kind}">\s*<summary>{label}</summary>\s*'
+                                   rf'<div class="sort-answer">\s*<p class="state-chip">{verdict}</p>\s*<p>{re.escape(why)}</p>')
+
+    def test_mistakes_stop_the_build(self):
+        wrap = '{{< sorter title="T" >}}%s{{< /sorter >}}'
+        for name, body, said in (
+            ("one-job", wrap % self.SAFE, "at least two jobs"),
+            ("no-title", "{{< sorter >}}" + self.SAFE + self.WAIT + "{{< /sorter >}}", "needs a title"),
+            ("prose", wrap % (self.SAFE + " lost words " + self.WAIT), "only jobs go inside"),
+            ("bad-verdict", wrap % (self.SAFE + '{{< job label="x" verdict="maybe" >}}y{{< /job >}}'), "safe or not-yet"),
+            ("no-reason", wrap % (self.SAFE + '{{< job label="x" verdict="safe" >}} {{< /job >}}'), "needs a label and a reason"),
+            ("html", wrap % (self.SAFE + '{{< job label="x" verdict="safe" >}}<name>{{< /job >}}'), "would be dropped"),
+            ("job-alone", self.SAFE, "only a sorter can hold it"),
+            ("step-in-sorter", wrap % ('{{< step label="a" >}}x{{< /step >}}'), "can hold it"),
+        ):
+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
+                result, _ = build(tmp, {"posts/bad.md": page('title = "Bad"\nlayout = "guide"', body)})
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(said, result.stdout + result.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()
