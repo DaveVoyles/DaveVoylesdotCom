@@ -49,6 +49,8 @@ function start(art) {
   function update() {
     art.dataset.sceneState = running() ? "playing" : "paused";
     canvas?.[running() ? "play" : "pause"]();
+    // No button until something can move: the full level's code may still be on its way.
+    button.hidden = level === "still" || (level === "full" && !canvas);
     // A count cut short starts again: a hidden tab gets no frames, and the gap
     // would read as a slow device.
     if (!running()) {
@@ -65,7 +67,6 @@ function start(art) {
       canvas.destroy();
       canvas = null;
     }
-    button.hidden = level === "still";
     update();
   }
 

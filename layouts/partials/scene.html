@@ -1,6 +1,5 @@
 {{- /*
   One scene (docs/scenes.md). Arguments:
-    page         the page it is on (the loader script is written once per page)
     name         layouts/partials/scenes/<name>.html is the picture at rest;
                  assets/js/scenes/<name>.js, if there is one, is the full level
     phonePassed  true only after the scene passed its real-phone check
@@ -19,8 +18,7 @@
   <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5l9 5.5-9 5.5z"/></svg>
   <span>Pause motion</span>
 </button>
-{{- if not (.page.Store.Get "sceneLoader") }}
-{{- .page.Store.Set "sceneLoader" true }}
+{{- /* Written with every scene: a module script runs once per address however often
+       it appears, and a once-per-page flag would skip page 2 of a paginated list. */}}
 {{- $loader := resources.Get "js/scene-loader.js" | js.Build (dict "format" "esm") | resources.Minify | fingerprint }}
 <script type="module" src="{{ $loader.RelPermalink }}" integrity="{{ $loader.Data.Integrity }}"></script>
-{{- end }}

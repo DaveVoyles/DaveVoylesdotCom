@@ -11,12 +11,12 @@
  *   node scripts/perf-check.mjs --path /about/      another page, as a phone picks it
  *   --runs N          fewer runs while working (the gate is 5)
  *   --shots DIR       also save screenshots at 390 and 1440, and measure motion
- *   --break WHAT      miss one number on purpose: text, shift, tap or longtask
+ *   --break WHAT      miss one number on purpose: text, late, shift, tap or longtask
  *
  * Needs Playwright: NODE_PATH=$(npm root -g).
  */
 import { execFileSync } from "node:child_process";
-import { createReadStream, existsSync, mkdirSync, mkdtempSync, rmSync, statSync } from "node:fs";
+import { createReadStream, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import { loadavg, tmpdir } from "node:os";
@@ -39,13 +39,14 @@ const { values: args } = parseArgs({
 });
 const RUNS = Number(args.runs);
 if (!Number.isInteger(RUNS) || RUNS < 1) throw new Error("--runs needs a whole number");
-if (args.break && !["text", "shift", "tap", "longtask"].includes(args.break)) {
-  throw new Error("--break takes text, shift, tap or longtask");
+if (args.break && !["text", "late", "shift", "tap", "longtask"].includes(args.break)) {
+  throw new Error("--break takes text, late, shift, tap or longtask");
 }
 
 // Plan 0009, "Budget".
 const BUDGET = {
-  text: { label: "text visible", max: 2500, unit: "ms" },
+  headline: { label: "headline and subline visible", max: 2500, unit: "ms" },
+  text: { label: "last large text painted", max: 2500, unit: "ms" },
   shift: { label: "layout shift", max: 0.1, unit: "" },
   tap: { label: "tap response", max: 200, unit: "ms" },
   longtask: { label: "longest task while scrolling", max: 50, unit: "ms" },
@@ -77,6 +78,11 @@ const server = createServer((req, res) => {
   const zip = /text|javascript|json|svg|xml/.test(type);
   res.writeHead(200, { "content-type": type, "cache-control": "no-store", ...(zip && { "content-encoding": "gzip" }) });
   const send = () => (zip ? createReadStream(file).pipe(createGzip()).pipe(res) : createReadStream(file).pipe(res));
+  // --break late: the page paints on time, its headline and subline 1.5 s after.
+  if (args.break === "late" && extname(file) === ".html") {
+    const hide = "<style>h1,h1~p{animation:late 0s 1.5s both}@keyframes late{from{opacity:0}}</style>";
+    return res.end(gzipSync(readFileSync(file, "utf8") + hide));
+  }
   // --break text: a style sheet that takes three seconds holds the text back.
   if (args.break === "text" && type === "text/css") setTimeout(send, 3000);
   else send();
@@ -97,13 +103,28 @@ const browser = await chromium.launch({
 // ---------- in the page ----------
 
 function watch() {
-  window.__gate = { text: null, shifts: [], tasks: [] };
+  window.__gate = { text: null, headline: null, shifts: [], tasks: [] };
   const seen = (type, each) =>
     new PerformanceObserver((list) => list.getEntries().forEach(each)).observe({ type, buffered: true });
-  // The first largest-paint candidate that is words, not a picture.
+  // Every largest-paint candidate that is words, not a picture: the last one
+  // counts, so a small early label cannot stand in for a late headline.
   seen("largest-contentful-paint", (e) => {
-    if (window.__gate.text === null && !e.url && e.element?.textContent.trim()) window.__gate.text = e.startTime;
+    if (!e.url && e.element?.textContent.trim()) window.__gate.text = e.startTime;
   });
+  // The first frame where the h1, and any paragraph beside it, can be seen.
+  // Words that fade in are no paint candidate, so look as well.
+  const shown = (el) => {
+    const box = el.getBoundingClientRect();
+    return el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && box.width > 0 && box.top < innerHeight && box.bottom > 0;
+  };
+  const look = (now) => {
+    const h1 = document.querySelector("main h1");
+    // Paragraphs below the first screen are not waited for.
+    const beside = h1 ? [...h1.parentElement.querySelectorAll(":scope > h1 ~ p")].filter((p) => p.getBoundingClientRect().top < innerHeight) : [];
+    if (h1 && document.readyState !== "loading" && [h1, ...beside].every(shown)) window.__gate.headline = now;
+    else requestAnimationFrame(look);
+  };
+  requestAnimationFrame(look);
   // Emulating a phone makes Chromium flag early shifts as "after input" though
   // nothing was touched, so keep them all and decide once the first tap is known.
   seen("layout-shift", (e) => window.__gate.shifts.push([e.startTime, e.value, e.hadRecentInput]));
@@ -120,13 +141,14 @@ const BREAKS = {
 const median = (all) => [...all].sort((a, b) => a - b)[Math.floor(all.length / 2)];
 const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
-async function open({ url, reducedMotion = "no-preference", init, throttle = true, viewport }) {
+async function open({ url, reducedMotion = "no-preference", init, throttle = true, viewport, route }) {
   const phone = devices["iPhone 13"];
   const context = await browser.newContext(
     viewport ? { viewport, reducedMotion, ...(viewport.width < 640 && { hasTouch: true, isMobile: true }) } : { ...phone, reducedMotion },
   );
   await context.addInitScript(watch);
   if (init) await context.addInitScript(init);
+  if (route) await context.route(...route);
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
@@ -162,10 +184,38 @@ async function settle(page) {
   await sleep(2500);
 }
 
+// Two pictures of the scene's box a second apart, averaged in 8 px blocks: true
+// when no block changed by more than 3 of 255. The graphics chip redraws a still
+// picture 1 apart at most; a second of real motion changes blocks by far more.
+async function holdsStill(page) {
+  const box = await page.locator("[data-scene]").boundingBox();
+  const height = Math.min(box.height, page.viewportSize().height - box.y);
+  const shoot = () => page.screenshot({ clip: { ...box, height } });
+  const first = await shoot();
+  await sleep(1000);
+  const pair = [first, await shoot()].map((png) => png.toString("base64"));
+  return page.evaluate(async (pair) => {
+    const [a, b] = await Promise.all(pair.map(async (data) => {
+      const img = new Image();
+      img.src = "data:image/png;base64," + data;
+      await img.decode();
+      const c = document.createElement("canvas");
+      c.width = Math.floor(img.width / 8);
+      c.height = Math.floor(img.height / 8);
+      const g = c.getContext("2d");
+      g.drawImage(img, 0, 0, c.width * 8, c.height * 8, 0, 0, c.width, c.height);
+      return g.getImageData(0, 0, c.width, c.height).data;
+    }));
+    return a.every((value, i) => Math.abs(value - b[i]) <= 3);
+  }, pair);
+}
+
 async function measure(url) {
   const { context, page, cdp, errors } = await open({ url, init: BREAKS[args.break] });
   await settle(page);
   const before = await state(page);
+  // Read before any tap, so words that arrive later cannot count.
+  const seen = await page.evaluate(() => ({ text: window.__gate.text, headline: window.__gate.headline }));
 
   // Script sent before the first tap: files as gzipped by the server, plus inline.
   const inline = await page.evaluate(() => [...document.querySelectorAll("script:not([src])")].map((s) => s.textContent).join("\n"));
@@ -181,9 +231,13 @@ async function measure(url) {
     addEventListener("pointerdown", (e) => { window.__gate.down = e.timeStamp; }, { capture: true, once: true });
     addEventListener("click", () => requestAnimationFrame(() => setTimeout(() => { window.__gate.tap = performance.now() - window.__gate.down; })), { capture: true, once: true });
   });
+  const playing = before.button && !(await holdsStill(page));
   await page.tap(target);
   await page.waitForFunction(() => window.__gate.tap !== undefined);
   const paused = await state(page);
+  // The pixels, not the labels: a canvas that keeps drawing shows in no style.
+  await sleep(500);
+  const frozen = before.button && (await holdsStill(page));
   await page.tap(target); // leave the scene as it was
 
   // A finger scroll down the page and back.
@@ -199,7 +253,10 @@ async function measure(url) {
   await context.close();
 
   return {
-    text: gate.text ?? Infinity,
+    text: seen.text ?? Infinity,
+    headline: seen.headline ?? Infinity,
+    playing,
+    frozen,
     shift: gate.shifts.reduce((sum, [at, value, input]) => (input && at >= gate.down ? sum : sum + value), 0),
     tap: gate.tap,
     longtask: Math.max(0, ...gate.tasks.filter(([at]) => at >= from).map(([, d]) => d)),
@@ -207,7 +264,7 @@ async function measure(url) {
     before,
     paused,
     errors,
-    sceneAfterText: !scene || scene.at >= gate.text,
+    sceneAfterText: !scene || scene.at >= seen.text,
   };
 }
 
@@ -225,8 +282,9 @@ async function gate(name, url, expected) {
   for (const [key, { label, max, unit }] of Object.entries(BUDGET)) {
     const all = runs.map((r) => r[key]);
     const mid = median(all);
-    const show = (v) => (key === "shift" ? v.toFixed(3) : Math.round(v));
-    check(mid <= max, `${label}: ${show(mid)} ${unit} (limit ${max}; runs ${all.map(show).join(", ")})`);
+    const show = (v) => (key === "shift" ? v.toFixed(3) : Number.isFinite(v) ? Math.round(v) : "never");
+    // A run that never saw the words fails, whatever the median of the rest says.
+    check(mid <= max && all.every(Number.isFinite), `${label}: ${show(mid)} ${unit} (limit ${max}; runs ${all.map(show).join(", ")})`);
   }
   const levels = runs.map((r) => r.before.level);
   if (expected) check(levels.every((l) => l === expected), `level ${expected} in every run (got ${levels.join(", ")})`);
@@ -234,7 +292,8 @@ async function gate(name, url, expected) {
   if (expected === "lite") check(runs.every((r) => !r.before.canvas && r.before.animations > 0), "lite moves by CSS, with no canvas");
   if (expected === "still") check(runs.every((r) => !r.before.canvas && r.before.animations === 0 && !r.before.button), "still: nothing moves and there is no pause button");
   if (expected === "full" || expected === "lite") {
-    check(runs.every((r) => r.before.state === "playing" && r.paused.state === "paused" && r.paused.animations === 0), "the pause button stops the motion");
+    check(runs.every((r) => r.before.state === "playing" && r.playing), "the picture moves until it is paused");
+    check(runs.every((r) => r.paused.state === "paused" && r.paused.animations === 0 && r.frozen), "the pause button stops the motion: two frames a second apart match");
     check(runs.every((r) => r.sceneAfterText), "no scene code was asked for before the text was visible");
   }
   const errors = [...new Set(runs.flatMap((r) => r.errors))];
@@ -248,6 +307,19 @@ async function quiet(name, options, allowed) {
   const s = await state(page);
   const ok = allowed.includes(s.level) && !s.canvas && (s.level === "lite" || (s.animations === 0 && !s.button));
   check(ok, `${name}: level ${s.level}, canvas ${s.canvas}, moving ${s.animations}, pause button ${s.button}`);
+  await context.close();
+}
+
+// Nothing moves while the full level's code is on its way, so no button yet.
+async function loading() {
+  const { context, page } = await open({
+    url: `${DEMO}?scene=full`,
+    throttle: false,
+    route: ["**/js/scenes/**", () => {}], // never answered
+  });
+  await settle(page);
+  const s = await state(page);
+  check(s.level === "full" && !s.canvas && !s.button, `full level still loading: canvas ${s.canvas}, pause button ${s.button}`);
   await context.close();
 }
 
@@ -320,6 +392,7 @@ try {
     await quiet("reduced motion", { reducedMotion: "reduce" }, ["still"]);
     await quiet("data-saver", { init: `Object.defineProperty(navigator,"connection",{value:{saveData:true}})` }, ["still"]);
     await quiet("no WebGL", { init: `HTMLCanvasElement.prototype.getContext=()=>null` }, ["lite"]);
+    await loading();
     await offScreen();
   } else {
     await gate("as a phone picks it", args.path);

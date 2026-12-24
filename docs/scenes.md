@@ -22,7 +22,7 @@ The rules are in `assets/js/scene-level.mjs` and tested by `scripts/tests/scene-
 4. In the layout, inside an element with `position: relative`:
 
    ```
-   {{- partial "scene.html" (dict "page" . "name" "<name>") }}
+   {{- partial "scene.html" (dict "name" "<name>") }}
    ```
 
    Add `"phonePassed" true` only after the full level held 60 frames a second on a real phone, including the LinkedIn and X in-app browsers.
@@ -44,16 +44,17 @@ hugo server -D      # then http://localhost:1313/scene-demo/
 make perf                                   # the demo scene at all three levels
 NODE_PATH=$(npm root -g) node scripts/perf-check.mjs --path /about/     # another page
 NODE_PATH=$(npm root -g) node scripts/perf-check.mjs --shots /tmp/shots # plus screenshots and the motion measure
-NODE_PATH=$(npm root -g) node scripts/perf-check.mjs --break longtask   # prove it can fail
+NODE_PATH=$(npm root -g) node scripts/perf-check.mjs --break longtask   # prove it can fail (text, late, shift, tap, longtask)
 ```
 
 It needs a global Playwright with its Chromium. The hosted build does not run it: run it on your own machine, while the load is low, and paste the output into the pull request.
 
-The phone profile is iPhone 13 emulation, 4x CPU slow-down and Lighthouse's mobile slow 4G. Each number is the median of five runs:
+The phone profile is iPhone 13 emulation, 4x CPU slow-down and Lighthouse's mobile slow 4G. Each number is the median of five runs, and a run where the text never shows fails. A page needs an `h1` inside `main`. The gate also compares two frames a second apart, while playing and while paused:
 
 | Number | Limit |
 |---|---|
-| Text visible | 2.5 s |
+| Headline and the paragraphs beside it visible | 2.5 s |
+| Last large text painted | 2.5 s |
 | Layout shift | 0.1 |
 | Tap response | 200 ms |
 | Longest main-thread task during a finger scroll | 50 ms |
