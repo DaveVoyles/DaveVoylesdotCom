@@ -1,6 +1,6 @@
 {{- /*
-  Home: "Ledger". The writing is the product, so the home page is a hero over a
-  still backdrop (30-home.css) and a typographic index of posts.
+  Home: "Ledger". The writing is the product, so the home page is a hero and a
+  typographic index of posts (30-home.css).
   No full archive here (ADR 0010): featured + a short recent run + a link to /archives/.
   Config: params.home in hugo.toml.
 */ -}}
@@ -36,7 +36,7 @@
 
   {{- with $home.start_here }}
   <section class="ledger-section ledger-start" aria-labelledby="ledger-start">
-    <h2 class="ledger-kicker" id="ledger-start"><a href="{{ "start-here/" | relURL }}">Start here</a></h2>
+    <h2 class="ledger-kicker" id="ledger-start"><a href="{{ "start-here/" | relURL }}">{{ partial "start-here-label.html" . }}</a></h2>
     <ol class="ledger-start-list">
       {{- range . }}
       {{- $pick := . }}

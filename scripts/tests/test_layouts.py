@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Checks what the post and list layouts promise, on a small fixture site.
+
+The site's own layouts, assets and config build made-up content, so nothing an
+author writes in a real post can fail this. Needs hugo and the PaperMod
+submodule, like the site build itself.
+"""
+import json
+import re
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+FOLLOW = (
+    '<p class="follow">New guides land here first. Follow along on '
+    '<a href="https://www.linkedin.com/in/davevoyles/">LinkedIn</a> or '
+    '<a href="https://x.com/DaveVoyles">X</a>.</p>'
+)
+
+# Prose that says the things the checks below look for.
+AWKWARD = """Write `<p>` or `<a href>` in a post. New guides land here first.
+Follow along. The site-sidebar class and cdn.jsdelivr.net are [just words](/about/).
+"""
+
+
+def page(front, body="Some words.\n"):
+    return "+++\n" + front + "\n+++\n\n" + body
+
+
+FIXTURE = {
+    "posts/first.md": page('title = "First"\ndate = "2020-01-01"', AWKWARD),
+    "posts/second.md": page('title = "Second"\ndate = "2020-01-02"\ntags = ["One"]', "## A heading\n\nWords.\n"),
+    "posts/third.md": page('title = "Third"\ndate = "2020-01-03"\nShowPostNavLinks = false'),
+    "vault/note.md": page('title = "Note"'),
+    "start-here.md": page('title = "Start"\nurl = "/start-here/"'),
+    "search.md": page('title = "Search"\nlayout = "search"'),
+    "graph.md": page('title = "Graph"\nlayout = "graph"'),
+}
+
+
+class LayoutTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        site = Path(cls.tmp.name)
+        for name in ("layouts", "assets", "themes/PaperMod", "static/vendor"):
+            shutil.copytree(ROOT / name, site / name)
+        (site / "static/images/posts").mkdir(parents=True)
+        shutil.copy(ROOT / "hugo.toml", site)
+        for name, text in FIXTURE.items():
+            path = site / "content" / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+        cls.out = site / "public"
+        subprocess.run(
+            ["hugo", "--quiet", "--source", str(site), "--destination", str(cls.out)],
+            check=True,
+        )
+        cls.pages = {
+            p.relative_to(cls.out).as_posix(): p.read_text(encoding="utf-8")
+            for p in cls.out.rglob("*.html")
+        }
+        cls.posts = [f"posts/{n}/index.html" for n in ("first", "second", "third")]
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_every_post_ends_with_the_follow_line_above_older_and_newer(self):
+        for name in self.posts:
+            with self.subTest(post=name):
+                html = self.pages[name]
+                self.assertEqual(html.count(FOLLOW), 1)
+                if 'class="paginav"' in html:
+                    self.assertLess(html.index(FOLLOW), html.index('class="paginav"'))
+        self.assertIn('class="paginav"', self.pages[self.posts[1]])
+
+    def test_follow_line_is_only_on_posts(self):
+        for name, html in self.pages.items():
+            if name not in self.posts:
+                self.assertNotIn('class="follow"', html, name)
+
+    def test_no_bio_rail(self):
+        for name, html in self.pages.items():
+            self.assertNotIn('<aside class="site-sidebar"', html, name)
+
+    def test_pages_load_no_script_or_style_from_another_host(self):
+        remote = re.compile(
+            r"""<(?:script\b[^>]*\bsrc|link\b[^>]*\brel=["']?(?:stylesheet|preload|preconnect)\b[^>]*\bhref)"""
+            r"""=["']?(?:https?:)?//(?!davevoyles\.com)[^"' >]+""",
+        )
+        self.assertIn("graph/index.html", self.pages)
+        for name, html in self.pages.items():
+            self.assertIsNone(remote.search(html), name)
+
+    def test_table_of_contents_is_one_closed_fold_out_above_the_article(self):
+        html = self.pages["posts/second/index.html"]
+        self.assertEqual(html.count('<details class="toc"'), 1)
+        self.assertNotRegex(html, r'<details class="toc"[^>]*\bopen\b')
+        # One element for every width: under the title, and CSS moves it aside.
+        self.assertLess(html.index("</header>\n<aside"), html.index('<details class="toc"'))
+        self.assertLess(html.index('<details class="toc"'), html.index('<article class="post-single">'))
+
+    def test_head_icons_exist(self):
+        icons = re.findall(
+            r"""<link rel=["']?(?:icon|apple-touch-icon|mask-icon)\b[^>]*\bhref=["']?https://davevoyles\.com/([^"' >]+)""",
+            self.pages["posts/first/index.html"],
+        )
+        self.assertEqual(len(icons), 5)
+        for icon in icons:
+            self.assertTrue((ROOT / "static" / icon).is_file(), icon)
+
+    def test_search_summaries_are_plain_text(self):
+        index = json.loads((self.out / "index.json").read_text(encoding="utf-8"))
+        summary = next(e["summary"] for e in index if e["title"] == "First")
+        # The words in backticks stay; the paragraph and link markup do not.
+        self.assertTrue(summary.startswith("Write <p> or <a href> in a post."), summary)
+        self.assertNotIn('<a href="/about/">', summary)
+        self.assertNotIn("</p>", summary)
+
+
+if __name__ == "__main__":
+    unittest.main()

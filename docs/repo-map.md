@@ -18,8 +18,8 @@ A quick orientation for anyone (human or agent) new to this checkout: what each 
 |---|---|---|
 | [`content/posts/`](../content/posts/) | Blog posts as Hugo Markdown (front matter: `title`, `date`, `draft`, `tags`, optional `topics`, covers). | Writing, editing, or triaging a post. See [`docs/authoring-guide.md`](authoring-guide.md). |
 | [`content/about.md`](../content/about.md) | About portfolio — **data-driven** `[about]` front matter (skills, stats, constellation). Body is unused by the layout. | Editing About identity, skills, impact, or the agent system map. See [`docs/portfolio-surfaces.md`](portfolio-surfaces.md). |
-| [`layouts/`](../layouts/) | Site overrides of PaperMod: `index.html` (home dashboard), `about.html`, `graph.html`, `single.html`, sidebar/TOC/vault partials. | Changing home/About/graph shell or post chrome — prefer this over editing the theme submodule. |
-| [`assets/css/extended/custom.css`](../assets/css/extended/custom.css) | Console theme (green accent, light/dark tokens) + home/About component styles. | Colors, spacing, portfolio UI polish. |
+| [`layouts/`](../layouts/) | Site overrides of PaperMod: `index.html` (home dashboard), `about.html`, `graph.html`, `single.html`, TOC/vault partials. | Changing home/About/graph shell or post chrome — prefer this over editing the theme submodule. |
+| [`assets/css/extended/custom.css`](../assets/css/extended/custom.css) | Token aliases, type, About and post figures. Post and list layouts are in `40-reading.css` beside it. | Colors, spacing, portfolio UI polish. |
 | [`assets/js/`](../assets/js/) | Site JS: `home.js` (mounts the shader-loop look), `about-constellation.js`, search/TOC overrides. Loaded only from the pages that need them. | Interactive surfaces; keep progressive enhancement + reduced-motion. |
 | [`static/images/`](../static/images/) | Images committed to the repo (no LFS — see [ADR 0002](decisions/0002-images-committed-to-repo.md)). Referenced as `/images/<file>`. | Adding an image to a post or page. |
 | [`static/CNAME`](../static/CNAME) | Custom domain for GitHub Pages (`davevoyles.com`). | Almost never — only if the domain changes. |
@@ -42,7 +42,7 @@ A quick orientation for anyone (human or agent) new to this checkout: what each 
 | `HANDOFF.md` | Last session snapshot (overwrite, don't append). | Start of a new session. |
 | `history.md` | One-line task log (append). | Close-out. |
 | [`Makefile`](../Makefile) | `preview`, `build`, `check`, `list-future`, `list-tags`. | Day-to-day agent/human commands. |
-| `hugo.toml` | Site config: theme, menus, `[params.home]` (dashboard + **projects**), sidebar bio. | Home projects/status, site-wide settings. |
+| `hugo.toml` | Site config: theme, menus, `[params.home]` (dashboard + **projects**), home bio. | Home projects/status, site-wide settings. |
 
 Everything under `content/`, `static/`, `archetypes/`, `layouts/`, `assets/`,
 and `hugo.toml` is what Hugo builds into the deployed site. Everything under

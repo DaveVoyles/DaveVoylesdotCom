@@ -9,9 +9,8 @@
 
   The fix: transform [[Title]] -> [Title](<Title>) BEFORE Goldmark parses
   it, using .RawContent (unrendered markdown source) and .RenderString --
-  the same Page.RenderString mechanism layouts/partials/sidebar.html
-  already uses for the homepage bio, which documented-ly respects the
-  site's configured render hooks. That gives Goldmark a real link node
+  Page.RenderString documented-ly respects the site's configured
+  render hooks. That gives Goldmark a real link node
   (text="Title", destination="Title"), which render-link.html then
   resolves by title lookup since "Title" alone doesn't look like a URL.
 

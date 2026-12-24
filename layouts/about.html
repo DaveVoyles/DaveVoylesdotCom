@@ -5,7 +5,7 @@
   Progressive enhancement:
     - static HTML always readable
     - assets/js/about-constellation.js wires pill ↔ node highlight, node detail
-      panel, ?cluster= / ?node= deep links, and optional Three.js WebGL scene
+      panel and ?cluster= / ?node= deep links
 */ -}}
 {{- define "main" }}
 {{- $a := .Params.about }}
@@ -100,7 +100,7 @@
   </section>
   {{- end }}
 
-  {{/* -------- Constellation (SVG + optional WebGL + detail panel) -------- */}}
+  {{/* -------- Constellation (SVG + detail panel) -------- */}}
   {{- with $a.constellation }}
   <section class="about-constellation" aria-labelledby="about-constellation-title">
     <div class="about-section-head">

@@ -1,0 +1,2 @@
+{{- /* The one name for /start-here/: its menu label (hugo.toml). */ -}}
+{{- range where site.Menus.main "Identifier" "start-here" }}{{ .Name }}{{ end -}}

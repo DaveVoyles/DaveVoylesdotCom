@@ -3,7 +3,7 @@
  * Loads after PaperMod CSS. Colour/type/space primitives live in
  * 00-tokens.css (--ds-*), header/menu/footer in 20-chrome.css. This file
  * aliases PaperMod's --theme/--entry/--primary/etc. to those tokens and
- * styles type, lists, post widgets, the shell, About and post figures.
+ * styles type, About and post figures. Post and list layouts: 40-reading.css.
  */
 
 /* ==========================================================================
@@ -27,13 +27,11 @@
   --content-gap: 20px;
   --main-width: 900px;
   --nav-width: 1440px;
-  --sidebar-width: 240px;
-  --toc-rail-width: 280px;
 }
 /* ds-alias-allow-end */
 
 /* ==========================================================================
-   2. Type, links, tags, list entries
+   2. Type and links
    ========================================================================== */
 
 /* The theme greys out list pages; every page sits on the one canvas. */
@@ -63,24 +61,6 @@ h4 {
   text-wrap: balance;
 }
 
-.post-title,
-.page-header h1,
-.md-content h1,
-.md-content h2,
-.not-found {
-  font-family: var(--ds-font-display);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.12;
-}
-
-.archive-year-header,
-.archive-month-header,
-.entry-header h2 {
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
 code,
 pre,
 kbd {
@@ -90,7 +70,6 @@ kbd {
 /* Links are ink, so the underline is what marks them. */
 .post-content a:not(.post-figure-link),
 .entry-content a,
-.sidebar-text a,
 .vault-note .post-content a {
   color: var(--ds-link);
   font-weight: 500;
@@ -102,615 +81,15 @@ kbd {
 }
 
 .post-content a:not(.post-figure-link):hover,
-.entry-content a:hover,
-.sidebar-text a:hover {
+.entry-content a:hover {
   color: var(--ds-link-hover);
 }
 
-/* The theme sets small sizes for meta text; anything read is 16px. */
-.post-meta,
-.breadcrumbs,
-.entry-content,
-.entry-footer,
-.archive-count,
-.archive-meta,
-.paginav,
-.md-content figure > figcaption > p,
-.post-single .entry-cover figcaption,
-.post-content .post-figure figcaption,
-.copy-code,
-.md-content h4,
-.md-content h5,
-.md-content h6 {
-  font-size: var(--ds-fs-3);
-}
-
-.breadcrumbs a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-
-.post-content code {
-  font-size: max(var(--ds-fs-3), 0.88em);
-  background: var(--ds-surface);
-  border: 1px solid var(--ds-line);
-  border-radius: var(--ds-radius-sm);
-}
-
-.md-content pre code {
-  border: 0;
-  color: var(--ds-code-text);
-  font-size: var(--ds-fs-3);
-}
-
-/* Highlighter greys are too faint on the navy code box. */
-.chroma .c,
-.chroma .c1,
-.chroma .ch,
-.chroma .cm,
-.chroma .cp,
-.chroma .cpf,
-.chroma .cs,
-.chroma .ln,
-.chroma .lnt {
-  color: var(--ds-code-dim);
-}
-.chroma .hl { background-color: var(--ds-code-mark); }
-
-.md-content blockquote { border-inline-start-color: var(--ds-line-strong); }
-.md-content hr { background: var(--ds-line-strong); }
-.md-content table td { background: var(--ds-surface); }
-.md-content table th { background: var(--ds-stop-3-tint); color: var(--ds-ink); }
-
-.pagination a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: var(--ds-fs-3);
-  background: var(--ds-btn);
-  color: var(--ds-on-btn);
-}
-
-/* The theme floats "404" over the page, on top of the bio card below 1024. */
-.not-found {
-  position: static;
-  height: auto;
-  padding: var(--ds-space-8) 0;
-}
-
-/* Tag pills. */
-.terms-tags a,
-.post-tags a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--ds-space-1);
-  min-height: 44px;
-  padding: 0 var(--ds-space-4);
-  border: 1px solid var(--ds-line-strong);
-  border-radius: var(--ds-radius-full);
-  background: var(--ds-surface);
-  color: var(--ds-ink);
-  font-size: var(--ds-fs-3);
-  line-height: 1.3;
-  transition: border-color var(--ds-dur-fast) var(--ds-ease), color var(--ds-dur-fast) var(--ds-ease);
-}
-.terms-tags a:hover,
-.post-tags a:hover {
-  background: var(--ds-surface);
-  border-color: var(--ds-primary);
-  color: var(--ds-link-hover);
-}
-.terms-tags,
-.post-tags { gap: var(--ds-space-2); }
-
-/* The count beside a tag is a tiny tag: never under 12px. */
-.terms-tags a sup,
-.terms-tags a sup sup { font-size: var(--ds-fs-1); top: 0; vertical-align: baseline; }
-
-/* List cards: white on the canvas, one soft shadow on hover. */
-.post-entry {
-  border: 1px solid var(--ds-line);
-  border-radius: 14px;
-  transition: border-color var(--ds-dur-fast) var(--ds-ease), transform var(--ds-dur-fast) var(--ds-ease);
-}
-.post-entry:hover,
-.post-entry:focus-within { border-color: var(--ds-primary); }
-
-.archive-entry { padding: var(--ds-space-2) var(--ds-space-3); border-left: 2px solid transparent; }
-.archive-entry:hover,
-.archive-entry:focus-within { border-left-color: var(--ds-primary); }
-.archive-entry-title { font-weight: 600; }
-.archive-header-link { display: inline-flex; align-items: center; min-height: 44px; }
-.archive-year:not(:last-of-type) { border-bottom-color: var(--ds-line-strong); }
-
-/* Search */
-.searchbox input {
-  min-height: 52px;
-  padding: 0 var(--ds-space-4);
-  border: 2px solid var(--ds-line-strong);
-  border-radius: 14px;
-  background: var(--ds-surface);
-  font-weight: 500;
-}
-.searchbox input:focus { border-color: var(--ds-primary); }
-.searchResults li { font-weight: 600; }
-.searchResults li svg { flex: none; width: 1.25rem; }
-.searchResults li:hover,
-.searchResults li:focus-within { border-color: var(--ds-primary); }
-
 /* ==========================================================================
-   3. Post widgets (series nav, related posts, backlinks)
-   ========================================================================== */
-
-/* Series nav (auto from series + series_weight front matter) */
-.series-nav {
-  margin-top: var(--gap, 24px);
-  padding-top: var(--gap, 24px);
-  border-top: 1px solid var(--border);
-}
-
-.series-nav-title {
-  font-size: var(--ds-fs-3);
-  color: var(--secondary);
-  margin: 0 0 var(--ds-space-1);
-}
-
-.series-nav-name {
-  font-size: var(--ds-fs-3);
-  color: var(--accent);
-  margin: 0 0 var(--ds-space-3);
-}
-
-.series-nav-list {
-  list-style: none;
-  margin: 0 0 var(--ds-space-3);
-  padding: 0;
-}
-
-.series-nav-entry {
-  padding: var(--ds-space-1) 0;
-  color: var(--content);
-}
-
-.series-nav-label {
-  display: inline-block;
-  min-width: 6.5rem;
-  font-size: var(--ds-fs-3);
-  color: var(--secondary);
-}
-
-.series-nav-entry a {
-  color: var(--content);
-  text-decoration: none;
-}
-
-.series-nav-entry a:hover {
-  color: var(--accent);
-}
-
-.series-nav-index {
-  margin: 0;
-  padding-left: 1.25rem;
-  font-size: var(--ds-fs-3);
-  color: var(--secondary);
-}
-
-.series-nav-index a {
-  color: var(--content);
-  text-decoration: none;
-}
-
-.series-nav-index a:hover {
-  color: var(--accent);
-}
-
-.series-nav-index-current {
-  color: var(--accent);
-}
-
-/* Related Posts widget (bottom of each post, plan 0002 / D4): same
-   left-rule-lights-up-on-hover treatment as post-entry/archive-entry above,
-   so it reads as part of the same list-style family rather than a
-   bolted-on block. */
-.related-posts {
-  margin-top: var(--gap, 24px);
-  padding-top: var(--gap, 24px);
-  border-top: 1px solid var(--border);
-}
-
-.related-posts-title {
-  font-size: var(--ds-fs-3);
-  color: var(--secondary);
-  margin-bottom: var(--ds-space-2);
-}
-
-.related-posts-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.related-posts-entry {
-  border-left: 2px solid transparent;
-  padding: 0.4rem var(--ds-space-3);
-}
-
-.related-posts-entry:hover,
-.related-posts-entry:focus-within {
-  border-left-color: var(--accent);
-}
-
-.related-posts-entry a {
-  color: var(--content);
-  text-decoration: none;
-}
-
-.related-posts-entry a:hover {
-  color: var(--accent);
-}
-
-/* Older / newer links under a post (layouts/partials/post_nav_links.html).
-   Two cards in the Start-here style: older on the left, newer on the right.
-   A post at either end of the archive shows one card on its own side. */
-.post-footer .paginav {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--ds-space-3);
-  margin-top: var(--ds-space-5);
-  border: 0;
-  border-radius: 0;
-  background: none;
-  line-height: 1.3;
-}
-
-.post-footer .paginav a {
-  width: auto;
-  display: flex;
-  flex-direction: column;
-  gap: var(--ds-space-2);
-  padding: var(--ds-space-4);
-  border: 1px solid var(--border);
-  border-radius: var(--ds-radius-md);
-  background: var(--ds-surface);
-  color: var(--primary);
-  text-decoration: none;
-  transition: border-color var(--ds-dur-fast), color var(--ds-dur-fast);
-}
-
-.post-footer .paginav a:hover,
-.post-footer .paginav a:focus-visible {
-  background: var(--ds-surface);
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.post-footer .paginav .paginav-newer {
-  grid-column: 2;
-  text-align: right;
-}
-
-.post-footer .paginav .title {
-  font-size: var(--ds-fs-3);
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--secondary);
-}
-
-.post-footer .paginav .paginav-name {
-  font: 700 var(--ds-fs-4) var(--ds-font-display);
-  letter-spacing: -0.01em;
-}
-
-.post-footer .paginav span:hover:not(.title) {
-  text-decoration: none;
-}
-
-@media (max-width: 640px) {
-  .post-footer .paginav { grid-template-columns: 1fr; }
-  .post-footer .paginav .paginav-newer { grid-column: 1; }
-}
-
-/* Backlinks section (plan 0004 / D6, vault notes only): same
-   left-rule-lights-up-on-hover list treatment as Related Posts (plan
-   0002 / D4) above, so it reads as part of the same list-style family. */
-.backlinks {
-  margin-top: var(--gap);
-  padding-top: var(--gap);
-  border-top: 1px solid var(--border);
-}
-
-.backlinks-title {
-  font-size: var(--ds-fs-3);
-  color: var(--secondary);
-  margin-bottom: var(--ds-space-2);
-}
-
-.backlinks-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.backlinks-list li {
-  border-left: 2px solid transparent;
-  padding: 0.4rem var(--ds-space-3);
-  display: flex;
-  align-items: center;
-  gap: var(--ds-space-2);
-}
-
-.backlinks-list li:hover,
-.backlinks-list li:focus-within {
-  border-left-color: var(--accent);
-}
-
-.backlinks-list a {
-  color: var(--content);
-  text-decoration: none;
-}
-
-.backlinks-list a:hover {
-  color: var(--accent);
-}
-
-.backlink-kind {
-  flex: none;
-  white-space: nowrap;
-  font-size: var(--ds-fs-1);
-  color: var(--secondary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 0.1rem 0.4rem;
-}
-
-.backlinks-empty {
-  font-size: var(--ds-fs-3);
-  color: var(--secondary);
-}
-
-/* Site-wide sidebar shell (plan 0004 / D1, ADR 0006): every page renders
-   inside a persistent two-column grid (bio rail + content), replacing the
-   theme's single centered `.main` column. `.main`'s own max-width (set by
-   PaperMod's core CSS) is widened here to fit bio + article + TOC rail --
-   everything past this point assumes `.page-shell` is always present, since
-   layouts/_default/baseof.html now wraps every page in it.
-
-   Widths: PaperMod defaults --main-width 720 / --nav-width 1024 are too
-   narrow once bio + TOC rails exist; content was squeezing into ~480px.
-   --main-width / --nav-width / --sidebar-width / --toc-rail-width are
-   defined in the alias block above. */
-
-/* ==========================================================================
-   4. Shell / sidebar / TOC
-   ========================================================================== */
-
-.main {
-  /* Room for left bio + reading column + right TOC (even on non-post pages
-     the extra headroom just leaves a little air — better than clipping). */
-  max-width: calc(
-    var(--main-width) + var(--sidebar-width) + var(--toc-rail-width) + var(--gap) * 4
-  );
-}
-
-.page-shell {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: calc(var(--gap) * 2);
-  align-items: start;
-}
-
-.page-shell-content {
-  min-width: 0;
-}
-
-.site-sidebar {
-  position: static;
-}
-
-.sidebar-bio {
-  padding: var(--content-gap);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--entry);
-}
-
-.sidebar-avatar {
-  display: block;
-  width: 100%;
-  max-width: 160px;
-  border-radius: var(--radius);
-  margin-bottom: var(--content-gap);
-}
-
-.sidebar-title {
-  font-size: var(--ds-fs-4);
-  margin: 0 0 var(--ds-space-2);
-}
-
-.sidebar-text {
-  font-size: var(--ds-fs-3);
-  line-height: 1.55;
-  color: var(--content);
-  margin: 0 0 var(--ds-space-2);
-}
-
-.sidebar-bio .social-icons {
-  margin-top: var(--content-gap);
-}
-
-/* Desktop: bio rail + content. Mobile-first default above is stacked
-   (ADR 0006), content first and bio after it, which is the DOM order.
-   Canonical cut is 1024 — no overlapping max-width query. */
-@media (min-width: 1024px) {
-  .page-shell {
-    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
-  }
-
-  /* The bio follows the content in the DOM; pin it to the left column and
-     the content auto-places into the column beside it. */
-  .site-sidebar {
-    grid-column: 1;
-    grid-row: 1;
-    position: sticky;
-    top: var(--gap);
-  }
-}
-
-/* Below the desktop cut the reading column spans the screen, so PaperMod's
-   fixed go-to-top button always sits on article text and table cells (issue
-   286). There is no free gutter to move it to, so it is not shown there. */
-@media not all and (min-width: 1024px) {
-  .top-link {
-    display: none;
-  }
-}
-
-/* Post-page TOC rail (plan 0004 / D2–D3): article + reserved right rail.
-   DOM order is article then TOC. grid-template-areas keeps them on ONE row
-   (title top-aligned with TOC) so the TOC never stacks above the post.
-   Below 1024 the rail is not shown: stacked, it landed after the tags as a
-   closed box that looked empty. */
-.post-shell {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "article";
-  column-gap: calc(var(--gap) * 1.5);
-  row-gap: var(--gap);
-  align-items: start;
-}
-
-.post-single {
-  grid-area: article;
-  min-width: 0;
-  /* PaperMod .post-header uses margin: 24px auto … which dropped the title
-     below the TOC top edge; keep tops flush with the bio + TOC rails. */
-  margin-top: 0;
-}
-
-.post-shell .post-header {
-  margin-top: 0;
-}
-
-.post-toc-rail {
-  display: none;
-  grid-area: toc;
-  position: static;
-  top: var(--gap);
-  max-height: none;
-  overflow-y: visible;
-  align-self: start;
-  margin-top: 0;
-}
-
-/* Side-panel look: denser TOC, less "card that expands into the flow". */
-.post-toc-rail details.toc {
-  margin-bottom: 0;
-  padding: 0.35rem 0;
-  background: var(--entry);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 6%, transparent);
-}
-
-.post-toc-rail details.toc summary {
-  padding: 0.55rem 0.85rem;
-  font-family: var(--ds-font-mono);
-  font-size: var(--ds-fs-1);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent);
-  list-style: none;
-}
-
-.post-toc-rail details.toc summary::-webkit-details-marker {
-  display: none;
-}
-
-.post-toc-rail details.toc summary::marker {
-  content: "";
-}
-
-.post-toc-rail details.toc .inner {
-  padding: 0.15rem 0.85rem var(--ds-space-3);
-}
-
-.post-toc-rail details.toc .inner ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.post-toc-rail details.toc .inner li {
-  margin: 0.2rem 0;
-}
-
-.post-toc-rail details.toc .inner a {
-  display: block;
-  font-size: var(--ds-fs-3);
-  line-height: 1.35;
-  color: var(--secondary);
-  text-decoration: none;
-  padding: 0.2rem 0.35rem;
-  border-radius: var(--ds-radius-sm);
-  border-left: 2px solid transparent;
-}
-
-.post-toc-rail details.toc .inner a:hover {
-  color: var(--primary);
-  background: color-mix(in srgb, var(--accent) 8%, transparent);
-  text-decoration: none;
-}
-
-/* assets/js/toc-active.js toggles .active via IntersectionObserver. */
-.post-toc-rail .toc a.active {
-  color: var(--accent);
-  font-weight: 600;
-  border-left-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
-}
-
-/* Desktop: article + sticky TOC, permanently expanded. */
-@media (min-width: 1024px) {
-  .post-shell {
-    grid-template-columns: minmax(0, 1fr) var(--toc-rail-width);
-    grid-template-areas: "article toc";
-  }
-
-  .post-toc-rail {
-    display: block;
-    position: sticky;
-    max-height: calc(100vh - var(--gap) * 2);
-    overflow-y: auto;
-  }
-
-  .post-toc-rail details.toc summary {
-    pointer-events: none;
-    cursor: default;
-  }
-
-  .post-toc-rail details.toc summary .title::after {
-    content: none;
-  }
-
-  /* If JS hasn't set open yet, still show panel chrome; open is forced in JS. */
-  .post-toc-rail details.toc[open] summary {
-    border-bottom: 1px solid var(--border);
-    border-radius: var(--radius) var(--radius) 0 0;
-  }
-}
-
-.post-shell--no-toc {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "article";
-}
-
-/* ==========================================================================
-   5. About (hero, stats, constellation, skills, impact, approach)
+   3. About (hero, stats, constellation, skills, impact, approach)
    Portfolio layout (3.jpg-inspired).
    Data-driven from content/about.md; constellation interactivity in
-   assets/js/about-constellation.js. WebGL can replace the SVG later using
-   the same data-node-id / data-cluster contract.
+   assets/js/about-constellation.js.
    ========================================================================== */
 
 .about-page {
@@ -1044,6 +423,9 @@ kbd {
   outline: none;
 }
 
+/* Unseen, and wider than the dot: the tap area. */
+.about-constellation-hit { fill: transparent; }
+
 .about-constellation-dot {
   fill: var(--accent);
   stroke: var(--theme);
@@ -1182,12 +564,6 @@ kbd {
 .about-node-detail-clear:focus-visible {
   border-color: var(--accent);
   color: var(--accent);
-}
-
-.about-constellation-glabel.is-selected {
-  color: var(--primary);
-  opacity: 1;
-  font-weight: 600;
 }
 
 @media (max-width: 640px) {
@@ -1448,99 +824,12 @@ kbd {
   margin-bottom: 0;
 }
 
-/* --- Constellation WebGL layer --- */
-.about-constellation-figure {
-  position: relative;
-}
-
-.about-constellation-webgl {
-  position: relative;
-  width: 100%;
-  min-height: 320px;
-  border-radius: calc(var(--radius) - 2px);
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%),
-    var(--entry);
-  touch-action: none;
-}
-
-.about-constellation-webgl canvas {
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
-  cursor: grab;
-}
-
-.about-constellation-labels {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.about-constellation-glabel {
-  position: absolute;
-  left: 0;
-  top: 0;
-  font-size: var(--ds-fs-1);
-  color: var(--secondary);
-  white-space: nowrap;
-  text-shadow:
-    0 0 6px var(--entry),
-    0 0 10px var(--entry);
-  transition: color var(--ds-dur-fast) var(--ds-ease), opacity var(--ds-dur-fast) var(--ds-ease);
-  opacity: 0.9;
-}
-
-.about-constellation-glabel.is-active {
-  color: var(--primary);
-  opacity: 1;
-}
-
-.about-constellation-glabel.is-dimmed {
-  opacity: 0.25;
-}
-
-/* When WebGL is live, hide the SVG visually but keep it for screen readers /
-   no-JS dual path is already covered (SVG always in DOM before enhance). */
-.about-constellation-figure--webgl .about-constellation-svg {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* ==========================================================================
-   7. Shared @supports + prefers-reduced-motion
-   ========================================================================== */
-
 @supports not (background: color-mix(in srgb, white 50%, black)) {
   .about-skills-web {
     background: var(--entry);
   }
   .about-constellation-svg {
     background: var(--entry);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .about-constellation-webgl {
-    display: none !important;
-  }
-  .about-constellation-figure--webgl .about-constellation-svg {
-    position: static;
-    width: auto;
-    height: auto;
-    margin: 0;
-    clip: auto;
-    overflow: visible;
-    white-space: normal;
   }
 }
 
@@ -1648,20 +937,10 @@ kbd {
 
 /* The go-to-top button, on the light page. */
 .top-link {
+  bottom: 6rem; /* clear of the footer links */
   background: var(--ds-surface);
   box-shadow: var(--ds-shadow-1);
   width: 44px;
   height: 44px;
   padding: var(--ds-space-3);
-}
-
-/* one-rule-eight-copies: the decider output line is one long unbroken command.
-   Wrap it so the full line shows at 390px and 1440px instead of clipping. */
-.post-content[data-post="one-rule-eight-copies"] pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.post-content[data-post="one-rule-eight-copies"] pre code {
-  white-space: inherit;
-  overflow-wrap: inherit;
 }
