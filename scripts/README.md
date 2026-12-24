@@ -8,6 +8,7 @@ This directory contains utility scripts for the davevoyles.com rebuild project.
 |--------|---------|
 | [`check-content.sh`](check-content.sh) | Content gates: topics vocabulary, cover paths, series_weight, claim-safety patterns, internal `/posts/` links, stop fields. Run via `make check` (also CI before Hugo build). |
 | [`check-stop-fields.py`](check-stop-fields.py) | The stop, kind and cover-object gate on 2026+ posts; called by `check-content.sh`. |
+| [`perf-check.mjs`](perf-check.mjs) | The phone speed gate, run by hand with `make perf` ([docs/scenes.md](../docs/scenes.md)). |
 | [`new-series-post.sh`](new-series-post.sh) | Scaffold a scheduled series post (`draft=false` + date + series front matter). |
 | [`list-tags.sh`](list-tags.sh) | Unique tag values from posts — reuse these instead of inventing compounds. |
 | [`release-series-post.sh`](release-series-post.sh) | Early-release helper (`draft=false` + date=now). Prefer auto-publish for scheduled posts. |

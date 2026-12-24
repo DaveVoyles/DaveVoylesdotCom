@@ -1,0 +1,334 @@
+#!/usr/bin/env node
+/*
+ * The phone speed gate (plan 0009 D6, docs/scenes.md). `make perf` runs it;
+ * the hosted build does not, because it cannot give steady timings.
+ *
+ * Phone profile: iPhone 13 emulation in headless Chromium, 4x CPU slow-down,
+ * and the slow-4G throttle Lighthouse's mobile test applies. Every number is
+ * the median of five runs. It exits 1 when a number is missed.
+ *
+ *   node scripts/perf-check.mjs                     the demo scene, three levels
+ *   node scripts/perf-check.mjs --path /about/      another page, as a phone picks it
+ *   --runs N          fewer runs while working (the gate is 5)
+ *   --shots DIR       also save screenshots at 390 and 1440, and measure motion
+ *   --break WHAT      miss one number on purpose: text, shift, tap or longtask
+ *
+ * Needs Playwright: NODE_PATH=$(npm root -g).
+ */
+import { execFileSync } from "node:child_process";
+import { createReadStream, existsSync, mkdirSync, mkdtempSync, rmSync, statSync } from "node:fs";
+import { createServer } from "node:http";
+import { createRequire } from "node:module";
+import { loadavg, tmpdir } from "node:os";
+import { dirname, extname, join, normalize } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+import { createGzip, gzipSync } from "node:zlib";
+
+const { chromium, devices } = createRequire(import.meta.url)("playwright");
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const DEMO = "/scene-demo/";
+
+const { values: args } = parseArgs({
+  options: {
+    path: { type: "string", default: DEMO },
+    runs: { type: "string", default: "5" },
+    shots: { type: "string" },
+    break: { type: "string" },
+  },
+});
+const RUNS = Number(args.runs);
+if (!Number.isInteger(RUNS) || RUNS < 1) throw new Error("--runs needs a whole number");
+if (args.break && !["text", "shift", "tap", "longtask"].includes(args.break)) {
+  throw new Error("--break takes text, shift, tap or longtask");
+}
+
+// Plan 0009, "Budget".
+const BUDGET = {
+  text: { label: "text visible", max: 2500, unit: "ms" },
+  shift: { label: "layout shift", max: 0.1, unit: "" },
+  tap: { label: "tap response", max: 200, unit: "ms" },
+  longtask: { label: "longest task while scrolling", max: 50, unit: "ms" },
+  script: { label: "script before first tap", max: 60, unit: "kB gzip" },
+};
+
+// Lighthouse's mobile slow 4G, as it applies it: 562.5 ms, 1475 / 675 kbit/s.
+const SLOW_4G = {
+  offline: false,
+  latency: 150 * 3.75,
+  downloadThroughput: (1638.4 * 0.9 * 1024) / 8,
+  uploadThroughput: (750 * 0.9 * 1024) / 8,
+};
+
+// ---------- the site, built with drafts and served the way a host would ----------
+
+const site = mkdtempSync(join(tmpdir(), "perf-site-"));
+
+const TYPES = {
+  ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json",
+  ".svg": "image/svg+xml", ".woff2": "font/woff2", ".png": "image/png", ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif", ".xml": "application/xml",
+};
+const server = createServer((req, res) => {
+  let file = join(site, normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)));
+  if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
+  if (!file.startsWith(site) || !existsSync(file)) return res.writeHead(404).end();
+  const type = TYPES[extname(file)] || "application/octet-stream";
+  const zip = /text|javascript|json|svg|xml/.test(type);
+  res.writeHead(200, { "content-type": type, "cache-control": "no-store", ...(zip && { "content-encoding": "gzip" }) });
+  const send = () => (zip ? createReadStream(file).pipe(createGzip()).pipe(res) : createReadStream(file).pipe(res));
+  // --break text: a style sheet that takes three seconds holds the text back.
+  if (args.break === "text" && type === "text/css") setTimeout(send, 3000);
+  else send();
+});
+await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
+const BASE = `http://127.0.0.1:${server.address().port}`;
+// Absolute links point back here, so nothing is fetched from the live site.
+execFileSync("hugo", ["--quiet", "--minify", "--buildDrafts", "--source", ROOT, "--destination", site, "--baseURL", `${BASE}/`], {
+  stdio: ["ignore", "inherit", "inherit"],
+});
+
+// Headless Chromium has to use the real graphics chip, or the full level would
+// be refused as software rendering.
+const browser = await chromium.launch({
+  args: ["--enable-gpu", "--ignore-gpu-blocklist", ...(process.platform === "darwin" ? ["--use-angle=metal"] : [])],
+});
+
+// ---------- in the page ----------
+
+function watch() {
+  window.__gate = { text: null, shifts: [], tasks: [] };
+  const seen = (type, each) =>
+    new PerformanceObserver((list) => list.getEntries().forEach(each)).observe({ type, buffered: true });
+  // The first largest-paint candidate that is words, not a picture.
+  seen("largest-contentful-paint", (e) => {
+    if (window.__gate.text === null && !e.url && e.element?.textContent.trim()) window.__gate.text = e.startTime;
+  });
+  // Emulating a phone makes Chromium flag early shifts as "after input" though
+  // nothing was touched, so keep them all and decide once the first tap is known.
+  seen("layout-shift", (e) => window.__gate.shifts.push([e.startTime, e.value, e.hadRecentInput]));
+  seen("longtask", (e) => window.__gate.tasks.push([e.startTime, e.duration]));
+}
+
+const busy = "const until=performance.now()+%;while(performance.now()<until);";
+const BREAKS = {
+  shift: `addEventListener("load",()=>setTimeout(()=>{const d=document.createElement("div");d.style.height="300px";document.body.prepend(d)},300))`,
+  tap: `addEventListener("click",()=>{${busy.replace("%", "250")}},true)`,
+  longtask: `addEventListener("scroll",()=>{${busy.replace("%", "80")}},{passive:true})`,
+};
+
+const median = (all) => [...all].sort((a, b) => a - b)[Math.floor(all.length / 2)];
+const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
+
+async function open({ url, reducedMotion = "no-preference", init, throttle = true, viewport }) {
+  const phone = devices["iPhone 13"];
+  const context = await browser.newContext(
+    viewport ? { viewport, reducedMotion, ...(viewport.width < 640 && { hasTouch: true, isMobile: true }) } : { ...phone, reducedMotion },
+  );
+  await context.addInitScript(watch);
+  if (init) await context.addInitScript(init);
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  const cdp = await context.newCDPSession(page);
+  if (throttle) {
+    await cdp.send("Network.enable");
+    await cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
+    await cdp.send("Network.emulateNetworkConditions", SLOW_4G);
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+  }
+  await page.goto(BASE + url, { waitUntil: "load", timeout: 60000 });
+  return { context, page, cdp, errors };
+}
+
+const state = (page) =>
+  page.evaluate(() => {
+    const art = document.querySelector("[data-scene]");
+    return {
+      level: art?.dataset.sceneLevel ?? null,
+      state: art?.dataset.sceneState ?? null,
+      canvas: !!art?.querySelector("canvas"),
+      animations: document.getAnimations().filter((a) => a.playState === "running" && a.effect.getTiming().iterations === Infinity).length,
+      button: art ? !art.nextElementSibling.hidden : false,
+    };
+  });
+
+// The scene has started, probed its first second and settled.
+async function settle(page) {
+  if (await page.locator("[data-scene]").count()) {
+    await page.waitForSelector("[data-scene][data-scene-level]", { timeout: 20000 });
+  }
+  await sleep(2500);
+}
+
+async function measure(url) {
+  const { context, page, cdp, errors } = await open({ url, init: BREAKS[args.break] });
+  await settle(page);
+  const before = await state(page);
+
+  // Script sent before the first tap: files as gzipped by the server, plus inline.
+  const inline = await page.evaluate(() => [...document.querySelectorAll("script:not([src])")].map((s) => s.textContent).join("\n"));
+  const files = await page.evaluate(() =>
+    performance.getEntriesByType("resource").filter((r) => /\.js(\?|$)/.test(r.name)).map((r) => ({ bytes: r.encodedBodySize, at: r.startTime, name: r.name })),
+  );
+  const script = (files.reduce((sum, f) => sum + f.bytes, 0) + gzipSync(inline).length) / 1024;
+  const scene = files.find((f) => /scenes\/|backdrop/.test(f.name));
+
+  // Tap, then wait for the frame that shows the answer.
+  const target = before.button ? ".motion-btn" : ".menu-btn";
+  await page.evaluate(() => {
+    addEventListener("pointerdown", (e) => { window.__gate.down = e.timeStamp; }, { capture: true, once: true });
+    addEventListener("click", () => requestAnimationFrame(() => setTimeout(() => { window.__gate.tap = performance.now() - window.__gate.down; })), { capture: true, once: true });
+  });
+  await page.tap(target);
+  await page.waitForFunction(() => window.__gate.tap !== undefined);
+  const paused = await state(page);
+  await page.tap(target); // leave the scene as it was
+
+  // A finger scroll down the page and back.
+  const from = await page.evaluate(() => performance.now());
+  const { width, height } = page.viewportSize();
+  for (const direction of [-1, 1]) {
+    await cdp.send("Input.synthesizeScrollGesture", {
+      x: width / 2, y: height / 2, yDistance: direction * height * 2, speed: 1200, gestureSourceType: "touch",
+    });
+    await sleep(300);
+  }
+  const gate = await page.evaluate(() => window.__gate);
+  await context.close();
+
+  return {
+    text: gate.text ?? Infinity,
+    shift: gate.shifts.reduce((sum, [at, value, input]) => (input && at >= gate.down ? sum : sum + value), 0),
+    tap: gate.tap,
+    longtask: Math.max(0, ...gate.tasks.filter(([at]) => at >= from).map(([, d]) => d)),
+    script,
+    before,
+    paused,
+    errors,
+    sceneAfterText: !scene || scene.at >= gate.text,
+  };
+}
+
+let failed = false;
+const fail = (message) => {
+  failed = true;
+  console.log(`  FAIL ${message}`);
+};
+const check = (ok, message) => (ok ? console.log(`  ok   ${message}`) : fail(message));
+
+async function gate(name, url, expected) {
+  console.log(`\n${name}  (${url}, median of ${RUNS})`);
+  const runs = [];
+  for (let i = 0; i < RUNS; i++) runs.push(await measure(url));
+  for (const [key, { label, max, unit }] of Object.entries(BUDGET)) {
+    const all = runs.map((r) => r[key]);
+    const mid = median(all);
+    const show = (v) => (key === "shift" ? v.toFixed(3) : Math.round(v));
+    check(mid <= max, `${label}: ${show(mid)} ${unit} (limit ${max}; runs ${all.map(show).join(", ")})`);
+  }
+  const levels = runs.map((r) => r.before.level);
+  if (expected) check(levels.every((l) => l === expected), `level ${expected} in every run (got ${levels.join(", ")})`);
+  if (expected === "full") check(runs.every((r) => r.before.canvas), "the full level draws on a canvas");
+  if (expected === "lite") check(runs.every((r) => !r.before.canvas && r.before.animations > 0), "lite moves by CSS, with no canvas");
+  if (expected === "still") check(runs.every((r) => !r.before.canvas && r.before.animations === 0 && !r.before.button), "still: nothing moves and there is no pause button");
+  if (expected === "full" || expected === "lite") {
+    check(runs.every((r) => r.before.state === "playing" && r.paused.state === "paused" && r.paused.animations === 0), "the pause button stops the motion");
+    check(runs.every((r) => r.sceneAfterText), "no scene code was asked for before the text was visible");
+  }
+  const errors = [...new Set(runs.flatMap((r) => r.errors))];
+  check(errors.length === 0, errors.length ? `page errors: ${errors.join(" | ")}` : "no page errors");
+}
+
+// Settings that must end in a quieter scene. One run each: they are not timings.
+async function quiet(name, options, allowed) {
+  const { context, page } = await open({ url: `${DEMO}?scene=full`, throttle: false, ...options });
+  await settle(page);
+  const s = await state(page);
+  const ok = allowed.includes(s.level) && !s.canvas && (s.level === "lite" || (s.animations === 0 && !s.button));
+  check(ok, `${name}: level ${s.level}, canvas ${s.canvas}, moving ${s.animations}, pause button ${s.button}`);
+  await context.close();
+}
+
+async function offScreen() {
+  const { context, page } = await open({ url: DEMO, throttle: false });
+  await settle(page);
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  await sleep(500);
+  const s = await state(page);
+  check(s.state === "paused" && s.animations === 0, `scrolled out of view: ${s.state}, moving ${s.animations}`);
+  await context.close();
+}
+
+// Screenshots, and the brief's motion measure: two frames three seconds apart,
+// averaged in 8 px blocks, mean change over the blocks that changed.
+async function shots(dir) {
+  mkdirSync(dir, { recursive: true });
+  console.log(`\nScreenshots and motion, in ${dir}`);
+  const slug = args.path.replace(/\W+/g, "-").replace(/^-|-$/g, "") || "home";
+  for (const [width, height] of [[390, 844], [1440, 900]]) {
+    for (const level of ["full", "lite", "still"]) {
+      const { context, page } = await open({ url: `${args.path}?scene=${level}`, throttle: false, viewport: { width, height } });
+      await settle(page);
+      const first = await page.screenshot({ path: join(dir, `${slug}-${level}-${width}.png`) });
+      await sleep(3000);
+      const second = await page.screenshot({ path: join(dir, `${slug}-${level}-${width}-3s.png`) });
+      if (!(await page.locator("[data-scene]").count())) {
+        console.log(`  --   ${width}px: no scene on this page, screenshots only`);
+        await context.close();
+        break;
+      }
+      const box = await page.locator("[data-scene]").first().boundingBox();
+      const move = await page.evaluate(async ([a, b, box]) => {
+        const read = async (data) => {
+          const img = new Image();
+          img.src = "data:image/png;base64," + data;
+          await img.decode();
+          const c = document.createElement("canvas");
+          c.width = Math.floor(box.width / 8);
+          c.height = Math.floor(Math.min(box.height, innerHeight - box.y) / 8);
+          const g = c.getContext("2d");
+          const ratio = img.width / innerWidth;
+          g.drawImage(img, box.x * ratio, box.y * ratio, c.width * 8 * ratio, c.height * 8 * ratio, 0, 0, c.width, c.height);
+          return g.getImageData(0, 0, c.width, c.height).data;
+        };
+        const [x, y] = [await read(a), await read(b)];
+        const changes = [];
+        for (let i = 0; i < x.length; i += 4) {
+          changes.push((Math.abs(x[i] - y[i]) + Math.abs(x[i + 1] - y[i + 1]) + Math.abs(x[i + 2] - y[i + 2])) / 3);
+        }
+        const moving = changes.filter((d) => d > 0.5);
+        const mean = (all) => all.reduce((s, d) => s + d, 0) / (all.length || 1);
+        return { area: moving.length / changes.length, mean: mean(moving) };
+      }, [first.toString("base64"), second.toString("base64"), box]);
+      const got = (await state(page)).level;
+      const text = `${width}px ${level} (got ${got}): mean change ${move.mean.toFixed(1)} of 255 over ${Math.round(move.area * 100)}% of the scene`;
+      check(level === "still" ? move.area === 0 : move.mean >= 4, text);
+      await context.close();
+    }
+  }
+}
+
+try {
+  console.log(`load average ${loadavg().map((n) => n.toFixed(1)).join(" ")}${args.break ? `, breaking "${args.break}" on purpose` : ""}`);
+  if (args.path === DEMO) {
+    await gate("full", `${DEMO}?scene=full`, "full");
+    await gate("lite (what a phone gets)", DEMO, "lite");
+    await gate("still", `${DEMO}?scene=still`, "still");
+    console.log("\nQuieter settings, each asking for the full scene");
+    await quiet("reduced motion", { reducedMotion: "reduce" }, ["still"]);
+    await quiet("data-saver", { init: `Object.defineProperty(navigator,"connection",{value:{saveData:true}})` }, ["still"]);
+    await quiet("no WebGL", { init: `HTMLCanvasElement.prototype.getContext=()=>null` }, ["lite"]);
+    await offScreen();
+  } else {
+    await gate("as a phone picks it", args.path);
+  }
+  if (args.shots) await shots(args.shots);
+} finally {
+  await browser.close();
+  server.close();
+  rmSync(site, { recursive: true, force: true });
+}
+console.log(failed ? "\nperf-check: FAIL" : "\nperf-check: pass");
+process.exitCode = failed ? 1 : 0;
