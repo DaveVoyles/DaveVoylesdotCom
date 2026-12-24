@@ -8,7 +8,7 @@ date: 2026-07-19
 
 ## Status
 
-Accepted
+Accepted. Plan 0009 (2026-12-24) replaced the bio rail on post and list pages with one centred column; the contents rail on posts stays.
 
 ## Context and Problem Statement
 

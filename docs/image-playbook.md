@@ -1,8 +1,8 @@
 # Image playbook
 
-How to make a figure or a cover for davevoyles.com. Figures are
-dark, built from HTML and SVG on the site's own `--ds-*` colour
-tokens. Covers are one object and no words. Voice and claim rules
+How to make a figure or a cover for davevoyles.com. Both are built
+from HTML and SVG on the site's own `--ds-*` colour tokens, which are
+light. Covers are one object and no words. Voice and claim rules
 live in [`authoring-guide.md`](authoring-guide.md) and
 [`claim-safe-facts.md`](claim-safe-facts.md). Plan:
 [`design/0008-blog-voice-and-visuals.md`](design/0008-blog-voice-and-visuals.md)
@@ -22,11 +22,17 @@ Everything lives in [`figure-kit/`](figure-kit/).
 | `figure-kit/render.mjs` | Renders a figure or cover to PNG at 2x with Playwright and Chrome. |
 | `figure-kit/posts/` | The sources of the figures that ship, one HTML file per image. |
 
-Rules the kit enforces:
+**Old and new.** Most shipped figures are dark PNGs from before the
+light look. Leave them; the site frames each in a navy plate. Their
+sources link the live tokens, so rendering one again now gives a light
+picture. `kit.css` also still names `--ds-text-muted`, `--ds-content`,
+`--ds-border` and `--ds-accent`, which no longer exist: check any new
+render for missing borders, fills or muted text.
 
-- **Dark canvas, mint ink.** The canvas is `--ds-canvas`, text is
-  `--ds-ink`, and panels sit on `--ds-surface`. No white or pastel
-  cards. The site is dark-only, so a light figure looks pasted on.
+Rules for a new figure:
+
+- **Light canvas, navy ink.** The canvas is `--ds-canvas`, text is
+  `--ds-ink`, and panels sit on `--ds-surface`.
 - **Six role colours, each with a label.** Human is blue, verified
   is teal, review is amber, blocked is coral, infra is gray, agent is
   purple (`--ds-human`, `--ds-verified`, `--ds-review`,
@@ -128,7 +134,7 @@ claim reads without it.
 
 ## Hard rules
 
-- Dark only, on `--ds-*` tokens. No raw colour values.
+- Light, on `--ds-*` tokens. No raw colour values.
 - Labelled architecture, permission lists and exact numbers are
   HTML or SVG exports, never image-gen with fake readable type.
 - No invented metrics, no "N agents" baked into pixels.

@@ -1,40 +1,38 @@
 ---
 name: davevoyles.com
-description: Dark-only "console" theme on Hugo + PaperMod; green-black canvas, mint ink, console-green accent, mono chrome.
+description: One light theme, "Daylight Ribbon", on Hugo + PaperMod; ice canvas, navy ink, eight stop colours, three self-hosted typefaces.
 colors:
-  canvas: "rgb(10, 15, 12)"
-  surface: "rgb(16, 24, 19)"
-  ink: "rgb(232, 241, 234)"
-  content: "rgb(195, 211, 200)"
-  text-muted: "rgb(147, 166, 154)"
-  border: "rgb(31, 47, 37)"
-  tertiary: "rgb(31, 47, 37)"
-  accent: "rgb(127, 211, 154)"
-  accent-fg: "rgb(10, 15, 12)"
-  warn: "rgb(214, 168, 72)"
-  error: "rgb(214, 104, 96)"
-  human: "rgb(110, 168, 230)"
-  verified: "rgb(80, 196, 184)"
-  review: "rgb(232, 176, 80)"
-  blocked: "rgb(232, 120, 112)"
-  infra: "rgb(160, 168, 176)"
-  agent: "rgb(176, 148, 220)"
-  code-bg: "rgb(20, 32, 25)"
-  code-block-bg: "rgb(16, 24, 19)"
+  ink: "#0a2540"
+  ink-secondary: "#36496a"
+  ink-muted: "#516381"
+  canvas: "#f6f9fc"
+  surface: "#ffffff"
+  line: "#e2e9f3"
+  line-strong: "#cfd9e8"
+  primary: "#5143e6"
+  primary-deep: "#3d31c4"
+  link: "#0a2540"
+  button: "#0a2540"
+  stops: ["#08bdf2", "#2b7cff", "#5a52f2", "#8d47ea", "#cc39c6", "#f33f7c", "#ff6a3a", "#ffa51c"]
+  code-bg: "#0a2540"
+  plate: "#0a2540"
 typography:
   body:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    fontFamily: "Inter Tight, system sans"
     fontSize: "1rem"
-  chrome:
-    fontFamily: "ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace"
-    fontSize: "0.875rem"
-    fontWeight: 500
+  prose:
+    fontSize: "clamp(1.0625rem, 1rem + 0.25vw, 1.125rem)"
   display:
-    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(3rem, 11vw, 6rem)"
+    fontFamily: "Schibsted Grotesk, Inter Tight"
+    fontWeight: 700
+  mono:
+    fontFamily: "JetBrains Mono, ui-monospace"
 rounded:
   sm: "4px"
   md: "8px"
+  box: "12px"
+  card: "14px"
+  sheet: "16px"
   full: "999px"
 spacing:
   1: "4px"
@@ -46,73 +44,61 @@ spacing:
   7: "48px"
   8: "64px"
 components:
-  tag-pill:
-    backgroundColor: "{colors.tertiary}"
-    textColor: "{colors.accent}"
-    rounded: "{rounded.full}"
   card:
     backgroundColor: "{colors.surface}"
-    textColor: "{colors.content}"
-    rounded: "{rounded.md}"
+    borderColor: "{colors.line}"
+    rounded: "{rounded.card}"
+  pill:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.full}"
 ---
 
 # Design System: davevoyles.com
 
-Full prose snapshot with every token table: [docs/DESIGN.md](docs/DESIGN.md). This file is the short, agent-facing record. Source of truth is `assets/css/extended/00-tokens.css`; if they disagree, the CSS wins.
+The short, agent-facing record. Token tables and components: [docs/DESIGN.md](docs/DESIGN.md). Build contract for plan 0009: [docs/design/0009-brief.md](docs/design/0009-brief.md). Source of truth is `assets/css/extended/00-tokens.css`; if they disagree, the CSS wins.
 
 ## Overview
 
-**Creative North Star: "The Night Console"**
+**"Daylight Ribbon"**: a plain-English field guide that reads well on a phone. Ice-gray canvas, deep navy ink, white cards, and eight stop colours running cool to warm. There is one light theme: `hugo.toml` sets `defaultTheme = "light"` and `disableThemeToggle = true`. Do not add a dark theme or a toggle.
 
-A calm, dark-only reading surface with a terminal accent: green-black canvas, soft mint ink, one console-green accent, monospace for structural text (logo, nav, titles, meta, TOC) and a plain system sans for long-form body. There is one theme: `hugo.toml` sets `defaultTheme = "dark"` and `disableThemeToggle = true` (issue #184). Do not add a light theme or a toggle.
-
-**Key Characteristics:**
-- Content first; chrome is quiet and mono.
-- Status colors carry meaning with a label or pattern, never color alone (`10-visual-grammar.css`).
-- Small, deliberate motion and WebGL that degrade to still frames.
+- Content first; one centred column, no bio rail.
+- The only strong colours on a page are the stops. Links and main buttons are navy.
+- Status colours carry a label or pattern, never colour alone (`10-visual-grammar.css`).
+- Built so far: tokens, type, header, footer, post and list layouts. The ribbon, map, backdrop and drawn covers are later cards in [plan 0009](docs/design/0009-agent-field-guide.md).
 
 ## Colors
 
-Values above are the single `:root` block in `00-tokens.css` (`color-scheme: dark`). There are no light overrides; the file also holds hero, button and overlay roles (`--ds-hero-*`, `--ds-btn-*`, `--ds-overlay`).
+Values above are from the single `:root` block in `00-tokens.css` (`color-scheme: light`). Each stop has a fill (`--ds-stop-N`), a text-safe shade (`-text`) and a pale tint (`-tint`); put text in the `-text` shade, never the fill. `--ds-primary` marks focus, hover, link underlines and selection. Text pairs stay at 4.5:1 or better.
 
-- **Console Green** (`--ds-accent`): links, tag text, success, the `~/` logo prefix. Rare on any screen.
-- **Green-Black Canvas / Surface** (`--ds-canvas` / `--ds-surface`): page and card backgrounds.
-- **Mint Ink** (`--ds-ink`, `--ds-content`, `--ds-text-muted`): headings, body, meta.
-- **Role hues** (human blue, verified teal, review amber, blocked coral, infra gray, agent purple): diagrams, labels, status chips only.
-
-**The Tokens Only Rule.** Raw colors live only in `00-tokens.css`; everything else uses `var(--ds-*)`. `scripts/check-ds-tokens.sh` (run by `make check`) enforces it.
+**Tokens only.** Raw colours live only in `00-tokens.css`; everything else uses `var(--ds-*)`. `scripts/check-ds-tokens.sh` (run by `make check`) enforces it.
 
 ## Typography
 
-Body: system sans, 16px floor. Chrome and meta: mono stack. Display: self-hosted Geist (latin subset) on the hero. Scale `--ds-fs-1` to `--ds-fs-8` = 12, 14, 16, 18, 21, 26, 32, 48px, plus `--ds-fs-display`. No other web fonts.
+Inter Tight for body and interface, Schibsted Grotesk 700 for headings, JetBrains Mono for code and tiny labels only. All three are self-hosted latin subsets in `static/fonts/` with their licences, about 110 kB together. Post prose is 17 to 18px (`--ds-fs-prose`) in a `--ds-column` of 35rem (60 to 75 characters), line height 1.7. Anything read or tapped is 16px or more; tiny tags may be 12.
 
 ## Layout
 
-Persistent page shell: sidebar (240px) + content (900px) from 1024px, stacked below. Posts add a sticky TOC rail (280px). Breakpoints are only 640 / 1024 / 1440 (mobile-first). Spacing tokens `--ds-space-1..8` (4 to 64px).
+Single centred column. Lists are 56rem, the home page 62rem, the header up to 1440px. A post's contents are a closed fold-out under the title below 1024px and a sticky rail from there. Breakpoints are 640 / 1024 / 1440. Spacing `--ds-space-1..8`.
 
-## Elevation & Depth
+## Elevation, shapes, motion
 
-Mostly flat. Depth is borders (`--ds-border`) and faint accent-tinted rings. Two large shadows exist: the command-palette box `.cmdk-box` (`0 30px 80px var(--ds-shadow-lg)`, `zz-dark-interactive.css`) and the image lightbox `.post-lightbox` (`0 24px 48px` at 35% `--ds-text`, `custom.css`). List items use a 2px left rule that lights up in accent on hover/focus.
+Cards and panels are white on the canvas with a border **or** a shadow, never both on a card. Shadows: `--ds-shadow-1` (header pills, top button) and `--ds-shadow-2` (menu sheet, search palette, lightbox). Radii in use: 4px tags and code, 8px (`--ds-radius-md`), 12px code boxes and rows, 14px cards, plates and rails, 16px menu and palette, pills for buttons and chips. Motion is 200 / 250 / 500ms on `--ds-ease`, no overshoot, with the reduced-motion floor in `00-tokens.css`. Bigger motion follows [ADR 0014](docs/decisions/0014-showpiece-motion-with-a-step-down.md).
 
-## Shapes
+## Legacy figures
 
-`--ds-radius-sm` 4px, `--ds-radius-md` 8px (cards, panels), `--ds-radius-full` pills (tags, buttons).
-
-## Components
-
-Tag pills, post/archive entries, sidebar bio card, TOC rail, series nav, related posts, backlinks, homepage ledger (hero, featured post, projects grid), About constellation. Defined in `assets/css/extended/custom.css`, `30-home.css` and `zz-dark-interactive.css`; layouts in `layouts/`. Motion tokens: `--ds-dur-fast/base/slow` (120/200/350ms), `--ds-ease-out`, `--ds-ease-in-out`. `prefers-reduced-motion` floor is in `00-tokens.css`.
+Older diagrams were drawn dark. Every in-post figure and post cover sits in a navy plate (`--ds-plate`, 12px padding), so it reads as an inset.
 
 ## Shared parts
 
-This repo ships its own `--ds-*` token set and does not use a visual-kit theme pack or material (no `data-pack`, no `data-material`). The UI shelf (`site/ui` in Dvoyles-Skills) is not wired in. Before hand-writing a button, input, card, modal, tabs, table or similar:
+This repo ships its own `--ds-*` set and uses no visual-kit theme pack or material. Before hand-writing a button, input, card, modal, tabs or table:
 
-1. Reuse an existing class in `custom.css` / `30-home.css` first.
-2. Otherwise run `node ${SKILLS_ROOT:-$HOME/REPOS/Dvoyles-Skills/skills}/site/ui/scripts/ui-find.mjs "<need>"` and adapt the part to `--ds-*` tokens instead of improvising.
+1. Reuse a class in `custom.css`, `40-reading.css` or `30-home.css`.
+2. Otherwise run `node ${SKILLS_ROOT:-$HOME/REPOS/Dvoyles-Skills/skills}/site/ui/scripts/ui-find.mjs "<need>"` and adapt the part to `--ds-*` tokens.
 
 ## Do's and Don'ts
 
-- Do use `var(--ds-*)`; do not add raw hex/rgb outside `00-tokens.css`.
+- Do use `var(--ds-*)`; no raw hex or rgb outside `00-tokens.css`.
 - Do not edit `themes/PaperMod/`; override in `layouts/` and `assets/`.
-- Do pair hover with `:focus-within`/`:focus-visible`; keep the skip link.
-- Do not add a web font (Geist is the only one), new large shadows beyond those two, a light theme, or autoplay motion.
-- Do use `--ds-fs-3` (16px) or larger for body content.
+- Do pair hover with `:focus-within` or `:focus-visible`; keep the skip link and 44px tap targets.
+- Do not load a script, style or font from another site, or add a fourth typeface.

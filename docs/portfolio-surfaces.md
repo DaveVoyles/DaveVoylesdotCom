@@ -67,7 +67,7 @@ layout dir is `_partials/` on current PaperMod).
 
 Home **does not paginate the full post archive**. It shows:
 
-1. **Hero** — name, the avatar from `[params.homeInfoParams]` and one line (`params.home.hero_line`) over a still CSS backdrop (`30-home.css`)  
+1. **Hero** — name, the avatar from `[params.homeInfoParams]` and one line (`params.home.hero_line`)  
 2. **Start here** — three posts from `[[params.home.start_here]]` (`page` is the file name under `content/posts/`); not counted in the caps  
 3. **Writing** — newest `featured_count` post with summary, then `recent_count` posts as a dated index, then a link to `/archives/`. Each row has a 16 by 9 WebP thumbnail (480 by 270, centre crop of the cover). A post can set `thumb = "/images/posts/<file>"` in front matter to override a cover that crops badly; a post with no image gets a token-coloured tile (`layouts/partials/home-thumb.html`)  
 4. **Currently building** — `[[params.home.building]]`  
@@ -118,7 +118,7 @@ footer CTAs.
 
 | Field | Purpose |
 |-------|---------|
-| `photo` / `photo_alt` | Headshot (reuses sidebar avatar path unless overridden) |
+| `photo` / `photo_alt` | Headshot (reuses the home avatar path unless overridden) |
 | `focus` | “Looking for” target line |
 | `building` | “Currently building” one-liner |
 

@@ -1,129 +1,112 @@
 # Design System — davevoyles.com
 
-> Snapshot of this site's **current** design as implemented, documented so a designer or agent can understand the visual system without reading source. Updated 2026-10-25 for the dark-only theme (issue #184) + Post Standard v1.1 tokens. Shared structural rules: `~/.claude/skills/web-design-standards/SKILL.md`. Source of truth is always the files listed in §Source Files.
+> Snapshot of the design **as implemented on `main`**, so a designer or agent can understand it without reading source. Updated 2026-12-24 for the light "Daylight Ribbon" look (plan 0009, card D5). Where the [build brief](design/0009-brief.md) or a mock-up differs, the files in §Source Files win.
 
 ## At a Glance
 | | |
 |---|---|
 | Live URL | https://davevoyles.com |
-| Stack / framework | Hugo static site generator, theme [PaperMod](https://github.com/adityatelange/hugo-PaperMod) (git submodule under `themes/PaperMod/`) |
-| Styling approach | CSS custom properties under `--ds-*` in `assets/css/extended/00-tokens.css` (loads first via Hugo `resources.Match` alpha concat). Component CSS in `assets/css/extended/custom.css` aliases PaperMod names onto those tokens. PaperMod base vars in `themes/PaperMod/assets/css/core/theme-vars.css` |
-| Theme modes | **Dark only.** `defaultTheme = "dark"` and `disableThemeToggle = true` in `hugo.toml`; `layouts/_default/baseof.html` renders `data-theme="dark"`. No light theme, no toggle. |
-| Overall vibe | Dark "Night Console": green-black canvas, soft mint ink, console-green accent, monospace for structural/meta text (nav, titles, post meta, TOC). Body copy stays a readable system sans-serif. |
+| Stack | Hugo, theme [PaperMod](https://github.com/adityatelange/hugo-PaperMod) (git submodule, never edited), GitHub Pages |
+| Styling | `--ds-*` custom properties in `assets/css/extended/00-tokens.css` (loads first by name). `custom.css` aliases PaperMod's variable names onto them |
+| Theme | **Light only.** `defaultTheme = "light"`, `disableThemeToggle = true`; no dark theme, no toggle |
+| Feel | Ice-gray canvas, navy ink, white cards, eight stop colours cool to warm. Plain and roomy, built for a long read on a phone |
 
 ## Color Palette
-Real values from code. Canonical definitions are the single `:root` block (`color-scheme: dark`) in `assets/css/extended/00-tokens.css`; there are no light or `prefers-color-scheme` overrides. PaperMod/legacy names (`--theme`, `--entry`, `--accent`, ...) are aliased onto these in `custom.css`. Visual grammar labels/patterns: `assets/css/extended/10-visual-grammar.css`.
+The single `:root` block in `00-tokens.css` (`color-scheme: light`). No `prefers-color-scheme` overrides.
 
-### Core tokens (dark, the only theme)
-| Token / usage | Value | Notes |
+| Token | Value | Use |
 |---|---|---|
-| Canvas (`--ds-canvas`, `--ds-bg`) | `rgb(10, 15, 12)` | Green-black page background |
-| Surface (`--ds-surface`, `--ds-bg-elevated`) | `rgb(16, 24, 19)` | Cards, sidebar bio, TOC panel |
-| Ink (`--ds-ink`, `--ds-text`) | `rgb(232, 241, 234)` | Mint ink, headings |
-| Text muted (`--ds-text-muted`) | `rgb(147, 166, 154)` | Meta text, labels |
-| Content text (`--ds-content`) | `rgb(195, 211, 200)` | Body copy |
-| Tertiary (`--ds-tertiary`) | `rgb(31, 47, 37)` | Tag pill background |
-| Border (`--ds-border`) | `rgb(31, 47, 37)` | Same value as tertiary |
-| Accent / link / success (`--ds-accent`, `--ds-link`, `--ds-success`) | `rgb(127, 211, 154)` | Console green |
-| Text on accent (`--ds-accent-fg`) | `rgb(10, 15, 12)` | Same as canvas |
-| Warn (`--ds-warn`) | `rgb(214, 168, 72)` | Amber |
-| Review (`--ds-review`) | `rgb(232, 176, 80)` | Amber, role hue |
-| Error (`--ds-error`) | `rgb(214, 104, 96)` | |
-| Blocked (`--ds-blocked`) | `rgb(232, 120, 112)` | Coral |
-| Human (`--ds-human`) | `rgb(110, 168, 230)` | Blue |
-| Verified (`--ds-verified`) | `rgb(80, 196, 184)` | Teal |
-| Infra (`--ds-infra`) | `rgb(160, 168, 176)` | Gray |
-| Agent (`--ds-agent`) | `rgb(176, 148, 220)` | Purple |
-| Inline code (`--ds-code-bg`) | `rgb(20, 32, 25)` | |
-| Code block (`--ds-code-block-bg`) | `rgb(16, 24, 19)` | Same as surface |
+| `--ds-ink` | `#0a2540` | Headings, interface text |
+| `--ds-ink-secondary` | `#36496a` | Post prose |
+| `--ds-ink-muted` | `#516381` | Meta text, excerpts |
+| `--ds-canvas` | `#f6f9fc` | Page |
+| `--ds-surface` | `#ffffff` | Cards, panels, footer |
+| `--ds-line`, `--ds-line-strong` | `#e2e9f3`, `#cfd9e8` | Hairlines, borders |
+| `--ds-primary`, `--ds-primary-deep` | `#5143e6`, `#3d31c4` | Focus ring, link underline, hover, active mark |
+| `--ds-link`, `--ds-btn` | ink | Links and main buttons are navy; hover goes to primary deep |
+| `--ds-code-bg`, `--ds-code-text` | `#0a2540`, `#e6eefb` | Code boxes (plus `--ds-code-dim`, `--ds-code-mark`) |
+| `--ds-plate`, `-line`, `-text` | `#0a2540`, `#24405f`, `#c7d5ea` | Dark plate behind figures, covers, About map and film |
 
-### Hero, button and overlay roles
-Also on `:root`: `--ds-hero-glow-a/b`, `--ds-hero-scrim`, `--ds-hero-scrim-soft`, `--ds-hero-shadow`, `--ds-hero-title-from/to` (`#f2fbf4` to `#22d3ee`), `--ds-btn-bg` (`#1f6b3c`), `--ds-btn-bg-hover` (`#26834b`), `--ds-btn-border` (`#2a8a4f`), `--ds-on-btn`, `--ds-spot`, `--ds-mask`, `--ds-overlay`, `--ds-box-border` (`#2a4435`), `--ds-shadow-lg` (`rgba(0, 0, 0, 0.6)`, a shadow colour, used in `zz-dark-interactive.css`).
+Also on `:root`: status (`--ds-success`, `--ds-warn`, `--ds-error`), diagram roles (`--ds-human`, `-verified`, `-review`, `-blocked`, `-infra`, `-agent`), `--ds-overlay`, `--ds-mask`, and `--ds-mesh-1..4` for the home backdrop (defined, not yet drawn).
 
-PaperMod's own unthemed defaults (overridden, shown for contrast) live in `themes/PaperMod/assets/css/core/theme-vars.css` — light `--theme: rgb(255,255,255)`, `--primary: rgb(30,30,30)`; dark `--theme: rgb(29,30,32)`, `--primary: rgb(218,218,219)`. The site's `--ds-*` palette replaces these.
+### Stops
+| Stop | Fill | Text-safe (`-text`) | Tint (`-tint`) |
+|---|---|---|---|
+| 1 Meet | `#08bdf2` | `#00688f` | `#e3f7fe` |
+| 2 Brief | `#2b7cff` | `#1c57cf` | `#e8f0ff` |
+| 3 Remember | `#5a52f2` | `#453ad0` | `#eeedfe` |
+| 4 Equip | `#8d47ea` | `#6f2fc4` | `#f3ebfd` |
+| 5 Delegate | `#cc39c6` | `#a31f9e` | `#fbeafa` |
+| 6 Check | `#f33f7c` | `#c01c58` | `#feeaf1` |
+| 7 Control | `#ff6a3a` | `#b23c0d` | `#ffeee8` |
+| 8 Let it run | `#ffa51c` | `#875100` | `#fff3dc` |
+
+No page is themed by its stop yet. Today stop 3 serves as the neutral hover and selected tint and stop 1 as the accent inside dark plates.
 
 ## Typography
-| Role | Family | Size / scale | Weight | Where defined |
-|---|---|---|---|---|
-| Body copy | System sans stack: `-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif` | `--ds-fs-3` (16px) floor, theme default line-height | Regular | `themes/PaperMod/assets/css/core/reset.css:27` (inherited, not overridden) |
-| Structural / meta (logo, nav, post titles, post meta, breadcrumbs, archive headers, TOC, search results) | Monospace stack: `ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace` | Type-scale tokens (`--ds-fs-1`–`--ds-fs-4` for chrome; display clamps on hero/About) | 400–600 | `assets/css/extended/custom.css` section 2 (selector list applying mono font to `.logo a`, `.menu a`, `.post-title`, `.entry-header h2`, `.post-meta`, `.entry-footer`, `.terms-tags a`, `.breadcrumbs`, `.page-header h1`, archive/search classes, `.related-posts-title`) |
-| Hero display | `--ds-font-display`: `"Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif` (self-hosted latin subset) | `--ds-fs-display` = `clamp(3rem, 11vw, 6rem)` | 500-800 | `00-tokens.css` (`@font-face`, preloaded in `layouts/partials/extend_head.html`) |
-| Series/TOC labels | Same monospace stack | `--ds-fs-1` / `--ds-fs-2` | 400 | `assets/css/extended/custom.css` section 3 |
+| Role | Family (token) | Weight | Notes |
+|---|---|---|---|
+| Body and interface | Inter Tight (`--ds-font-body`) | variable | 16px floor |
+| Headings | Schibsted Grotesk (`--ds-font-display`) | 700 only | Tight tracking |
+| Code, keys, tiny labels | JetBrains Mono (`--ds-font-mono`) | variable | Never for body or titles |
 
-Shared 8-step type scale lives on `:root` in `00-tokens.css` (do not change values): `--ds-fs-1` 0.75rem (12) through `--ds-fs-8` 3rem (48). Body floor for content is `--ds-fs-3` (16). Off-grid rem leftovers remain only for padding/positioning that is not an exact scale step. Geist (hero display only) is the single web font; everything else uses system stacks.
+All three are open typefaces, self-hosted latin subsets in `static/fonts/` with their licence files, about 110 kB together. The first two are preloaded (`layouts/partials/extend_head.html`).
+
+Scale `--ds-fs-1` to `--ds-fs-8` = 12, 14, 16, 18, 21, 26, 32, 48px, plus `--ds-fs-display`. Reading pages use fluid sizes: prose `--ds-fs-prose` 17 to 18px (line height 1.7), titles `--ds-fs-title` 30 to 44px (`-long` 26 to 36), `--ds-fs-h2` 26 to 34.
 
 ## Spacing & Layout
-- **Grid / container:** `--gap` is aliased to `--ds-space-5` (24px) in the `custom.css` alias block. The site widens the content column with layout tokens in that same block:
-  - `--main-width: 900px`
-  - `--nav-width: 1440px`
-  - `--sidebar-width: 240px`
-  - `--toc-rail-width: 280px`
-  - `.main` and `.footer` max-width = `main-width + sidebar-width + toc-rail-width + gap*4`
-- **Page shell:** every page renders in a persistent CSS grid (`.page-shell`) — stacked by default, two columns (`sidebar-width` + `minmax(0,1fr)`) from `min-width: 1024px`. Applied via `layouts/_default/baseof.html`.
-- **Post shell:** post pages use a further grid (`.post-shell`) — article then TOC stacked by default, article + sticky TOC rail from `min-width: 1024px`.
-- **Breakpoints:** canonical set is **640 / 1024 / 1440**. Shells are mobile-first at 1024; remaining component queries use those three values (mostly `max-width`, look-preserving).
-- **Spacing scale:** `--ds-space-1`–`--ds-space-8` = 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64px in `00-tokens.css`. PaperMod `--gap` aliases `--ds-space-5`. Exact-match rem paddings use the scale; off-grid leftovers stay literal.
-- **Border radius:** identity tokens `--ds-radius-sm: 4px`, `--ds-radius-md: 8px`, `--ds-radius-full: 999px`. PaperMod `--radius: 8px` matches `--ds-radius-md`.
-- **Shadow / elevation:** mostly flat; depth is borders (`--ds-border`) plus faint accent-tinted rings, e.g. the TOC panel (`.post-toc-rail details.toc`: `0 0 0 1px` at 6% accent) and the About hero photo (`.about-hero-photo`: `0 0 0 4px` at 12% accent plus a 2px accent-mixed border). Two large shadows exist: the command palette `.cmdk-box` (`0 30px 80px var(--ds-shadow-lg)`, `zz-dark-interactive.css`) and the image lightbox `.post-lightbox` (`0 var(--ds-space-5) var(--ds-space-7)` at 35% `--ds-text`, `custom.css`). No other elevation levels.
+- **Columns:** post prose `--ds-column` 35rem (60 to 75 characters), title block `--ds-column-head` 48rem, lists `--ds-column-list` 56rem, home 62rem, About 58rem, header and wide pages `--nav-width` 1440px.
+- **No sidebar or bio rail.** Every page is one centred column.
+- **Posts:** contents are a closed fold-out under the title below 1024px, a sticky rail from 1024px, and the article centres between two rails from 1440px.
+- **Lists:** post cards sit two to a row from 640px.
+- **Breakpoints:** 640 / 1024 / 1440. **Spacing:** `--ds-space-1..8` = 4, 8, 12, 16, 24, 32, 48, 64px; `--gap` is 24px.
+
+## Shapes & Elevation
+- **Radii in use:** 4px (tags, inline code; `--ds-radius-sm`), 8px (`--ds-radius-md`), 12px (code boxes, fold-outs, list rows), 14px (cards, panels, tables, rails, plates), 16px (menu sheet, search palette), pills (`--ds-radius-full`) for buttons, chips and header controls.
+- **Cards:** white with a 1px border and no shadow.
+- **Shadows:** `--ds-shadow-1` (header menu, menu and search buttons, go-to-top), `--ds-shadow-2` (menu sheet, search palette, lightbox). The About photo and node panel have faint rings.
 
 ## Components
-- **Nav / logo:** `.logo a::before` injects a literal `~/` prompt prefix in accent color before the site title — a deliberate terminal-prompt affectation (`custom.css`, `.logo a::before`).
-- **Post list / archive entries:** `.post-entry`, `.archive-entry` get a 2px transparent left rule that lights up in `--accent` on hover/focus — the site's recurring "directory listing" hover pattern, reused identically for Related Posts and Backlinks lists (`custom.css`, `.post-entry` / `.archive-entry`).
-- **Tag pills:** background `--tertiary`, text `--accent`, 1px `--border` border (`custom.css`, `.terms-tags a`).
-- **Sidebar bio card:** persistent left rail, `1px solid var(--border)` panel with `--radius`, avatar image, title, bio content, social icons (`custom.css`, sidebar bio); collapses to a stacked card below 1024px.
-- **Post TOC rail:** sticky right-hand panel styled as a distinct bordered "side panel" (uppercase monospace header, active-link highlight driven by `assets/js/toc-active.js` via IntersectionObserver) — permanently expanded on desktop (`min-width: 1024px`), click-to-expand `<details>` on narrower viewports.
-- **Series nav / Related Posts / Backlinks:** three near-identical bottom-of-post widgets sharing the border-top + left-rule-hover-list pattern (`custom.css`).
-- **Chips/pills:** `.ledger-chips a` (`30-home.css`) uses `border-radius: var(--ds-radius-full)` with `var(--ds-dur-fast)` border/color transitions; `.ds-label--verified::before` (`10-visual-grammar.css`) is also `--ds-radius-full`.
-- **Homepage-specific widgets** (not itemized individually here — see `docs/portfolio-surfaces.md`): featured/recent post cards, "currently building" strip, projects grid, topic rails, and a WebGL hero, all driven by `hugo.toml`'s `[params.home]` block and `layouts/index.html`.
-- **About page:** interactive "agent constellation" graphic (`assets/js/about-constellation.js`) with an SVG fallback and WebGL variant, hidden under `prefers-reduced-motion`.
+- **Header** (`20-chrome.css`): name, guide mark, "The Agent Field Guide", menu. Below 1024px a "Menu" button (menu stays visible without script); search button from 640px.
+- **Footer:** sign-off, copyright, credit on a white band.
+- **Post** (`40-reading.css`): title block, contents, prose, navy code boxes, tables that scroll sideways, fold-outs, tags, follow line, older and newer cards, series, related and backlink panels.
+- **Lists and search:** post cards, term grid, archive panels, search results, 404 ways on.
+- **Home** (`30-home.css`, `layouts/index.html`): the "Ledger" (title, photo, two lines, three Start here cards, post index with thumbnails, currently building, topic chips).
+- **About** (`custom.css`): hero, stats, agent constellation (SVG, in a dark plate), skills, impact, approach.
 
 ## Motion & Interaction
-- Not a static site — several small, deliberate interactive/animated surfaces exist:
-  - Homepage hero: the shader-loop motion look in an iframe (`assets/js/home.js`, `static/motion/looks/shader-loop/`).
-  - About-page "agent constellation" (`assets/js/about-constellation.js`), SVG + WebGL variants with per-element `transition` on stroke/fill/opacity/radius (`custom.css`, `.about-constellation-edge` and `.about-constellation-dot`).
-  - Live TOC active-section highlighting via IntersectionObserver (`assets/js/toc-active.js`).
-  - Instant client-side search (`assets/js/fastsearch.js`, PaperMod's fuse.js-based search).
-- Shared motion tokens: `--ds-dur-fast` 120ms, `--ds-dur-base` 200ms, `--ds-dur-slow` 350ms; `--ds-ease-out` / `--ds-ease-in-out`. The mandatory blanket `@media (prefers-reduced-motion: reduce)` block lives in `00-tokens.css` (zeroes animation/transition duration sitewide).
-- **Home hero reduced-motion:** the look shows one still frame and waits for its play button; it also pauses off-screen and is skipped when Save-Data is on.
-- About constellation: WebGL canvas hidden and SVG fallback restored under `prefers-reduced-motion` (`custom.css` + `assets/js/about-constellation.js`).
-- **Diagram hooks:** `.ds-diagram-hook` / `[data-diagram-hook]` in `10-visual-grammar.css` are static (no autoplay). `[data-animate]` descendants stay un-animated; reduced-motion forces `animation: none`.
+- `--ds-dur-fast/base/slow` 200 / 250 / 500ms, `--ds-ease` `cubic-bezier(.2, .7, .2, 1)`, no overshoot.
+- Today: hover rules, home rows and thumbnail fade-in (`assets/js/home.js`), palette pop, cross-page view transitions, contents scroll-spy, constellation highlighting.
+- The reduced-motion floor in `00-tokens.css` stops animation and transitions sitewide.
+- Scenes and operable figures are later cards; rules in [ADR 0014](decisions/0014-showpiece-motion-with-a-step-down.md).
 
-## Imagery & Iconography
-- **Icons:** PaperMod's built-in social icon set (`themes/PaperMod/assets/`) — the site currently wires up `linkedin` and `github` via `[[params.socialIcons]]` in `hugo.toml`.
-- **Logo:** no image logo — the "logo" is text (`Dave Voyles`) with a CSS-injected `~/` prompt prefix (see Components above). No favicon override found in `static/` beyond Hugo/PaperMod defaults.
-- **Avatar:** `/images/posts/Dave_Debbie-320.jpeg`, rendered in the sidebar bio card (`.sidebar-avatar`, max 160px, `--radius` rounded corners).
-- **Post/content images:** committed directly to `static/images/` (no LFS — see `docs/decisions/0002-images-committed-to-repo.md`), including a large batch of recovered legacy WordPress images (`static/images/www.davevoyles.com_wp-content_uploads_...`), served at `/images/<file>`.
-- **Illustration style:** none beyond the generative SVG/WebGL "constellation" graphic on the About page — no custom illustration set.
+## Imagery
+- **Figures and covers:** most older ones are dark. `.post-figure`, `.motion-figure` and a post's cover sit in a navy plate with 12px padding and a light caption. New ones: [image-playbook.md](image-playbook.md).
+- **Files:** committed under `static/images/` ([ADR 0002](decisions/0002-images-committed-to-repo.md)).
+- **Mark and icons:** the guide mark (`layouts/partials/guide-mark.html`) is also the favicon set in `static/`. Social icons are PaperMod's.
 
 ## Accessibility Notes
-- Reduced motion: sitewide floor in `00-tokens.css`; home hero look shows a still frame and pauses off-screen; About constellation likewise; diagram hooks static.
-- `:focus-visible` is defined in `00-tokens.css` as a 2px `--ds-accent` outline with 2px offset. A skip-link (`.skip-link` → `#main-content`) sits at the top of `layouts/_default/baseof.html`. Component CSS still has extra accent-tinted `box-shadow` rings on select elements (e.g. `.about-hero-photo`). Hover and `:focus-within` stay paired on list-style components.
-- Mint ink (`rgb(232, 241, 234)` on `rgb(10, 15, 12)`) on the dark canvas. Green accent (`rgb(127, 211, 154)`) is used for links and chips; tag-pill contrast on `--ds-tertiary` remains the pair to watch.
-- Body copy intentionally stays in the readable system sans font while only structural/meta text goes monospace — a good readability call for long-form posts (rationale in the `custom.css` chrome comment).
+- `:focus-visible` is a 3px `--ds-primary` outline, 3px offset. A skip link leads to `#main-content`.
+- Tap targets are 44px or more; read text is 16px or more.
+- Links are ink, so the underline is what marks them.
+- Text pairs stay at 4.5:1 or better. Stop fills are not text colours.
 
-## Known Inconsistencies / Design Debt
-- **PaperMod aliases remain:** `custom.css` still defines `--theme` / `--entry` / `--accent` / etc. inside a `ds-alias-allow` block so the theme stylesheet keeps working. New CSS should use `--ds-*`.
-- **Off-grid spacing leftovers:** exact scale steps (0.25/0.5/0.75/1/1.5rem) were remapped; other rem paddings stay literal so the look does not jump.
-- **Component queries still mostly `max-width`:** shells are mobile-first at 1024; About/home grids still use look-preserving `max-width: 640px` / `1024px`.
-- **Large single CSS file:** `custom.css` is now sectioned (alias / chrome / widgets / shell / About / home / shared a11y) but not split into partials.
-- **Legacy image filenames:** many images under `static/images/` retain WordPress-export names (including stray double extensions).
-- **No documented favicon/logo asset:** PaperMod/Hugo defaults plus the CSS-injected `~/` text logo.
+## Privacy and Loading
+No script, style or font loads from another site. Libraries are pinned in `static/vendor/` with licences.
+
+## Known Design Debt
+- PaperMod aliases remain in `custom.css` (`ds-alias-allow` blocks); new CSS uses `--ds-*`.
+- Some rem paddings are off the 4px grid; About still uses `max-width` queries.
+- Stop, mesh and scene styling waits for later plan 0009 cards.
+- `docs/figure-kit/kit.css` still names tokens from the old sheet (see the image playbook).
 
 ## Source Files
-- `hugo.toml` — site config, `defaultTheme = "dark"`, `disableThemeToggle = true`, theme selection (`PaperMod`), homepage/menu/social params
-- `DESIGN.md` (repo root) — short agent-facing record of this system
-- `assets/css/extended/00-tokens.css` — canonical `--ds-*` tokens (canvas/ink + role colors, type, spacing, radius, motion) + mandatory reduce / `:focus-visible` floor
-- `assets/css/extended/10-visual-grammar.css` — role labels, patterns, static diagram-hook
-- `assets/css/extended/30-home.css`, `assets/css/extended/zz-dark-interactive.css` — homepage ledger and dark interactive surfaces (command palette)
-- `assets/css/extended/custom.css` — site override layer (console chrome, layout shell, components) + PaperMod aliases
-- `scripts/check-ds-tokens.sh` — CI checker (`make check`); token file is the only place raw colors may live
-- `themes/PaperMod/assets/css/core/theme-vars.css` — PaperMod's base CSS custom properties (`--gap`, `--radius`, default light/dark tokens), overridden by the site
-- `~/.claude/skills/web-design-standards/SKILL.md` — shared structural standard (token roles, scales, breakpoints, theming, motion, a11y floor)
-- `themes/PaperMod/assets/css/core/reset.css` — base reset and default body font stack
-- `themes/PaperMod/layouts/baseof.html` — theme's `data-theme` attribute + dark/light toggle wiring
-- `layouts/_default/baseof.html` — site's page-shell wrapper (sidebar + content grid) around PaperMod's base layout
-- `layouts/index.html` — homepage "Ledger" layout
-- `assets/js/home.js`, `assets/js/about-constellation.js`, `assets/js/toc-active.js`, `assets/js/fastsearch.js` — interactive/motion behavior
-- `docs/platform-guide.md` — existing prose documentation of the console theme and CSS variable conventions
-- `docs/portfolio-surfaces.md` — existing documentation of homepage/About/graph/WebGL surfaces
-- `docs/decisions/0002-images-committed-to-repo.md` — image-handling convention
+- `hugo.toml`: theme lock, menu, home params
+- `assets/css/extended/00-tokens.css`: tokens, fonts, focus and motion floor
+- `assets/css/extended/10-visual-grammar.css`: role labels and patterns
+- `assets/css/extended/20-chrome.css`: header, menu, footer, search palette, graph filters
+- `assets/css/extended/30-home.css`, `40-reading.css`, `custom.css`: home; posts and lists; aliases, About, figures
+- `layouts/_default/baseof.html`, `layouts/_default/single.html`, `layouts/index.html`, `layouts/partials/header.html`, `footer.html`
+- `scripts/check-ds-tokens.sh`: token checker (`make check`)
+- [`DESIGN.md`](../DESIGN.md) (short record), [`portfolio-surfaces.md`](portfolio-surfaces.md), [`platform-guide.md`](platform-guide.md)
+- `~/.claude/skills/web-design-standards/SKILL.md`: shared structural standard
