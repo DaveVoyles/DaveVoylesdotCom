@@ -1,0 +1,4 @@
+{{- /* {{< scrubber title="..." ask="..." >}} two or more {{< step >}} {{< /scrubber >}} */ -}}
+{{- /* Hugo wants .Inner named here; reading it also runs the steps. */ -}}
+{{- $_ := .Inner -}}
+{{- partial "figure-kit.html" (dict "kind" "scrubber" "sc" .) -}}

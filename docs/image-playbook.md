@@ -83,6 +83,90 @@ that for you. A cover never also appears in the body. The series script
 (`scripts/new-series-post.sh`) does steps 3 and 4 itself when you pass it
 a stop and an object that is already drawn.
 
+## Guide pages and operable figures
+
+A guide is a page with `layout = "guide"` in its front matter. Nothing
+else turns it on: `post_kind = "guide"` alone changes nothing. Plan:
+[`design/0009-agent-field-guide.md`](design/0009-agent-field-guide.md)
+(card D12). Every component is shown on `/guide-demo/`
+(`content/guide-demo.md`, a draft: `hugo server -D`), which `make perf`
+also measures.
+
+| Front matter | What it does |
+|---|---|
+| `stop` | Colours the page and prints "Stop N · Guide" above the title. |
+| `video = "<YouTube id>"` | Shows the video. |
+| `video_coming = true` | Shows "Video for this stop: coming". With neither, there is no slot. |
+
+The words between shortcodes are the main line, at the reading column.
+A place for the next-stop button sits under the video (card D17 fills
+it).
+
+### Boxes
+
+```
+{{< deeper title="The real file" id="starter-file" >}}
+Markdown.
+{{< /deeper >}}
+```
+
+A closed "Go deeper" fold-out. `id` is its address (`#starter-file`);
+without it the title makes one, and without either it is numbered by
+position, which moves when the page changes. A link to it opens it. The
+reader test skips it; site search reads it. It takes markdown and code
+fences, **not another shortcode or raw HTML**: the build stops and says
+so.
+
+```
+{{< in-your-tool claude="..." codex="..." cursor="..." >}}
+
+{{< try-it >}}
+Markdown.
+{{< /try-it >}}
+```
+
+Code a reader should copy takes `{class="copy"}` after a language (use
+`text` if it has none). It gets a "Copy" button.
+
+````
+```text {class="copy"}
+the line to copy
+```
+````
+
+### Figures
+
+Guides use figures the reader works; each takes two or more steps.
+
+```
+{{< toggle title="Near beats far" ask="Where is the agent working?" >}}
+{{< step label="At the project root" >}}
+What is true in this state.
+{{< /step >}}
+{{< step label="In src/legacy" >}}
+What is true in this one.
+{{< /step >}}
+{{< /toggle >}}
+```
+
+| Shortcode | Controls | Use it for |
+|---|---|---|
+| `toggle` | One button per step | Choosing between a few named cases |
+| `stepper` | "Prev" and "Next" | A sequence read in order |
+| `scrubber` | A slider | A range with a direction: less to more, early to late |
+| `pinned` | Scrolling | A picture that stays while the words change it |
+| `once` | None | Story pages: a list whose rows arrive once, on first sight |
+
+`pinned` steps also need `still`, the picture for that step, usually
+`still="![what it shows](/images/posts/x.svg)"`. From 1024px the picture
+stays put and scrolling changes it; below that, and with no script, each
+step shows its own still above its words. `once` takes a `title` and
+plain markdown, no steps.
+
+Write every step so it reads on its own. With no script the page shows
+all of them, one under the other, and that is also what search reads.
+The reader test reads figure text as main line.
+
 ## One real artifact per post
 
 Every post carries at least one real artifact: a code snippet, a log

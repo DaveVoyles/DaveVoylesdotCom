@@ -1,0 +1,35 @@
+{{- /*
+  A stepper, toggle or scrubber. Arguments: kind, sc (the shortcode context).
+  With no script every state is shown, one under the other, and the controls
+  are hidden; assets/js/guide.js adds .is-live and then one state shows.
+*/ -}}
+{{- $sc := .sc -}}
+{{- $kind := .kind -}}
+{{- $steps := $sc.Store.Get "steps" -}}
+{{- $title := $sc.Get "title" -}}
+{{- if not (and $title (ge (len $steps) 2)) -}}{{- errorf "%s: needs a title and at least two steps, at %s" $kind $sc.Position -}}{{- end -}}
+{{- $ask := $sc.Get "ask" -}}
+{{- $id := printf "fig-%d" $sc.Ordinal -}}
+<section class="fig fig--{{ $kind }}" data-fig="{{ $kind }}" aria-labelledby="{{ $id }}">
+<div class="fig-top">
+<h3 id="{{ $id }}">{{ $title }}</h3>
+{{- with $ask }}<p class="fig-ask">{{ . }}</p>{{ end }}
+<div class="fig-controls" role="group" aria-label="{{ $ask | default $title }}">
+{{- if eq $kind "toggle" -}}
+{{- range $i, $s := $steps }}<button type="button" data-show="{{ $i }}" aria-pressed="{{ if $i }}false{{ else }}true{{ end }}">{{ $s.label }}</button>{{ end -}}
+{{- else if eq $kind "stepper" -}}
+<button type="button" data-move="-1" aria-disabled="true">Prev</button>
+<span class="fig-count">1 of {{ len $steps }}</span>
+<button type="button" data-move="1">Next</button>
+{{- else -}}
+<input type="range" min="0" max="{{ sub (len $steps) 1 }}" step="1" value="0" aria-label="{{ $ask | default $title }}" aria-valuetext="{{ (index $steps 0).label }}">
+<output>{{ (index $steps 0).label }}</output>
+{{- end -}}
+</div>
+</div>
+<div class="fig-panels" aria-live="polite">
+{{- range $i, $s := $steps }}
+<div class="fig-panel{{ if not $i }} is-current{{ end }}" data-label="{{ $s.label }}"><p class="fig-label">{{ $s.label }}</p>{{ $s.body }}</div>
+{{- end }}
+</div>
+</section>

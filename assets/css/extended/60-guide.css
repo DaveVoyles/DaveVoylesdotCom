@@ -1,0 +1,267 @@
+/*
+ * The guide page and its figure kit (plan 0009 D12, docs/image-playbook.md).
+ * Reading column, fold-outs, side boxes, video slot and the operable figures.
+ * Tokens only; breakpoints 640 / 1024 / 1440; 16px for anything read or tapped.
+ */
+
+.guide {
+  --ds-stop: var(--ds-ink);
+  --ds-stop-text: var(--ds-ink);
+  --ds-stop-tint: var(--ds-surface);
+  max-width: var(--ds-column);
+  margin-inline: auto;
+}
+.guide.stop-1 { --ds-stop: var(--ds-stop-1); --ds-stop-text: var(--ds-stop-1-text); --ds-stop-tint: var(--ds-stop-1-tint); }
+.guide.stop-2 { --ds-stop: var(--ds-stop-2); --ds-stop-text: var(--ds-stop-2-text); --ds-stop-tint: var(--ds-stop-2-tint); }
+.guide.stop-3 { --ds-stop: var(--ds-stop-3); --ds-stop-text: var(--ds-stop-3-text); --ds-stop-tint: var(--ds-stop-3-tint); }
+.guide.stop-4 { --ds-stop: var(--ds-stop-4); --ds-stop-text: var(--ds-stop-4-text); --ds-stop-tint: var(--ds-stop-4-tint); }
+.guide.stop-5 { --ds-stop: var(--ds-stop-5); --ds-stop-text: var(--ds-stop-5-text); --ds-stop-tint: var(--ds-stop-5-tint); }
+.guide.stop-6 { --ds-stop: var(--ds-stop-6); --ds-stop-text: var(--ds-stop-6-text); --ds-stop-tint: var(--ds-stop-6-tint); }
+.guide.stop-7 { --ds-stop: var(--ds-stop-7); --ds-stop-text: var(--ds-stop-7-text); --ds-stop-tint: var(--ds-stop-7-tint); }
+.guide.stop-8 { --ds-stop: var(--ds-stop-8); --ds-stop-text: var(--ds-stop-8-text); --ds-stop-tint: var(--ds-stop-8-tint); }
+
+.guide-header { margin: 0 0 var(--ds-space-5); padding-top: var(--ds-space-6); }
+.guide-kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin: var(--ds-space-3) 0;
+  font: 600 var(--ds-fs-2) var(--ds-font-mono);
+  color: var(--ds-stop-text);
+}
+.guide-kicker::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-stop);
+  transform: rotate(45deg);
+}
+.guide-header h1 { text-wrap: balance; }
+
+/* ---- Go deeper ---- */
+.guide-body details.deeper summary { font-size: var(--ds-fs-4); cursor: pointer; }
+.deeper-label {
+  margin-right: var(--ds-space-2);
+  color: var(--ds-stop-text);
+  font-weight: 700;
+}
+/* A link to the fold-out lands with its heading still in view. The theme grows
+   an opening fold-out from no height, so a link would not scroll to it. */
+.deeper-body { scroll-margin-top: 6rem; }
+.guide-body details.deeper::details-content { height: auto; opacity: 1; transition: none; }
+
+/* ---- In your tool, Try it today ---- */
+.in-your-tool,
+.try-it { margin: var(--ds-space-7) 0; }
+.guide-body .in-your-tool h2,
+.guide-body .try-it h2 { margin: 0 0 var(--ds-space-3); font-size: var(--ds-fs-6); }
+/* The theme lays a list of terms out in quarters: not here. */
+.guide-body .in-your-tool dl {
+  display: block;
+  margin: 0;
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 12px;
+  background: var(--ds-surface);
+}
+.in-your-tool dl > div { padding: var(--ds-space-3) var(--ds-space-5); }
+.in-your-tool dl > div + div { border-top: 1px solid var(--ds-line); }
+.guide-body .in-your-tool dt { width: auto; margin: 0; font-weight: 700; color: var(--ds-ink); }
+.guide-body .in-your-tool dd { width: auto; margin: 0; padding: 0; }
+@media (min-width: 640px) {
+  .in-your-tool dl > div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: var(--ds-space-4); }
+}
+.try-it {
+  padding: var(--ds-space-5);
+  border-radius: 14px;
+  background: var(--ds-stop-tint);
+  color: var(--ds-ink);
+}
+.guide-body .try-it h2 { color: var(--ds-stop-text); }
+.try-it > :last-child { margin-bottom: 0; }
+
+/* ---- Code meant to be copied ---- */
+.guide-body .highlight.copy { position: relative; }
+.guide-body .highlight.copy:has(.copy-btn) { padding-top: 48px; background: var(--ds-code-bg); }
+.guide-body .highlight.copy:has(.copy-btn) pre code { padding-top: var(--ds-space-2); }
+.copy-btn {
+  position: absolute;
+  top: var(--ds-space-1);
+  right: var(--ds-space-2);
+  min-width: 72px;
+  min-height: 44px;
+  padding: 0 var(--ds-space-4);
+  border: 1px solid var(--ds-code-mark);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-code-bg);
+  color: var(--ds-code-text);
+  font: 600 var(--ds-fs-3) var(--ds-font-body);
+  cursor: pointer;
+}
+
+/* ---- Video slot, next stop ---- */
+.guide-video { margin: var(--ds-space-6) 0; }
+.guide-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; }
+.guide-video--coming {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-3);
+  min-height: 136px;
+  padding: var(--ds-space-4);
+  border: 1.5px dashed var(--ds-line-strong);
+  border-radius: 14px;
+  font-size: var(--ds-fs-3);
+  color: var(--ds-ink-muted);
+}
+.guide-video--coming svg { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.guide-next:not(:empty) { margin: var(--ds-space-7) 0; text-align: center; }
+
+/* ---- Figure kit ---- */
+.guide-body .fig {
+  margin: var(--ds-space-7) 0;
+  padding: var(--ds-space-5);
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 14px;
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+}
+.guide-body .fig h3 { margin: 0; font-size: var(--ds-fs-5); }
+.guide-body .fig figcaption { font-family: var(--ds-font-display); font-size: var(--ds-fs-5); font-weight: 700; color: var(--ds-ink); text-align: start; }
+.fig-ask { color: var(--ds-ink-muted); font-size: var(--ds-fs-3); }
+.guide-body .fig-top .fig-ask { margin: var(--ds-space-1) 0 0; }
+.fig-controls { display: none; }
+.fig-label { font-weight: 700; color: var(--ds-stop-text); }
+.guide-body .fig-panel { min-width: 0; margin-top: var(--ds-space-5); padding-top: var(--ds-space-4); border-top: 1px solid var(--ds-line); }
+.guide-body .fig-label { margin-bottom: var(--ds-space-2); }
+.fig-panel > :last-child,
+.fig-once-body > :last-child { margin-bottom: 0; }
+
+/* With script: the controls appear and the states share one cell, so the box
+   keeps the height of the tallest and nothing moves under a thumb. */
+.fig.is-live .fig-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin-top: var(--ds-space-4);
+}
+.fig.is-live .fig-panels { display: grid; grid-template-columns: minmax(0, 1fr); }
+.fig.is-live .fig-panel { grid-area: 1 / 1; visibility: hidden; }
+.fig.is-live .fig-panel.is-current { visibility: visible; }
+/* The chosen button or the slider's value already says the name. */
+.fig--toggle.is-live .fig-panel > .fig-label,
+.fig--scrubber.is-live .fig-panel > .fig-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.fig-controls button {
+  min-width: 72px;
+  min-height: 48px;
+  padding: var(--ds-space-2) var(--ds-space-4);
+  border: 1px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font: 600 var(--ds-fs-3) / 1.25 var(--ds-font-body);
+  cursor: pointer;
+  transition: background-color var(--ds-dur-base) var(--ds-ease), color var(--ds-dur-base) var(--ds-ease);
+}
+.fig-controls button[aria-pressed="true"] { border-color: var(--ds-btn); background: var(--ds-btn); color: var(--ds-on-btn); }
+.fig-controls button[aria-disabled="true"] { border-style: dashed; color: var(--ds-ink-muted); cursor: default; }
+.fig-count { min-width: 4rem; text-align: center; font-size: var(--ds-fs-3); }
+.fig-controls input[type="range"] {
+  flex: 1 1 100%;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--ds-stop-text);
+  touch-action: pan-y; /* a finger moving down still scrolls the page */
+  cursor: pointer;
+}
+.fig-controls output { font-weight: 700; font-size: var(--ds-fs-3); }
+@media not all and (min-width: 640px) {
+  .fig--toggle.is-live .fig-controls { flex-direction: column; align-items: stretch; }
+}
+
+/* ---- Animate once (stories) ---- */
+.fig-once-body { margin-top: var(--ds-space-4); }
+.fig-once.is-waiting .fig-once-body > p,
+.fig-once.is-waiting .fig-once-body > :is(ul, ol) > li { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .fig-once.is-playing .fig-once-body > p,
+  .fig-once.is-playing .fig-once-body > :is(ul, ol) > li { animation: fig-arrive var(--ds-dur-slow) var(--ds-ease) backwards; }
+  .fig-once.is-playing .fig-once-body > :is(ul, ol) > li:nth-child(2),
+  .fig-once.is-playing .fig-once-body > p:nth-child(2) { animation-delay: 200ms; }
+  .fig-once.is-playing .fig-once-body > :is(ul, ol) > li:nth-child(3),
+  .fig-once.is-playing .fig-once-body > p:nth-child(3) { animation-delay: 400ms; }
+  .fig-once.is-playing .fig-once-body > :is(ul, ol) > li:nth-child(n+4),
+  .fig-once.is-playing .fig-once-body > p:nth-child(n+4) { animation-delay: 600ms; }
+}
+@keyframes fig-arrive {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+/* ---- Pinned sequence ---- */
+.pinned { margin: var(--ds-space-7) 0; }
+.guide-body .pin-steps { margin: 0; padding: 0; list-style: none; }
+.guide-body .pin-step { margin: 0 0 var(--ds-space-6); }
+.pin-still {
+  padding: var(--ds-space-5);
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 14px;
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font-size: var(--ds-fs-4);
+  text-align: center;
+}
+.pin-still > :last-child,
+.pin-still figure { margin: 0; }
+.pin-text { margin-top: var(--ds-space-3); }
+.pin-stage { display: none; }
+
+@media (min-width: 1024px) {
+  /* Wider than the reading column, centred on it. */
+  .pinned.is-live {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--ds-space-7);
+    margin-inline: calc(50% - 30rem);
+  }
+  .pinned.is-live .pin-steps { grid-column: 1; grid-row: 1; }
+  .pinned.is-live .pin-stage {
+    display: grid;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    position: sticky;
+    top: 30vh;
+  }
+  .pin-stage > .pin-still { grid-area: 1 / 1; visibility: hidden; }
+  .pin-stage > .pin-still.is-current { visibility: visible; }
+  .pinned.is-live .pin-step {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 60vh;
+    margin: 0;
+    padding-left: var(--ds-space-4);
+    border-left: 3px solid var(--ds-line);
+  }
+  .pinned.is-live .pin-step.is-current { border-left-color: var(--ds-stop); }
+  /* Read by screen readers in place; seen in the stage. */
+  .pinned.is-live .pin-step .pin-still {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    padding: 0;
+    border: 0;
+  }
+}

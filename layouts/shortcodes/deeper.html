@@ -1,0 +1,13 @@
+{{- /*
+  {{< deeper title="..." id="..." >}} markdown {{< /deeper >}}
+  A "Go deeper" fold-out. Its address is id, else the title, else its number on
+  the page. The id sits inside the fold-out so a link can open it by itself.
+*/ -}}
+{{- $title := .Get "title" -}}
+{{- $id := .Get "id" | default (anchorize $title) | default (printf "go-deeper-%d" .Ordinal) -}}
+{{- $body := .Inner | .Page.RenderString (dict "display" "block") -}}
+{{- if in (string $body) "raw HTML omitted" -}}{{- errorf "deeper: a shortcode or raw HTML inside would be dropped, at %s" .Position -}}{{- end -}}
+<details class="deeper">
+<summary><span class="deeper-label">Go deeper</span>{{ with $title }} <span>{{ . }}</span>{{ end }}</summary>
+<div class="deeper-body" id="{{ $id }}">{{ $body }}</div>
+</details>

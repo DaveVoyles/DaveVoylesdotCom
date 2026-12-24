@@ -1,0 +1,13 @@
+{{- /*
+  {{< once title="..." >}} a list or paragraphs {{< /once >}}
+  A story figure: its rows arrive once, when it scrolls into view. At rest, with
+  no script and under reduced motion every row is simply there.
+*/ -}}
+{{- $body := .Inner | .Page.RenderString (dict "display" "block") -}}
+{{- if in (string $body) "raw HTML omitted" -}}{{- errorf "once: a shortcode or raw HTML inside would be dropped, at %s" .Position -}}{{- end -}}
+<figure class="fig fig--once" data-once>
+{{- with .Get "title" }}
+<figcaption>{{ . }}</figcaption>
+{{- end }}
+<div class="fig-once-body">{{ $body }}</div>
+</figure>

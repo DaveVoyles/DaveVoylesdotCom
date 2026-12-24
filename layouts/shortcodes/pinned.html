@@ -1,0 +1,20 @@
+{{- /*
+  {{< pinned >}} two or more {{< step label="..." still="![alt](/path.svg)" >}} {{< /pinned >}}
+  Each step carries its own still above its words. That is the page on a phone
+  and with no script; from 1024px assets/js/guide.js copies the stills into one
+  picture that stays put while the words scroll past.
+*/ -}}
+{{- $_ := .Inner -}}
+{{- $steps := .Store.Get "steps" -}}
+{{- if lt (len $steps) 2 -}}{{- errorf "pinned: needs at least two steps, at %s" .Position -}}{{- end -}}
+<div class="pinned" data-pinned>
+<ol class="pin-steps">
+{{- range $steps }}
+{{- if not .still }}{{ errorf "pinned: every step needs a still, at %s" $.Position }}{{ end }}
+<li class="pin-step">
+<div class="pin-still">{{ .still }}</div>
+<div class="pin-text"><p class="fig-label">{{ .label }}</p>{{ .body }}</div>
+</li>
+{{- end }}
+</ol>
+</div>

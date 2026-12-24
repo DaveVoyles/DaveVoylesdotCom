@@ -1,0 +1,4 @@
+{{- /* {{< toggle title="..." ask="..." >}} two or more {{< step >}} {{< /toggle >}} */ -}}
+{{- /* Hugo wants .Inner named here; reading it also runs the steps. */ -}}
+{{- $_ := .Inner -}}
+{{- partial "figure-kit.html" (dict "kind" "toggle" "sc" .) -}}

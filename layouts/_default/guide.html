@@ -1,0 +1,57 @@
+{{- /*
+  The guide page (plan 0009 D12, authoring: docs/image-playbook.md). A page
+  asks for it with `layout = "guide"`; post_kind alone changes nothing.
+*/ -}}
+{{- define "main" }}
+{{- $stop := 0 }}
+{{- with .Params.stop }}
+{{- $stop = index (dict "meet" 1 "brief" 2 "remember" 3 "equip" 4 "delegate" 5 "check" 6 "control" 7 "run" 8) . }}
+{{- if not $stop }}{{ errorf "guide: unknown stop %q in %s" . $.File.Path }}{{ end }}
+{{- end }}
+<article class="post-single guide{{ with $stop }} stop-{{ . }}{{ end }}">
+  <header class="post-header guide-header">
+    {{- partial "breadcrumbs.html" . }}
+    {{- with $stop }}
+    <p class="guide-kicker">Stop {{ . }} · Guide</p>
+    {{- end }}
+    <h1 class="post-title">{{ .Title }}</h1>
+    {{- with .Description }}
+    <div class="post-description">{{ . }}</div>
+    {{- end }}
+    {{- if not (.Param "hideMeta") }}
+    <div class="post-meta">{{ partial "post_meta.html" . }}</div>
+    {{- end }}
+  </header>
+
+  {{- $isHidden := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
+  {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $isHidden) }}
+
+  <div class="post-content md-content guide-body"{{ with .File }} data-post="{{ .ContentBaseName }}"{{ end }}>
+    {{- partial "render-wikilink-content.html" . }}
+  </div>
+
+  {{- /* The video slot: nothing at all unless the page has one or asks for the placeholder. */}}
+  {{- if .Params.video }}
+  <div class="guide-video">
+    <iframe src="https://www.youtube-nocookie.com/embed/{{ .Params.video }}" title="{{ .Title }}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  {{- else if .Params.video_coming }}
+  <p class="guide-video guide-video--coming">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M16.5 13.5l10 6.5-10 6.5z"/></svg>
+    Video for this stop: coming
+  </p>
+  {{- end }}
+
+  {{- /* The next-stop button goes here (plan 0009 D17). */}}
+  <div class="guide-next" data-next-stop></div>
+
+  {{- partial "extend_post_content.html" . }}
+  {{- partial "post_footer.html" . }}
+</article>
+
+{{- /* Inline, so the figures are set up before the first paint and nothing jumps. */}}
+{{- $js := resources.Get "js/guide.js" | resources.Minify }}
+<script>{{ $js.Content | safeJS }}</script>
+{{- $lb := resources.Get "js/post-image-lightbox.js" | resources.Minify | fingerprint }}
+<script src="{{ $lb.RelPermalink }}" integrity="{{ $lb.Data.Integrity }}" defer></script>
+{{- end }}

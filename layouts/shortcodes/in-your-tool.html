@@ -1,0 +1,12 @@
+{{- /* {{< in-your-tool claude="..." codex="..." cursor="..." >}} All three are required; markdown is allowed. */ -}}
+{{- $page := .Page -}}
+{{- $claude := .Get "claude" -}}{{- $codex := .Get "codex" -}}{{- $cursor := .Get "cursor" -}}
+{{- if not (and $claude $codex $cursor) -}}{{- errorf "in-your-tool: claude, codex and cursor are required at %s" .Position -}}{{- end -}}
+<aside class="in-your-tool">
+<h2>In your tool</h2>
+<dl>
+{{- range slice (slice "Claude Code" $claude) (slice "Codex" $codex) (slice "Cursor" $cursor) }}
+<div><dt>{{ index . 0 }}</dt><dd>{{ index . 1 | $page.RenderString }}</dd></div>
+{{- end }}
+</dl>
+</aside>
