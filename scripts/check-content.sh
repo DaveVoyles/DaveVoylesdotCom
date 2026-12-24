@@ -172,6 +172,9 @@ ok "series covers unique"
 # --- series schedule data matches post front matter ---
 python3 scripts/sync-series-schedule.py --check
 
+# --- every agent post records a stop, a kind and a cover object ---
+python3 scripts/check-stop-fields.py "$POSTS_DIR" || err "stop-field gate failed (see docs/authoring-guide.md)"
+
 # --- claim-safety: about + modern/series posts ---
 scan_files=(content/about.md)
 while IFS= read -r -d '' file; do
@@ -179,11 +182,11 @@ while IFS= read -r -d '' file; do
     scan_files+=("$file")
     continue
   fi
-  # date year >= 2026
-  if rg -q '^date\s*=\s*".*202[6-9]' "$file"; then
+  # date year >= 2026: TOML (either quote style or bare) or YAML
+  if rg -q "^date\s*[=:]\s*[\"']?(202[6-9]|20[3-9][0-9])" "$file"; then
     scan_files+=("$file")
   fi
-done < <(find content/posts -name '*.md' -print0)
+done < <(find "$POSTS_DIR" -name '*.md' -print0)
 
 # Patterns that have already caused bad public claims
 forbid_patterns=(

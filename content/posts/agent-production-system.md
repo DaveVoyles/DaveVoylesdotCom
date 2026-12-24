@@ -9,6 +9,9 @@ tags = ["AI agents", "Docker", "Azure", "orchestration", "TPM"]
 topics = ["Tech", "AI and Agents"]
 series = ["Agent production system"]
 series_weight = 0
+stop = "delegate"
+post_kind = "guide"
+cover_object = "conveyor-belt"
 [cover]
 image = "/images/posts/agent-system-ops-floor.jpg"
 alt = "Illustration of a multi-agent production system: central orchestrator hub, agent nodes, eval checks, cloud hosts, and a human approval station"

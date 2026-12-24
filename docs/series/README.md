@@ -55,7 +55,8 @@ Paste (edit topic/angle):
 > **Claim-safe** — only facts in `docs/claim-safe-facts.md`.  
 > Prefer `./scripts/new-series-post.sh <slug> <weight> <ISO-date>` then edit the body.  
 > Or create `content/posts/<slug>.md` with **`draft = false`**, future **`date`**,  
-> `series = ["Agent production system"]`, `series_weight = N`, `[cover]`,  
+> `series = ["Agent production system"]`, `series_weight = N`,  
+> `stop`, `post_kind`, `cover_object` (see `docs/authoring-guide.md`), then `[cover]`,  
 > add a row to `docs/series/agent-production-system.md`.  
 > Do **not** hand-write prev/next tables (auto from layout).  
 > Run `make check` before commit.  

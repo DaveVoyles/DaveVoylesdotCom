@@ -8,6 +8,9 @@ categories = ['Programming', 'AI']
 tags = ['Pattern', 'Build-log', 'agents', 'role-split', 'Hermes', 'OpenClaw', 'CI', 'smoke-tests']
 topics = ['Tech', 'AI and Agents']
 aliases = ['/posts/two-brains-bender-maya/']
+stop = "delegate"
+post_kind = "story"
+cover_object = "pager"
 [cover]
 image = "/images/posts/two-brains-bender-maya-cover.png"
 alt = 'Two separate desks, one for coding and one for a personal planner, each with its own door and a shared one-time check stamp'

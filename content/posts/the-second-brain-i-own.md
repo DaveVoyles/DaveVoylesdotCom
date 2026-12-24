@@ -7,6 +7,9 @@ description = 'How MainVault works day to day: git as the source of truth, two-m
 categories = ['Programming', 'AI']
 tags = ['AI agents', 'second brain', 'MainVault', 'Grok Bot', 'knowledge management']
 topics = ['Tech', 'AI and Agents']
+stop = "remember"
+post_kind = "guide"
+cover_object = "notebook"
 [cover]
 image = "/images/posts/second-brain-rented-vs-owned.png"
 alt = "Rented chat memory versus a second brain you own"

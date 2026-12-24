@@ -7,6 +7,9 @@ description = "Over two days my tools called a pull request \"green\" the wrong 
 categories = ['Programming', 'AI']
 tags = ['How-to', 'CI', 'automation', 'AI agents']
 topics = ['Tech', 'AI and Agents']
+stop = "check"
+post_kind = "story"
+cover_object = "traffic-light"
 [cover]
 image = "/images/posts/green-before-it-started-cover.png"
 social = "/images/posts/green-before-it-started-cover-social.png"

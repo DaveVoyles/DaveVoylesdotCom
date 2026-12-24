@@ -452,6 +452,15 @@
   }
 }
 
+/* Below the desktop cut the reading column spans the screen, so PaperMod's
+   fixed go-to-top button always sits on article text and table cells (issue
+   286). There is no free gutter to move it to, so it is not shown there. */
+@media not all and (min-width: 1024px) {
+  .top-link {
+    display: none;
+  }
+}
+
 /* Post-page TOC rail (plan 0004 / D2–D3): article + reserved right rail.
    DOM order is article then TOC. grid-template-areas keeps them on ONE row
    (title top-aligned with TOC) so the TOC never stacks above the post.

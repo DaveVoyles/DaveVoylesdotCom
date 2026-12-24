@@ -33,7 +33,7 @@ make preview          # preferred
 Before push:
 
 ```bash
-make check            # topics, covers, claims, internal links
+make check            # topics, covers, claims, internal links, stop fields
 ```
 
 Series scaffold:
@@ -47,6 +47,31 @@ hand-maintain “Next → (scheduled)” tables at the bottom of posts.
 
 **Covers:** series posts should set `[cover]` with an image under
 `static/images/posts/`; `make check` fails if the path is missing.
+
+## Stop, kind and cover object (plan 0009)
+Every post dated 2026 or later records where it sits on the line of eight
+stops, drafts and scheduled posts included. Put the three fields with the other
+top-level keys, **above** `[cover]` or any other table. A key written under a
+table belongs to that table and does not count.
+
+```toml
+stop = "check"
+post_kind = "story"
+cover_object = "padlock"
+```
+
+| Field | Values |
+|---|---|
+| `stop` | `meet`, `brief`, `remember`, `equip`, `delegate`, `check`, `control`, `run` (stops 1 to 8 in that order). These are ids, not wording shown to readers. |
+| `post_kind` | `guide` (explains how something works; at most one per stop) or `story` (everything else). Not `kind`: Hugo reserves that key and the build fails on it. |
+| `cover_object` | One simple thing that can be drawn, lowercase, one word or two joined by a hyphen. No two posts share one. |
+
+Place a post by what its body is about, not by its title. The first placement,
+with the objects reserved for the planned guides, is in
+[`design/0009-stops.md`](design/0009-stops.md). `make check` fails on a missing
+or unknown value, a repeated object, or a second guide at a stop. It also fails
+on a post whose date it cannot read (use TOML or YAML front matter). Posts dated
+before 2026 need none of the three.
 
 ## Option A: have an agent draft it (fastest)
 
@@ -239,6 +264,9 @@ from `archetypes/default.md`:
 date = '2026-07-18T11:20:30-04:00'
 draft = true
 title = 'My Post Slug'
+stop = ""
+post_kind = "story"
+cover_object = ""
 +++
 ```
 
@@ -251,6 +279,8 @@ Edit the front matter as needed:
   required for publish; combined with a future `date`, Hugo still
   withholds it until that time (see auto-publish below).
 - `tags` — optional, add as a TOML array, e.g. `tags = ['hugo', 'meta']`.
+- `stop`, `post_kind`, `cover_object` — required; see
+  [Stop, kind and cover object](#stop-kind-and-cover-object-plan-0009).
 
 Write the post body as Markdown below the closing `+++`.
 

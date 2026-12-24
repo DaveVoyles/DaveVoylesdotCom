@@ -9,6 +9,9 @@ tags = ["AI agents", "TPM"]
 topics = ["Tech"]
 series = ["Agent production system"]
 series_weight = 0
+stop = ""
+post_kind = "story"
+cover_object = ""
 [cover]
 image = "/images/posts/agent-system-ops-floor.jpg"
 alt = ""

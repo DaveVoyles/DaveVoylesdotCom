@@ -29,13 +29,13 @@ neighbourhood that matches your problem. That is what the numbers are for.
 
 | # | Name | What it covers |
 |---|---|---|
-| 00 | Start Here (1, more coming) | Plain-English foundations |
+| 00 | Start Here (2, more coming) | Plain-English foundations |
 | 10 | Agents at Work (7) | What agents do all day |
 | 20 | Stay in Control (8) | Approvals, boundaries, privacy, cost |
 | 30 | Check the Work (10) | Tests, checks, reviewers, evidence |
 | 40 | When It Breaks (9) | True stories of things going wrong |
 | 50 | Make Things (new, first posts coming) | Video and creative work |
-| 60 | Remember Everything (1) | Notes, vaults, and maps agents read |
+| 60 | Remember Everything (2) | Notes, vaults, and maps agents read |
 
 ## 00 · Start Here
 
@@ -46,7 +46,7 @@ being built, on purpose: it should have existed first.
 **00.1 · [We're Back](/posts/we-re-back/)**
 Why this site went quiet for about six years, and what it is about now.
 
-**00.2 · Give Your Agent a Map** *(in the works)*
+**00.2 · [Give Your Agent a Map](/posts/give-your-agent-a-map/)**
 The one file that stops your AI helper guessing: what to put in it, what
 ruins it, and a template you can steal.
 
@@ -79,9 +79,7 @@ first run showed about friendly on-ramps.
 My two agents had no way to message each other, so I was carrying notes
 between them by hand. This is the fix.
 
-[//]: # (/posts/the-brief-that-never-landed/)
-
-**10.6 · My AI waited 27 minutes for a message I never sent** *(coming December 27)*
+{{< scheduled "10.6" "the-brief-that-never-landed" "coming December 27" >}}My AI waited 27 minutes for a message I never sent{{< /scheduled >}}
 My script reported "sent" and the task never arrived. On checking the
 receipt instead of trusting the report.
 
@@ -153,9 +151,7 @@ never on the list of things the checks run.
 The checks only ran the tests a change seemed to touch, and a stale list
 let a real break through.
 
-[//]: # (/posts/green-before-it-started/)
-
-**30.6 · My pull request was green before its tests had started** *(coming December 31)*
+{{< scheduled "30.6" "green-before-it-started" "coming December 31" >}}My pull request was green before its tests had started{{< /scheduled >}}
 My tools called work "green" three times before the tests had even run.
 Green is a claim, and claims need evidence.
 
@@ -248,7 +244,7 @@ which is where this guide borrowed them from.
 Why chat memory is not enough, and how a folder of plain notes that my
 agents read and write became my second brain.
 
-**60.2 · Give Your Agent a Map** *(in the works, also listed at 00.2)*
+**60.2 · [Give Your Agent a Map](/posts/give-your-agent-a-map/)** *(also listed at 00.2)*
 The one file that gives an agent the tour of a project before it starts,
 so it guesses less.
 

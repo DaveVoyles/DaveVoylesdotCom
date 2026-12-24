@@ -7,6 +7,9 @@ description = "My AI agent wrote down that I watched a session I never saw. Now 
 categories = ['Programming', 'AI']
 tags = ['Build-log', 'AI agents', 'agent tooling', 'Hermes', 'automation']
 topics = ['Tech', 'AI and Agents']
+stop = "check"
+post_kind = "story"
+cover_object = "window"
 [cover]
 image = '/images/posts/if-i-cant-watch-it-it-didnt-run-cover.png'
 social = '/images/posts/if-i-cant-watch-it-it-didnt-run-cover-social.png'

@@ -8,6 +8,9 @@ categories = ['Programming']
 tags = ['Build-log', 'AI agents', 'safety', 'video']
 topics = ['Tech']
 aliases = ['/posts/help-that-spent-money/']
+stop = "equip"
+post_kind = "story"
+cover_object = "coffee-cup"
 [cover]
 image = '/images/posts/help-that-spent-money-cover.png'
 social = '/images/posts/help-that-spent-money-cover-social.png'

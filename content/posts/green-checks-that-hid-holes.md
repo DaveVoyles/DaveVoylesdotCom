@@ -8,6 +8,9 @@ categories = ['Programming', 'AI']
 tags = ['Build-log', 'CI', 'fleet', 'fail-closed', 'LaunchAgents', 'self-hosted runners', 'ops']
 topics = ['Tech', 'AI and Agents']
 aliases = ['/posts/green-suites-that-hid-holes/']
+stop = "check"
+post_kind = "story"
+cover_object = "fire-alarm"
 [cover]
 image = "/images/posts/green-suites-that-hid-holes-cover.png"
 alt = 'A bright green status panel beside an open hatch on the home network the checks never looked at'

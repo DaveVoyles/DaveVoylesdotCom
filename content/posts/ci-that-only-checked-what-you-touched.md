@@ -7,6 +7,9 @@ description = 'Our pull request checks ran only the tests a change seemed to tou
 categories = ['Programming', 'AI']
 tags = ['Pattern', 'CI', 'testing', 'automation', 'AI agents']
 topics = ['Tech', 'AI and Agents']
+stop = "check"
+post_kind = "story"
+cover_object = "bookmark"
 [cover]
 image = "/images/posts/ci-that-only-checked-what-you-touched-cover.png"
 social = '/images/posts/ci-that-only-checked-what-you-touched-cover-social.png'

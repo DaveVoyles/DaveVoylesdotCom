@@ -75,6 +75,9 @@
   text-transform: uppercase;
   color: var(--accent);
 }
+.ledger-kicker a { display: inline-block; padding-block: var(--ds-space-1); color: inherit; text-decoration: underline; text-underline-offset: 0.25rem; }
+.ledger-kicker a:hover, .ledger-kicker a:focus-visible { color: var(--primary); }
+
 .ledger-start-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: var(--ds-space-3); counter-reset: start; }
 .ledger-start-list li { counter-increment: start; }
 .ledger-start-list a {

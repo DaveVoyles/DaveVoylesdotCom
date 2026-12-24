@@ -7,6 +7,9 @@ description = "Why my agents guess less than most: one plain Markdown file that 
 categories = ['Programming']
 tags = ['Build-log', 'AI agents', 'automation']
 topics = ['Tech']
+stop = "brief"
+post_kind = "guide"
+cover_object = "folded-map"
 [cover]
 image = '/images/posts/give-your-agent-a-map-cover.png'
 social = '/images/posts/give-your-agent-a-map-cover-social.png'
