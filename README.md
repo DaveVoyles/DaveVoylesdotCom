@@ -1,6 +1,6 @@
 # davevoyles.com
 
-<img src="docs/images/home.webp" alt="The davevoyles.com home page: a dark hero with Dave's name and bio over a green particle glow, then a list of recent posts" width="600">
+<img src="docs/images/home.webp" alt="The davevoyles.com home page on a light background: Dave's name and a short line, three Start Here cards, then recent posts" width="600">
 
 **The source for Dave Voyles' personal website: his blog and portfolio, built from plain text files.**
 

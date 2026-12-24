@@ -73,12 +73,12 @@ hosting bill, no plugin security patching, and a full backup that's just
 
 ## 🎨 Changing colors and styling
 
-The site is **light-first** (warm off-white canvas, near-navy ink) with a
-console-green accent and monospace chrome. Shared `--ds-*` tokens live in
+The site has **one light theme** (ice-gray canvas, navy ink, eight stop
+colours). Shared `--ds-*` tokens live in
 `assets/css/extended/00-tokens.css` (loads first — Hugo concatenates
 `extended/*.css` alphabetically). Visual grammar labels/patterns:
-`assets/css/extended/10-visual-grammar.css`. Component overrides live in
-`assets/css/extended/custom.css`, which loads *after* PaperMod's CSS — edit
+`assets/css/extended/10-visual-grammar.css`. Component styles live in the
+other files beside them, which load *after* PaperMod's CSS — edit
 those files rather than the theme submodule. See [`DESIGN.md`](DESIGN.md)
 and the shared standard at `~/.claude/skills/web-design-standards/SKILL.md`.
 
@@ -86,38 +86,36 @@ and the shared standard at `~/.claude/skills/web-design-standards/SKILL.md`.
 
 | Change | Who can do it | Why |
 |---|---|---|
-| Swap accent / background / text via CSS variables | 🙋 You or an agent | One file, fully reversible |
+| Swap background / text / stop colours via CSS variables | 🙋 You or an agent | One file, fully reversible |
 | Homepage projects, status line, recent counts | 🙋 You or an agent | `hugo.toml` → `[params.home]` / `[[params.home.projects]]` |
 | About skills, stats, constellation nodes | 🙋 You or an agent | `content/about.md` front matter — see [`portfolio-surfaces.md`](portfolio-surfaces.md) |
-| New homepage sections or WebGL behavior | 🤖 Agent (discuss first) | Custom layouts + JS |
+| New homepage sections or motion | 🤖 Agent (discuss first) | Custom layouts + JS |
 
 ### How the color system actually works
 
-Canonical roles are `--ds-*` tokens in `00-tokens.css` (light on `:root`,
-optional dark via the theme toggle: `:root[data-theme="dark"]`). First paint
-is light (`defaultTheme = "light"`). PaperMod legacy names (`--theme`,
-`--entry`, `--accent`, …) still appear in `custom.css` during migration;
-new CSS should use `var(--ds-accent)` / `var(--ds-ink)` (etc.).
+Canonical roles are `--ds-*` tokens in `00-tokens.css`, all on `:root`; there
+is no dark theme and no toggle. PaperMod names (`--theme`, `--entry`,
+`--accent`, …) are aliased onto them in `custom.css`; new CSS should use
+`var(--ds-ink)` and friends.
 
 | Token | What it controls |
 |---|---|
-| `--ds-canvas` / `--ds-bg` | Page background (warm off-white) |
-| `--ds-surface` / `--ds-bg-elevated` | Card / panel background |
-| `--ds-ink` / `--ds-text` | Near-navy headings / strong text |
-| `--ds-text-muted` | Muted meta text |
-| `--ds-content` | Body copy |
-| `--ds-border` | Dividers |
-| `--ds-accent` / `--ds-link` | Console green — links, chips, CTAs |
+| `--ds-canvas` | Page background |
+| `--ds-surface` | Card / panel background |
+| `--ds-ink` / `--ds-ink-secondary` / `--ds-ink-muted` | Headings, post prose, meta text |
+| `--ds-line` / `--ds-line-strong` | Dividers and borders |
+| `--ds-link` / `--ds-btn` | Links and main buttons (navy) |
+| `--ds-primary` | Focus ring, hover, link underline |
+| `--ds-stop-1` … `--ds-stop-8` (plus `-text`, `-tint`) | The eight stop colours |
 | `--ds-human` / `--ds-verified` / `--ds-review` / `--ds-blocked` / `--ds-infra` / `--ds-agent` | Post Standard v1.1 role colors (use with labels + patterns, not color alone) |
-| `--ds-tertiary` | Soft fill behind badges |
-| `--ds-code-bg` / `--ds-code-block-bg` | Inline / fenced code |
+| `--ds-code-bg` / `--ds-code-text` | Code boxes |
 
 ### Portfolio pages (home + About)
 
 These are **not** stock PaperMod list pages:
 
 - **Home** — dashboard + magazine desk; does *not* list all posts ([ADR 0010](decisions/0010-home-dashboard-not-full-archive.md))
-- **About** — portfolio layout + optional WebGL agent system map
+- **About** — portfolio layout + agent system map
 
 Full agent map: [`portfolio-surfaces.md`](portfolio-surfaces.md).
 
