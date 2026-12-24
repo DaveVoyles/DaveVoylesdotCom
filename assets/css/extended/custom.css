@@ -882,6 +882,22 @@ kbd {
 .post-single .entry-cover a {
   color: var(--ds-plate-text);
 }
+/* Drawn covers (scripts/render-covers.mjs) are light already: no plate. */
+.post-single .entry-cover:has(img[src$="-drawn.svg"]) {
+  padding: 0;
+  background: none;
+}
+.post-single .entry-cover:has(img[src$="-drawn.svg"]) :is(figcaption, p, a) {
+  color: var(--ds-ink-muted);
+}
+.entry-cover img[src$="-drawn.svg"] {
+  border-radius: 14px;
+}
+/* A small lift on hover or focus; the picture is complete without it. */
+@media (prefers-reduced-motion: no-preference) {
+  .ledger-thumb img[src$=".svg"] { transition: transform var(--ds-dur-base) var(--ds-ease); }
+  .ledger-row:is(:hover, :focus-within) .ledger-thumb img[src$=".svg"] { transform: scale(1.05); }
+}
 .post-lightbox {
   padding: var(--ds-space-3);
   border: 1px solid var(--ds-line-strong);

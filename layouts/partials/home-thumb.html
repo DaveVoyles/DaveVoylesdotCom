@@ -1,5 +1,6 @@
 {{- /*
-  Home thumbnail (plan 0008 / D7). 16 by 9 centre crop, WebP 480 by 270.
+  Home thumbnail (plan 0008 / D7). 16 by 9 centre crop, WebP 480 by 270;
+  a drawn (SVG) cover is served as it is.
   Source: front matter `thumb` (optional override image, used when a cover crops
   badly), else `cover.image`. Posts with neither, or whose file is missing, get a
   token-coloured tile. Static images are mounted read-only at assets/thumbsrc
@@ -28,7 +29,7 @@
   {{- $t := $img }}
   {{- if $still }}
   {{- $t = $still.Fill "480x270 webp q80 Center" }}
-  {{- else if eq $img.MediaType.SubType "gif" }}
+  {{- else if in (slice "gif" "svg") $img.MediaType.SubType }}
   {{- $sized = false }}
   {{- else }}
   {{- $t = $img.Fill "480x270 webp q80 Center" }}

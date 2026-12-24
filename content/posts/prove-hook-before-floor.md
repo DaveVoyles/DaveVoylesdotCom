@@ -11,8 +11,9 @@ stop = "check"
 post_kind = "story"
 cover_object = "padlock"
 [cover]
-image = "/images/posts/prove-hook-before-floor-sticky-vs-lock.jpg"
-alt = "Crumpled sticky note beside a real keyed lock on a steel panel"
+image = "/images/posts/prove-hook-before-floor-drawn.svg"
+social = "/images/posts/prove-hook-before-floor-drawn-social.png"
+alt = "Padlock"
 caption = "A sticky note is not a control. The lock is."
 +++
 

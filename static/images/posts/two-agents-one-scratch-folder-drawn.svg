@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 320 180">
+<style>
+g.art{fill:none;stroke:#0a2540;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.w{fill:#ffffff}.a{fill:#cc39c6}.s{fill:#a31f9e}.k{fill:#0a2540;stroke:none}
+.tick{stroke:#a31f9e;stroke-width:5}.route{stroke:#a31f9e;stroke-width:6;stroke-dasharray:10 9}
+</style>
+<rect width="320" height="180" fill="#fbeafa"/>
+<path d="M0 138L320 50v56L0 180z" fill="#cc39c6" opacity=".16"/>
+<path d="M0 138L320 50" stroke="#ffffff" stroke-width="1.5"/>
+<ellipse cx="160" cy="161" rx="86" ry="5" fill="#a31f9e" opacity=".16"/>
+<g class="art">
+<path d="M96 134l-14 24M224 134l14 24" stroke-width="6"/>
+<rect class="a" x="68" y="24" width="184" height="112" rx="10"/>
+<rect class="w" x="78" y="34" width="164" height="92" rx="4"/>
+<rect x="94" y="52" width="38" height="28" rx="5"/>
+<rect class="a" x="188" y="80" width="38" height="28" rx="5"/>
+<path class="route" d="M134 66c30 0 22 28 50 28"/>
+<path class="tick" d="M179 87l8 7-8 7"/>
+<path d="M96 96h30M96 108h20"/>
+<rect class="s" x="182" y="130" width="34" height="11" rx="4"/>
+</g>
+</svg>

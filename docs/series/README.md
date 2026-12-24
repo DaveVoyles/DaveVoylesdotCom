@@ -86,11 +86,9 @@ Or tell the agent: **“Publish series part N now”** — it should bump `date`
 
 | Kind | How |
 |------|-----|
-| Conceptual covers / mood | Follow [`../image-playbook.md`](../image-playbook.md): three variants from the post, Engineer and Roberto pick (Dave can override), then `static/images/posts/` |
+| Cover | Drawn in code from `stop` and `cover_object`: [the cover rule](../image-playbook.md#the-cover-rule) |
 | Exact architecture labels | Export archify/HTML (or SVG); avoid pure image-gen for dense labeled diagrams |
 | Real photo | You provide file; agent wires path (e.g. home `homeInfoParams.Avatar`) |
-
-Ask: *“Propose three cover variants for this post, then stop.”* After the pick: *“Wire option N as the cover.”*
 
 ---
 
