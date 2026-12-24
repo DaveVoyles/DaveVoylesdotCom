@@ -37,7 +37,7 @@ Dave's blog has 37 posts about working with AI agents, yet a newcomer cannot tel
 | The full show is smooth on a real phone. | One check by hand on a real recent phone, per scene, including the LinkedIn and X in-app browsers. | Until a scene has passed it, phones get that scene's lite level. |
 | Reduced motion and data-saver are honoured. | The speed gate run with each setting on shows the lighter or still version and no autoplaying scene. | Wiring check per pull request. |
 | The map never shows a hole. | The content gate refuses the switch that makes the map live while any stop lacks a published guide. | Wiring check. |
-| Newcomers use the map. | Thirty days after the map goes live, the share of home-page visits that go on to open a stop. | A baseline, reported and not passed or failed, because there is nothing to compare it with yet. It needs visitor counting, which waits on Dave (see Held for Dave). Fewer than 200 home-page visits in the window extends the window. Until counting exists this row reads "not yet measurable". |
+| Newcomers use the map. | Not measured. Dave decided on 2026-12-24 not to add visitor counting to the site, so this plan has no usage number. | The ten-second check in the first row and the next-stop check stand in for it. If counting is ever added, the measure is the share of home-page visits that go on to open a stop over thirty days, with a floor of 200 visits. |
 
 ## In Scope
 
@@ -111,7 +111,7 @@ The pictures look random because they are. The 37 covers come in nine different 
 24. The main button at the end of every agent post is the next stop. Under it sits one line inviting the reader to follow Dave. No new service. (source: grilling 2026-12-24)
 25. The menu becomes The Guide, Stories, About, Earlier work, Search. The graph and the vault leave with their addresses redirected, the series folds into the stops, and agent posts show tags from a short fixed list. (source: grilling 2026-12-24; ADR 0013)
 26. Guide pages carry a slot for a short video, shown only when one exists. Making the videos is a separate, later project. (source: grilling 2026-12-24)
-27. Proof is automated: the reader test and the next-stop check now, visitor numbers once counting exists. (source: grilling 2026-12-24)
+27. Proof is automated: the ten-second check, the next-stop check and the reader test (advice only until it is recalibrated). The site gets no visitor counting. (source: grilling 2026-12-24; Dave 2026-12-24, "No goat", in answer to the request to sign up for the counting service)
 28. The three missing guides are outlined in this plan, drafted by the blog's pipeline from Dave's real files and notes, and approved by Dave. No interviews. (source: grilling 2026-12-24)
 29. There is no date. Each stage ships when it passes its checks. (source: grilling 2026-12-24)
 30. This plan's orchestrator runs the design and build, with every piece reviewed by someone other than its author. Rex keeps the writing pipeline and the blog board. (source: grilling 2026-12-24)
@@ -237,7 +237,7 @@ These steps make words public under Dave's name, or need something only he can d
 | H1 | Push and publish each of the three new guides (from D13, D14 and D15). | A post published as Dave, and a push to this public repository is already public. | As each private preview is ready, no more than two at a time. |
 | H2 | Push and publish each of the five rebuilt guides (from D22 to D26). | Changed words on live posts published as Dave. | As each private preview is ready, no more than two at a time. |
 | H3 | Switch the map live (the setting built in D16 and D17). | It depends on H1, and it changes the public front door. | With the go for the last of the three new guides. |
-| H4 | Turn on visitor counting, on the counting service's free plan. | It needs Dave to sign up from his phone and send the site code. | Already on the fleet's waiting list; this plan adds nothing new to ask. |
+| H4 | Withdrawn 2026-12-24. Visitor counting is not being added, on Dave's word, so there is nothing to sign up for. | n/a | n/a |
 | H5 | Real-phone check of each scene, in a phone browser and in the LinkedIn and X in-app browsers. | It needs a real phone in hand. | When Dave opens a stage on his phone. Until then the scene runs at lite on phones, so nothing waits on it. |
 
 ## Testing Decisions
