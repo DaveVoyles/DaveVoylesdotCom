@@ -84,6 +84,16 @@ class LayoutTest(unittest.TestCase):
             if name not in self.posts:
                 self.assertNotIn('class="follow"', html, name)
 
+    def test_home_leads_to_the_map_and_shows_start_and_end(self):
+        html = self.pages["index.html"]
+        self.assertIn('<a class="home-btn" href="/start-here/">See the whole map</a>', html)
+        self.assertEqual(html.count('<a href="/start-here/" aria-label="See the whole map">'), 1)
+        ribbon = html[html.index('aria-label="See the whole map">'):]
+        ribbon = ribbon[:ribbon.index("</a>")]
+        self.assertEqual(ribbon.count("<a "), 0)
+        self.assertRegex(ribbon, r'>Start</span>')
+        self.assertRegex(ribbon, r'>End</span>')
+
     def test_no_bio_rail(self):
         for name, html in self.pages.items():
             self.assertNotIn('<aside class="site-sidebar"', html, name)

@@ -1,6 +1,6 @@
 {{- /*
   Home (plan 0009 D7): the promise line and one button to the map page over the
-  backdrop scene, the eight-stop ribbon, the latest posts, who is writing, then
+  backdrop scene, the eight-stop ribbon (one link to the map), the latest posts, who is writing, then
   the "currently building" strip and the topics. No full archive here
   (ADR 0010). Config: params.home in hugo.toml. Styles: 30-home.css.
 */ -}}
@@ -17,17 +17,21 @@
 
 <div class="home" id="home">
 
-  <section class="home-hero scene-host--backdrop">
-    {{- partial "scene.html" (dict "name" "backdrop") }}
-    <div class="home-wrap home-copy">
-      <h1>Get more out of your AI agents.</h1>
-      <p>A plain-English field guide in eight stops, from someone who works with agents every day.</p>
-      <a class="home-btn" href="{{ "start-here/" | relURL }}">See the whole map</a>
-    </div>
-  </section>
+  <div class="home-top">
+    <section class="home-hero scene-host--backdrop">
+      {{- partial "scene.html" (dict "name" "backdrop") }}
+      <div class="home-wrap home-copy">
+        <h1>Get more out of your AI agents.</h1>
+        <p>A plain-English field guide in eight stops, from someone who works with agents every day.</p>
+        <a class="home-btn" href="{{ "start-here/" | relURL }}">See the whole map</a>
+      </div>
+    </section>
 
-  <div class="home-wrap home-ribbon">
-    {{- partial "home-ribbon.html" . }}
+    <div class="home-wrap home-ribbon">
+      <a href="{{ "start-here/" | relURL }}" aria-label="See the whole map">
+        {{- partial "home-ribbon.html" . }}
+      </a>
+    </div>
   </div>
 
   <div class="ledger">

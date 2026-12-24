@@ -6,14 +6,40 @@
 .home-wrap,
 .ledger { max-width: 77rem; margin: 0 auto; padding: 0 var(--gap); }
 
-/* --- Hero. These beat the backdrop's own box rules in 50-scene.css. --- */
-.home-hero.scene-host--backdrop { --ds-scene-band: 3.5rem; min-height: 0; padding-bottom: 0; }
-.home-copy { position: relative; z-index: 1; }
-/* On a phone the band is shallow, so the pause button shows its icon only. */
+/* --- Hero and ribbon: white, with the backdrop from the top of the page behind
+   header and hero, cut on one angled edge. These beat the backdrop's own box
+   rules in 50-scene.css. --- */
+.home-top { padding-bottom: var(--ds-space-5); background: var(--ds-surface); }
+.home-hero.scene-host--backdrop { min-height: 0; padding: 3.5rem 0 0; }
+/* On a phone it reaches up past the header, one row or two, and ends just above
+   the headline. */
+.home-hero .scene-art--backdrop {
+  top: -9rem;
+  bottom: auto;
+  height: 12.5rem;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.25rem), 0 100%);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+/* ice over the left, where the words are */
+.home-hero .scene-art--backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(100deg, var(--ds-canvas) 38%, transparent 88%);
+}
+/* the sheets and the canvas run past the cut, so the cut is the only lower edge */
+.home-hero .scene-art--backdrop .sheet { height: 190%; }
+.home-hero .scene-art--backdrop canvas { height: 150%; }
+.home-hero.scene-host--backdrop .motion-btn { top: -0.5rem; right: var(--gap); bottom: auto; }
 @media not all and (min-width: 640px) {
-  .home-hero.scene-host--backdrop .motion-btn { top: var(--ds-space-1); justify-content: center; width: 44px; padding: 0; }
+  .home-hero .motion-btn { justify-content: center; width: 44px; padding: 0; }
   .home-hero .motion-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
+/* the children take taps, not the box, which overlaps the ribbon from 1024px */
+.home-copy { position: relative; z-index: 2; pointer-events: none; }
+.home-copy > * { pointer-events: auto; }
 .home-copy h1 {
   max-width: 8.2em;
   font: 700 2.125rem / 1.05 var(--ds-font-display);
@@ -44,12 +70,14 @@
 }
 .home-btn:hover { background: var(--ds-btn-hover); }
 
-/* --- The ribbon: one drawing per width, numbers placed on it --- */
-.home-ribbon { position: relative; margin-top: var(--ds-space-2); pointer-events: none; }
+/* --- The ribbon: one link, one drawing per width, numbers placed on it --- */
+.home-ribbon { position: relative; z-index: 1; margin-top: var(--ds-space-3); }
+.home-ribbon > a { display: block; border-radius: var(--ds-radius-md); color: inherit; }
 .ribbon { position: relative; width: 100%; }
 .ribbon--phone { max-width: 26rem; margin: 0 auto; }
 .ribbon--tablet, .ribbon--desktop { display: none; }
-.ribbon svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 6px 8px var(--ds-overlay)); }
+.ribbon svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ribbon-glow { opacity: 0.35; translate: 0 8px; filter: blur(8px); }
 .ribbon-shine { fill: none; stroke: var(--ds-surface); stroke-width: 1.5; stroke-linecap: round; opacity: 0.6; }
 .ribbon-stops { list-style: none; margin: 0; padding: 0; }
 .ribbon-stops li { position: absolute; width: 0; height: 0; }
@@ -63,11 +91,10 @@
   border: 3px solid var(--ds-stop);
   border-radius: var(--ds-radius-full);
   background: var(--ds-surface);
-  box-shadow: var(--ds-shadow-2);
   color: var(--ds-ink);
   font: 700 var(--ds-fs-3) / 1 var(--ds-font-display);
 }
-.is-start .ribbon-chip, .is-end .ribbon-chip { width: 38px; height: 38px; border-color: var(--ds-surface); box-shadow: 0 0 0 3px var(--ds-stop), var(--ds-shadow-2); font-size: var(--ds-fs-4); }
+.is-start .ribbon-chip, .is-end .ribbon-chip { width: 38px; height: 38px; border-color: var(--ds-surface); box-shadow: 0 0 0 3px var(--ds-stop); font-size: var(--ds-fs-4); }
 .is-start .ribbon-chip { background: var(--ds-ink); color: var(--ds-on-btn); }
 .is-end .ribbon-chip { background: var(--ds-stop); }
 .ribbon-tag {
@@ -84,11 +111,23 @@
 .ribbon-tag--above { bottom: 28px; translate: -50% 0; }
 .ribbon-tag--below { top: 28px; translate: -50% 0; }
 
+/* a short phone screen still shows all eight stops */
+@media not all and (min-width: 640px) {
+  @media (max-height: 600px) {
+    .home-copy h1 { font-size: 1.75rem; }
+    .home-btn { min-height: 44px; margin-top: var(--ds-space-2); }
+    .home-ribbon { margin-top: var(--ds-space-2); }
+  }
+}
+
 @media (min-width: 640px) {
-  .home-hero.scene-host--backdrop { --ds-scene-band: 11rem; }
+  .home-hero.scene-host--backdrop { padding: var(--ds-space-6) 0 var(--ds-space-7); }
+  .home-hero .scene-art--backdrop { top: -4.5rem; bottom: 0; height: auto; clip-path: polygon(0 0, 100% 0, 100% 74%, 0 100%); }
+  .home-hero .scene-art--backdrop::after { background: linear-gradient(104deg, var(--ds-canvas) 54%, transparent 90%); }
+  .home-hero.scene-host--backdrop .motion-btn { top: 8.5rem; }
   .home-copy h1 { font-size: 3.5rem; }
   .home-copy p { font-size: var(--ds-fs-4); }
-  .home-ribbon { margin-top: var(--ds-space-7); }
+  .home-ribbon { margin-top: var(--ds-space-6); }
   .ribbon--phone { display: none; }
   .ribbon--tablet { display: block; }
   .ribbon-chip { width: 42px; height: 42px; font-size: var(--ds-fs-4); }
@@ -98,7 +137,11 @@
 }
 
 @media (min-width: 1024px) {
-  .home-hero.scene-host--backdrop { padding-top: var(--ds-space-7); padding-bottom: var(--ds-space-7); }
+  .home-hero.scene-host--backdrop { padding: var(--ds-space-7) 0; }
+  .home-hero .scene-art--backdrop { bottom: -9rem; clip-path: polygon(0 0, 100% 0, 100% 60%, 0 100%); }
+  .home-hero .scene-art--backdrop::after { background: linear-gradient(102deg, var(--ds-canvas) 44%, transparent 72%); }
+  /* the right edge sits on the content column */
+  .home-hero.scene-host--backdrop .motion-btn { top: 14rem; right: max(var(--gap), calc((100% - 77rem) / 2 + var(--gap))); }
   .home-copy h1 { font-size: 4rem; line-height: 1.02; }
   .home-copy p { margin-top: var(--ds-space-4); }
   .home-btn { margin-top: var(--ds-space-5); }
@@ -176,6 +219,7 @@
   .ledger-row--lead .ledger-thumb { width: 100%; max-width: 30rem; }
 }
 .ledger-sum { text-wrap: pretty; }
+.ledger-b-note { text-wrap: balance; }
 
 /* --- Currently building: three hairline columns --- */
 .ledger-building { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--border); }
@@ -207,7 +251,8 @@
 @media (max-width: 640px) {
   .ledger-row { grid-template-columns: 1fr; gap: var(--ds-space-1); }
   .ledger-date { padding-top: 0; }
-  .ledger-thumb { width: 6.5rem; }
+  .ledger-thumb { width: 4.5rem; }
+  .ledger-post { font-size: var(--ds-fs-4); }
   .ledger-row--lead .ledger-post { font-size: var(--ds-fs-6); }
   .ledger-topic { justify-self: start; margin-top: var(--ds-space-1); }
 }
