@@ -123,7 +123,7 @@ The diet is simple too. The status record now runs every five minutes instead of
     1. **Merge tool**
     2. Checks through the points wallet\
        **Points wallet**\
-       5,000 points an hour {0%}\
+       5,000 points an hour {6%}\
        **0**
     3. **Checks failed**
 - *After*

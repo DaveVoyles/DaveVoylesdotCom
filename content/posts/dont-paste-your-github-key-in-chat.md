@@ -83,7 +83,8 @@ Chat-Agents · one App install · hourly installation tokens · personal vs bot 
       - `~/.config/gh-app`\
         config.env + .pem
   - *JWT + POST*
-  - Automation identity (time-limited tokens)
+  - Automation identity\
+    (time-limited&nbsp;tokens)
       - **GitHub App API**\
         JWT → install token
       - *\~1h token*
@@ -94,7 +95,8 @@ Chat-Agents · one App install · hourly installation tokens · personal vs bot 
         bot mode approve+merge
   - *merge if gates OK*
 * - *pr create*
-  - Interactive identity (long-lived OAuth)
+  - Interactive identity\
+    (long-lived&nbsp;OAuth)
       - **gh CLI**\
         hosts.yml / keychain
       - *as human*

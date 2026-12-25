@@ -517,6 +517,18 @@ class StoryFigureTest(unittest.TestCase):
             with self.subTest(tint):
                 self.assertIn(f'class="fig fig--once fig--{tint}"', html)
 
+    def test_the_split_tint_keeps_the_source_line_and_each_cards_role(self):
+        body = ('{{< once title="D" tint="split" >}}\n27 changes\n\n'
+                '- **One** {verified}\\\n  *passed*\n- **Two** {review}\\\n  *passed*\n{{< /once >}}\n')
+        result, html = story(body)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('class="fig fig--once fig--split"', html)
+        # The stylesheet draws the source box, the two lines and the badges off this markup.
+        self.assertIn("<p>27 changes</p>", html)
+        for role in ("verified", "review"):
+            self.assertIn(f'<li class="fig-role" style="--ds-role:var(--ds-{role})">', html)
+        self.assertEqual(html.count("<em>passed</em>"), 2)
+
     def test_a_table_keeps_its_headings_once_as_a_real_table(self):
         body = ('{{< once title="T" tint="table" >}}\n| Situation | Prints |\n| --- | --- |\n'
                 '| *Situation:* API error | *Prints:* `unsure` |\n{{< /once >}}\n')

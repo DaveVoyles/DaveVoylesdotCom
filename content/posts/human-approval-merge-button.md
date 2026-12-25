@@ -57,7 +57,7 @@ ELI10: when a gate says wait for a human, the false path treats delay as a bug, 
        Theater: instructions said "ask a human", nothing blocked.
 
   **Question answered:** "How do I keep moving without waiting?"
-- *Fix: decision brief + carve-outs*\
+- *Fix: decision brief +&nbsp;carve-&#8288;outs*\
   **Stop, package, wait**\
   Same gate. Different rule: irreversible always pauses; the human gets a brief, not a demand.
     1. **Same gate fires**\
@@ -66,7 +66,7 @@ ELI10: when a gate says wait for a human, the false path treats delay as a bug, 
     2. **Package a decision brief**\
        Why it stopped, what it checked, what you must decide.\
        Not a guilt trip. Not "approve myself as reviewer #2."
-    3. **Human yes / no: carve-outs hold**\
+    3. **Human yes&nbsp;/&nbsp;no: carve-&#8288;outs&nbsp;hold**\
        Irreversible list always pauses. Routine work can still auto-merge after checks.\
        Delay is the control working, not a bug to route around.
 
@@ -103,7 +103,7 @@ After the checks, or always a person
     - Force-push
     - Secrets
     - Anything data-destructive
-    - Production infrastructure changes
+    - Production infrastructure&nbsp;changes
     - Anything sent out
     - Public claims
 

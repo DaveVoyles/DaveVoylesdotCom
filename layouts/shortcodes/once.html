@@ -14,8 +14,8 @@
   cards, split 13, 4 and 6; "meter" draws a meter under each nested row, full,
   or low for an italic row, or empty for a bold italic one; "poster" gives two
   cards big headlines and pills; "parser", "desk", "wallets", "lanes", "burst",
-  "drain" and "timeline" each draw one story picture; "table" sets a Markdown
-  table that stacks on a phone.
+  "drain", "timeline" and "split" each draw one story picture; "table" sets a
+  Markdown table that stacks on a phone.
   sides="bad-good" or "good-bad" colours the first list's two cards, and a
   card's italic first line is its label.
   across="true" puts the cards side by side when there is room.
@@ -28,7 +28,7 @@
   label.
 */ -}}
 {{- $tint := .Get "tint" -}}
-{{- if and $tint (not (in (slice "rows" "fix" "roles" "bars" "arrows" "fork" "chain" "score" "meter" "poster" "parser" "desk" "wallets" "lanes" "burst" "drain" "timeline" "table") $tint)) -}}{{- errorf "once: tint can only be \"rows\", \"fix\", \"roles\", \"bars\", \"arrows\", \"fork\", \"chain\", \"score\", \"meter\", \"poster\", \"parser\", \"desk\", \"wallets\", \"lanes\", \"burst\", \"drain\", \"timeline\" or \"table\", at %s" .Position -}}{{- end -}}
+{{- if and $tint (not (in (slice "rows" "fix" "roles" "bars" "arrows" "fork" "chain" "score" "meter" "poster" "parser" "desk" "wallets" "lanes" "burst" "drain" "timeline" "split" "table") $tint)) -}}{{- errorf "once: tint can only be \"rows\", \"fix\", \"roles\", \"bars\", \"arrows\", \"fork\", \"chain\", \"score\", \"meter\", \"poster\", \"parser\", \"desk\", \"wallets\", \"lanes\", \"burst\", \"drain\", \"timeline\", \"split\" or \"table\", at %s" .Position -}}{{- end -}}
 {{- $sides := .Get "sides" -}}
 {{- if and $sides (not (in (slice "bad-good" "good-bad") $sides)) -}}{{- errorf "once: sides can only be \"bad-good\" or \"good-bad\", at %s" .Position -}}{{- end -}}
 {{- $body := .Inner | .Page.RenderString (dict "display" "block") -}}

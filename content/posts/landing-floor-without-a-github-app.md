@@ -60,7 +60,7 @@ ELI10: "review first" written in the instructions is a wish. When the agent is t
     1. **Same hurry, same PR page**\
        Reason on the pull request. Automatic tests green. Agent still wants done.\
        The control is new, not a wish in the prompt.
-    2. **Lock checks house-standard stamp**\
+    2. **Lock checks house-&#8288;standard&nbsp;stamp**\
        Stamp must fit *this exact version*. Chat "looks good" is not a stamp.\
        Missing / expired / wrong version → structured NO.
     3. **NO without stamp, then you click**\

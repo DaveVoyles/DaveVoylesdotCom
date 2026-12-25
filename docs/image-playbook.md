@@ -306,8 +306,9 @@ test in `scripts/tests/test_layouts.py`; a new one needs its own.
 list to the next, and on to a list after it, with no numbers.
 `tint="fork"` is `arrows` whose chain ends in two boxes side by side: a
 bulleted list right after the numbered one. Its box colours are those of
-`the-budget-everyone-shared`'s merge tool, by position, and a `{0%}` bar
-there is an empty balance with a large bold figure under it.
+`the-budget-everyone-shared`'s merge tool, by position, and a bar there is
+a blocked-colour balance with a large bold figure under it. An empty one is
+written `{6%}`, the same short stub the `meter` draws for "Used up".
 
 **A bad one and a good one.** `sides="bad-good"` (or `"good-bad"`) gives
 the first list's two cards the blocked and verified borders. Write each
@@ -335,7 +336,13 @@ shapes written in that post; copy the post before using one again:
 `poster` (two cards, big headlines and pills, `dont-paste-your-github-key-in-chat`),
 `lanes` (its token diagram), `parser` and `desk` and `timeline`
 (`one-rule-eight-copies`), `wallets` and `drain` (`the-budget-everyone-shared`),
-`burst` (`my-cheap-ai-plan-ran-out-in-one-night`).
+`burst` (`my-cheap-ai-plan-ran-out-in-one-night`), `split` (a source line over
+27 ticks and a line to each of two cards, whose last italic line is a passed
+badge; `private-repo-not-private-work`).
+
+**No lone words.** Where a wrap leaves one word on a line, join it to its
+neighbour with `&nbsp;` in the body. A phrase holding a hyphen also needs
+`&#8288;` after the hyphen, or it breaks there.
 
 ## One real artifact per post
 

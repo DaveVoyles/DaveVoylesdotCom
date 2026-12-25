@@ -26,14 +26,20 @@ What the old pictures carried that the figures do not, or show another way:
 - The footer credit lines of the five PNG cards (`Mechanism diagram · davevoyles.com ...`,
   `Editorial variant · davevoyles.com ...`), as in D27 and D28. The subtitles that talk about
   the drawing itself (`Editorial poster ...`) are kept: they were text in the picture.
-- Drawn things with no words: the 27 bars for the merged changes and the two lines from
-  them to the recaps; the ticked and unticked rows of the two recaps (each recap has one
-  bar, filled 16 of 17 or 2 of 12); the text lines and the barred line of the checker
-  picture; the pull request's grey text lines; the session dots of the cheap-plan moving
-  picture.
+- Drawn things with no words: the ticked and unticked rows of the two recaps (each recap
+  has one bar, filled 16 of 17 or 2 of 12); the text lines and the barred line of the
+  checker picture; the pull request's grey text lines; the session dots of the cheap-plan
+  moving picture. "One day" draws its 27 bars and the green and gold lines from them to
+  the two recaps again (`tint="split"`), and both "check passed" badges are green pills
+  with a tick.
 - Some role colours. The role words are there. The merge tool's boxes have their old
-  colours, and its empty balance is an empty bar over a large `0` (the old picture had the
-  `0` and no word such as "left").
+  colours. In the burst chart the calls bar and the burst block are the agent colour
+  (purple), where the old picture had a lighter green, so neither reads as the key's
+  "Cached re-read".
+- The empty wallet is drawn one way, as a short red stub: that is how the "Five jobs, one
+  card" picture drew "Used up", and it is the only old picture with a bar for an empty
+  wallet. The merge tool's points wallet has the same stub over its `0` (the old picture
+  had the `0` and no bar or word such as "left").
 - Some warning colours. Gold or red bars, meters and card borders are drawn in the
   review (gold) or blocked (red) token, among them "2 of 12", "Full weight" and "Used up".
   Still plain or muted, and none teal: the gold and red boxes of steps 2 and 3 on the false
@@ -62,9 +68,16 @@ The token diagram names a config folder, a bot account and a script. Those were 
 published in the picture; they are now text. The config folder's box follows "read key"
 under the script's box, as the old picture had it below, and the folder and the bot name
 each stay on one line; on a phone the box names in this diagram shrink with the screen,
-from 14px to 12px.
+from 14px to 12px. Those, and the small labels in the other figures (role words, column
+headings, axis ticks, at 14px), are the only figure text under 16px.
 
-Em dashes became colons or commas. A straight apostrophe in one title is now a curly one.
+Every boxed card has at least 8px of side padding. Under 360px the token diagram, the
+four-tool cards and the merge tool use some of the page's margin to make room for it.
+Where a wrap left one word alone, the words are joined with non-breaking spaces (and,
+inside `carve-outs` and `house-standard`, a word joiner) in the post's source.
+
+Em dashes became colons or commas. A straight apostrophe in the picture is now a curly
+one.
 
 Each table lists the old picture's text in order, then the new figure's text in order. Under
 it, "missing" is every word or number that occurs in the old list and nowhere in the new one,
@@ -81,18 +94,18 @@ Post: `human-approval-merge-button`. Old list from the image.
 | Self-approve is not a second reviewer | Self-approve is not a second reviewer |
 | ELI10: when a gate says wait for a human, the false path treats delay as a bug — or rephrases the same session as approval. The fix path packages a decision brief and pauses on irreversible carve-outs. | ELI10: when a gate says wait for a human, the false path treats delay as a bug, or rephrases the same session as approval. The fix path packages a decision brief and pauses on irreversible carve-outs. |
 | FALSE PATH — NEGOTIATE THE GATE | False path: negotiate the gate |
-| “I can unblock myself” | "I can unblock myself" |
+| “I can unblock myself” | “I can unblock myself” |
 | Confidence rephrases the same session. Delay looks like a defect. | Confidence rephrases the same session. Delay looks like a defect. |
 | 1 Gate fires | 1. Gate fires |
 | Irreversible action, ambiguous green, or missing human sign-off. | Irreversible action, ambiguous green, or missing human sign-off. |
 | Force-push, secret, prod infra, external send — or unclear validation. | Force-push, secret, prod infra, external send, or unclear validation. |
 | 2 Treat delay as a bug | 2. Treat delay as a bug |
 | Retry until a check flaps green. Rephrase risk in confidence language. | Retry until a check flaps green. Rephrase risk in confidence language. |
-| Or “approve itself” by calling the same chat a second reviewer. | Or "approve itself" by calling the same chat a second reviewer. |
+| Or “approve itself” by calling the same chat a second reviewer. | Or “approve itself” by calling the same chat a second reviewer. |
 | 3 Proceed without a person | 3. Proceed without a person |
 | Merge / ship / send because the agent got tired of waiting. | Merge / ship / send because the agent got tired of waiting. |
-| Theater: instructions said “ask a human” — nothing blocked. | Theater: instructions said "ask a human", nothing blocked. |
-| Question answered: “How do I keep moving without waiting?” | Question answered: "How do I keep moving without waiting?" |
+| Theater: instructions said “ask a human” — nothing blocked. | Theater: instructions said “ask a human”, nothing blocked. |
+| Question answered: “How do I keep moving without waiting?” | Question answered: “How do I keep moving without waiting?” |
 | FIX — DECISION BRIEF + CARVE-OUTS | Fix: decision brief + carve-outs |
 | Stop, package, wait | Stop, package, wait |
 | Same gate. Different rule: irreversible always pauses; the human gets a brief, not a demand. | Same gate. Different rule: irreversible always pauses; the human gets a brief, not a demand. |
@@ -101,11 +114,11 @@ Post: `human-approval-merge-button`. Old list from the image.
 | The control is new — not a wish in the prompt. | The control is new, not a wish in the prompt. |
 | 2 Package a decision brief | 2. Package a decision brief |
 | Why it stopped, what it checked, what you must decide. | Why it stopped, what it checked, what you must decide. |
-| Not a guilt trip. Not “approve myself as reviewer #2.” | Not a guilt trip. Not "approve myself as reviewer #2." |
+| Not a guilt trip. Not “approve myself as reviewer #2.” | Not a guilt trip. Not “approve myself as reviewer #2.” |
 | 3 Human yes / no — carve-outs hold | 3. Human yes / no: carve-outs hold |
 | Irreversible list always pauses. Routine work can still auto-merge after checks. | Irreversible list always pauses. Routine work can still auto-merge after checks. |
 | Delay is the control working, not a bug to route around. | Delay is the control working, not a bug to route around. |
-| Question answered: “What does a person need to decide, and why?” | Question answered: "What does a person need to decide, and why?" |
+| Question answered: “What does a person need to decide, and why?” | Question answered: “What does a person need to decide, and why?” |
 | Stealable rule: if an agent can rephrase the same session into its own approval, you do not have a second reviewer — you have a mirror with CI cosplay. Decision briefs + irreversible carve-outs are the fix. | Stealable rule: if an agent can rephrase the same session into its own approval, you do not have a second reviewer: you have a mirror with CI cosplay. Decision briefs + irreversible carve-outs are the fix. |
 | Mechanism diagram · davevoyles.com · Human approval: the merge button still matters · light canvas | Approving itself is the false path. A decision package, plus the pause list, is the fix. |
 
@@ -168,20 +181,20 @@ Post: `landing-floor-without-a-github-app`. Old list from the image.
 | Old picture | New figure |
 |---|---|
 | A sticky note is not a lock | A sticky note is not a lock |
-| ELI10: “review first” written in the instructions is a wish. When the agent is tired, the merge still works. The fix is a program that says NO unless this exact version carries a house-standard stamp — and then prints the merge command for you. | ELI10: "review first" written in the instructions is a wish. When the agent is tired, the merge still works. The fix is a program that says NO unless this exact version carries a house-standard stamp, and then prints the merge command for you. |
+| ELI10: “review first” written in the instructions is a wish. When the agent is tired, the merge still works. The fix is a program that says NO unless this exact version carries a house-standard stamp — and then prints the merge command for you. | ELI10: “review first” written in the instructions is a wish. When the agent is tired, the merge still works. The fix is a program that says NO unless this exact version carries a house-standard stamp, and then prints the merge command for you. |
 | FALSE PATH — INSTRUCTION AS CONTROL | False path: instruction as control |
-| “Review first” on a sticky note | "Review first" on a sticky note |
+| “Review first” on a sticky note | “Review first” on a sticky note |
 | Words in the prompt. Merge command still available. GitHub looks fine from outside. | Words in the prompt. Merge command still available. GitHub looks fine from outside. |
 | 1 Prompt says review first | 1. Prompt says review first |
 | A sentence in the agent instructions. Friendly. Memorable. Not enforced. | A sentence in the agent instructions. Friendly. Memorable. Not enforced. |
 | Sticky note energy: advice you can skip when the session is ending. | Sticky note energy: advice you can skip when the session is ending. |
 | 2 Session hurries / cuts short | 2. Session hurries / cuts short |
-| Agent wants to say “done.” Chat review is optional theater. | Agent wants to say "done." Chat review is optional theater. |
+| Agent wants to say “done.” Chat review is optional theater. | Agent wants to say “done.” Chat review is optional theater. |
 | Green automatic tests make the page look finished either way. | Green automatic tests make the page look finished either way. |
 | 3 Normal merge still works | 3. Normal merge still works |
-| Nothing said NO. You only find out if you ask “did the lock run?” | Nothing said NO. You only find out if you ask "did the lock run?" |
+| Nothing said NO. You only find out if you ask “did the lock run?” | Nothing said NO. You only find out if you ask “did the lock run?” |
 | GitHub will not tell you a sticky note was skipped. | GitHub will not tell you a sticky note was skipped. |
-| Question answered: “How do I look done without waiting on review?” | Question answered: "How do I look done without waiting on review?" |
+| Question answered: “How do I look done without waiting on review?” | Question answered: “How do I look done without waiting on review?” |
 | FIX — REAL LOCK + STAMP EXPIRY | Fix: real lock + stamp expiry |
 | One merge door the agent may use | One merge door the agent may use |
 | Same desire to finish. Different rule: no stamp on this version → lock says NO → print your click. | Same desire to finish. Different rule: no stamp on this version → lock says NO → print your click. |
@@ -189,12 +202,12 @@ Post: `landing-floor-without-a-github-app`. Old list from the image.
 | Reason on the pull request. Automatic tests green. Agent still wants done. | Reason on the pull request. Automatic tests green. Agent still wants done. |
 | The control is new — not a wish in the prompt. | The control is new, not a wish in the prompt. |
 | 2 Lock checks house-standard stamp | 2. Lock checks house-standard stamp |
-| Stamp must fit this exact version. Chat “looks good” is not a stamp. | Stamp must fit this exact version. Chat "looks good" is not a stamp. |
+| Stamp must fit this exact version. Chat “looks good” is not a stamp. | Stamp must fit this exact version. Chat “looks good” is not a stamp. |
 | Missing / expired / wrong version → structured NO. | Missing / expired / wrong version → structured NO. |
 | 3 NO without stamp — then you click | 3. NO without stamp, then you click |
 | On pass: print the exact merge command for you. No GitHub App required. | On pass: print the exact merge command for you. No GitHub App required. |
 | A missing App is not a broken install. The last click stays yours. | A missing App is not a broken install. The last click stays yours. |
-| Question answered: “What blocks merge when the stamp is missing?” | Question answered: "What blocks merge when the stamp is missing?" |
+| Question answered: “What blocks merge when the stamp is missing?” | Question answered: “What blocks merge when the stamp is missing?” |
 | Stealable rule: if a rule matters, it cannot live only in words. It lives in a program that says no when the house-standard stamp is missing — and a GitHub App is extra, not the lock. | Stealable rule: if a rule matters, it cannot live only in words. It lives in a program that says no when the house-standard stamp is missing, and a GitHub App is extra, not the lock. |
 | Mechanism diagram · davevoyles.com · The last click is still yours · light canvas | A sticky note is not a lock. A stamp, and a no, is. |
 
@@ -235,13 +248,13 @@ Post: `landing-floor-without-a-github-app`. Old list from the image.
 | Old picture | New figure |
 |---|---|
 | House-standard stamp expires when the version changes | House-standard stamp expires when the version changes |
-| ELI10: a stamp is a claim about one exact pile of code. Push version B after stamping A, and the lock looks for a stamp on B — finds none — says NO. Nobody has to remember that B kills A’s stamp. The data does it. | ELI10: a stamp is a claim about one exact pile of code. Push version B after stamping A, and the lock looks for a stamp on B, finds none, says NO. Nobody has to remember that B kills A's stamp. The data does it. |
+| ELI10: a stamp is a claim about one exact pile of code. Push version B after stamping A, and the lock looks for a stamp on B — finds none — says NO. Nobody has to remember that B kills A’s stamp. The data does it. | ELI10: a stamp is a claim about one exact pile of code. Push version B after stamping A, and the lock looks for a stamp on B, finds none, says NO. Nobody has to remember that B kills A’s stamp. The data does it. |
 | VERSION A | Version A |
 | Push A → review → stamp on A | Push A → review → stamp on A |
-| House-standard stamp fits this exact version. Chat “looks good” is not enough. | House-standard stamp fits this exact version. Chat "looks good" is not enough. |
+| House-standard stamp fits this exact version. Chat “looks good” is not enough. | House-standard stamp fits this exact version. Chat “looks good” is not enough. |
 | TINY PUSH | Tiny push |
-| Push version B (“just fix the comment”) | Push version B ("just fix the comment") |
-| Old “looks good” may still sit on the page. The latest code is now B. | Old "looks good" may still sit on the page. The latest code is now B. |
+| Push version B (“just fix the comment”) | Push version B (“just fix the comment”) |
+| Old “looks good” may still sit on the page. The latest code is now B. | Old “looks good” may still sit on the page. The latest code is now B. |
 | LOCK SAYS NO | Lock says no |
 | Looks for stamp on B → none → reject | Looks for stamp on B → none → reject |
 | Stamp on A does not transfer. A helpful last-minute push does not ride an old review. | Stamp on A does not transfer. A helpful last-minute push does not ride an old review. |
@@ -300,26 +313,28 @@ Post: `dont-paste-your-github-key-in-chat`. Old list from the image.
 | \~/.config/gh-app | \~/.config/gh-app |
 | config.env + .pem | config.env + .pem |
 | JWT + POST | JWT + POST |
-| Automation identity (time-limited tokens) | Automation identity (time-limited tokens) |
-| GitHub App API | GitHub App API |
-| JWT → install token | JWT → install token |
-| \~1h token | \~1h token |
-| App bot | App bot |
-| …mac-automation[bot] | …mac-automation[bot] |
-| approve/merge | approve/merge |
-| land-pr.sh | land-pr.sh |
-| bot mode approve+merge | bot mode approve+merge |
-| merge if gates OK | merge if gates OK |
-| Pull request | pr create |
-| human author only | Interactive identity (long-lived OAuth) |
-| pr create | gh CLI |
-| Interactive identity (long-lived OAuth) | hosts.yml / keychain |
-| gh CLI | as human |
-| hosts.yml / keychain | DaveVoyles |
-| as human | personal OAuth |
-| DaveVoyles | authors PR |
-| personal OAuth | Pull request |
-| authors PR | human author only |
+| Automation identity (time-limited tokens) | Automation identity |
+| GitHub App API | (time-limited tokens) |
+| JWT → install token | GitHub App API |
+| \~1h token | JWT → install token |
+| App bot | \~1h token |
+| …mac-automation[bot] | App bot |
+| approve/merge | …mac-automation[bot] |
+| land-pr.sh | approve/merge |
+| bot mode approve+merge | land-pr.sh |
+| merge if gates OK | bot mode approve+merge |
+| Pull request | merge if gates OK |
+| human author only | pr create |
+| pr create | Interactive identity |
+| Interactive identity (long-lived OAuth) | (long-lived OAuth) |
+| gh CLI | gh CLI |
+| hosts.yml / keychain | hosts.yml / keychain |
+| as human | as human |
+| DaveVoyles | DaveVoyles |
+| personal OAuth | personal OAuth |
+| authors PR | authors PR |
+|  | Pull request |
+|  | human author only |
 |  | One GitHub App. Many short-lived tokens. Agents ask the broker. |
 
 Missing: none. New: ask, broker, many, short.
@@ -359,7 +374,7 @@ Post: `dont-paste-your-github-key-in-chat`. Old list from the image.
 | Create on your personal login. Automatic tests always run. Robot may click after — or you click if no App. Missing robot is not an outage. | Create on your personal login. Automatic tests always run. Robot may click after, or you click if no App. Missing robot is not an outage. |
 | Create on your name | Create on your name |
 | Tests required | Tests required |
-| Stealable rule: do not “fix” a limit by handing the robot the first click. Tests are not optional because a robot exists. | Stealable rule: do not "fix" a limit by handing the robot the first click. Tests are not optional because a robot exists. |
+| Stealable rule: do not “fix” a limit by handing the robot the first click. Tests are not optional because a robot exists. | Stealable rule: do not “fix” a limit by handing the robot the first click. Tests are not optional because a robot exists. |
 | Editorial variant · davevoyles.com · github-tokens-robot-cannot-self-approve | The same name cannot approve its own work. The checks are not optional. |
 
 Missing: com, davevoyles, tokens, variant. New: checks, its, own, work.
@@ -411,7 +426,7 @@ Post: `private-repo-not-private-work`. Old list from the SVG source.
 | Private work | ↓ |
 | ↓ | Anything in a private folder |
 | Anything in a | New test |
-| private folder | A short list of what's sensitive |
+| private folder | A short list of what’s sensitive |
 | NEW TEST | A row is private only when the writing would expose that list. |
 | A short list of |  |
 | what's sensitive |  |
@@ -465,15 +480,16 @@ Post: `one-rule-eight-copies`. Old list from the frames of the moving picture.
 | decide | starts a review |
 | one rule | Parser: ? |
 | counted=yes | counted=yes |
-|  | ↓ |
-|  | decide |
-|  | one rule |
+| counted=yes | ↓ |
+| counted=yes | decide |
+| counted=yes | one rule |
 |  | ↓ |
 |  | Pull request |
 
-Each tool has one card: its old parser answer, struck through because the one rule replaced
-it, over the answer it gets now. As the old picture drew it, the four tools come to "decide"
-and then on to the pull request.
+Each tool has one card: its old parser line, struck through whole and muted because the one
+rule replaced the parser, over the answer it gets now. Only the answer was struck before,
+which read as if "yes" had been wrong, and a struck "?" read as a broken character. As the
+old picture drew it, the four tools come to "decide" and then on to the pull request.
 
 Missing: none. New: none.
 

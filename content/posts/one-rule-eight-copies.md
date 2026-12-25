@@ -28,19 +28,19 @@ Here's how it got there. My agents open pull requests all day (a pull request is
 {{< once title="Four tools, one question" tint="parser" >}}
 - **Merge helper**\
   run by hand\
-  Parser: ~~**yes**~~\
+  ~~Parser: **yes**~~\
   `counted=yes`
 - **Merge bot**\
   lands on its own\
-  Parser: ~~**no**~~\
+  ~~Parser: **no**~~\
   `counted=yes`
 - **Audit**\
   checks after the fact\
-  Parser: ~~**yes**~~\
+  ~~Parser: **yes**~~\
   `counted=yes`
 - **Auto reviewer**\
   starts a review\
-  Parser: ~~**?**~~\
+  ~~Parser: **?**~~\
   `counted=yes`
 
 ↓
@@ -103,10 +103,10 @@ The part I care about most is what happens when the decider can't tell. It answe
 {{< once title="What the decider prints, and what the caller does" tint="table" >}}
 | Situation | Decide prints | Merge tool does |
 | --- | --- | --- |
-| *Situation:* **SHIP at this commit** | *Decide prints:* `counted=yes` | *Merge tool does:* ✓ **merge** |
-| *Situation:* **BLOCK at this commit** | *Decide prints:* `counted=no` | *Merge tool does:* refuse |
-| *Situation:* **API error** | *Decide prints:* `counted=unsure` | *Merge tool does:* refuse, wait for a person |
-| *Situation:* **Commit moved while judging** | *Decide prints:* `counted=unsure` | *Merge tool does:* refuse, wait for a person |
+| *Situation:* **SHIP at this&nbsp;commit** | *Decide prints:* `counted=yes` | *Merge tool does:* ✓ **merge** |
+| *Situation:* **BLOCK at this&nbsp;commit** | *Decide prints:* `counted=no` | *Merge tool does:* refuse |
+| *Situation:* **API error** | *Decide prints:* `counted=unsure` | *Merge tool does:* refuse, wait for a&nbsp;person |
+| *Situation:* **Commit moved while&nbsp;judging** | *Decide prints:* `counted=unsure` | *Merge tool does:* refuse, wait for a&nbsp;person |
 {{< /once >}}
 
 *Only the first row ends in a merge.*

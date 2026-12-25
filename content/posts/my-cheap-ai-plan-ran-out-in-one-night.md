@@ -48,7 +48,7 @@ The answer is that the allowance and the bill were counting different things. Th
 
 - 2h 18m burst {62-95%}
 
-Share of the weekly cap, 0 to 125M {1.8+98.1%}
+Share of the weekly cap, 0&nbsp;to&nbsp;125M {1.8+98.1%}
 
 - 0 {at 0%}
 - 50% {at 50%}

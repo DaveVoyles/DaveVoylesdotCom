@@ -277,7 +277,7 @@
   text-align: center;
   color: var(--ds-ink-muted);
 }
-.post-content:not(.guide-body) .fig--fork .fig-once-body li > ol + ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--ds-space-2); margin: 0; }
+.post-content:not(.guide-body) .fig--fork .fig-once-body li > ol + ul { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--ds-space-2); margin: 0; }
 .post-content:not(.guide-body) .fig--fork .fig-once-body li > ol + ul::before {
   content: "↓";
   content: "↓" / "";
@@ -292,16 +292,16 @@
 @media (min-width: 640px) {
   .post-content:not(.guide-body) .fig--fork .fig-once-body > ul > li { padding-inline: var(--ds-space-2); }
   .post-content:not(.guide-body) .fig.fig--fork .fig-once-body > ul:first-of-type { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
-  .post-content:not(.guide-body) .fig--fork .fig-once-body li > ol + ul { grid-template-columns: auto minmax(0, 1fr); }
 }
 /* Box colours: the tool (agent), what went wrong (blocked), the way through
-   (verified) and the wait (review). The empty balance is an empty bar and a 0. */
+   (verified) and the wait (review). The empty balance is drawn as the "Used up"
+   meter is, a blocked sliver, over a 0. */
 .post-content:not(.guide-body) .fig--fork .fig-once-body li > ol > li:first-child { border-color: var(--ds-agent); }
 .post-content:not(.guide-body) .fig--fork .fig-once-body > ul > li:first-child > ol > li:nth-child(n + 2) { border-color: var(--ds-blocked); }
 .post-content:not(.guide-body) .fig--fork .fig-once-body > ul > li:nth-child(2) > ol > li:nth-child(2),
 .post-content:not(.guide-body) .fig--fork .fig-once-body li > ol + ul > li { border-color: var(--ds-verified); }
 .post-content:not(.guide-body) .fig--fork .fig-once-body li > ol + ul > li:first-child { border-color: var(--ds-review); }
-.post-content:not(.guide-body) .fig--fork .fig-once-body li li .fig-level { border: 1px solid var(--ds-blocked); }
+.post-content:not(.guide-body) .fig--fork .fig-once-body li li .fig-level { --ds-level: var(--ds-blocked); }
 .post-content:not(.guide-body) .fig--fork .fig-once-body li li .fig-level + strong {
   display: block;
   font-size: var(--ds-fs-5);
@@ -337,18 +337,21 @@
   color: var(--ds-ink-muted);
 }
 
-/* tint="parser": four tools two to a row, each with its old answer, struck,
-   over the one it gets now; then the one rule and the pull request. */
+/* tint="parser": four tools two to a row, each with its old parser line,
+   struck, over the answer it gets now; then the one rule and the pull request. */
 .post-content:not(.guide-body) .fig--parser .fig-once-body > ul:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .post-content:not(.guide-body) .fig--parser .fig-once-body del { color: var(--ds-ink-muted); text-decoration-thickness: 2px; }
-.post-content:not(.guide-body) .fig--parser .fig-once-body del > strong { font-size: var(--ds-fs-5); color: inherit; }
+/* The whole "Parser:" line is struck, at one size: the parser is what went,
+   not the word "yes". */
+.post-content:not(.guide-body) .fig--parser .fig-once-body del > strong { color: inherit; }
 .post-content:not(.guide-body) .fig--parser .fig-once-body > ul > li:only-child { justify-self: center; min-width: 11rem; border: 2px solid var(--ds-verified); text-align: center; }
 .post-content:not(.guide-body) .fig--parser .fig-once-body > ul > li:only-child > strong:last-child { font-size: var(--ds-fs-5); color: var(--ds-verified); }
-.post-content:not(.guide-body) .fig--parser .fig-once-body > ul > li:has(> code) { padding-inline: var(--ds-space-1); border: 2px solid var(--ds-verified); text-align: center; }
+.post-content:not(.guide-body) .fig--parser .fig-once-body > ul > li:has(> code) { padding-inline: var(--ds-space-2); border: 2px solid var(--ds-verified); text-align: center; }
 .post-content:not(.guide-body) .fig--parser .fig-once-body li > code { padding: 0; border: 0; background: none; font-size: var(--ds-fs-3); white-space: nowrap; color: var(--ds-verified); font-weight: 700; }
 /* On a phone the four cards get some of the figure's own margin. */
 @media not all and (min-width: 640px) {
-  .post-content:not(.guide-body) .fig.fig--parser { padding-inline: var(--ds-space-3); }
+  .post-content:not(.guide-body) .fig.fig--parser { padding-inline: var(--ds-space-2); }
+  .post-content:not(.guide-body) .fig--parser .fig-once-body > ul:has(> li:nth-child(4):last-child) { gap: var(--ds-space-2); }
 }
 
 /* tint="desk": eight copies two to a row, the first the original, then rows
@@ -509,12 +512,21 @@
 /* On a phone: little padding, a wider left lane and node type that shrinks with
    the screen, so the config path and the bot name each stay on one line. */
 @media not all and (min-width: 640px) {
-  .post-content:not(.guide-body) .fig.fig--lanes { padding-inline: var(--ds-space-1); }
+  .post-content:not(.guide-body) .fig.fig--lanes { padding-inline: var(--ds-space-2); }
   .post-content:not(.guide-body) .fig--lanes .fig-once-body > ul:has(> li:nth-child(2):last-child) { grid-template-columns: 1.5fr 1fr; gap: var(--ds-space-1); }
-  .post-content:not(.guide-body) .fig--lanes .fig-once-body > ul > li > ul > li:has(> ul) { padding-inline: var(--ds-space-1); }
-  .post-content:not(.guide-body) .fig--lanes .fig-once-body li li li { padding-inline: var(--ds-space-1); }
   .post-content:not(.guide-body) .fig--lanes .fig-once-body li li li,
   .post-content:not(.guide-body) .fig--lanes .fig-once-body li li li code { font-size: clamp(var(--ds-fs-1), 3.75vw, var(--ds-fs-2)); }
+}
+
+/* Under 360px the tightest pictures use up to 12px of the page's margin on
+   each side, so their padded boxes still hold each name on one line, and a
+   poster card's padding narrows so its headline does. Both ease in with the
+   screen: no extra breakpoint. */
+@media not all and (min-width: 640px) {
+  .post-content:not(.guide-body) .fig.fig--lanes,
+  .post-content:not(.guide-body) .fig.fig--parser,
+  .post-content:not(.guide-body) .fig.fig--fork { margin-inline: clamp(calc(-1 * var(--ds-space-3)), calc(100vw - 360px), 0px); }
+  .post-content:not(.guide-body) .fig.fig--poster .fig-once-body > ul > li { padding-inline: clamp(var(--ds-space-3), calc(var(--ds-space-4) + 100vw - 360px), var(--ds-space-4)); }
 }
 
 /* tint="burst": the night on a track, the cap as one bar with its ticks and
@@ -524,14 +536,14 @@
 .post-content:not(.guide-body) .fig--burst .fig-once-body > ul { gap: 0; grid-template-columns: minmax(0, 1fr); }
 .post-content:not(.guide-body) .fig--burst .fig-once-body > ul > li { list-style-type: ""; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
 /* The track: seven hours, ticked, with the burst filled. */
-.post-content:not(.guide-body) .fig--burst .fig-once-body li:has(> .fig-level--span) { padding-right: 5%; font-weight: 700; text-align: right; color: var(--ds-verified); }
+.post-content:not(.guide-body) .fig--burst .fig-once-body li:has(> .fig-level--span) { padding-right: 5%; font-weight: 700; text-align: right; color: var(--ds-agent); }
 .post-content:not(.guide-body) .fig--burst .fig-once-body li > .fig-level--span {
   height: var(--ds-space-6);
   margin-right: -5.263%; /* the 5% above, so the track is full width */
   border-radius: var(--ds-radius-sm);
   background:
     repeating-linear-gradient(to right, var(--ds-ink-muted) 0 1px, transparent 0 calc(100% / 7)) bottom / 100% var(--ds-space-2) no-repeat,
-    linear-gradient(to right, transparent 0 var(--ds-from), var(--ds-verified) 0 var(--ds-to), transparent 0) var(--ds-line);
+    linear-gradient(to right, transparent 0 var(--ds-from), var(--ds-agent) 0 var(--ds-to), transparent 0) var(--ds-line);
 }
 /* The cap bar and its axis. */
 .post-content:not(.guide-body) .fig--burst .fig-once-body > p:has(> .fig-level--two) { padding-top: var(--ds-space-3); border-top: 1px solid var(--ds-line); font-size: var(--ds-fs-3); font-weight: 700; }
@@ -568,9 +580,10 @@
   print-color-adjust: exact;
 }
 .post-content:not(.guide-body) .fig--burst .fig-once-body li:has(> em:only-child) + li::before { background: var(--ds-verified); }
-/* Calls and bill: a name, a bar, and what it came to. */
+/* Calls and bill: a name, a bar, and what it came to. The calls and the burst
+   are the agents' colour, so neither reads as the key's "Cached re-read". */
 .post-content:not(.guide-body) .fig--burst .fig-once-body li:has(> .fig-level:not(.fig-level--span)) { display: flex; align-items: center; gap: var(--ds-space-3); }
-.post-content:not(.guide-body) .fig--burst .fig-once-body li > .fig-level:not(.fig-level--span) { flex: 1; min-width: 0; height: var(--ds-space-2); }
+.post-content:not(.guide-body) .fig--burst .fig-once-body li > .fig-level:not(.fig-level--span) { flex: 1; min-width: 0; height: var(--ds-space-2); --ds-level: var(--ds-agent); }
 .post-content:not(.guide-body) .fig--burst .fig-once-body li > .fig-level:last-child { --ds-level: var(--ds-infra); }
 /* The three totals. */
 .post-content:not(.guide-body) .fig--burst .fig-once-body > ul:has(> li:nth-child(3):last-child) {
@@ -633,6 +646,11 @@
   border-radius: var(--ds-radius-full);
   background: var(--ds-review);
   print-color-adjust: exact;
+}
+
+/* With room, each pin's words stay on one line. */
+@media (min-width: 640px) {
+  .post-content:not(.guide-body) .fig--meter .fig-once-body blockquote li.fig-at { width: max-content; }
 }
 
 /* tint="drain": the points falling in steps to zero, then when each job drew
@@ -724,12 +742,95 @@
 }
 .post-content:not(.guide-body) .fig--timeline .fig-once-body li + li > strong { border-color: var(--ds-blocked); color: var(--ds-blocked); }
 
+/* tint="split": a source box over 27 ticks, one per change, and a line from
+   it to each of two cards. The last italic line of a card is a passed badge.
+   The ticks and lines are decoration: the words say it. */
+.post-content:not(.guide-body) .fig--split .fig-once-body > p {
+  position: relative;
+  width: fit-content;
+  margin-inline: auto;
+  padding: var(--ds-space-2) var(--ds-space-4);
+  border: 1px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-canvas);
+  text-align: center;
+}
+.post-content:not(.guide-body) .fig--split .fig-once-body > p::before {
+  content: "";
+  display: block;
+  width: calc(27 * 5px - 2px); /* 3px tick, 2px gap */
+  height: var(--ds-space-3);
+  margin: 0 auto var(--ds-space-1);
+  background: repeating-linear-gradient(to right, var(--ds-ink-muted) 0 3px, transparent 0 5px);
+  print-color-adjust: exact;
+}
+.post-content:not(.guide-body) .fig.fig--split .fig-once-body > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--ds-space-6); }
+.post-content:not(.guide-body) .fig--split .fig-once-body > ul > li { position: relative; }
+.post-content:not(.guide-body) .fig--split .fig-once-body li > em {
+  display: inline-block;
+  margin-top: var(--ds-space-2);
+  padding: var(--ds-space-1) var(--ds-space-3);
+  border: 2px solid var(--ds-verified);
+  border-radius: var(--ds-radius-full);
+  background: color-mix(in srgb, var(--ds-verified) 12%, var(--ds-canvas));
+  font-style: normal;
+  font-weight: 700;
+  color: var(--ds-verified);
+  print-color-adjust: exact;
+}
+/* Side by side: up from each card's middle, across to the gap between the
+   cards, and up into the box. Nothing reaches past a card's own side. */
+.post-content:not(.guide-body) .fig--split .fig-once-body > ul > li::before,
+.post-content:not(.guide-body) .fig--split .fig-once-body > ul > li::after {
+  content: "";
+  position: absolute;
+  height: var(--ds-space-4);
+  border: 0 solid var(--ds-role);
+}
+.post-content:not(.guide-body) .fig--split .fig-once-body > ul > li::before { bottom: calc(100% + 2px); border-top-width: 2px; }
+.post-content:not(.guide-body) .fig--split .fig-once-body > ul > li::after { bottom: calc(100% + 2px + var(--ds-space-4)); width: 0; border-left-width: 2px; }
+.post-content:not(.guide-body) .fig--split .fig-once-body > ul > li:first-child::before { left: 50%; right: 0; border-left-width: 2px; }
+.post-content:not(.guide-body) .fig--split .fig-once-body > ul > li:first-child::after { right: 0; }
+.post-content:not(.guide-body) .fig--split .fig-once-body > ul > li:last-child::before { right: 50%; left: 0; border-right-width: 2px; }
+.post-content:not(.guide-body) .fig--split .fig-once-body > ul > li:last-child::after { left: 0; }
+/* On a phone the cards stack. Both lines run down the left of them from the
+   box, the second one passing the first card on the outside. */
+@media not all and (min-width: 640px) {
+  .post-content:not(.guide-body) .fig--split .fig-once-body > p { width: auto; }
+  .post-content:not(.guide-body) .fig.fig--split .fig-once-body > ul { grid-template-columns: minmax(0, 1fr); margin-top: var(--ds-space-4); padding-inline-start: var(--ds-space-5); }
+  .post-content:not(.guide-body) .fig--split .fig-once-body > ul > li:first-child::before {
+    top: calc(-1 * var(--ds-space-4) - 2px);
+    bottom: 50%;
+    left: calc(-1 * var(--ds-space-3));
+    right: 100%;
+    height: auto;
+    border-width: 0 0 2px 2px;
+  }
+  .post-content:not(.guide-body) .fig--split .fig-once-body > ul > li:first-child::after {
+    top: calc(-1 * var(--ds-space-4) - 2px);
+    bottom: calc(-1 * var(--ds-space-3) - 2px);
+    left: calc(-1 * var(--ds-space-5));
+    right: auto;
+    height: auto;
+    border-color: var(--ds-review);
+  }
+  .post-content:not(.guide-body) .fig--split .fig-once-body > ul > li:last-child::before {
+    top: -2px;
+    bottom: 50%;
+    left: calc(-1 * var(--ds-space-5));
+    right: 100%;
+    height: auto;
+    border-width: 0 0 2px 2px;
+  }
+  .post-content:not(.guide-body) .fig--split .fig-once-body > ul > li:last-child::after { content: none; }
+}
+
 /* tint="table": a Markdown table with its headings once, each cell a box. Each
    cell also starts with its column's name in italics: below 640px the rows
    stack as cards and the cells say it, above that the headings do. The first
    row, the one that passes, is marked. */
 .post-content:not(.guide-body) .fig.fig--table .fig-once-body table { display: table; width: 100%; margin: 0; overflow: visible; border: 0; border-radius: 0; background: none; border-spacing: var(--ds-space-1) var(--ds-space-2); }
-.post-content:not(.guide-body) .fig.fig--table .fig-once-body th { padding: 0 var(--ds-space-3); border: 0; background: none; font-size: var(--ds-fs-2); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ds-ink-muted); }
+.post-content:not(.guide-body) .fig.fig--table .fig-once-body th { padding: 0 var(--ds-space-3); border: 0; background: none; font-size: var(--ds-fs-2); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; color: var(--ds-ink-muted); }
 .post-content:not(.guide-body) .fig.fig--table .fig-once-body td { padding: var(--ds-space-3); border: 1px solid var(--ds-line-strong); border-radius: var(--ds-radius-md); background: var(--ds-canvas); vertical-align: middle; }
 .post-content:not(.guide-body) .fig.fig--table .fig-once-body tbody tr:first-child td { border: 2px solid var(--ds-verified); background: color-mix(in srgb, var(--ds-verified) 8%, var(--ds-canvas)); }
 .post-content:not(.guide-body) .fig.fig--table .fig-once-body td code { padding: 0; border: 0; background: none; font-weight: 700; white-space: nowrap; }

@@ -37,15 +37,15 @@ For a while I built the recap by hand at the end of a long session. Then I set i
 
 The unattended version had decided that almost all of my work was too private to talk about. I fixed it that night, and the lesson is one I expect to keep relearning: **a privacy rule has to say what's sensitive, not where it lives, and a filter that throws away almost everything will pass every check you wrote for a filter that leaks.**
 
-{{< once title="One day" >}}
+{{< once title="One day" tint="split" >}}
 27 merged changes
 
-- **Hand-built**\
+- **Hand-built** {verified}\
   16 of 17 public {94%}\
-  ✓ check passed
+  *✓ check passed*
 - **Unattended run** {review}\
   2 of 12 public {17%}\
-  ✓ check passed
+  *✓ check passed*
 {{< /once >}}
 
 *Same day, same 27 changes I had accepted. The hand-built recap kept 16 of 17 rows public; the unattended run kept 2 of 12. Both passed the checker.*
@@ -91,7 +91,7 @@ Where the work lives is not the test.
   ↓\
   **Anything in a private folder**
 - *New test*\
-  **A short list of what's sensitive**
+  **A short list of what's&nbsp;sensitive**
 
 > A row is private only when the writing would expose that list.
 {{< /once >}}
