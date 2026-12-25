@@ -79,10 +79,10 @@ test("run: the parcel goes from the store to the lighthouse and never shows on t
   const middle = parcels.map((p) => (spread(p.points, 0)[0] + spread(p.points, 0)[1]) / 2);
   const seen = middle.filter((_, i) => parcels[i].alpha > 0.9);
   assert.ok(Math.min(...seen) < 60, `starts in the store, at ${Math.min(...seen).toFixed(1)}`);
-  assert.ok(Math.max(...seen) > 265, `ends in the tower, at ${Math.max(...seen).toFixed(1)}`);
+  assert.ok(Math.max(...seen) > 243, `ends in the tower, at ${Math.max(...seen).toFixed(1)}`);
   // it only comes and goes behind the store or the tower, never in the open
   const turns = middle.filter((_, i) => i && parcels[i].alpha !== parcels[i - 1].alpha);
-  assert.ok(turns.length > 0 && turns.every((x) => x < 60 || x > 260), `appears or goes at ${turns.map((x) => x.toFixed(0))}`);
+  assert.ok(turns.length > 0 && turns.every((x) => x < 60 || x > 238), `appears or goes at ${turns.map((x) => x.toFixed(0))}`);
 });
 
 for (const id of STOPS) {

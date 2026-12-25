@@ -75,30 +75,33 @@ function draw(view, t) {
 
   // The request on its way: on to the approved pile, then (unseen, both piles
   // ending in a sheet like it) back on the waiting pile and in to the stamp.
-  const x = part < 0.32 ? track(part, [[0.12, 0], [0.3, 86]]) : track(part, [[0.36, -78], [0.56, 0]]);
+  const x = part < 0.32 ? track(part, [[0.12, 0], [0.3, 101]]) : track(part, [[0.36, -63], [0.56, 0]]);
   const y = part < 0.32 ? track(part, [[0.12, 0], [0.3, -8]]) : track(part, [[0.36, -8], [0.56, 0]]);
   const marked = part < 0.32 ? 1 : track(part, [[0.8, 0], [0.81, 1]]);
-  sheet(150 + x, y, -4, marked, 2.5);
+  sheet(135 + x, y, -4, marked, 2.5);
 
-  // the agent's arm, out with the next request and back
-  const reach = track(part, [[0.36, 0], [0.56, 78], [0.6, 78], [0.7, 0]]);
-  const lift = track(part, [[0.36, 0], [0.56, 8], [0.6, 8], [0.7, 0]]);
-  sleeve([[52, 112 + lift], [72 + reach, 112 + lift]], -8);
-  hand(72 + reach, 112 + lift, -9);
+  // the agent's arm, out with the next request and back, its elbow raised
+  const reach = track(part, [[0.36, 0], [0.56, 1], [0.6, 1], [0.7, 0]]);
+  const elbow = [70 + 24 * reach, 90 + 8 * reach];
+  const wrist = [72 + 63 * reach, 112 + 8 * reach];
+  sleeve([[48, 112], elbow, wrist], -8);
+  hand(...elbow, -9, 4);
+  hand(...wrist, -9);
 
   // the person's arm on that side passes the stamped one along
-  const push = track(part, [[0.12, 0], [0.3, 86], [0.32, 86], [0.4, 0]]);
-  sleeve([[218, 90], [226, 118]], -6);
-  sleeve([[226, 118], [188 + push, 118]], -10);
-  hand(188 + push, 119, -11);
+  const push = track(part, [[0.12, 0], [0.3, 101], [0.32, 101], [0.4, 0]]);
+  sleeve([[218, 90], [228, 133]], -6);
+  hand(228, 133, -7, 4);
+  sleeve([[228, 133], [173 + push, 133]], -10);
+  hand(173 + push, 131, -11);
 
   // and the other one stamps
   const down = track(part, [[0.72, 0], [0.8, 22], [0.84, 22], [0.92, 0]]);
-  view.slab(rect(152, 91 + down, 26, 10).map(at(-10)), 8, colour.ink, colour.ink);
-  view.face(rect(161, 81 + down, 8, 10).map(at(-11)), colour.ink, flat);
-  sleeve([[174, 93 + down], [146, 92 + down], [158, 79 + down]], -12);
-  view.face(oval(165, 77 + down, 8).map(at(-13)), colour.stop, { shade: false, width: 2.4 });
-  hand(158, 80 + down, -14, 5);
+  view.slab(rect(136, 92 + down, 28, 9).map(at(-10)), 8, colour.ink, colour.ink);
+  view.face(rect(147, 83 + down, 6, 9).map(at(-11)), colour.ink, flat);
+  view.face(oval(150, 77 + down, 8).map(at(-12)), colour.stop, { shade: false, width: 2.4 });
+  sleeve([[180, 88 + down], [167, 58 + down], [151, 68 + down]], -13);
+  hand(150, 69 + down, -14);
 }
 
 // The first frame is the stamped request under the lifted stamp, as the picture at rest.

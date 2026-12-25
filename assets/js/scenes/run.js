@@ -20,7 +20,7 @@ const run = (p, keys) => {
 };
 // How far the boat is from the store's side, and the hand from the agent's
 // shoulder (less than nothing is behind it).
-const BOAT = [[0, 53], [0.14, 106], [0.34, 106], [0.56, 0], [0.78, 0], [1, 53]];
+const BOAT = [[0, 53], [0.14, 84], [0.34, 84], [0.56, 0], [0.78, 0], [1, 53]];
 const HAND = [[0.16, 34], [0.26, 68], [0.28, 68], [0.34, 34], [0.52, 34], [0.62, -68], [0.64, -68], [0.74, 34]];
 const STARS = [[92, 26, 8], [190, 37, 7], [230, 17, 7]];
 const MOON = [[136, 14], [128, 16], [122, 23], [121, 31], [125, 39], [133, 43], [142, 43], [148, 38], [140, 36], [135, 30], [133, 22]];
@@ -40,7 +40,7 @@ function draw(view, t) {
 
   // the lamp turns: its beam swings across and round to the far side
   const swing = 0.275 + 0.725 * Math.cos(part * Math.PI * 2);
-  view.face([[286, 50], [286 - 138 * swing, 28], [286 - 138 * swing, 74]].map(at(6)), colour.stop, { shade: false, stroke: null, alpha: 0.3 });
+  view.face([[264, 50], [264 - 138 * swing, 28], [264 - 138 * swing, 74]].map(at(6)), colour.stop, { shade: false, stroke: null, alpha: 0.3 });
 
   const x = run(part, BOAT);
   const h = run(part, HAND);
@@ -62,7 +62,8 @@ function draw(view, t) {
   view.face(rect(shoulder + h - 13, 105, 26, 20).map(at(-14)), colour.surface, { shade: false, width: 2.7, alpha: held });
   view.line([[shoulder + h, 105, -15], [shoulder + h, 125, -15]], colour.text, 4, { alpha: held });
   view.line([[shoulder + h - 13, 115, -15], [shoulder + h + 13, 115, -15]], colour.text, 4, { alpha: held });
-  view.face(round(shoulder + h, 123, 5, 12).map(at(-16)), colour.surface, { shade: false, width: 2.4 });
+  // under the parcel while it carries, at the arm's end on the way back
+  view.face(round(shoulder + h, held ? 123 : 115, 5, 12).map(at(-16)), colour.surface, { shade: false, width: 2.4 });
 
   // the jetty and the store, whose clock sets off each crossing
   [10, 62].forEach((px) => view.line([[px, 144, -16], [px, 164, -16]], colour.ink, 6));
@@ -70,25 +71,29 @@ function draw(view, t) {
   view.slab(rect(4, 86, 54, 50).map(at(-19)), 16, colour.surface, colour.surface);
   view.face(rect(46, 100, 12, 36).map(at(-20)), colour.ink, flat);
   view.face([[0, 90], [31, 44], [62, 90]].map(at(-21)), colour.text, flat);
-  view.face(round(31, 72, 14).map(at(-22)), colour.surface, flat);
-  view.line([[31, 60, -23], [31, 63, -23]], colour.text, 4);
+  // the face beats as the boat leaves, on the hour
+  const beat = run(part, [[0.76, 1], [0.8, 1.3], [0.84, 1], [0.88, 1.2], [0.92, 1]]);
+  const dial = (x, y) => [31 + x * beat, 72 + y * beat, -23];
+  view.face(round(31, 72, 14 * beat).map(at(-22)), colour.surface, flat);
+  [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(([x, y]) => view.line([dial(12 * x, 12 * y), dial(9 * x, 9 * y)], colour.text, 4));
+  view.line([dial(0, 0), dial(0, -10)], colour.ink, 3);
   const hour = (part - 0.78) * Math.PI * 2;
-  view.line([[31, 72, -23], [31 + 9 * Math.sin(hour), 72 - 9 * Math.cos(hour), -23]], colour.ink, 3);
+  view.line([[31, 72, -23], [31 + 6 * Math.sin(hour), 72 - 6 * Math.cos(hour), -23]], colour.ink, 5);
   dot(31, 72, -24, 4);
 
   // the lighthouse on its rock
-  view.slab([[250, 166], [256, 148], [272, 138], [300, 138], [311, 146], [316, 166]].map(at(-18)), 24, colour.text, colour.text);
-  view.slab([[264, 140], [272, 62], [300, 62], [308, 140]].map(at(-19)), 16, colour.surface, colour.surface);
-  view.face([[270.6, 76], [301.4, 76], [303.1, 92], [268.9, 92]].map(at(-20)), colour.stop, flat);
-  view.face([[266, 120], [306, 120], [307.2, 132], [264.8, 132]].map(at(-20)), colour.stop, flat);
-  view.face([[266.7, 102], [277.7, 102], [277.7, 134], [263.7, 134]].map(at(-21)), colour.ink, flat);
-  view.face(rect(266, 58, 40, 6).map(at(-21)), colour.surface, flat);
-  view.face(rect(274, 42, 24, 16).map(at(-20)), colour.stop, flat);
-  view.face([[270, 42], [286, 28], [302, 42]].map(at(-20)), colour.text, flat);
-  view.face(round(286, 50, 5, 12).map(at(-22)), colour.surface, { shade: false, width: 2.4 });
+  view.slab([[228, 166], [234, 148], [250, 138], [278, 138], [289, 146], [294, 166]].map(at(-18)), 24, colour.text, colour.text);
+  view.slab([[242, 140], [250, 62], [278, 62], [286, 140]].map(at(-19)), 16, colour.surface, colour.surface);
+  view.face([[248.6, 76], [279.4, 76], [281.1, 92], [246.9, 92]].map(at(-20)), colour.stop, flat);
+  view.face([[244, 120], [284, 120], [285.2, 132], [242.8, 132]].map(at(-20)), colour.stop, flat);
+  view.face([[252, 102], [263, 102], [263, 134], [249, 134]].map(at(-21)), colour.ink, flat);
+  view.face(rect(244, 58, 40, 6).map(at(-21)), colour.surface, flat);
+  view.face(rect(252, 42, 24, 16).map(at(-20)), colour.stop, flat);
+  view.face([[248, 42], [264, 28], [280, 42]].map(at(-20)), colour.text, flat);
+  view.face(round(264, 50, 5, 12).map(at(-22)), colour.surface, { shade: false, width: 2.4 });
 
   // the water, over the boat's keel
-  [[82, 180, 156], [106, 126, 167]].forEach(([from, long, y]) => {
+  [[82, 162, 156], [106, 108, 167]].forEach(([from, long, y]) => {
     const wave = Array.from({ length: long / 3 + 1 }, (_, i) => [from + i * 3, y + 3 * Math.sin(i * Math.PI / 6 + t * 3), -24]);
     view.line(wave, colour.text, 3);
   });

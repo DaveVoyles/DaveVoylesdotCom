@@ -109,18 +109,21 @@
 .scene-art--control[data-scene-level="lite"] .l-head { animation: scene-agree 6s ease-in-out infinite; }
 .scene-art--control[data-scene-level="lite"] .l-slip { animation: scene-request 6s ease-in-out infinite; }
 .scene-art--control[data-scene-level="lite"] .l-mark { animation: scene-mark 6s ease-in-out infinite; }
-.scene-art--control[data-scene-level="lite"] .l-reach { transform-origin: 17.18% 57.89%; animation: scene-ask-arm 6s ease-in-out infinite; }
-.scene-art--control[data-scene-level="lite"] .l-grip { animation: scene-ask-hand 6s ease-in-out infinite; }
-.scene-art--control[data-scene-level="lite"] .l-push { transform-origin: 61.79% 60.63%; animation: scene-push-arm 6s ease-in-out infinite; }
+.scene-art--control[data-scene-level="lite"] .l-upper { transform-origin: 16.15% 57.89%; animation: scene-ask-upper 6s linear infinite; }
+.scene-art--control[data-scene-level="lite"] .l-reach { transform-origin: 21.79% 47.86%; animation: scene-ask-arm 6s linear infinite; }
+.scene-art--control[data-scene-level="lite"] .l-elbow { animation: scene-ask-elbow 6s linear infinite; }
+.scene-art--control[data-scene-level="lite"] .l-grip { animation: scene-ask-hand 6s linear infinite; }
+.scene-art--control[data-scene-level="lite"] .l-push { transform-origin: 62.31% 67.46%; animation: scene-push-arm 6s ease-in-out infinite; }
 .scene-art--control[data-scene-level="lite"] .l-palm { animation: scene-push-hand 6s ease-in-out infinite; }
 .scene-art--control[data-scene-level="lite"] .l-stamp { animation: scene-press 6s ease-in-out infinite; }
 /* stop 8: one six second crossing, at an even speed, from half way */
 .scene-art--run[data-scene-level="lite"] .l-stars { animation: scene-twinkle 1.5s ease-in-out infinite alternate; }
-.scene-art--run[data-scene-level="lite"] .l-beam { transform-origin: 77.18% 29.63%; animation: scene-beam 6s ease-in-out infinite; }
+.scene-art--run[data-scene-level="lite"] .l-beam { transform-origin: 71.54% 29.63%; animation: scene-beam 6s ease-in-out infinite; }
 .scene-art--run[data-scene-level="lite"] .l-boat { animation: scene-sail 6s linear infinite; }
 .scene-art--run[data-scene-level="lite"] .l-reach { transform-origin: 45.13% 59.26%; animation: scene-load-arm 6s linear infinite; }
 .scene-art--run[data-scene-level="lite"] .l-parcel { animation: scene-parcel 6s linear infinite; }
 .scene-art--run[data-scene-level="lite"] .l-grip { animation: scene-load-hand 6s linear infinite; }
+.scene-art--run[data-scene-level="lite"] .l-face { transform-origin: 11.79% 39.66%; animation: scene-chime 6s ease-in-out infinite; }
 .scene-art--run[data-scene-level="lite"] .l-clock { transform-origin: 11.79% 39.66%; animation: scene-hour 6s linear infinite; }
 .scene-art--run[data-scene-level="lite"] .l-waves { animation: scene-swell 3s ease-in-out infinite alternate; }
 
@@ -293,37 +296,66 @@
    piles end in a sheet like this one, so the jump between them does not show */
 @keyframes scene-request {
   0%, 12% { transform: translate(0, 0); }
-  30%, 31.9% { transform: translate(22.05%, -3.65%); }
-  32%, 36% { transform: translate(-20%, -3.65%); }
+  30%, 31.9% { transform: translate(25.9%, -3.65%); }
+  32%, 36% { transform: translate(-16.15%, -3.65%); }
   56%, 100% { transform: translate(0, 0); }
 }
 
 @keyframes scene-mark {
   0%, 12% { transform: translate(0, 0); opacity: 1; }
-  30%, 31.9% { transform: translate(22.05%, -3.65%); opacity: 1; }
-  32%, 36% { transform: translate(-20%, -3.65%); opacity: 0; }
+  30%, 31.9% { transform: translate(25.9%, -3.65%); opacity: 1; }
+  32%, 36% { transform: translate(-16.15%, -3.65%); opacity: 0; }
   56%, 80% { transform: translate(0, 0); opacity: 0; }
   81%, 100% { transform: translate(0, 0); opacity: 1; }
 }
 
+/* The agent's arm: each half turns to its angle, stretches along itself (at most
+   2.2 times) and turns back to how it is drawn, so it stays as thick. Each
+   reach eases in to a half way key and out of it, as the sheet moves. */
+@keyframes scene-ask-upper {
+  0%, 70%, 100% { transform: rotate(-45deg) scaleX(1) rotate(45deg); }
+  36% { transform: rotate(-45deg) scaleX(1) rotate(45deg); animation-timing-function: ease-in; }
+  46% { transform: rotate(-27.9deg) scaleX(1.237) rotate(45deg); animation-timing-function: ease-out; }
+  56% { transform: rotate(-16.93deg) scaleX(1.545) rotate(45deg); }
+  60% { transform: rotate(-16.93deg) scaleX(1.545) rotate(45deg); animation-timing-function: ease-in; }
+  65% { transform: rotate(-27.9deg) scaleX(1.237) rotate(45deg); animation-timing-function: ease-out; }
+}
+
 @keyframes scene-ask-arm {
-  0%, 36%, 70%, 100% { transform: translateY(0) scaleX(1); }
-  56%, 60% { transform: translateY(3.65%) scaleX(4.9); }
+  0%, 70%, 100% { transform: translate(0, 0) rotate(84.81deg) scaleX(1) rotate(-84.81deg); }
+  36% { transform: translate(0, 0) rotate(84.81deg) scaleX(1) rotate(-84.81deg); animation-timing-function: ease-in; }
+  46% { transform: translate(3.08%, 1.82%) rotate(45.66deg) scaleX(1.393) rotate(-84.81deg); animation-timing-function: ease-out; }
+  56% { transform: translate(6.15%, 3.65%) rotate(28.22deg) scaleX(2.106) rotate(-84.81deg); }
+  60% { transform: translate(6.15%, 3.65%) rotate(28.22deg) scaleX(2.106) rotate(-84.81deg); animation-timing-function: ease-in; }
+  65% { transform: translate(3.08%, 1.82%) rotate(45.66deg) scaleX(1.393) rotate(-84.81deg); animation-timing-function: ease-out; }
+}
+
+@keyframes scene-ask-elbow {
+  0%, 70%, 100% { transform: translate(0, 0); }
+  36% { transform: translate(0, 0); animation-timing-function: ease-in; }
+  46% { transform: translate(3.08%, 1.82%); animation-timing-function: ease-out; }
+  56% { transform: translate(6.15%, 3.65%); }
+  60% { transform: translate(6.15%, 3.65%); animation-timing-function: ease-in; }
+  65% { transform: translate(3.08%, 1.82%); animation-timing-function: ease-out; }
 }
 
 @keyframes scene-ask-hand {
-  0%, 36%, 70%, 100% { transform: translate(0, 0); }
-  56%, 60% { transform: translate(20%, 3.65%); }
+  0%, 70%, 100% { transform: translate(0, 0); }
+  36% { transform: translate(0, 0); animation-timing-function: ease-in; }
+  46% { transform: translate(8.08%, 1.82%); animation-timing-function: ease-out; }
+  56% { transform: translate(16.15%, 3.65%); }
+  60% { transform: translate(16.15%, 3.65%); animation-timing-function: ease-in; }
+  65% { transform: translate(8.08%, 1.82%); animation-timing-function: ease-out; }
 }
 
 @keyframes scene-push-arm {
   0%, 12%, 40%, 100% { transform: scaleX(1); }
-  30%, 32% { transform: scaleX(-1.263); }
+  30%, 32% { transform: scaleX(-0.836); }
 }
 
 @keyframes scene-push-hand {
   0%, 12%, 40%, 100% { transform: translateX(0); }
-  30%, 32% { transform: translateX(22.05%); }
+  30%, 32% { transform: translateX(25.9%); }
 }
 
 @keyframes scene-press {
@@ -344,17 +376,17 @@
 
 @keyframes scene-sail {
   0%, 100% { transform: translateX(0); }
-  14%, 34% { transform: translateX(13.59%); }
+  14%, 34% { transform: translateX(7.95%); }
   56%, 78% { transform: translateX(-13.59%); }
 }
 
 /* the arm goes with the boat, and its length is how far out the hand is */
 @keyframes scene-load-arm {
   0%, 100% { transform: translateX(0) scaleX(1); }
-  14%, 16% { transform: translateX(13.59%) scaleX(1); }
-  26%, 28% { transform: translateX(13.59%) scaleX(2); }
-  34% { transform: translateX(13.59%) scaleX(1); }
-  52% { transform: translateX(-8.65%) scaleX(1); }
+  14%, 16% { transform: translateX(7.95%) scaleX(1); }
+  26%, 28% { transform: translateX(7.95%) scaleX(2); }
+  34% { transform: translateX(7.95%) scaleX(1); }
+  52% { transform: translateX(-9.67%) scaleX(1); }
   56% { transform: translateX(-13.59%) scaleX(-0.2); }
   62%, 64% { transform: translateX(-13.59%) scaleX(-2); }
   74%, 78% { transform: translateX(-13.59%) scaleX(1); }
@@ -363,23 +395,34 @@
 /* into the tower, unseen until it is back in the store, and out again */
 @keyframes scene-parcel {
   0%, 100% { transform: translateX(0); opacity: 1; }
-  14%, 16% { transform: translateX(13.59%); opacity: 1; }
-  26%, 26.9% { transform: translateX(22.31%); opacity: 1; }
-  27% { transform: translateX(22.31%); opacity: 0; }
+  14%, 16% { transform: translateX(7.95%); opacity: 1; }
+  26%, 26.9% { transform: translateX(16.67%); opacity: 1; }
+  27% { transform: translateX(16.67%); opacity: 0; }
   62.9% { transform: translateX(-39.74%); opacity: 0; }
   63%, 64% { transform: translateX(-39.74%); opacity: 1; }
   74%, 78% { transform: translateX(-13.59%); opacity: 1; }
 }
 
+/* under the parcel while it carries; up at the arm's end on the empty trip,
+   changing while out of sight in the tower and in the store */
 @keyframes scene-load-hand {
-  0%, 100% { transform: translateX(0); }
-  14%, 16% { transform: translateX(13.59%); }
-  26%, 28% { transform: translateX(22.31%); }
-  34% { transform: translateX(13.59%); }
-  52% { transform: translateX(-8.65%); }
-  56% { transform: translateX(-24.05%); }
-  62%, 64% { transform: translateX(-39.74%); }
-  74%, 78% { transform: translateX(-13.59%); }
+  0%, 100% { transform: translate(0, 0); }
+  14%, 16% { transform: translate(7.95%, 0); }
+  26% { transform: translate(16.67%, 0); }
+  28% { transform: translate(16.67%, -3.65%); }
+  34% { transform: translate(7.95%, -3.65%); }
+  52% { transform: translate(-9.67%, -3.65%); }
+  56% { transform: translate(-24.05%, -3.65%); }
+  62% { transform: translate(-39.74%, -3.65%); }
+  63.5%, 64% { transform: translate(-39.74%, 0); }
+  74%, 78% { transform: translate(-13.59%, 0); }
+}
+
+/* the clock's face beats twice as the boat leaves */
+@keyframes scene-chime {
+  0%, 76%, 84%, 92%, 100% { transform: scale(1); }
+  80% { transform: scale(1.3); }
+  88% { transform: scale(1.2); }
 }
 
 /* the clock reaches twelve as the boat leaves, at 78% */
