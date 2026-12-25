@@ -28,9 +28,9 @@
 {{- if ne $kind "toggle" }}
 <span class="fig-rail">
 {{- range $i, $s := $steps }}
-{{- /* A two-word label ("In src/legacy") stays on one line. */ -}}
-{{- $text := $s.label -}}
-{{- if eq (len (split $s.label " ")) 2 -}}{{- $text = replace $s.label " " "\u00a0" -}}{{- end -}}
+{{- /* A short first word ("In") stays with the next; a path may break after "/". */ -}}
+{{- $text := replaceRE `^(\S{1,2}) ` (printf "${1}%s" "\u00a0") $s.label -}}
+{{- $text = replace $text "/" (printf "/%s" "\u200b") -}}
 <button type="button" data-show="{{ $i }}" aria-pressed="{{ if $i }}false{{ else }}true{{ end }}">{{ $text }}</button>{{ end -}}
 </span>
 {{- end -}}
@@ -41,4 +41,16 @@
 <div class="fig-panel{{ if not $i }} is-current{{ end }}" data-label="{{ $s.label }}"><p class="fig-label">{{ $s.label }}</p>{{ $s.body }}</div>
 {{- end }}
 </div>
+{{- /* A stepper's one switch: the first state shows while it is on. */}}
+{{- range $sc.Store.Get "modes" }}
+{{- $on := index .states 0 }}
+{{- $off := index .states 1 }}
+<div class="fig-mode" data-flip>
+<label class="fig-switch"><input type="checkbox" role="switch" checked><span>{{ $on.label }}</span></label>
+<div class="fig-results" aria-live="polite">
+<div class="fig-line fig-line--on is-current"><p class="fig-label">{{ $on.label }}</p>{{ $on.body }}</div>
+<div class="fig-line fig-line--off" data-off="0"><p class="fig-label">{{ $off.label }}</p>{{ $off.body }}</div>
+</div>
+</div>
+{{- end }}
 </section>
