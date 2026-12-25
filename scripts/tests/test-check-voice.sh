@@ -85,7 +85,7 @@ expect_rule "bold rule fires" "$d" bold
 # the bold rule. Prose around figures still counts, and other rules still read
 # the figure text.
 FIG=''
-for name in toggle stepper scrubber pinned once sorter; do
+for name in toggle stepper scrubber pinned once sorter switches; do
   FIG="$FIG
 
 {{< $name title=\"T\" >}}

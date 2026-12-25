@@ -124,7 +124,7 @@ test skips it; site search reads it.
 No shortcode takes **another shortcode or raw HTML** inside it, or in
 `in-your-tool` or `still` text: Hugo would drop it, so the build stops
 and says so. Write a placeholder such as `<name>` in backticks. The
-figures take nothing but steps between their tags.
+figures take nothing but their own shortcodes between their tags.
 
 ```
 {{< in-your-tool claude="..." codex="..." cursor="..." >}}
@@ -146,7 +146,9 @@ the line to copy
 
 ### Figures
 
-Guides use figures the reader works; each takes two or more steps.
+Guides use figures the reader works. `toggle`, `stepper`, `scrubber` and
+`pinned` each take two or more steps. A change the reader makes arrives
+with a short fade; with reduced motion it simply changes.
 
 ```
 {{< toggle title="Near beats far" ask="Where is the agent working?" >}}
@@ -200,7 +202,59 @@ Write every step so it reads on its own. With no script the page shows
 all of them, one under the other, and that is also what search reads.
 The reader test reads figure text as main line. The voice check's bold
 rule counts neither the words nor the bold inside a figure shortcode,
-`sorter` included; its other rules still read that text.
+`sorter` and `switches` included; its other rules still read that text.
+
+### Switches
+
+Several on/off switches over one result. All start on. While they are all
+on the `all-on` words show; otherwise the words of each switch that is off
+show, one under the other, so any mix reads.
+
+```
+{{< switches title="..." ask="..." >}}
+{{< switch label="First condition" >}}
+What happens with it off.
+{{< /switch >}}
+{{< switch label="Second condition" >}}
+What happens with this one off.
+{{< /switch >}}
+{{< all-on >}}
+What is true with every one on.
+{{< /all-on >}}
+{{< /switches >}}
+```
+
+It takes a `title`, two or more switches and exactly one `all-on`. While the
+switches work, a line is not headed by its switch's name (the switch says it;
+screen readers still get it). With no script the switches and the `ask` are
+hidden and every line shows, each off line under its switch's name and the
+`all-on` words last. So write each line to stand on its own: nothing adds the
+word "off" for you.
+
+### A switch under a stepper
+
+A `stepper` may hold one `mode`: an on/off switch under its steps, with
+exactly two `step`s. The first shows while the switch is on, and its label
+names the switch; the second shows while it is off. While the switch works,
+neither label is printed over the words, so write each to stand on its own.
+
+```
+{{< stepper title="..." >}}
+{{< step label="One" >}}...{{< /step >}}
+{{< step label="Two" >}}...{{< /step >}}
+{{< mode >}}
+{{< step label="Read-only" >}}
+What that means.
+{{< /step >}}
+{{< step label="Read and write" >}}
+What this means.
+{{< /step >}}
+{{< /mode >}}
+{{< /stepper >}}
+```
+
+A list of things to tap, each with its own answer and no verdict, is a
+`toggle`.
 
 ### Sorter
 

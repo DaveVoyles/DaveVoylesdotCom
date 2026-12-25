@@ -59,7 +59,10 @@
     const panels = fig.querySelectorAll(":scope > .fig-panels > .fig-panel");
     let at = 0;
     const show = (next) => {
-      at = Math.max(0, Math.min(panels.length - 1, next));
+      const to = Math.max(0, Math.min(panels.length - 1, next));
+      // Only a change the reader made moves: not the first paint.
+      if (to !== at) fig.classList.add("is-changed");
+      at = to;
       panels.forEach((panel, i) => panel.classList.toggle("is-current", i === at));
       fig.querySelectorAll("[data-show]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.show === at)));
       // aria-disabled, not disabled: the focus stays on the button at each end.
@@ -92,6 +95,25 @@
     // A browser may bring the slider back where the reader left it.
     show(+(fig.querySelector('input[type="range"]')?.value ?? 0));
     addEventListener("pageshow", () => show(+(fig.querySelector('input[type="range"]')?.value ?? at)));
+  }
+
+  // On/off switches: a board of them, or the one under a stepper. All on shows
+  // the all-on words; else the words of each switch that is off show.
+  for (const box of document.querySelectorAll("[data-flip]")) {
+    const switches = [...box.querySelectorAll('input[role="switch"]')];
+    const lines = box.querySelectorAll(".fig-line");
+    const sync = () => lines.forEach((line) => {
+      const off = line.dataset.off;
+      line.classList.toggle("is-current", off === undefined ? switches.every((s) => s.checked) : !switches[+off].checked);
+    });
+    box.addEventListener("change", () => {
+      box.classList.add("is-changed");
+      sync();
+    });
+    box.classList.add("is-live");
+    // A browser may bring a switch back as the reader left it.
+    sync();
+    addEventListener("pageshow", sync);
   }
 
   // Pinned sequences: from 1024px one picture stays put and the steps change it.

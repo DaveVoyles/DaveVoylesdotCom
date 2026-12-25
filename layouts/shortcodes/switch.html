@@ -1,0 +1,10 @@
+{{- /*
+  One switch on a board: {{< switch label="..." >}} markdown: what happens with
+  it off {{< /switch >}}. Only directly inside switches, which writes the HTML.
+*/ -}}
+{{- if not (and .Parent (eq .Parent.Name "switches")) -}}{{- errorf "switch: only switches can hold it, at %s" .Position -}}{{- end -}}
+{{- if not (.Get "label") -}}{{- errorf "switch: needs a label, at %s" .Position -}}{{- end -}}
+{{- range $name, $_ := .Params -}}
+{{- if ne (string $name) "label" -}}{{- errorf "switch: takes only label; %s would be dropped, at %s" (string $name) $.Position -}}{{- end -}}
+{{- end -}}
+{{- .Parent.Store.Add "switches" (slice (dict "label" (.Get "label") "body" (partial "figure-body.html" (dict "sc" . "inner" .Inner)))) -}}

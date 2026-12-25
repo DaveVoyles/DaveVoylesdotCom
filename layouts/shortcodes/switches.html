@@ -1,0 +1,33 @@
+{{- /*
+  {{< switches title="..." ask="..." >}} two or more {{< switch >}} and one
+  {{< all-on >}} {{< /switches >}}
+  A board of on/off switches over one result: the all-on words, or the words of
+  every switch that is off. All start on. With no script every line is shown and
+  the switches are hidden; assets/js/guide.js adds .is-live.
+*/ -}}
+{{- /* Reading .Inner runs the children; anything else left in it would be lost. */ -}}
+{{- if trim .Inner " \r\n\t" -}}{{- errorf "switches: only switch and all-on go inside; other words would be dropped, at %s" .Position -}}{{- end -}}
+{{- $switches := .Store.Get "switches" | default slice -}}
+{{- $allOn := .Store.Get "allOn" | default slice -}}
+{{- $title := .Get "title" -}}
+{{- if not (and $title (ge (len $switches) 2)) -}}{{- errorf "switches: needs a title and at least two switches, at %s" .Position -}}{{- end -}}
+{{- if ne (len $allOn) 1 -}}{{- errorf "switches: needs exactly one all-on, at %s" .Position -}}{{- end -}}
+{{- $ask := .Get "ask" -}}
+{{- $id := printf "switches-%d" .Ordinal -}}
+<section class="fig fig--switches" data-flip aria-labelledby="{{ $id }}">
+<div class="fig-top">
+<h3 id="{{ $id }}">{{ $title }}</h3>
+{{- with $ask }}<p class="fig-ask">{{ . }}</p>{{ end }}
+<div class="fig-switches" role="group" aria-label="{{ $ask | default $title }}">
+{{- range $switches }}
+<label class="fig-switch"><input type="checkbox" role="switch" checked><span>{{ .label }}</span></label>
+{{- end }}
+</div>
+</div>
+<div class="fig-results" aria-live="polite">
+{{- range $i, $s := $switches }}
+<div class="fig-line fig-line--off" data-off="{{ $i }}"><p class="fig-label">{{ $s.label }}</p>{{ $s.body }}</div>
+{{- end }}
+<div class="fig-line fig-line--on is-current">{{ (index $allOn 0).body }}</div>
+</div>
+</section>
