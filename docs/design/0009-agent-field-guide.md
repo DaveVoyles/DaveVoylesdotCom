@@ -275,3 +275,5 @@ These steps make words public under Dave's name, or need something only he can d
 ## Execution Tracking
 
 The cards are this repository's issues carrying the label `plan:0009`: [open and closed cards for plan 0009](https://github.com/DaveVoyles/DaveVoylesdotCom/issues?q=label%3Aplan%3A0009). Each is titled `[0009/Dn]` and carries its blockers as native links, so the open, unblocked, unassigned cards are the work that can start. D2 (the mock-ups) and D4 (the outlines for Rex) belong to the planner; a single orchestrator works the rest.
+
+Review comments, a correction for the record: on the night of 2026-12-24, the verdict comments on this plan's pull requests from 325 to 357 were posted by the orchestrator from independent readers' reports, not by the readers themselves. The reads were done; the comments are not the readers' own words, and some add the orchestrator's test runs and CI state. Pull request 292's verdict was posted by the planner the same way. From pull request 359 on, the independent reader posts its own comment, holding only what it checked itself. The merged pull requests are left as they are.
