@@ -72,13 +72,13 @@ function draw(view, t) {
   view.face(rect(46, 100, 12, 36).map(at(-20)), colour.ink, flat);
   view.face([[0, 90], [31, 44], [62, 90]].map(at(-21)), colour.text, flat);
   // the face beats as the boat leaves, on the hour
-  const beat = run(part, [[0.76, 1], [0.8, 1.3], [0.84, 1], [0.88, 1.2], [0.92, 1]]);
+  const beat = run(part, [[0.76, 1], [0.8, 1.15], [0.84, 1], [0.88, 1.1], [0.92, 1]]);
   const dial = (x, y) => [31 + x * beat, 72 + y * beat, -23];
-  view.face(round(31, 72, 14 * beat).map(at(-22)), colour.surface, flat);
-  [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(([x, y]) => view.line([dial(12 * x, 12 * y), dial(9 * x, 9 * y)], colour.text, 4));
-  view.line([dial(0, 0), dial(0, -10)], colour.ink, 3);
+  view.face(round(31, 72, 12 * beat).map(at(-22)), colour.surface, flat);
+  [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(([x, y]) => view.line([dial(10 * x, 10 * y), dial(7.5 * x, 7.5 * y)], colour.text, 4));
+  view.line([dial(0, 0), dial(0, -8.5)], colour.ink, 3);
   const hour = (part - 0.78) * Math.PI * 2;
-  view.line([[31, 72, -23], [31 + 6 * Math.sin(hour), 72 - 6 * Math.cos(hour), -23]], colour.ink, 5);
+  view.line([[31, 72, -23], [31 + 5 * Math.sin(hour), 72 - 5 * Math.cos(hour), -23]], colour.ink, 5);
   dot(31, 72, -24, 4);
 
   // the lighthouse on its rock

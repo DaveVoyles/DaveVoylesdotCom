@@ -290,6 +290,14 @@
   .fig-rail:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(min-content, 1fr)); gap: 0; margin-inline: calc(-1 * var(--ds-space-3)); }
   .fig-controls .fig-rail:has(> :nth-child(5):last-child) button { min-width: 44px; padding-inline: 0; overflow-wrap: break-word; }
 }
+/* No name is left alone on a row: four go two by two on a phone, six share one
+   row from 640. */
+@media not all and (min-width: 640px) {
+  .fig-rail:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 640px) {
+  .fig-rail:has(> :nth-child(6):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
 
 /* The result panel, the part that changes, sits on the stop's tint. */
 .fig.is-live .fig-panels,
