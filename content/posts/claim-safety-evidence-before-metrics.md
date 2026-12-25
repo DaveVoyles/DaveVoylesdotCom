@@ -19,8 +19,6 @@ alt = "Balance scale on a pale pink background."
 caption = "Agents sound finished. Sounding finished is not the same as true."
 +++
 
-This is **part 5** of the [Agent production system](/posts/agent-production-system/) series. Previous: [From Xbox SLAs to agent fleets](/posts/what-xbox-taught-me-about-ai-agents/).
-
 Agents sound finished. Sounding finished is not the same as true, and that gap is where public trust goes if you let a fluent draft decide what ships.
 
 Claim safety is the habit of tying every public number, title, and authorship line to evidence. Authorship here means who made a thing. Running someone else's tool is not the same as making it. If an agent can write a blog post, open a change, or rewrite a résumé (a one-page story of your work for a job), it can also print a confident lie in the same calm tone it uses for a careful truth. The fix is not "please be careful" in the instructions. The fix is a gate: **block, or stop for a person**. Do not ship.

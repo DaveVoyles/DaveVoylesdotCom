@@ -18,7 +18,7 @@ social = "/images/posts/human-approval-merge-button-drawn-social.png"
 alt = "Push button on a pale coral background."
 +++
 
-This is **part 2** of the [Agent production system](/posts/agent-production-system/) series. Previous: [Eval gates are not optional theater](/posts/eval-gates-not-theater/). On the About page: [Human approval](/about/?node=human).
+On the About page: [Human approval](/about/?node=human).
 
 People picture a factory with the lights out and nobody on the floor. That is not what I run, and it is not what I want. A factory that never stops for a person also never stops for a bad idea dressed up as a tidy edit.
 
