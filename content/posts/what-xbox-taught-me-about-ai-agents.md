@@ -82,7 +82,7 @@ Publishing had the same shape at a different speed. Getting a game package from 
 
 Helpers make the typing cheap. They do not make the judgment free.
 
-This is part 4 of the [Agent production system](/posts/agent-production-system/) series. The previous part is [where the helpers live](/posts/where-my-agents-live/). The map is the [agent production cluster](/about/?cluster=agents), especially the [coordinator](/about/?node=orchestrator), the [checks](/about/?node=eval), and [human approval](/about/?node=human).
+The map is the [agent production cluster](/about/?cluster=agents), especially the [coordinator](/about/?node=orchestrator), the [checks](/about/?node=eval), and [human approval](/about/?node=human).
 
 ## Same day, two systems
 
