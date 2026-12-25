@@ -63,6 +63,10 @@ function strip(body) {
   return kept.join('\n').replace(/(`+)[^`\n]*?\1/g, '');
 }
 
+// A figure shortcode and everything inside it. Its bold and words are figure
+// markup, not prose.
+const FIGURE = /\{\{[<%]\s*(toggle|stepper|scrubber|pinned|once|sorter)(?=[\s>%])[\s\S]*?\{\{[<%]\s*\/\s*\1\s*[%>]\}\}/g;
+
 const norm = (s) => s.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
 
 function h2s(text) {
@@ -125,7 +129,7 @@ posts.forEach((p, idx) => {
   const r = scan(p.text, 'md');
   if (r.score >= SCORE_LIMIT) add('score', `tells score ${r.score} (limit is under ${SCORE_LIMIT})`);
 
-  const prose = p.text.replace(/^#{1,6}[ \t].*$/gm, '');
+  const prose = p.text.replace(FIGURE, '').replace(/^#{1,6}[ \t].*$/gm, '');
   const words = (prose.match(/\S+/g) || []).length;
   const bold = (prose.match(/\*\*[^*\n]+?\*\*|__[^_\n]+?__/g) || []).length;
   const allowed = Math.max(1, Math.floor(words / WORDS_PER_BOLD));

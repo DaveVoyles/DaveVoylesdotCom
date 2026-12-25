@@ -110,7 +110,9 @@ Markdown.
 {{< /deeper >}}
 ```
 
-A closed "Go deeper" fold-out. `id` is its address (`#starter-file`);
+A "Go deeper" fold-out, closed unless it has `open="true"`, which makes
+it start open (the reader can still close it). Any other value of `open`
+stops the build. `id` is its address (`#starter-file`);
 without it the address is `deeper-` and the title
 (`#deeper-the-real-file`), and without either it is numbered by
 position, which moves when the page changes. A second fold-out with the
@@ -194,7 +196,9 @@ markdown, no steps, and works on any post, not only a guide.
 
 Write every step so it reads on its own. With no script the page shows
 all of them, one under the other, and that is also what search reads.
-The reader test reads figure text as main line.
+The reader test reads figure text as main line. The voice check's bold
+rule counts neither the words nor the bold inside a figure shortcode,
+`sorter` included; its other rules still read that text.
 
 ### Sorter
 
