@@ -31,22 +31,22 @@ Think **factory floor**, not chatbot:
 
 {{< stepper title="The factory line" ask="Every job travels the line." >}}
 {{< step label="Arrives" >}}
-> Work arrives (a request, a task on the board, a document to produce).
+Work arrives (a request, a task on the board, a document to produce).
 {{< /step >}}
 {{< step label="Assign" >}}
-> An **orchestrator**, the coordinator, hands the job to a specialist agent.
+An **orchestrator**, the coordinator, hands the job to a specialist agent.
 {{< /step >}}
 {{< step label="Work" >}}
-> Agents use **skills and tools**, and look things up: they don’t invent from nothing when a source exists.
+Agents use **skills and tools**, and look things up: they don’t invent from nothing when a source exists.
 {{< /step >}}
 {{< step label="Check" >}}
-> **Checks** (I call them eval gates) test the result before it counts: does it work, does it follow the rules, is every number in it provable?
+**Checks** (I call them eval gates) test the result before it counts: does it work, does it follow the rules, is every number in it provable?
 {{< /step >}}
 {{< step label="Approve" >}}
-> **Human approval**: anything that cannot be undone, or could break a lot if it went wrong, stops for my yes.
+**Human approval**: anything that cannot be undone, or could break a lot if it went wrong, stops for my yes.
 {{< /step >}}
 {{< step label="Run" >}}
-> Computers at home and in the cloud run the whole thing; **dashboards** show what is happening.
+Computers at home and in the cloud run the whole thing; **dashboards** show what is happening.
 {{< /step >}}
 {{< /stepper >}}
 
@@ -69,13 +69,13 @@ I **extend and operate** multi-agent platforms and skill fleets. I do **not** cl
 
 {{< toggle title="Where does the work stop?" ask="Pick a case." >}}
 {{< step label="A change" >}}
-> **Eval gates**: automatic checks every change must pass before it goes in.
+**Eval gates**: automatic checks every change must pass before it goes in.
 {{< /step >}}
 {{< step label="An unsure check" >}}
-> If a check cannot decide, the work stops rather than guesses. Green is not theater.
+If a check cannot decide, the work stops rather than guesses. Green is not theater.
 {{< /step >}}
 {{< step label="A big risk" >}}
-> **Human approval**: a hard stop whenever a mistake could break a lot: overwriting shared work, exposing a password, changing something that cannot be undone, or a check result nobody can interpret.
+**Human approval**: a hard stop whenever a mistake could break a lot: overwriting shared work, exposing a password, changing something that cannot be undone, or a check result nobody can interpret.
 {{< /step >}}
 {{< /toggle >}}
 
@@ -87,7 +87,7 @@ I **extend and operate** multi-agent platforms and skill fleets. I do **not** cl
 
 This is the program-manager muscle I brought from Xbox: knowing the critical path, pricing the risk, and making the judgment call, applied to agents instead of only human teams.
 
-{{< deeper title="The computers, and the pages that show status" id="computers" >}}
+{{< deeper title="The computers, and the pages that show status" id="the-computers-and-the-pages-that-show-status" >}}
 - **The home computers**: 20+ production containers (small programs, running under Docker) across the computers at home that I operate, including the agents themselves and the services that support them, all with cautious default settings.
 - **The cloud (Azure)**: the other half of the running surface, where work meets real deadlines and uptime promises.
 - **Dashboards**: web pages that show the system’s status at a glance. They support the system; they are not the point of it.
@@ -103,7 +103,7 @@ This is the program-manager muscle I brought from Xbox: knowing the critical pat
 
 **Stops rather than guesses.** When a step is ambiguous or could destroy something, the default is to stop and escalate. Autonomy is earned one kind of action at a time, not granted with a global “agents can do anything” switch.
 
-{{< deeper title="How this connects to Xbox-scale work" id="xbox-scale-work" >}}
+{{< deeper title="How this connects to Xbox-scale work" id="how-this-connects-to-xbox-scale-work" >}}
 The same execution rigor shows up in platform programs I led at Xbox/Microsoft:
 
 - Legacy commerce retirement protecting roughly **$50M** annual revenue, zero downtime.
