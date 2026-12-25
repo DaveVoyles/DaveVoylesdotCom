@@ -2,14 +2,13 @@
 
 **State (2026-12-25, Claude MBP-2):** [Plan 0009](docs/design/0009-agent-field-guide.md) is approved under the standing rule and its cards are the repository's issues labelled `plan:0009`. It turns the site into a field guide to AI agents: one line of eight stops, one look that Dave picks from three live mock-ups, covers drawn in code, and showpiece motion. Read the plan's "What a visitor sees at each stage" table before touching the menu, the home page or the map.
 
-**Cards:** D1 to D17, D22 to D25, D27, D28, D29 and D32 are done (D22 and D23 are the rebuilt stop 2 and stop 3 guides, live on Dave's go; D24 is the rebuilt stop 5 guide, live since pull request 365; D25 is the rebuilt stop 6 guide, live since pull request 367; D13 is the new stop 1 guide, live since pull request 368; D15 is the new stop 8 guide, live since pull request 371; D14 is the new stop 4 guide, published on Dave's go by the change that records it here). The Grok Build rename in the stop 2 and stop 5 guides is live (pull request 366). The map, stop pages and reading progress are built and sit behind `params.guideMap`, off until Dave says so; the new guides for stops 1, 4 and 8 that it waited on are published with this change.
+**Cards:** D1 to D17, D22 to D29 and D32 are done (D22 and D23 are the rebuilt stop 2 and stop 3 guides, live on Dave's go; D24 is the rebuilt stop 5 guide, live since pull request 365; D25 is the rebuilt stop 6 guide, live since pull request 367; D13 is the new stop 1 guide, live since pull request 368; D15 is the new stop 8 guide, live since pull request 371; D14 is the new stop 4 guide, live since pull request 373; D26 is the rebuilt stop 7 guide, published on Dave's go by the change that records it here). The Grok Build rename in the stop 2 and stop 5 guides is live (pull request 366). The map, stop pages and reading progress are built and sit behind `params.guideMap`, off until Dave says so; every guide they list is published with this change.
 
 **Where the rest stands:**
 
-- Scenes (D18 to D21): merged, one for each of the eight stops. With this change the guides for stops 1 to 6 and 8 each show one. D19's card is still open, though both its scenes are now on published guides.
+- Scenes (D18 to D21): merged, one for each of the eight stops. With this change all eight guides show one. D19's card is still open, though both its scenes are now on published guides.
 - Story pictures: D29, D30 and D31 are merged (pull requests 358, 370 and 374). Issue 369 tracks figures on stops 6 and 7 whose words name colours or sides the drawing does not show.
-- Rebuilt guide for stop 7 (D26): still held as a private preview, waiting for Dave. Local only.
-- New guides for stops 1, 4 and 8 (D13 to D15): published on 2026-12-25 on Dave's go.
+- Guides: all eight are published (the five rebuilt ones, D22 to D26, and the three new ones, D13 to D15), each on Dave's go.
 
 **The look:** direction B, "Daylight Ribbon", light theme. Build to [`docs/design/0009-brief.md`](docs/design/0009-brief.md): tokens, approved wording, four changes to try, and the checks every page card runs before review.
 
@@ -21,7 +20,7 @@
 
 **Scheduled, not live until the date:** `the-brief-that-never-landed` on 2026-12-27 at 00:05 ET and `green-before-it-started` on 2026-12-31 at 00:05 ET. A production build hides future posts.
 
-**Waiting for Dave under plan 0009:** his read of each guide on a private preview before it is pushed (the plan's Held for Dave table). Guide text is never pushed to this public repository before his go.
+**Waiting for Dave under plan 0009:** switching the map on (H3 in the plan's Held for Dave table). As before, new or changed guide text is never pushed to this public repository before his go.
 
 **Open small items:**
 

@@ -31,6 +31,16 @@ Card D31. This was never shown on the page: it was the alt text of the second pi
 |---|---|---|
 | `content/posts/one-sleep-per-test.md` | "Both lanes side by side" | Not words the picture carried, and the lanes are not side by side on a phone. |
 
+Card D26, `content/posts/what-i-will-not-automate.md`. Five pictures were replaced by the two figures in the rebuilt guide, so their descriptions went with them. The four captions that showed under four of them are now lines inside the figure "Where the agent stops", with a full stop added (the second is split in two). The files stay in `static/images/posts/`.
+
+| Alt text | Caption |
+|---|---|
+| "Work path from start to finish. A person stands at the start and at the finish. Plans, code, and tests sit in the middle, where speed is fine." | none |
+| "Agent drafting an accomplishment list on one side; two people reviewing a final performance narrative behind a relationship-and-fairness gate on the other" | "Agents draft; humans own the relationship and the fairness" |
+| "Robot arm rewriting a project page from “we built this” to “we extend and operate,” blocked by a claim-invention gate tied to verified figures" | "Upstream authors keep credit. Operate and extend, don’t invent" |
+| "Night field after a game, two adult silhouettes at the edge of the lights. Tools do not own this conversation." | "I will not automate a Thursday-night conversation after a loss" |
+| "Two chairs across a closed folder; a third stool empty in the dark" | "A model cannot sit in that room" |
+
 ## Removed sentences
 
 | Post | Sentence | Why |
@@ -42,6 +52,16 @@ Card D31. This was never shown on the page: it was the alt text of the second pi
 | `content/posts/where-my-agents-live.md` | "This is part 3 of the [series on how I run that system](/posts/agent-production-system/). The part before it is [why a person still has the last say](/posts/human-approval-merge-button/)." | The series part and previous lines, removed on Dave's word, 2026-12-25. |
 | `content/posts/what-xbox-taught-me-about-ai-agents.md` | "This is part 4 of the [Agent production system](/posts/agent-production-system/) series. The previous part is [where the helpers live](/posts/where-my-agents-live/)." | The series part and previous lines, removed on Dave's word, 2026-12-25. |
 | `content/posts/claim-safety-evidence-before-metrics.md` | "This is **part 5** of the [Agent production system](/posts/agent-production-system/) series. Previous: [From Xbox SLAs to agent fleets](/posts/what-xbox-taught-me-about-ai-agents/)." | The series part and previous lines, removed on Dave's word, 2026-12-25. |
+| `content/posts/what-i-will-not-automate.md` | "This is **part 6** of the [Agent production system](/posts/agent-production-system/) series. Previous: [Claim safety](/posts/claim-safety-evidence-before-metrics/). Later: [GitHub tokens](/posts/dont-paste-your-github-key-in-chat/) and [the last click](/posts/landing-floor-without-a-github-app/)." | The whole series line, removed on Dave's word, 2026-12-25. |
+
+## Changed link texts
+
+On Dave's word, 2026-12-25, in `content/posts/what-i-will-not-automate.md`. The addresses did not change.
+
+| Was | Now | Address |
+|---|---|---|
+| "part 2" | "human approval" | `/posts/human-approval-merge-button/` |
+| "part 5" | "claim safety" | `/posts/claim-safety-evidence-before-metrics/` |
 
 ## Replaced when the map is switched on
 

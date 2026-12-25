@@ -120,6 +120,10 @@
 .scene-art--control[data-scene-level="lite"] .l-push { transform-origin: 62.31% 67.46%; animation: scene-push-arm 6s ease-in-out infinite; }
 .scene-art--control[data-scene-level="lite"] .l-palm { animation: scene-push-hand 6s ease-in-out infinite; }
 .scene-art--control[data-scene-level="lite"] .l-stamp { animation: scene-press 6s ease-in-out infinite; }
+/* The stamping arm bends at the elbow and its shoulder stays still. */
+.scene-art--control[data-scene-level="lite"] .l-stamp-upper { transform-origin: 50% 46.95%; animation: scene-press-upper 6s ease-in-out infinite; }
+.scene-art--control[data-scene-level="lite"] .l-stamp-fore { transform-origin: 46.67% 33.28%; animation: scene-press-fore 6s ease-in-out infinite; }
+.scene-art--control[data-scene-level="lite"] .l-stamp-elbow { animation: scene-press-elbow 6s ease-in-out infinite; }
 /* stop 8: one six second crossing, at an even speed, from half way */
 .scene-art--run[data-scene-level="lite"] .l-stars { animation: scene-twinkle 1.5s ease-in-out infinite alternate; }
 .scene-art--run[data-scene-level="lite"] .l-beam { transform-origin: 71.54% 29.63%; animation: scene-beam 6s ease-in-out infinite; }
@@ -365,6 +369,22 @@
 @keyframes scene-press {
   0%, 72%, 92%, 100% { transform: translateY(0); }
   80%, 84% { transform: translateY(10.03%); }
+}
+
+/* the upper arm swings on the shoulder; the forearm goes with the elbow */
+@keyframes scene-press-upper {
+  0%, 72%, 92%, 100% { transform: rotate(0deg); }
+  80%, 84% { transform: rotate(-35.5deg); }
+}
+
+@keyframes scene-press-fore {
+  0%, 72%, 92%, 100% { transform: translate(0, 0) rotate(0deg); }
+  80%, 84% { transform: translate(-3.85%, 5.97%) rotate(-55deg); }
+}
+
+@keyframes scene-press-elbow {
+  0%, 72%, 92%, 100% { transform: translate(0, 0); }
+  80%, 84% { transform: translate(-3.85%, 5.97%); }
 }
 
 /* stop 8 */
