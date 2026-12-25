@@ -1,0 +1,6 @@
+{{- /*
+  The result while every switch is on: {{< all-on >}} markdown {{< /all-on >}}
+  Only directly inside switches, once.
+*/ -}}
+{{- if not (and .Parent (eq .Parent.Name "switches")) -}}{{- errorf "all-on: only switches can hold it, at %s" .Position -}}{{- end -}}
+{{- .Parent.Store.Add "allOn" (slice (dict "body" (partial "figure-body.html" (dict "sc" . "inner" .Inner)))) -}}

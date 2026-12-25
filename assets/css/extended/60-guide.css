@@ -201,7 +201,8 @@
   cursor: pointer;
   transition: background-color var(--ds-dur-base) var(--ds-ease), color var(--ds-dur-base) var(--ds-ease);
 }
-.fig-controls button[aria-pressed="true"] { border-color: var(--ds-btn); background: var(--ds-btn); color: var(--ds-on-btn); }
+/* The active control takes the stop's tint; the ring is its text-safe shade. */
+.fig-controls button[aria-pressed="true"] { border-color: var(--ds-stop-text, var(--ds-ink)); background: var(--ds-stop-tint, var(--ds-canvas)); color: var(--ds-stop-text, var(--ds-ink)); box-shadow: inset 0 0 0 1px var(--ds-stop-text, var(--ds-ink)); }
 .fig-controls button[aria-disabled="true"] { border-style: dashed; color: var(--ds-ink-muted); cursor: default; }
 .fig-count { min-width: 4rem; text-align: center; font-size: var(--ds-fs-3); }
 .fig-controls input[type="range"] {
@@ -264,27 +265,42 @@
   border-color: var(--ds-stop);
   background: var(--ds-stop-tint);
   color: var(--ds-stop-text); /* same weight as the rest, or a tap would rewrap */
+  box-shadow: none;
 }
+
+/* The result panel, the part that changes, sits on the stop's tint. */
+.fig.is-live .fig-panels,
+.fig-results {
+  margin-top: var(--ds-space-5);
+  padding: var(--ds-space-4);
+  border: 1px solid var(--ds-stop, var(--ds-line-strong));
+  border-radius: 12px;
+  background: var(--ds-stop-tint, var(--ds-canvas));
+}
+.guide-body .fig.is-live .fig-panel { margin: 0; padding: 0; border: 0; }
+.fig.is-live .fig-panel > :first-child:not(.fig-label),
+.fig.is-live .fig-panel > .fig-label + * { margin-top: 0; }
 
 /* A quote inside a figure is the result bar. */
 .post-content .fig blockquote {
   margin: var(--ds-space-4) 0 0;
   padding: var(--ds-space-4);
   border: 0;
+  border-left: 4px solid var(--ds-stop, var(--ds-ink));
   border-radius: 12px;
-  background: var(--ds-ink);
-  color: var(--ds-on-btn);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  box-shadow: var(--ds-shadow-1);
   font-size: var(--ds-fs-4);
   font-weight: 600;
   line-height: 1.45;
 }
 .post-content .fig blockquote > p { margin: 0; }
-/* Prose colours links, bold and code navy: on the navy bar they take its own. */
+/* Prose colours links, bold and code its own way: in the bar they match it. */
 .post-content .fig blockquote :is(a, strong, em, code, del, li, h2, h3, h4),
 .post-content .fig blockquote li::marker { color: inherit; }
-.post-content .fig blockquote code { background: transparent; border-color: var(--ds-code-mark); }
+.post-content .fig blockquote code { background: transparent; border-color: var(--ds-line-strong); }
 .post-content .fig blockquote a { box-shadow: none; text-decoration: underline; text-underline-offset: 0.2em; }
-.post-content .fig blockquote a:focus-visible { outline-color: var(--ds-on-btn); }
 /* A narrow row: tighter, so a rule does not wrap when the longer word arrives. */
 @media not all and (min-width: 640px) {
   .post-content li.state { gap: var(--ds-space-2); padding-inline: var(--ds-space-3); }
@@ -359,6 +375,75 @@
   .fig--toggle.is-live .fig-controls { flex-direction: column; align-items: stretch; }
 }
 
+/* ---- On/off switches: a board (switches), or one under a stepper (mode) ---- */
+.fig-switches,
+.fig-switch { display: none; }
+.is-live .fig-switches { display: grid; gap: var(--ds-space-2); margin-top: var(--ds-space-4); }
+@media (min-width: 640px) {
+  .is-live .fig-switches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* The whole row is the target; the box itself is drawn as the switch. */
+.post-content .is-live .fig-switch {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  min-height: 52px;
+  padding: var(--ds-space-2) var(--ds-space-4);
+  border: 1px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-full);
+  font: 600 var(--ds-fs-3) / 1.25 var(--ds-font-body);
+  cursor: pointer;
+  transition: background-color var(--ds-dur-base) var(--ds-ease), border-color var(--ds-dur-base) var(--ds-ease);
+}
+.post-content .is-live .fig-switch:has(:checked) { border-color: var(--ds-stop-text, var(--ds-ink)); background: var(--ds-stop-tint, var(--ds-canvas)); color: var(--ds-stop-text, var(--ds-ink)); }
+.fig-switch input {
+  flex: none;
+  position: relative;
+  width: 44px;
+  height: 26px;
+  margin: 0;
+  border: 2px solid var(--ds-ink-muted);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-surface);
+  appearance: none;
+  cursor: pointer;
+}
+.fig-switch input::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ds-ink-muted);
+  transition: transform var(--ds-dur-fast) var(--ds-ease);
+}
+.fig-switch input:checked { border-color: var(--ds-stop-text, var(--ds-ink)); background: var(--ds-stop-text, var(--ds-ink)); }
+.fig-switch input:checked::before { background: var(--ds-surface); transform: translateX(18px); }
+.fig-mode .fig-switch { width: fit-content; }
+.fig-mode { margin-top: var(--ds-space-4); }
+.fig-mode .fig-results { margin-top: var(--ds-space-3); }
+.guide-body .fig-line > .fig-label { margin: 0 0 var(--ds-space-1); }
+.fig .fig-line > :first-child,
+.fig .fig-line > .fig-label + * { margin-top: 0; }
+.fig-line > :last-child { margin-bottom: 0; }
+.fig-line + .fig-line { margin-top: var(--ds-space-4); }
+/* One switch has two states, so they share a cell and nothing moves. A board
+   shows only the lines that apply, under its switches. */
+.fig-mode.is-live .fig-results { display: grid; grid-template-columns: minmax(0, 1fr); }
+.fig-mode.is-live .fig-line { grid-area: 1 / 1; margin: 0; visibility: hidden; }
+.fig-mode.is-live .fig-line.is-current { visibility: visible; }
+.fig--switches.is-live .fig-line { display: none; margin-top: 0; }
+.fig--switches.is-live .fig-line.is-current { display: block; }
+.fig--switches.is-live .fig-line.is-current ~ .fig-line.is-current { margin-top: var(--ds-space-4); }
+
+/* A short arrival when the reader changes what a figure shows. */
+@media (prefers-reduced-motion: no-preference) {
+  .is-changed .fig-panel.is-current,
+  .is-changed .fig-line.is-current { animation: fig-arrive var(--ds-dur-base) var(--ds-ease); }
+}
+
 /* ---- Sorter: safe or not yet (layouts/shortcodes/sorter.html) ---- */
 .sort-jobs { display: grid; gap: var(--ds-space-2); margin-top: var(--ds-space-5); }
 .post-content details.sort-job {
@@ -385,6 +470,26 @@
 .guide-body .sort-answer > .state-chip { display: inline-block; margin-bottom: var(--ds-space-2); }
 .sort-job--safe .state-chip { background: var(--ds-stop-text, var(--ds-ink)); color: var(--ds-on-btn); }
 .sort-job--not-yet .state-chip { border: 1px solid var(--ds-line-strong); background: var(--ds-canvas); }
+/* An opened row also carries its state at a glance: a tick, or a dashed ring
+   with a bar. The chip below says it in words. */
+.post-content details.sort-job[open] summary::after {
+  content: "";
+  float: right;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  margin-left: var(--ds-space-3);
+  border-radius: 50%;
+}
+.post-content details.sort-job--safe[open] summary::after {
+  background: var(--ds-stop-text, var(--ds-ink));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 0a12 12 0 1 1 0 24 12 12 0 0 1 0-24zM6 12.5l4.2 4.2L18.4 8.5l-2-2-6.2 6.2L8 10.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 0a12 12 0 1 1 0 24 12 12 0 0 1 0-24zM6 12.5l4.2 4.2L18.4 8.5l-2-2-6.2 6.2L8 10.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.post-content details.sort-job--not-yet[open] summary::after {
+  border: 2px dashed var(--ds-ink-muted);
+  background: linear-gradient(var(--ds-ink-muted), var(--ds-ink-muted)) center / 10px 2px no-repeat;
+}
 
 /* ---- Animate once (stories) ---- */
 .fig-once-body { margin-top: var(--ds-space-4); }

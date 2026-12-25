@@ -1,0 +1,9 @@
+{{- /*
+  The markdown inside a switch or all-on, ready to show. Arguments: sc (the
+  shortcode context) and inner (its .Inner, which the shortcode's own template
+  has to read for Hugo to allow a closing tag). Nothing may be empty or dropped.
+*/ -}}
+{{- if not (trim .inner " \r\n\t") -}}{{- errorf "%s: needs words inside, at %s" .sc.Name .sc.Position -}}{{- end -}}
+{{- $body := .inner | .sc.Page.RenderString (dict "display" "block") -}}
+{{- if in (string $body) "raw HTML omitted" -}}{{- errorf "%s: a shortcode or raw HTML inside would be dropped, at %s" .sc.Name .sc.Position -}}{{- end -}}
+{{- return (partial "state-rows.html" $body) -}}

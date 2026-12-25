@@ -133,6 +133,44 @@ Placeholder reason.
 {{< /job >}}
 {{< /sorter >}}
 
+{{< switches title="Placeholder switches" ask="Turn one off." >}}
+{{< switch label="Placeholder one" >}}
+Placeholder line for the first switch off.
+{{< /switch >}}
+{{< switch label="Placeholder two" >}}
+Placeholder line for the second switch off.
+{{< /switch >}}
+{{< switch label="Placeholder three" >}}
+Placeholder line for the third switch off.
+{{< /switch >}}
+{{< switch label="Placeholder four" >}}
+Placeholder line for the fourth switch off.
+{{< /switch >}}
+{{< all-on >}}
+> Placeholder line while all four are on.
+{{< /all-on >}}
+{{< /switches >}}
+
+{{< stepper title="Placeholder stepper with a switch" >}}
+{{< step label="First" >}}
+Placeholder text for the first step.
+{{< /step >}}
+{{< step label="Second" >}}
+Placeholder text for the second step.
+{{< /step >}}
+{{< step label="Third" >}}
+Placeholder text for the third step.
+{{< /step >}}
+{{< mode >}}
+{{< step label="Placeholder on" >}}
+> Placeholder line while the switch is on.
+{{< /step >}}
+{{< step label="Placeholder off" >}}
+> Placeholder line while the switch is off.
+{{< /step >}}
+{{< /mode >}}
+{{< /stepper >}}
+
 {{< deeper title="Placeholder file" >}}
 Placeholder text inside a fold-out.
 

@@ -1,0 +1,12 @@
+{{- /*
+  One on/off switch under a stepper:
+  {{< mode >}} {{< step label="on name" >}}..{{< /step >}}
+               {{< step label="off name" >}}..{{< /step >}} {{< /mode >}}
+  The first step is what shows while the switch is on, and its label names the
+  switch. Only directly inside stepper, which writes it under the steps.
+*/ -}}
+{{- if not (and .Parent (eq .Parent.Name "stepper")) -}}{{- errorf "mode: only a stepper can hold it, at %s" .Position -}}{{- end -}}
+{{- if trim .Inner " \r\n\t" -}}{{- errorf "mode: only steps go inside; other words would be dropped, at %s" .Position -}}{{- end -}}
+{{- $states := .Store.Get "steps" | default slice -}}
+{{- if ne (len $states) 2 -}}{{- errorf "mode: needs exactly two steps, on then off, at %s" .Position -}}{{- end -}}
+{{- .Parent.Store.Add "modes" (slice (dict "states" $states)) -}}

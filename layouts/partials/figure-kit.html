@@ -41,4 +41,16 @@
 <div class="fig-panel{{ if not $i }} is-current{{ end }}" data-label="{{ $s.label }}"><p class="fig-label">{{ $s.label }}</p>{{ $s.body }}</div>
 {{- end }}
 </div>
+{{- /* A stepper's one switch: the first state shows while it is on. */}}
+{{- range $sc.Store.Get "modes" }}
+{{- $on := index .states 0 }}
+{{- $off := index .states 1 }}
+<div class="fig-mode" data-flip>
+<label class="fig-switch"><input type="checkbox" role="switch" checked><span>{{ $on.label }}</span></label>
+<div class="fig-results" aria-live="polite">
+<div class="fig-line fig-line--on is-current"><p class="fig-label">{{ $on.label }}</p>{{ $on.body }}</div>
+<div class="fig-line fig-line--off" data-off="0"><p class="fig-label">{{ $off.label }}</p>{{ $off.body }}</div>
+</div>
+</div>
+{{- end }}
 </section>
