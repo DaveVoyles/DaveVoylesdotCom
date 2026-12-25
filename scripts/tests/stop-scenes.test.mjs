@@ -62,7 +62,27 @@ const spread = (points, axis) =>
   points.reduce(([low, high], p) => [Math.min(low, p[axis]), Math.max(high, p[axis])], [Infinity, -Infinity]);
 
 test("every stop with a scene is checked", () => {
-  assert.deepEqual(STOPS.toSorted(), ["brief", "check", "delegate", "equip", "meet", "remember"]);
+  assert.deepEqual(STOPS.toSorted(), ["brief", "check", "control", "delegate", "equip", "meet", "remember", "run"]);
+});
+
+test("control: the request goes from the waiting pile, under the stamp, to the approved pile", async () => {
+  // the moving sheet is the one four-cornered fill outlined 2.5 wide
+  const frames = (await record("control")).map((shapes) =>
+    spread(shapes.find((s) => s.width === 2.5 && s.colour === "--ds-ink" && s.points.length === 4).points, 0)[0]);
+  assert.ok(Math.min(...frames) < 90, "waiting pile");
+  assert.ok(Math.max(...frames) > 215, "approved pile");
+});
+
+test("run: the parcel goes from the store to the lighthouse and never shows on the way back", async () => {
+  // the parcel is the one four-cornered fill outlined 2.7 wide
+  const parcels = (await record("run")).map((shapes) => shapes.find((s) => s.width === 2.7 && s.colour === "--ds-ink" && s.points.length === 4));
+  const middle = parcels.map((p) => (spread(p.points, 0)[0] + spread(p.points, 0)[1]) / 2);
+  const seen = middle.filter((_, i) => parcels[i].alpha > 0.9);
+  assert.ok(Math.min(...seen) < 60, `starts in the store, at ${Math.min(...seen).toFixed(1)}`);
+  assert.ok(Math.max(...seen) > 265, `ends in the tower, at ${Math.max(...seen).toFixed(1)}`);
+  // it only comes and goes behind the store or the tower, never in the open
+  const turns = middle.filter((_, i) => i && parcels[i].alpha !== parcels[i - 1].alpha);
+  assert.ok(turns.length > 0 && turns.every((x) => x < 60 || x > 260), `appears or goes at ${turns.map((x) => x.toFixed(0))}`);
 });
 
 for (const id of STOPS) {

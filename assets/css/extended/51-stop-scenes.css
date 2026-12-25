@@ -21,6 +21,9 @@
 
 .stop-scene > .scene-art > span,
 .stop-scene > .scene-art > span > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* a stop with no guide has a wider box: its layers stay the drawing's own shape,
+   in the middle, so a share of a layer is still a share of the viewBox */
+.stop-guide--alone .stop-scene > .scene-art > span { aspect-ratio: 16 / 9; width: auto; margin: 0 auto; }
 
 /* the drawing only: the pause button's icon is an svg in the same box */
 .stop-scene .scene-art svg { stroke: var(--ds-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
@@ -38,6 +41,14 @@
 .stop-scene .sc-band { fill: var(--ds-stop); fill-opacity: 0.16; stroke: none; }
 .stop-scene .sc-shade { fill: var(--ds-stop-text); fill-opacity: 0.16; stroke: none; }
 .stop-scene .sc-tread { fill: none; stroke-dasharray: 8 8; }
+/* a sleeve is the stop colour with an ink edge: two strokes of one path */
+.stop-scene .sc-sleeve-edge { fill: none; stroke: var(--ds-ink); stroke-width: 11; }
+.stop-scene .sc-sleeve { fill: none; stroke: var(--ds-stop); stroke-width: 6; }
+/* square ends: a sleeve that is stretched must not grow a long round cap */
+.stop-scene .sc-sleeve-edge,
+.stop-scene .sc-sleeve { stroke-linecap: butt; }
+/* a lamp's beam */
+.stop-scene .sc-beam { fill: var(--ds-stop); fill-opacity: 0.3; stroke: none; }
 .scene-art--brief .sc-route { stroke-width: 6; stroke-dasharray: 10 9; }
 /* at rest the ring reads as a stray oval, so only the motion shows it */
 .scene-art--brief > .l-ring { opacity: 0; }
@@ -74,15 +85,15 @@
 .scene-art--equip[data-scene-level="lite"] .l-tool-3 { animation: scene-rise 1.5s ease-in-out -0.6s infinite alternate; }
 
 /* stop 5: one six second story, each part's first frame the picture at rest.
-   The jobs are sent farthest first, 22% of the cycle (1.32s) apart, so the arms
-   share one animation, each starting that much later. */
+   The helpers set the last jobs down behind the belt, then the next are sent
+   farthest first, 22% of the cycle (1.32s) apart. */
 .scene-art--delegate[data-scene-level="lite"] .l-hand { animation: scene-next-job 6s ease-in-out infinite; }
 .scene-art--delegate[data-scene-level="lite"] .l-job-1 { animation: scene-job-1 6s ease-in-out infinite; }
 .scene-art--delegate[data-scene-level="lite"] .l-job-2 { animation: scene-job-2 6s ease-in-out infinite; }
 .scene-art--delegate[data-scene-level="lite"] .l-job-3 { animation: scene-job-3 6s ease-in-out infinite; }
-.scene-art--delegate[data-scene-level="lite"] .l-arms-1 { animation: scene-reach 6s ease-in-out -3.36s infinite; }
-.scene-art--delegate[data-scene-level="lite"] .l-arms-2 { animation: scene-reach 6s ease-in-out -4.68s infinite; }
-.scene-art--delegate[data-scene-level="lite"] .l-arms-3 { animation: scene-reach 6s ease-in-out infinite; }
+.scene-art--delegate[data-scene-level="lite"] .l-arms-1 { animation: scene-reach-1 6s ease-in-out infinite; }
+.scene-art--delegate[data-scene-level="lite"] .l-arms-2 { animation: scene-reach-2 6s ease-in-out infinite; }
+.scene-art--delegate[data-scene-level="lite"] .l-arms-3 { animation: scene-reach-3 6s ease-in-out infinite; }
 .scene-art--delegate[data-scene-level="lite"] .l-tread { animation: scene-tread 1s linear infinite; }
 .scene-art--delegate[data-scene-level="lite"] .l-boss { animation: scene-nod 1.6s ease-in-out infinite alternate; }
 /* stop 6: one six second story, each part's first frame the picture at rest */
@@ -93,6 +104,25 @@
 .scene-art--check[data-scene-level="lite"] .l-tick-2 { animation: scene-tick-2 6s ease-in-out infinite; }
 .scene-art--check[data-scene-level="lite"] .l-tick-3 { animation: scene-tick-3 6s ease-in-out infinite; }
 .scene-art--check[data-scene-level="lite"] .l-badge { transform-origin: 29.2% 35.1%; animation: scene-stamp 6s ease-in-out infinite; }
+/* stop 7: one six second story, each part's first frame the picture at rest */
+.scene-art--control[data-scene-level="lite"] .l-sign { transform-origin: 32.56% 33.28%; animation: scene-beat 6s ease-in-out infinite; }
+.scene-art--control[data-scene-level="lite"] .l-head { animation: scene-agree 6s ease-in-out infinite; }
+.scene-art--control[data-scene-level="lite"] .l-slip { animation: scene-request 6s ease-in-out infinite; }
+.scene-art--control[data-scene-level="lite"] .l-mark { animation: scene-mark 6s ease-in-out infinite; }
+.scene-art--control[data-scene-level="lite"] .l-reach { transform-origin: 17.18% 57.89%; animation: scene-ask-arm 6s ease-in-out infinite; }
+.scene-art--control[data-scene-level="lite"] .l-grip { animation: scene-ask-hand 6s ease-in-out infinite; }
+.scene-art--control[data-scene-level="lite"] .l-push { transform-origin: 61.79% 60.63%; animation: scene-push-arm 6s ease-in-out infinite; }
+.scene-art--control[data-scene-level="lite"] .l-palm { animation: scene-push-hand 6s ease-in-out infinite; }
+.scene-art--control[data-scene-level="lite"] .l-stamp { animation: scene-press 6s ease-in-out infinite; }
+/* stop 8: one six second crossing, at an even speed, from half way */
+.scene-art--run[data-scene-level="lite"] .l-stars { animation: scene-twinkle 1.5s ease-in-out infinite alternate; }
+.scene-art--run[data-scene-level="lite"] .l-beam { transform-origin: 77.18% 29.63%; animation: scene-beam 6s ease-in-out infinite; }
+.scene-art--run[data-scene-level="lite"] .l-boat { animation: scene-sail 6s linear infinite; }
+.scene-art--run[data-scene-level="lite"] .l-reach { transform-origin: 45.13% 59.26%; animation: scene-load-arm 6s linear infinite; }
+.scene-art--run[data-scene-level="lite"] .l-parcel { animation: scene-parcel 6s linear infinite; }
+.scene-art--run[data-scene-level="lite"] .l-grip { animation: scene-load-hand 6s linear infinite; }
+.scene-art--run[data-scene-level="lite"] .l-clock { transform-origin: 11.79% 39.66%; animation: scene-hour 6s linear infinite; }
+.scene-art--run[data-scene-level="lite"] .l-waves { animation: scene-swell 3s ease-in-out infinite alternate; }
 
 /* after the shorthands above and more specific than them, or they reset it */
 .stop-scene > .scene-art[data-scene-level="lite"][data-scene-state] > span { animation-play-state: paused; }
@@ -123,11 +153,12 @@
   18%, 24%, 40%, 46%, 62%, 68% { opacity: 0; }
 }
 
-/* A job's way: held, done, then back in the hand (out of sight), onto the belt,
-   along it to its helper and up. */
+/* A job's way: held, set down behind the belt, then back in the hand (out of
+   sight), onto the belt, along it to its helper and up. */
 @keyframes scene-job-3 {
-  0%, 10% { transform: translate(0, 0); opacity: 1; }
-  16% { transform: translate(0, 0); opacity: 0; }
+  0%, 8% { transform: translate(0, 0); opacity: 1; }
+  16% { transform: translate(0, 17.32%); opacity: 1; }
+  16.5% { transform: translate(0, 17.32%); opacity: 0; }
   17%, 17.9% { transform: translate(-39.74%, 2.74%); opacity: 0; }
   18% { transform: translate(-39.74%, 2.74%); opacity: 1; }
   22% { transform: translate(-36.92%, 7.29%); opacity: 1; }
@@ -136,8 +167,9 @@
 }
 
 @keyframes scene-job-2 {
-  0%, 10% { transform: translate(0, 0); opacity: 1; }
-  16% { transform: translate(0, 0); opacity: 0; }
+  0%, 8% { transform: translate(0, 0); opacity: 1; }
+  16% { transform: translate(0, 17.32%); opacity: 1; }
+  16.5% { transform: translate(0, 17.32%); opacity: 0; }
   17%, 39.9% { transform: translate(-24.87%, 2.74%); opacity: 0; }
   40% { transform: translate(-24.87%, 2.74%); opacity: 1; }
   44% { transform: translate(-22.05%, 7.29%); opacity: 1; }
@@ -146,8 +178,9 @@
 }
 
 @keyframes scene-job-1 {
-  0%, 10% { transform: translate(0, 0); opacity: 1; }
-  16% { transform: translate(0, 0); opacity: 0; }
+  0%, 8% { transform: translate(0, 0); opacity: 1; }
+  16% { transform: translate(0, 17.32%); opacity: 1; }
+  16.5% { transform: translate(0, 17.32%); opacity: 0; }
   17%, 61.9% { transform: translate(-10%, 2.74%); opacity: 0; }
   62% { transform: translate(-10%, 2.74%); opacity: 1; }
   66% { transform: translate(-7.18%, 7.29%); opacity: 1; }
@@ -155,10 +188,25 @@
   86%, 100% { transform: translate(0, 0); opacity: 1; }
 }
 
-/* timed for the first job sent (18% to 42%) */
-@keyframes scene-reach {
-  0%, 30%, 42%, 100% { transform: translateY(0); }
+/* each helper's arms go down with the job they set down, and again to lift the
+   next one */
+@keyframes scene-reach-3 {
+  0%, 8%, 30%, 42%, 100% { transform: translateY(0); }
+  14%, 16% { transform: translateY(7.29%); }
+  22% { transform: translateY(0); }
   34%, 37% { transform: translateY(7.29%); }
+}
+
+@keyframes scene-reach-2 {
+  0%, 8%, 22%, 52%, 64%, 100% { transform: translateY(0); }
+  14%, 16% { transform: translateY(7.29%); }
+  56%, 59% { transform: translateY(7.29%); }
+}
+
+@keyframes scene-reach-1 {
+  0%, 8%, 22%, 74%, 86%, 100% { transform: translateY(0); }
+  14%, 16% { transform: translateY(7.29%); }
+  78%, 81% { transform: translateY(7.29%); }
 }
 
 /* one dash and its gap, so the loop has no seam */
@@ -228,6 +276,121 @@
   46% { transform: translateX(54.36%) scale(1); opacity: 0; }
   47%, 84% { transform: translateX(0) scale(1.5); opacity: 0; }
   90%, 100% { transform: translateX(0) scale(1); opacity: 1; }
+}
+
+/* stop 7: the sign beats while the request waits for its stamp */
+@keyframes scene-beat {
+  0%, 56%, 68%, 80%, 100% { transform: scale(1); }
+  62%, 74% { transform: scale(1.15); }
+}
+
+@keyframes scene-agree {
+  0%, 72%, 94%, 100% { transform: translateY(0); }
+  80%, 86% { transform: translateY(1.82%); }
+}
+
+/* on to the approved pile, then from the waiting pile back under the stamp; both
+   piles end in a sheet like this one, so the jump between them does not show */
+@keyframes scene-request {
+  0%, 12% { transform: translate(0, 0); }
+  30%, 31.9% { transform: translate(22.05%, -3.65%); }
+  32%, 36% { transform: translate(-20%, -3.65%); }
+  56%, 100% { transform: translate(0, 0); }
+}
+
+@keyframes scene-mark {
+  0%, 12% { transform: translate(0, 0); opacity: 1; }
+  30%, 31.9% { transform: translate(22.05%, -3.65%); opacity: 1; }
+  32%, 36% { transform: translate(-20%, -3.65%); opacity: 0; }
+  56%, 80% { transform: translate(0, 0); opacity: 0; }
+  81%, 100% { transform: translate(0, 0); opacity: 1; }
+}
+
+@keyframes scene-ask-arm {
+  0%, 36%, 70%, 100% { transform: translateY(0) scaleX(1); }
+  56%, 60% { transform: translateY(3.65%) scaleX(4.9); }
+}
+
+@keyframes scene-ask-hand {
+  0%, 36%, 70%, 100% { transform: translate(0, 0); }
+  56%, 60% { transform: translate(20%, 3.65%); }
+}
+
+@keyframes scene-push-arm {
+  0%, 12%, 40%, 100% { transform: scaleX(1); }
+  30%, 32% { transform: scaleX(-1.263); }
+}
+
+@keyframes scene-push-hand {
+  0%, 12%, 40%, 100% { transform: translateX(0); }
+  30%, 32% { transform: translateX(22.05%); }
+}
+
+@keyframes scene-press {
+  0%, 72%, 92%, 100% { transform: translateY(0); }
+  80%, 84% { transform: translateY(10.03%); }
+}
+
+/* stop 8 */
+@keyframes scene-twinkle {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+
+@keyframes scene-beam {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(-0.45); }
+}
+
+@keyframes scene-sail {
+  0%, 100% { transform: translateX(0); }
+  14%, 34% { transform: translateX(13.59%); }
+  56%, 78% { transform: translateX(-13.59%); }
+}
+
+/* the arm goes with the boat, and its length is how far out the hand is */
+@keyframes scene-load-arm {
+  0%, 100% { transform: translateX(0) scaleX(1); }
+  14%, 16% { transform: translateX(13.59%) scaleX(1); }
+  26%, 28% { transform: translateX(13.59%) scaleX(2); }
+  34% { transform: translateX(13.59%) scaleX(1); }
+  52% { transform: translateX(-8.65%) scaleX(1); }
+  56% { transform: translateX(-13.59%) scaleX(-0.2); }
+  62%, 64% { transform: translateX(-13.59%) scaleX(-2); }
+  74%, 78% { transform: translateX(-13.59%) scaleX(1); }
+}
+
+/* into the tower, unseen until it is back in the store, and out again */
+@keyframes scene-parcel {
+  0%, 100% { transform: translateX(0); opacity: 1; }
+  14%, 16% { transform: translateX(13.59%); opacity: 1; }
+  26%, 26.9% { transform: translateX(22.31%); opacity: 1; }
+  27% { transform: translateX(22.31%); opacity: 0; }
+  62.9% { transform: translateX(-39.74%); opacity: 0; }
+  63%, 64% { transform: translateX(-39.74%); opacity: 1; }
+  74%, 78% { transform: translateX(-13.59%); opacity: 1; }
+}
+
+@keyframes scene-load-hand {
+  0%, 100% { transform: translateX(0); }
+  14%, 16% { transform: translateX(13.59%); }
+  26%, 28% { transform: translateX(22.31%); }
+  34% { transform: translateX(13.59%); }
+  52% { transform: translateX(-8.65%); }
+  56% { transform: translateX(-24.05%); }
+  62%, 64% { transform: translateX(-39.74%); }
+  74%, 78% { transform: translateX(-13.59%); }
+}
+
+/* the clock reaches twelve as the boat leaves, at 78% */
+@keyframes scene-hour {
+  from { transform: rotate(79.2deg); }
+  to { transform: rotate(439.2deg); }
+}
+
+@keyframes scene-swell {
+  from { transform: translateX(-1.5%); }
+  to { transform: translateX(1.5%); }
 }
 
 @keyframes scene-float {

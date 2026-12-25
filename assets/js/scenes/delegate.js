@@ -40,8 +40,8 @@ const BELT = [
 
 // Where the job of the helper at `x`, sent at `sent`, is against where they hold it.
 function job(part, x, sent) {
-  // the three jobs in hands are done together, and the next round starts
-  if (part < 0.17) return { dx: 0, dy: 0, alpha: track(part, [[0.1, 1], [0.16, 0]]) };
+  // the helpers set the three jobs down behind the belt, and the next round starts
+  if (part < 0.165) return { dx: 0, dy: track(part, [[0.08, 0], [0.16, 38]]), alpha: 1, under: true };
   if (part < sent) return { dx: 111 - x, dy: 6, alpha: 0 };
   return {
     dx: track(part, [[sent, 111 - x], [sent + 0.04, 122 - x], [sent + 0.16, 0]]),
@@ -66,6 +66,17 @@ function draw(view, t) {
 
   ROUTES.forEach((route) => view.line(route.map(at(4)), colour.text, 4, { dash: [1, 9], offset: -t * 18 }));
 
+  // A job is a tile with two lines on it.
+  const tile = (x, y, alpha, width, z = -18) => {
+    view.face(rect(x - 15, y, 30, 24).map(at(z)), colour.stop, { shade: false, width, alpha });
+    [[9, 16], [16, 10]].forEach(([down, long]) => view.line([[x - 8, y + down], [x - 8 + long, y + down]].map(at(z - 1)), colour.surface, 3, { alpha }));
+  };
+  // the helpers' bodies reach down behind the belt
+  HELPERS.forEach((x) => view.face(rect(x - 15, 84, 30, 46).map(at(0)), colour.text, flat));
+  // and a job being set down goes behind it with them
+  const jobs = HELPERS.map((x, i) => ({ x, ...job(part, x, SENT[i]) }));
+  jobs.filter(({ under }) => under).forEach(({ x, dy, alpha }) => tile(x, 90 + dy, alpha, 2.4, -2));
+
   [122, 268].forEach((x) => view.line([[x, 150, 0], [x, 164, 0]], colour.ink, 7));
   view.slab(BELT.map(at(-14)), 28, colour.surface, colour.surface);
   [114, 152, 190, 228, 276].forEach((x) => view.face(round(x, 141, 7).map(at(-15)), colour.text, flat));
@@ -76,22 +87,17 @@ function draw(view, t) {
   view.line(bezier([82, 118], [90, 126], [100, 126], [110, 122]).map(at(-12)), colour.ink, 7);
   view.face(round(111, 122, 6).map(at(-13)), colour.surface, flat);
 
-  // A job is a tile with two lines on it.
-  const tile = (x, y, alpha, width) => {
-    view.face(rect(x - 15, y, 30, 24).map(at(-18)), colour.stop, { shade: false, width, alpha });
-    [[9, 16], [16, 10]].forEach(([down, long]) => view.line([[x - 8, y + down], [x - 8 + long, y + down]].map(at(-19)), colour.surface, 3, { alpha }));
-  };
   // The job waiting in the coordinator's hand (outlined 2.5, the helpers' 2.4).
   tile(111, 96, track(part, [[0.17, 1], [0.18, 0], [0.24, 0], [0.28, 1], [0.39, 1], [0.4, 0], [0.46, 0], [0.5, 1], [0.61, 1], [0.62, 0], [0.68, 0], [0.72, 1]]), 2.5);
-  HELPERS.forEach((x, i) => {
-    const { dx, dy, alpha } = job(part, x, SENT[i]);
-    tile(x + dx, 90 + dy, alpha, 2.4);
-  });
+  jobs.filter(({ under }) => !under).forEach(({ x, dx, dy, alpha }) => tile(x + dx, 90 + dy, alpha, 2.4));
 
-  // Each helper's arms reach down to the belt as their job arrives, and lift it.
+  // Each helper's arms go down with the job they set down, then again as the
+  // next one arrives, and lift it.
   HELPERS.forEach((x, i) => {
     const sent = SENT[i];
-    const down = track(part, [[sent + 0.12, 0], [sent + 0.16, 16], [sent + 0.19, 16], [sent + 0.24, 0]]);
+    const down = part < sent + 0.08
+      ? track(part, [[0.08, 0], [0.14, 16], [0.16, 16], [0.22, 0]])
+      : track(part, [[sent + 0.12, 0], [sent + 0.16, 16], [sent + 0.19, 16], [sent + 0.24, 0]]);
     [-1, 1].forEach((side) => {
       view.line([[x + side * 19, 70 + down], [x + side * 19, 93 + down], [x + side * 15, 102 + down]].map(at(-20)), colour.ink, 5);
       view.face(round(x + side * 15, 102 + down, 4).map(at(-21)), colour.surface, { shade: false, width: 2 });

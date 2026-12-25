@@ -25,6 +25,12 @@ FIXTURE = {
     "brief-guide": post("brief-guide", "brief", "guide"),
     "captioned": post("captioned", "meet", "guide", cover='caption = "Mine"\n'),
     "control-guide": post("control-guide", "control", "guide"),
+    "run-guide": post("run-guide", "run", "guide"),
+    # every real stop has a scene: the guide without one names no stop, and the
+    # stop page without one is a made-up ninth stop (setUpClass), whose guide
+    # has no layout = "guide", which takes the eight real stops only
+    "bare-guide": post("bare-guide", "", "guide"),
+    "bare-stop-guide": post("bare-stop-guide", "bare", "guide").replace('layout = "guide"\n', ""),
     "delegate-guide": post("delegate-guide", "delegate", "guide"),
     "check-guide": post("check-guide", "check", "guide"),
     "brief-story": post("brief-story", "brief", "story"),
@@ -41,6 +47,8 @@ class StopScenes(unittest.TestCase):
         for name in ("layouts", "assets", "data", "themes/PaperMod", "content/stops"):
             shutil.copytree(ROOT / name, site / name)
         shutil.copy(ROOT / "hugo.toml", site)
+        with (site / "data/stops.yaml").open("a", encoding="utf-8") as stops:
+            stops.write("- id: bare\n  name: Bare\n  subtitle: No drawing yet\n")
         (site / "content/posts").mkdir(parents=True)
         for name, text in FIXTURE.items():
             (site / f"content/posts/{name}.md").write_text(text, encoding="utf-8")
@@ -92,14 +100,24 @@ class StopScenes(unittest.TestCase):
         self.assertIn("stop-guide--alone", equip)
 
     def test_stories_and_stops_without_a_scene_are_unchanged(self):
-        for name in ("control-guide", "brief-story"):
+        for name in ("bare-guide", "brief-story"):
             with self.subTest(name):
                 html = self.main(self.off, f"posts/{name}")
                 self.assertEqual(self.scenes(html), [])
                 self.assertIn("entry-cover", html)
-        control = self.main(self.on, "stops/control")
-        self.assertEqual(self.scenes(control), [])
-        self.assertIn('class="ledger-thumb', control)
+        bare = self.main(self.on, "stops/bare")
+        self.assertEqual(self.scenes(bare), [])
+        self.assertIn('class="ledger-thumb', bare)
+
+    def test_stops_7_and_8_get_their_scenes_on_the_guide_and_the_stop_page(self):
+        for stop in ("control", "run"):
+            with self.subTest(stop):
+                guide = self.main(self.off, f"posts/{stop}-guide")
+                self.assertEqual(self.scenes(guide), [stop])
+                self.assertNotIn("entry-cover", guide)
+                page = self.main(self.on, f"stops/{stop}")
+                self.assertEqual(self.scenes(page), [stop])
+                self.assertIn(f'data-scene-src="/js/scenes/{stop}.', page)
 
     def test_stops_5_and_6_get_their_scenes_on_the_guide_and_the_stop_page(self):
         for stop in ("delegate", "check"):
@@ -148,9 +166,9 @@ class StopSceneStyles(unittest.TestCase):
         caption = dict(self.rules("assets/css/extended/51-stop-scenes.css")).get(".guide-scene > figcaption", "")
         self.assertIn("text-wrap: balance", caption)
 
-    def test_every_moving_layer_of_stops_5_and_6_moves_at_lite(self):
+    def test_every_moving_layer_of_stops_5_to_8_moves_at_lite(self):
         css = (ROOT / "assets/css/extended/51-stop-scenes.css").read_text(encoding="utf-8")
-        for stop in ("delegate", "check"):
+        for stop in ("delegate", "check", "control", "run"):
             markup = (ROOT / f"layouts/partials/scenes/{stop}.html").read_text(encoding="utf-8")
             layers = re.findall(r'<span class="(l-[a-z0-9-]+)"', markup)
             self.assertTrue(layers)
