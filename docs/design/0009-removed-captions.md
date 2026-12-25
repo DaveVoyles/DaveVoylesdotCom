@@ -1,6 +1,6 @@
 # Words removed by plan 0009
 
-Words of Dave's that the plan removed because a change made them false. Nothing was reworded. Kept here so they can be put back, or replaced, in one pass.
+Words of Dave's that the plan removed because they were not true of what the page shows. Nothing was reworded. Kept here so they can be put back, or replaced, in one pass.
 
 ## Removed captions
 
@@ -13,6 +13,15 @@ Of the rows below, those removed with the drawn covers (card D11) each pointed a
 | `content/posts/help-that-nearly-spent-money.md` | "All it did was ask how the thing worked. The coins were a surprise." | The cover is now a coffee cup; there are no coins, and the post says no money was spent. |
 | `content/posts/human-approval-merge-button.md` | "Awaiting human review: code review passed, security scan cleared, and the merge button is still a human decision." | It read out the old picture's review screen; the cover is now a push button. |
 | `content/posts/merging-one-change-closed-the-next.md` | "In our run, the earlier change merged and its branch was removed, and then the waiting change closed. GitHub documents that this situation should be handled automatically, so this shows what we saw, not a general rule." | "This shows" pointed at the old time chart; the cover is now falling dominoes. |
+| `content/posts/i-gave-my-agents-a-phone-system.md` | "The rebuild desk. Everything the bus needed from that machine fit in a set of notes and one careful afternoon." | The picture above it is a generated photo, and the caption presented it as the real desk (card D27). The second sentence can go back as prose. |
+
+## Removed pictures
+
+Taken out with its caption above (card D27). The file stays in `static/images/posts/`. The post line, as it was:
+
+```markdown
+![A desk at dusk: a compact server beside a monitor of code, an open notebook, and a mug of coffee, from the day the bus endpoint got rebuilt from notes](/images/posts/i-gave-my-agents-a-phone-system-rebuild.webp)
+```
 
 ## Removed sentences
 

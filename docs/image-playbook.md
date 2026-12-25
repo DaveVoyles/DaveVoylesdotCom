@@ -277,6 +277,14 @@ a native closed fold-out, so it works by keyboard, by tap and with no script.
 The reader test reads only the words inside a `job`, not its `label`, so
 write each reason to stand on its own.
 
+### Story figures
+
+A redrawn story picture is a `once` figure. Inside it, on a story page,
+each top-level list item is a card: a numbered list reads top to bottom,
+and a bulleted list of two, or of six or more, sits side by side when
+there is room. `**Label**\` starts a card's heading line. `tint="rows"`
+colours three labelled rows in each card (coral, gray, teal).
+
 ## One real artifact per post
 
 Every post carries at least one real artifact: a code snippet, a log

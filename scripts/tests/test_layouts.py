@@ -383,6 +383,32 @@ class GuideTest(unittest.TestCase):
         self.assertIn('class="fig fig--once"', story)
         self.assertNotIn("/js/once.", none)
 
+    def test_the_once_script_never_holds_up_the_page(self):
+        """A parser-blocking script kept a story's headline off a slow phone."""
+        with tempfile.TemporaryDirectory() as tmp:
+            result, out = build(tmp, {"posts/story.md": page('title = "Story"', "{{< once >}}\n- One\n{{< /once >}}\n")})
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            html = (out / "posts/story/index.html").read_text(encoding="utf-8")
+        tags = re.findall(r"<script[^>]*/js/once\.[^>]*>", html)
+        self.assertTrue(tags)
+        for tag in tags:
+            self.assertRegex(tag, r"\sdefer\b")
+
+    def test_story_figure_keeps_nested_lists_and_takes_only_the_rows_tint(self):
+        body = ('{{< once title="T" tint="rows" >}}\n1. **First**\n    - Nested row\n\n'
+                '> Result line.\n{{< /once >}}\n')
+        with tempfile.TemporaryDirectory() as tmp:
+            result, out = build(tmp, {"posts/story.md": page('title = "Story"', body)})
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            html = (out / "posts/story/index.html").read_text(encoding="utf-8")
+        self.assertIn('class="fig fig--once fig--rows"', html)
+        self.assertRegex(html, r"<li><strong>First</strong>\s*<ul>\s*<li>Nested row</li>")
+        self.assertRegex(html, r"<blockquote>\s*<p>Result line.</p>")
+        with tempfile.TemporaryDirectory() as tmp:
+            result, _ = build(tmp, {"posts/bad.md": page('title = "Bad"', body.replace('"rows"', '"red"'))})
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("tint can only be", result.stdout + result.stderr)
+
     def test_folder_list_layer_rule_result_bar_and_step_labels(self):
         state = ("- **project/**\n  - src/\n\n* Project\\\n  indent with 4 spaces: Wins\n\n> Result.\n")
         body = ('{{< stepper title="S" >}}{{< step label="a" >}}\n' + state
