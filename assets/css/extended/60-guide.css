@@ -435,7 +435,10 @@
 /* A label may be a long path: it wraps in a toggle, a switch and a heading too. */
 .fig-controls button,
 .fig-switch span,
-.fig-label { min-width: 0; overflow-wrap: anywhere; }
+.fig-label { overflow-wrap: anywhere; }
+/* Not the buttons: they keep their 72px, the width of a comfortable tap. */
+.fig-switch span,
+.fig-label { min-width: 0; }
 /* The switch already says the name, so a working figure does not print it again
    (screen readers still get it); with no script the names tell the lines apart. */
 .fig-mode.is-live .fig-line > .fig-label,
