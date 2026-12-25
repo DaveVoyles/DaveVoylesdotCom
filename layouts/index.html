@@ -3,6 +3,8 @@
   backdrop scene, the eight-stop ribbon (one link to the map), the latest posts, who is writing, then
   the "currently building" strip and the topics. No full archive here
   (ADR 0010). Config: params.home in hugo.toml. Styles: 30-home.css.
+  With params.guideMap on (D16) the hero is the map: "Start at stop 1", the
+  map link, and eight stops that are links. Those styles: assets/css/guide-map.css.
 */ -}}
 {{- define "main" }}
 
@@ -13,8 +15,9 @@
 {{- $pages := partial "agent-posts.html" . }}
 {{- $featured := first $featuredCount $pages }}
 {{- $recent := first $recentCount (after $featuredCount $pages) }}
+{{- $mapOn := partial "guide-map-on.html" . }}
 
-<div class="home" id="home">
+<div class="home{{ if $mapOn }} home--map{{ end }}" id="home">
 
   <div class="home-top">
     <section class="home-hero scene-host--backdrop">
@@ -22,13 +25,24 @@
       <div class="home-wrap home-copy">
         <h1>Get more out of your AI agents.</h1>
         <p>A plain-English field guide in eight stops, from someone who works with agents every day.</p>
+        {{- if $mapOn }}
+        <a class="home-btn" href="{{ "stops/meet/" | relURL }}">Start at stop 1</a>
+        <a class="home-more" href="{{ "start-here/" | relURL }}">See the whole map</a>
+        {{- else }}
         <a class="home-btn" href="{{ "start-here/" | relURL }}">See the whole map</a>
+        {{- end }}
       </div>
     </section>
 
     <div class="home-wrap home-ribbon">
+      {{- if $mapOn }}
+      {{- /* The map: the ribbon with its eight links, and on a phone the list. */}}
+      {{- partial "home-ribbon.html" (dict "linked" true) }}
+      {{- partial "map-line.html" (dict "cards" false) }}
+      {{- else }}
       <a class="ribbon-link" href="{{ "start-here/" | relURL }}" tabindex="-1" aria-hidden="true"></a>
       {{- partial "home-ribbon.html" . }}
+      {{- end }}
     </div>
   </div>
 

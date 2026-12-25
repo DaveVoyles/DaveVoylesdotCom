@@ -1,0 +1,42 @@
+{{- /*
+  One stop's page (plan 0009 D16): its name and subtitle, its guide, and the
+  stories from it. Built only with the setting on (content/stops/_content.gotmpl).
+*/ -}}
+{{- define "main" }}
+{{- $n := .Weight }}
+{{- $total := len hugo.Data.stops }}
+{{- $stop := index hugo.Data.stops (sub $n 1) }}
+{{- $here := partial "stop-posts.html" $stop.id }}
+<article class="stop-page" style="{{ printf "--ds-stop:var(--ds-stop-%d);--ds-stop-text:var(--ds-stop-%d-text);--ds-stop-tint:var(--ds-stop-%d-tint)" $n $n $n | safeCSS }}">
+  {{- /* D17: the "you are here" strip goes above this header. */}}
+  <header class="stop-head">
+    <p class="map-num">Stop {{ $n }} of {{ $total }}{{ if eq $n 1 }} <span class="map-flag">Start</span>{{ else if eq $n $total }} <span class="map-flag">End</span>{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+    <p class="map-sub">{{ $stop.subtitle }}</p>
+  </header>
+  {{- /* D18 to D21: this stop's scene goes here. */}}
+  {{- range $here.guides }}
+  <div class="stop-guide">
+    {{- partial "home-thumb.html" (dict "page" . "eager" true) }}
+    <a class="map-guide" href="{{ .RelPermalink }}"><span class="map-kind">Guide</span> <span>{{ .Title }}</span></a>
+  </div>
+  {{- end }}
+  <section class="stop-stories" aria-labelledby="stop-stories">
+    <h2 id="stop-stories">Stories from this stop</h2>
+    {{- if $here.stories }}
+    <ul>
+      {{- range $here.stories }}
+      <li>
+        {{- partial "home-thumb.html" (dict "page" . "eager" false) }}
+        <a href="{{ .RelPermalink }}"><span class="map-kind">Story</span> <span>{{ .Title }}</span></a>
+      </li>
+      {{- end }}
+    </ul>
+    {{- else }}
+    <p class="map-empty">Stories land here as they are written.</p>
+    {{- end }}
+  </section>
+  {{- /* D17: the next-stop button goes here. */}}
+  <p class="stop-foot"><a href="{{ "start-here/" | relURL }}">See the whole map</a></p>
+</article>
+{{- end }}

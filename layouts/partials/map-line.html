@@ -1,0 +1,53 @@
+{{- /*
+  The eight stops as an ordered list on a winding ribbon (plan 0009 D16). The
+  ribbon is one decorative drawing per stretch between two stops, so it follows
+  the list at any height and is complete with no script.
+  Context: dict "cards" bool. With cards (the map page) each stop opens to its
+  guide and stories; without (the phone home page) each row is one link.
+  Styles: assets/css/guide-map.css. Scroll fill: assets/js/guide-map.js.
+*/ -}}
+{{- $cards := .cards }}
+<ol class="map-line{{ if $cards }} map-line--cards{{ end }}" aria-label="The Agent Field Guide">
+  {{- range $i, $stop := hugo.Data.stops }}
+  {{- $n := add $i 1 }}
+  {{- $url := printf "stops/%s/" $stop.id | relURL }}
+  <li class="map-stop" data-stop="{{ $n }}" style="{{ printf "--ds-stop:var(--ds-stop-%d);--ds-stop-text:var(--ds-stop-%d-text);--ds-stop-tint:var(--ds-stop-%d-tint)" $n $n $n | safeCSS }}">
+    {{- if lt $n (len hugo.Data.stops) }}
+    {{- /* odd stretches swing right, even ones swing back */}}
+    {{- $d := cond (eq (mod $n 2) 1) "M0 0C0 50 100 50 100 100" "M100 0C100 50 0 50 0 100" }}
+    <svg class="map-seg map-seg--track" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="{{ $d }}"/></svg>
+    <svg class="map-seg map-seg--fill" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><linearGradient id="map-seg-{{ $n }}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100"><stop offset="0" style="{{ printf "stop-color:var(--ds-stop-%d)" $n | safeCSS }}"/><stop offset="1" style="{{ printf "stop-color:var(--ds-stop-%d)" (add $n 1) | safeCSS }}"/></linearGradient><path d="{{ $d }}" stroke="url(#map-seg-{{ $n }})"/></svg>
+    {{- end }}
+    {{- $tag := cond (eq $n 1) "Start" (cond (eq $n (len hugo.Data.stops)) "End" "") }}
+    {{- if $cards }}
+    <span class="map-node" aria-hidden="true">{{ $n }}</span>
+    <div class="map-card">
+      <p class="map-num">Stop {{ $n }}{{ with $tag }} <span class="map-flag">{{ . }}</span>{{ end }}</p>
+      <h2><a class="map-name" href="{{ $url }}">{{ $stop.name }}</a></h2>
+      <p class="map-sub">{{ $stop.subtitle }}</p>
+      {{- $here := partial "stop-posts.html" $stop.id }}
+      {{- range $here.guides }}
+      <a class="map-guide" href="{{ .RelPermalink }}"><span class="map-kind">Guide</span> <span>{{ .Title }}</span></a>
+      {{- end }}
+      {{- if $here.stories }}
+      <details class="map-stories">
+        <summary>Stories from this stop</summary>
+        <ul>
+          {{- range $here.stories }}
+          <li><a href="{{ .RelPermalink }}"><span class="map-kind">Story</span> <span>{{ .Title }}</span></a></li>
+          {{- end }}
+        </ul>
+      </details>
+      {{- else }}
+      <p class="map-empty">Stories land here as they are written.</p>
+      {{- end }}
+    </div>
+    {{- else }}
+    <a class="map-row" href="{{ $url }}">
+      <span class="map-node" aria-hidden="true">{{ $n }}</span>
+      <span class="map-words"><span class="sr-only">Stop {{ $n }}: </span><span class="map-name">{{ $stop.name }}</span>{{ with $tag }} <span class="map-flag">{{ . }}</span>{{ end }} <span class="map-sub">{{ $stop.subtitle }}</span></span>
+    </a>
+    {{- end }}
+  </li>
+  {{- end }}
+</ol>

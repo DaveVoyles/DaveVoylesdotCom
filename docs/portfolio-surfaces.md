@@ -79,6 +79,17 @@ Post shortcodes: `{{< summary >}}…{{< /summary >}}` (callout of three lines at
 
 Config: `[params.home]` in `hugo.toml`.
 
+### The guide's map (switched off on the live site)
+
+`params.guideMap` in `hugo.toml` (plan 0009 D16). Look at it with `HUGO_PARAMS_GUIDEMAP=true hugo server`. With it on:
+
+- The hero is the map: "Start at stop 1", "See the whole map", and eight stops that are links (`layouts/partials/home-ribbon.html`; on a phone `map-line.html`).
+- `/start-here/` is the drawn map in place of its text (`layouts/partials/guide-map.html`, `assets/js/guide-map.js`).
+- Each stop has a page at `/stops/<id>/` (`content/stops/`, `layouts/stops/single.html`). Stop pages and the map list published posts only (`layouts/partials/stop-posts.html`).
+- Its styles are `assets/css/guide-map.css`, outside the site bundle, so the setting off changes no page.
+
+`make check` refuses the setting while any stop lacks a published guide (`scripts/check-guide-map.py`). The pull-request build also builds once with it on.
+
 ### Common edits
 
 | Task | Where |

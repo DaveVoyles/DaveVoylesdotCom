@@ -17,6 +17,11 @@
   the only way to insert a sibling block at that exact position.
 */ -}}
 {{- define "main" }}
+{{- /* The map page (front matter guide_map) is drawn when params.guideMap is on
+       (plan 0009 D16); otherwise it is the text page every other page is. */}}
+{{- if and .Params.guide_map (partial "guide-map-on.html" .) }}
+{{- partial "guide-map.html" . }}
+{{- else }}
 
 {{- /* Capture toc.html's actual rendered output rather than gating the
        rail on the ShowToc param alone: toc.html itself renders nothing
@@ -113,4 +118,5 @@
 <script src="{{ $lb.RelPermalink }}" integrity="{{ $lb.Data.Integrity }}" defer></script>
 {{- end }}
 
+{{- end }}
 {{- end }}{{/* end main */}}

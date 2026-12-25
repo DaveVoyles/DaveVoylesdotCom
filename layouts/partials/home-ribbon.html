@@ -5,6 +5,10 @@
   right), climbing from 1024px (30-home.css shows one). Drawn here at build
   time, so it is complete with no script.
 
+  With context dict "linked" true (params.guideMap, D16) each stop is a link with
+  its name and subtitle: the phone drawing is left to map-line.html, and the two
+  others move their stops to make room for the words (assets/css/guide-map.css).
+
   points: x, y, the stop whose colour the point takes and, where a smooth line
   through the neighbours would bulge, the curve's own handle (x, y). "at" names
   the eight points that are stops. The ribbon narrows between two stops, like a
@@ -22,11 +26,22 @@
     (slice 20 264 1) (slice 75 254 1) (slice 225 228 2) (slice 375 202 3) (slice 525 176 4)
     (slice 675 150 5) (slice 825 124 6) (slice 975 98 7) (slice 1125 72 8) (slice 1182 62 8)))
 }}
+{{- $linked := false }}
+{{- if reflect.IsMap . }}{{ $linked = .linked }}{{ end }}
+{{- if $linked }}
+{{- /* the words sit under and over the tablet rows, and to the right of each desktop stop */}}
+{{- $layouts = slice
+  (merge (index $layouts 1) (dict "start" "below" "end" "above"))
+  (merge (index $layouts 2) (dict "points" (slice
+    (slice 2 268 1) (slice 25 264 1) (slice 175 238 2) (slice 325 212 3) (slice 475 186 4)
+    (slice 625 160 5) (slice 775 134 6) (slice 925 108 7) (slice 1075 82 8) (slice 1180 64 8))))
+}}
+{{- end }}
 {{- $samples := 16 }}
 {{- range $layout := $layouts }}
 {{- $p := $layout.points }}
 {{- $base := $layout.base }}
-<div class="ribbon ribbon--{{ $layout.name }}" style="{{ printf "aspect-ratio:%.0f/%.0f" $layout.w $layout.h | safeCSS }}">
+<div class="ribbon ribbon--{{ $layout.name }}{{ if $linked }} ribbon--linked{{ end }}" style="{{ printf "aspect-ratio:%.0f/%.0f" $layout.w $layout.h | safeCSS }}">
   <svg viewBox="0 0 {{ $layout.w }} {{ $layout.h }}" aria-hidden="true" focusable="false">
     {{- /* the shadow is the ribbon itself, blurred, so it takes each stop's colour */}}
     <use class="ribbon-glow" href="#ribbon-{{ $layout.name }}"/>
@@ -82,7 +97,12 @@
     {{- range $n := seq 1 8 }}
     {{- $at := index $p (index $layout.at (sub $n 1)) }}
     <li{{ if eq $n 1 }} class="is-start"{{ else if eq $n 8 }} class="is-end"{{ end }} style="{{ printf "left:%.2f%%;top:%.2f%%;--ds-stop:var(--ds-stop-%d)" (div (mul 100.0 (index $at 0)) $layout.w) (div (mul 100.0 (index $at 1)) $layout.h) $n | safeCSS }}">
+      {{- if $linked }}
+      {{- $stop := index hugo.Data.stops (sub $n 1) }}
+      <a class="ribbon-stop" href="{{ printf "stops/%s/" $stop.id | relURL }}"><span class="ribbon-chip" aria-hidden="true">{{ $n }}</span><span class="ribbon-words"><span class="sr-only">Stop {{ $n }}: </span><span class="map-name">{{ $stop.name }}</span> <span class="map-sub">{{ $stop.subtitle }}</span></span></a>
+      {{- else }}
       <span class="ribbon-chip">{{ $n }}</span>
+      {{- end }}
       {{- if eq $n 1 }} <span class="ribbon-tag ribbon-tag--{{ $layout.start }}">Start</span>{{ end }}
       {{- if eq $n 8 }} <span class="ribbon-tag ribbon-tag--{{ $layout.end }}">End</span>{{ end -}}
     </li>

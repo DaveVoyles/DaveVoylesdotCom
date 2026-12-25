@@ -1,6 +1,9 @@
 +++
 title = "Start Here: a map of agents, in plain English"
 url = "/start-here/"
+# With params.guideMap on, this page is the drawn map and the text below is not
+# shown (plan 0009 D16).
+guide_map = true
 # The graph and the vault are retired; their addresses redirect here (plan 0009).
 aliases = [
   "/graph/",

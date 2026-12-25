@@ -1,0 +1,14 @@
+{{- /*
+  A page per stop, /stops/<id>/, made from data/stops.yaml only while the guide's
+  map is switched on (plan 0009 D16). The test is the one in
+  layouts/partials/guide-map-on.html.
+*/ -}}
+{{- if eq (lower (printf "%v" site.Params.guidemap)) "true" }}
+{{- range $i, $stop := hugo.Data.stops }}
+{{- /* The subtitle is the page's text, so search and the meta description have it.
+       The weight is the stop's number (layouts/stops/single.html). */}}
+{{- $body := dict "mediaType" "text/markdown" "value" $stop.subtitle }}
+{{- $params := dict "hiddenInRss" true }}
+{{- $.AddPage (dict "path" $stop.id "title" $stop.name "weight" (add $i 1) "content" $body "params" $params) }}
+{{- end }}
+{{- end }}
