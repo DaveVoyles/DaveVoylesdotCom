@@ -439,6 +439,18 @@ class GuideTest(unittest.TestCase):
         self.assertIn('class="fig fig--once fig--arrows"', html)
         self.assertIn('class="fig fig--once fig--score"', html)
 
+    def test_story_figure_takes_the_meter_tint_and_marks_low_and_empty_rows(self):
+        body = ('{{< once title="M" tint="meter" >}}\n- **Card**\n    - Full\n    - *Low*\n'
+                '    - ***Empty***\n{{< /once >}}\n')
+        with tempfile.TemporaryDirectory() as tmp:
+            result, out = build(tmp, {"posts/story.md": page('title = "Story"', body)})
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            html = (out / "posts/story/index.html").read_text(encoding="utf-8")
+        self.assertIn('class="fig fig--once fig--meter"', html)
+        # The stylesheet reads the level off this markup: italic is low, bold italic is empty.
+        self.assertRegex(html, r"<li><em>Low</em></li>")
+        self.assertRegex(html, r"<li><em><strong>Empty</strong></em></li>")
+
     def test_folder_list_layer_rule_result_bar_and_step_labels(self):
         state = ("- **project/**\n  - src/\n\n* Project\\\n  indent with 4 spaces: Wins\n\n> Result.\n")
         body = ('{{< stepper title="S" >}}{{< step label="a" >}}\n' + state
@@ -484,6 +496,96 @@ class GuideTest(unittest.TestCase):
                 result, _ = build(tmp, {"posts/bad.md": page('title = "Bad"\nlayout = "guide"', body)})
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn(said, result.stdout + result.stderr)
+
+
+def story(body):
+    """Build one story page holding these figures; return the result and its HTML."""
+    with tempfile.TemporaryDirectory() as tmp:
+        result, out = build(tmp, {"posts/story.md": page('title = "Story"', body)})
+        html = (out / "posts/story/index.html")
+        return result, html.read_text(encoding="utf-8") if result.returncode == 0 else ""
+
+
+class StoryFigureTest(unittest.TestCase):
+    """The story figure's pictures (plan 0009 D30, docs/image-playbook.md)."""
+
+    def test_every_picture_tint_is_taken(self):
+        tints = ("chain", "fork", "parser", "desk", "wallets", "lanes", "burst", "drain", "timeline", "poster")
+        result, html = story("".join(f'{{{{< once tint="{t}" >}}}}\n- One\n{{{{< /once >}}}}\n\n' for t in tints))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        for tint in tints:
+            with self.subTest(tint):
+                self.assertIn(f'class="fig fig--once fig--{tint}"', html)
+
+    def test_the_split_tint_keeps_the_source_line_and_each_cards_role(self):
+        body = ('{{< once title="D" tint="split" >}}\n27 changes\n\n'
+                '- **One** {verified}\\\n  *passed*\n- **Two** {review}\\\n  *passed*\n{{< /once >}}\n')
+        result, html = story(body)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('class="fig fig--once fig--split"', html)
+        # The stylesheet draws the source box, the two lines and the badges off this markup.
+        self.assertIn("<p>27 changes</p>", html)
+        for role in ("verified", "review"):
+            self.assertIn(f'<li class="fig-role" style="--ds-role:var(--ds-{role})">', html)
+        self.assertEqual(html.count("<em>passed</em>"), 2)
+
+    def test_a_table_keeps_its_headings_once_as_a_real_table(self):
+        body = ('{{< once title="T" tint="table" >}}\n| Situation | Prints |\n| --- | --- |\n'
+                '| *Situation:* API error | *Prints:* `unsure` |\n{{< /once >}}\n')
+        result, html = story(body)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('class="fig fig--once fig--table"', html)
+        self.assertEqual(html.count("<th>Situation</th>"), 1)
+        # Each cell's own label, for the stacked phone view.
+        self.assertIn("<td><em>Situation:</em> API error</td>", html)
+
+    def test_sides_marks_which_card_is_the_bad_one(self):
+        body = '{{< once sides="SIDES" >}}\n- *Old*\\\n  One\n- *New*\\\n  Two\n{{< /once >}}\n'
+        for sides in ("bad-good", "good-bad"):
+            with self.subTest(sides):
+                result, html = story(body.replace("SIDES", sides))
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn(f'class="fig fig--once fig--sides fig--{sides}"', html)
+                # The stylesheet reads each card's label off this markup.
+                self.assertRegex(html, r"<li><em>Old</em><br>")
+        result, _ = story(body.replace("SIDES", "left"))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("sides can only be", result.stdout + result.stderr)
+
+    def test_a_percentage_in_braces_draws_a_bar_and_leaves_no_braces(self):
+        body = ('{{< once >}}\n- **Card**\\\n  16 of 17 {94%}\\\n  passed\n- Track {62-95%}\n'
+                '- Cap {1.8+98.1%}\n{{< /once >}}\n')
+        result, html = story(body)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('16 of 17<i class="fig-level" style="--ds-to:94%"></i>', html)
+        self.assertIn('Track<i class="fig-level fig-level--span" style="--ds-from:62%;--ds-to:95%"></i>', html)
+        self.assertIn('Cap<i class="fig-level fig-level--two" style="--ds-a:1.8%;--ds-b:98.1%"></i>', html)
+        self.assertNotIn("%}", html)
+
+    def test_at_places_a_list_item_along_its_track(self):
+        body = '{{< once >}}\n> Watch\n>\n> - Alert at 50% {at 50%}\n> - Alert at 80% {at 80%}\n{{< /once >}}\n'
+        result, html = story(body)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('<li class="fig-at" style="--ds-at:50%">Alert at 50%</li>', html)
+        self.assertIn('<li class="fig-at" style="--ds-at:80%">Alert at 80%</li>', html)
+
+    def test_a_role_in_braces_colours_a_card_and_a_plain_first_line_is_its_label(self):
+        body = ('{{< once >}}\n- Verified · checks {verified}\\\n  Runs\n- **Too much** {blocked}\\\n  Link\n\n'
+                '{{< /once >}}\n\n{{< once >}}\n- Later {review}\\\n  One\n\n  Two\n- Plain\n{{< /once >}}\n')
+        result, html = story(body)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        card = '<li class="fig-role" style="--ds-role:var(--ds-{})">'
+        self.assertIn(card.format("verified") + '<span class="fig-tag">Verified · checks</span>', html)
+        # A bold first line is already a heading: the card only takes the colour.
+        self.assertIn(card.format("blocked") + '<strong>Too much</strong><br>', html)
+        self.assertRegex(html, re.escape(card.format("review")) + r'\s*<p><span class="fig-tag">Later</span>')
+        self.assertNotRegex(html, r"\{(verified|blocked|review)\}")
+
+    def test_a_lone_arrow_is_marked_so_it_can_be_centred(self):
+        result, html = story('{{< once >}}\n- One\n\n↓\n\n- Two ↓\n{{< /once >}}\n')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('<p class="fig-arrow" aria-hidden="true">↓</p>', html)
+        self.assertIn("<li>Two ↓</li>", html)
 
 
 class DrawnCoverTest(unittest.TestCase):

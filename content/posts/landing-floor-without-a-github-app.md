@@ -37,7 +37,42 @@ If a rule matters, it cannot live only in words. It has to live in a program tha
 
 That program is the lock, and the series calls it the landing floor. The agent cannot talk it into a yes. A GitHub App can click merge after the same checks pass. The robot is extra. It is not the lock.
 
-![The false path is a "review first" note the helper can skip. The fix is a lock that requires a stamp on this exact version, then prints the step for you.](/images/posts/landing-floor-sticky-note-vs-lock.png "A sticky note is not a lock. A stamp, and a no, is.")
+{{< once title="A sticky note is not a lock" tint="arrows" sides="bad-good" >}}
+ELI10: "review first" written in the instructions is a wish. When the agent is tired, the merge still works. The fix is a program that says **NO** unless this exact version carries a house-standard stamp, and then prints the merge command for you.
+
+- *False path: instruction as control*\
+  **"Review first" on a sticky note**\
+  Words in the prompt. Merge command still available. GitHub looks fine from outside.
+    1. **Prompt says review first**\
+       A sentence in the agent instructions. Friendly. Memorable. Not enforced.\
+       Sticky note energy: advice you can skip when the session is ending.
+    2. **Session hurries / cuts short**\
+       Agent wants to say "done." Chat review is optional theater.\
+       Green automatic tests make the page look finished either way.
+    3. **Normal merge still works**\
+       Nothing said NO. You only find out if you ask "did the lock run?"\
+       GitHub will not tell you a sticky note was skipped.
+
+  **Question answered:** "How do I look done without waiting on review?"
+- *Fix: real lock + stamp expiry*\
+  **One merge door the agent may use**\
+  Same desire to finish. Different rule: no stamp on this version → lock says NO → print your click.
+    1. **Same hurry, same PR page**\
+       Reason on the pull request. Automatic tests green. Agent still wants done.\
+       The control is new, not a wish in the prompt.
+    2. **Lock checks house-&#8288;standard&nbsp;stamp**\
+       Stamp must fit *this exact version*. Chat "looks good" is not a stamp.\
+       Missing / expired / wrong version → structured NO.
+    3. **NO without stamp, then you click**\
+       On pass: print the exact merge command for you. No GitHub App required.\
+       A missing App is not a broken install. The last click stays yours.
+
+  **Question answered:** "What blocks merge when the stamp is missing?"
+
+> **Stealable rule:** if a rule matters, it cannot live only in words. It lives in a program that says no when the house-standard stamp is missing, and a GitHub App is extra, not the lock.
+
+A sticky note is not a lock. A stamp, and a no, is.
+{{< /once >}}
 
 *A note can be skipped. If the stamp is missing, the lock still says no, GitHub App or not.*
 
@@ -54,7 +89,28 @@ When you click merge, four checks run. Then the agent gets one door, the only wa
 
 A stamp is a review that applies to one exact version of the code. "Looks good" in chat is not a stamp.
 
-![The helper reaches one door, then three checks: a reason, automatic checks passed, and a stamp on this version. With no robot, the door prints your step and you click. With a robot installed, the robot clicks.](/images/posts/landing-floor-one-door.svg "One door. No robot: you click. Robot installed: it clicks. Same checks.")
+{{< once title="One door, then a click" tint="chain" >}}
+The helper has one way in
+
+1. Agent {agent}\
+   **The helper**
+2. Review {review}\
+   **The one door**
+3. Verified · three checks {verified}
+    - A reason
+    - Automatic checks passed
+    - A stamp on this version
+
+* Human · no robot {human}\
+  **Prints your step. You click.**
+* Agent · robot on {agent}\
+  **The robot clicks**\
+  Same checks
+
+> The last click can stay yours.
+
+One door. No robot: you click. Robot installed: it clicks. Same checks.
+{{< /once >}}
 
 *Same checks either way. The last click can stay yours.*
 
@@ -78,7 +134,26 @@ The stamp is on version A. Then a "just fix the comment" update makes version B.
 - Put the stamp on the **exact version**, not the name of the line of work.
 - New version → no stamp → **say no** until review runs again.
 
-![A stamp sits on version A. Version B has no stamp, so the lock says no. A new review puts a stamp on B.](/images/posts/landing-floor-stamp-a-vs-b.png "A stamp is a claim about one version. It does not transfer.")
+{{< once title="House-standard stamp expires when the version changes" tint="chain" >}}
+ELI10: a stamp is a claim about **one exact pile of code**. Push version B after stamping A, and the lock looks for a stamp on B, finds none, says NO. Nobody has to remember that B kills A's stamp. The data does it.
+
+1. Version A {human}\
+   **Push A → review → stamp on A**\
+   House-standard stamp fits this exact version. Chat "looks good" is not enough.
+2. Tiny push {review}\
+   **Push version B ("just fix the comment")**\
+   Old "looks good" may still sit on the page. The latest code is now B.
+3. Lock says no {blocked}\
+   **Looks for stamp on B → none → reject**\
+   Stamp on A does not transfer. A helpful last-minute push does not ride an old review.
+4. Re-stamp {verified}\
+   **Review B → stamp on B → lock may continue**\
+   Or print the merge command for you. Same floor with or without a GitHub App.
+
+> **Stealable rule:** put the stamp on the exact version, not the name of the line of work. New version → no stamp → say no until review runs again.
+
+A stamp is a claim about one version. It does not transfer.
+{{< /once >}}
 
 *Stamp version A, then a new version B, and the lock says no.*
 

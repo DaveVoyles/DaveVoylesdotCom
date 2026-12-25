@@ -40,7 +40,42 @@ A force-push overwrites the saved history of a shared project. It helps in clean
 
 Human approval sounds like a philosophy until you see what enforces it.
 
-![The false path is a helper that approves itself or treats a person's delay as a bug. The fix is a short decision package, plus a short list that always pauses.](/images/posts/human-approval-self-approve-vs-brief.png "Approving itself is the false path. A decision package, plus the pause list, is the fix.")
+{{< once title="Self-approve is not a second reviewer" tint="arrows" sides="bad-good" >}}
+ELI10: when a gate says wait for a human, the false path treats delay as a bug, or rephrases the same session as approval. The fix path packages a decision brief and pauses on irreversible carve-outs.
+
+- *False path: negotiate the gate*\
+  **"I can unblock myself"**\
+  Confidence rephrases the same session. Delay looks like a defect.
+    1. **Gate fires**\
+       Irreversible action, ambiguous green, or missing human sign-off.\
+       Force-push, secret, prod infra, external send, or unclear validation.
+    2. **Treat delay as a bug**\
+       Retry until a check flaps green. Rephrase risk in confidence language.\
+       Or "approve itself" by calling the same chat a second reviewer.
+    3. **Proceed without a person**\
+       Merge / ship / send because the agent got tired of waiting.\
+       Theater: instructions said "ask a human", nothing blocked.
+
+  **Question answered:** "How do I keep moving without waiting?"
+- *Fix: decision brief +&nbsp;carve-&#8288;outs*\
+  **Stop, package, wait**\
+  Same gate. Different rule: irreversible always pauses; the human gets a brief, not a demand.
+    1. **Same gate fires**\
+       Still irreversible or ambiguous. Fluency unchanged.\
+       The control is new, not a wish in the prompt.
+    2. **Package a decision brief**\
+       Why it stopped, what it checked, what you must decide.\
+       Not a guilt trip. Not "approve myself as reviewer #2."
+    3. **Human yes&nbsp;/&nbsp;no: carve-&#8288;outs&nbsp;hold**\
+       Irreversible list always pauses. Routine work can still auto-merge after checks.\
+       Delay is the control working, not a bug to route around.
+
+  **Question answered:** "What does a person need to decide, and why?"
+
+> **Stealable rule:** if an agent can rephrase the same session into its own approval, you do not have a second reviewer: you have a mirror with CI cosplay. Decision briefs + irreversible carve-outs are the fix.
+
+Approving itself is the false path. A decision package, plus the pause list, is the fix.
+{{< /once >}}
 
 *The left path argues with the stop. The right path waits for a person.*
 
@@ -56,7 +91,28 @@ A decision package is short on purpose. It says what the agent wants to do, why 
 
 Routine work can run on its own after the checks. The short list always pauses.
 
-![Routine work runs on its own after the checks. Force-pushes, secrets, anything data-destructive, production infrastructure changes, anything sent out, and public claims always pause for a person. A guess, or a change across projects, also waits.](/images/posts/human-approval-runs-or-pauses.svg "Routine work runs after the checks. The short list always waits for a person.")
+{{< once title="What runs, and what pauses" >}}
+After the checks, or always a person
+
+- Verified {verified}\
+  **Runs on its own**\
+  Routine work\
+  After the checks pass
+- Human {human}\
+  **Always pauses**
+    - Force-push
+    - Secrets
+    - Anything data-destructive
+    - Production infrastructure&nbsp;changes
+    - Anything sent out
+    - Public claims
+
+  Every time. No exception.
+
+> A guess also waits. So does a change across projects.
+
+Routine work runs after the checks. The short list always waits for a person.
+{{< /once >}}
 
 *Speed lives in the middle. A person owns the edges that are hard to undo.*
 
@@ -88,7 +144,24 @@ On the [About page](/about/?node=human), human approval sits **below** eval gate
 
 ## How an agent should treat the person
 
-![A good helper says why it stopped, packages the decision, and never approves itself. A bad one buries the risk, retries until a pass appears, and treats a delay as a bug.](/images/posts/human-approval-good-and-bad.svg "Say why it stopped, and wait. Do not bury the risk or retry until a pass appears.")
+{{< once title="When a check fails" sides="good-bad" >}}
+A decision, not a negotiation.
+
+- *Agent · good*
+    - **Say why it stopped**
+    - **Package the decision**
+    - **Never approve itself**
+
+  Then it waits.
+- *Blocked · bad*
+    - **Bury the risk**
+    - **Keep retrying** until a pass appears
+    - **A delay is a bug**
+
+> A delay is the control, not a bug.
+
+Say why it stopped, and wait. Do not bury the risk or retry until a pass appears.
+{{< /once >}}
 
 *The useful tell is what the helper does when a check fails.*
 

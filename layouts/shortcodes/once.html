@@ -3,23 +3,49 @@
   A story figure for any post: its rows arrive once, when it scrolls into view.
   At rest, with no script and under reduced motion every row is simply there.
   It brings its own script, so only a page that uses it loads one.
-  tint="rows" colours three labelled rows in each card; tint="fix" colours a
-  pair, the fault and then its fix; tint="roles" colours the first list's
-  cards as human, agent and infra; tint="bars" draws a long bar and a shorter
-  one under a card's two nested rows; tint="arrows" boxes a card's nested rows
-  and draws arrows down its numbered ones; tint="score" puts one bar above
-  three cards, split 13, 4 and 6. across="true" puts the cards side by side
-  when there is room (61-story-figures.css).
+
+  tint= draws one kind of picture (61-story-figures.css, docs/image-playbook.md):
+  "rows" colours three labelled rows in each card; "fix" colours a pair, the
+  fault and then its fix; "roles" colours the first list's cards as human, agent
+  and infra; "bars" draws a long bar and a shorter one under a card's two nested
+  rows; "arrows" boxes a card's nested rows and draws arrows down its numbered
+  ones; "fork" does that and ends the chain in two boxes side by side; "chain"
+  draws arrows down a numbered list of cards; "score" puts one bar above three
+  cards, split 13, 4 and 6; "meter" draws a meter under each nested row, full,
+  or low for an italic row, or empty for a bold italic one; "poster" gives two
+  cards big headlines and pills; "parser", "desk", "wallets", "lanes", "burst",
+  "drain", "timeline" and "split" each draw one story picture; "table" sets a
+  Markdown table that stacks on a phone.
+  sides="bad-good" or "good-bad" colours the first list's two cards, and a
+  card's italic first line is its label.
+  across="true" puts the cards side by side when there is room.
+
+  In the body, {60%} draws a bar that full, {20-60%} a bar filled from 20 to 60,
+  {2+98%} a bar in two parts, and a list item ending {at 50%} sits that far
+  along its list's track. A paragraph that is only ↓ is a centred arrow.
+  A card's first line ending {verified}, {human}, {agent}, {review}, {blocked}
+  or {infra} borders the card in that colour, and a plain line there is its
+  label.
 */ -}}
 {{- $tint := .Get "tint" -}}
-{{- if and $tint (not (in (slice "rows" "fix" "roles" "bars" "arrows" "score") $tint)) -}}{{- errorf "once: tint can only be \"rows\", \"fix\", \"roles\", \"bars\", \"arrows\" or \"score\", at %s" .Position -}}{{- end -}}
+{{- if and $tint (not (in (slice "rows" "fix" "roles" "bars" "arrows" "fork" "chain" "score" "meter" "poster" "parser" "desk" "wallets" "lanes" "burst" "drain" "timeline" "split" "table") $tint)) -}}{{- errorf "once: tint can only be \"rows\", \"fix\", \"roles\", \"bars\", \"arrows\", \"fork\", \"chain\", \"score\", \"meter\", \"poster\", \"parser\", \"desk\", \"wallets\", \"lanes\", \"burst\", \"drain\", \"timeline\", \"split\" or \"table\", at %s" .Position -}}{{- end -}}
+{{- $sides := .Get "sides" -}}
+{{- if and $sides (not (in (slice "bad-good" "good-bad") $sides)) -}}{{- errorf "once: sides can only be \"bad-good\" or \"good-bad\", at %s" .Position -}}{{- end -}}
 {{- $body := .Inner | .Page.RenderString (dict "display" "block") -}}
 {{- if in (string $body) "raw HTML omitted" -}}{{- errorf "once: a shortcode or raw HTML inside would be dropped, at %s" .Position -}}{{- end -}}
-<figure class="fig fig--once{{ with $tint }} fig--{{ . }}{{ end }}{{ if eq (.Get "across") "true" }} fig--across{{ end }}" data-once>
+{{- $html := string $body -}}
+{{- $html = replaceRE `<li>([^<{]*?)\s*\{at (\d+(?:\.\d+)?)%\}</li>` `<li class="fig-at" style="--ds-at:${2}%">${1}</li>` $html -}}
+{{- $html = replaceRE `\s*\{(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)%\}(?:<br\s*/?>)?` `<i class="fig-level fig-level--span" style="--ds-from:${1}%;--ds-to:${2}%"></i>` $html -}}
+{{- $html = replaceRE `\s*\{(\d+(?:\.\d+)?)\+(\d+(?:\.\d+)?)%\}(?:<br\s*/?>)?` `<i class="fig-level fig-level--two" style="--ds-a:${1}%;--ds-b:${2}%"></i>` $html -}}
+{{- $html = replaceRE `\s*\{(\d+(?:\.\d+)?)%\}(?:<br\s*/?>)?` `<i class="fig-level" style="--ds-to:${1}%"></i>` $html -}}
+{{- $html = replaceRE `<p>↓</p>` `<p class="fig-arrow" aria-hidden="true">↓</p>` $html -}}
+{{- $html = replaceRE `<li>(\s*<p>)?(<strong>[^<]*</strong>)\s*\{(verified|human|agent|review|blocked|infra)\}` `<li class="fig-role" style="--ds-role:var(--ds-${3})">${1}${2}` $html -}}
+{{- $html = replaceRE `<li>(\s*<p>)?([^<>{}]+?)\s*\{(verified|human|agent|review|blocked|infra)\}(?:<br\s*/?>)?` `<li class="fig-role" style="--ds-role:var(--ds-${3})">${1}<span class="fig-tag">${2}</span>` $html -}}
+<figure class="fig fig--once{{ with $tint }} fig--{{ . }}{{ end }}{{ with $sides }} fig--sides fig--{{ . }}{{ end }}{{ if eq (.Get "across") "true" }} fig--across{{ end }}" data-once>
 {{- with .Get "title" }}
 <figcaption>{{ . }}</figcaption>
 {{- end }}
-<div class="fig-once-body">{{ $body }}</div>
+<div class="fig-once-body">{{ safeHTML $html }}</div>
 </figure>
 {{- $js := resources.Get "js/once.js" | resources.Minify | fingerprint }}
 <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>

@@ -30,7 +30,27 @@ Picture the last minutes of a session. The robot’s short-lived token died. Git
 
 If a key matters, the agent does not get to see the long one.
 
-![The false path pastes a long-lived key into chat, where it lives forever. The fix asks a broker for a short-lived token and records the decision without storing the secret.](/images/posts/github-tokens-pat-paste-vs-broker.png "Paste forever is the false path. A broker and a short-lived token are the fix.")
+{{< once title="Magazine beat: chat log as key ring vs broker" tint="poster" sides="bad-good" >}}
+Editorial poster energy: same teaching as the ELI10 flow, fewer steps, bigger contrast.
+
+- *False path*\
+  **Paste a PAT**\
+  ~~Keep it secret~~\
+  Long-lived personal access token in the chat transcript. Tomorrow the log still unlocks GitHub. Nobody revoked it, because the log did not look like a key ring.
+    - **Key in chat forever**
+    - **Still works tomorrow**
+    - **Log = key ring**
+- *Fix*\
+  **Broker hands \~1h token**\
+  Agent asks. Broker grants or denies in code. Audit records the decision, never the secret. Personal login still opens the pull request.
+    - **Short-lived only**
+    - **Audit without secret**
+    - **Two lanes**
+
+> **Stealable rule:** agents ask a broker for a short-lived token. They do not get a personal access token in chat.
+
+Paste forever is the false path. A broker and a short-lived token are the fix.
+{{< /once >}}
 
 *The left path leaves your long-lived key in a chat log. The right path asks a broker for a key that dies.*
 
@@ -46,7 +66,49 @@ If a key matters, the agent does not get to see the long one.
 
 A proposed change is the page where work waits for review. On GitHub that page is a pull request, and it has a button to accept the work. Merge means accepting it so it becomes part of the main project. Automatic checks are programs that run by themselves when you propose a change. A pass means they succeeded.
 
-![An agent asks a broker, the broker hands a short-lived token to a GitHub App, and a separate personal login opens the proposed change.](/images/posts/github-tokens-agent-system.png "One GitHub App. Many short-lived tokens. Agents ask the broker.")
+{{< once title="GitHub tokens in the agentic system" tint="lanes" >}}
+Chat-Agents · one App install · hourly installation tokens · personal vs bot identity
+
+- **Agent session**\
+  Kilo / Claude / Grok
+
+* - *mint-token*
+  - Machine secrets (never in git)
+      - **Gatekeeper**\
+        policy + audit
+      - *grant path*
+      - **gh-app-token**\
+        mint + 1h cache
+      - *read key*
+      - `~/.config/gh-app`\
+        config.env + .pem
+  - *JWT + POST*
+  - Automation identity\
+    (time-limited&nbsp;tokens)
+      - **GitHub App API**\
+        JWT → install token
+      - *\~1h token*
+      - **App bot**\
+        …mac-automation[bot]
+      - *approve/merge*
+      - **land-pr.sh**\
+        bot mode approve+merge
+  - *merge if gates OK*
+* - *pr create*
+  - Interactive identity\
+    (long-lived&nbsp;OAuth)
+      - **gh CLI**\
+        hosts.yml / keychain
+      - *as human*
+      - **DaveVoyles**\
+        personal OAuth
+  - *authors PR*
+
+- **Pull request**\
+  human author only
+
+One GitHub App. Many short-lived tokens. Agents ask the broker.
+{{< /once >}}
 
 *One robot login, the GitHub App, and many short-lived tokens from a broker. Your personal login opens the proposed change.*
 
@@ -56,11 +118,35 @@ Agents do not each own a GitHub App. They call one broker. That broker talks to 
 
 You stay on your personal login. The robot stays on the GitHub App. Mix them and you get a boring failure: the robot opened the pull request, so GitHub will not let that same robot approve it.
 
-![Opening a proposed change uses your login. Approving and merging after the automatic checks uses the robot.](/images/posts/dont-paste-your-github-key-in-chat-which-name.svg)
+{{< once title="Which name does this click?" >}}
+- Opening a proposed change\
+  **Your login**
+- Approving and merging after the automatic checks\
+  **The robot**
+{{< /once >}}
 
 You were hitting a limit on your personal login. So you let the GitHub App open the pull request, because that felt clever at 11pm. GitHub now thinks the robot wrote the change. At the end of the night the same robot is asked to approve it. GitHub says no. The same name cannot approve its own work. You find out when you wanted to be done. Keep the first click on your name. Wait out the limit if you have to. Do not hand the robot the first click to get around the limit.
 
-![If the robot opens the proposed change, it cannot approve that same change. Your login opens it, the automatic checks run, and only then may the robot click.](/images/posts/github-tokens-robot-cannot-self-approve.png "The same name cannot approve its own work. The checks are not optional.")
+{{< once title="Magazine beat: costume-change vs real lanes" tint="poster" sides="bad-good" >}}
+Editorial poster: same-name self-approve is a dead end; tests stay mandatory.
+
+- *False path*\
+  **App opens PR**\
+  ~~Then approves~~\
+  You handed the robot the first click to dodge a limit. GitHub still knows the same name wrote it. Approve fails when you wanted to be done.
+    - **Same name wrote it**
+    - **Self-approve blocked**
+- *Fix*\
+  **You open**\
+  **Tests · then App**\
+  Create on your personal login. Automatic tests always run. Robot may click after, or you click if no App. Missing robot is not an outage.
+    - **Create on your name**
+    - **Tests required**
+
+> **Stealable rule:** do not "fix" a limit by handing the robot the first click. Tests are not optional because a robot exists.
+
+The same name cannot approve its own work. The checks are not optional.
+{{< /once >}}
 
 *If the robot opened the change, GitHub blocks that same robot from approving it.*
 

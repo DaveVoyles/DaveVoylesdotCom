@@ -19,7 +19,24 @@ caption = "Every agent was spending from it."
 
 On Tuesday, November 24, none of my coding assistants could merge a change. The tests were fine, and no reviewer had said no. My GitHub account had used up its hourly allowance, and every assistant was spending from it, because they all talk to GitHub with keys that count against my account. Some of them even reported the empty allowance in a way that looked like broken code.
 
-![Five jobs drawing on one shared card: board scans, the status record, the review checker, the merge tool, and the daily summary. The hourly allowance is used up.](/images/posts/the-budget-everyone-shared-shared-card.svg)
+{{< once title="Five jobs, one card" tint="meter" >}}
+Keys that count against my account
+
+- **Board scans**
+- **Status record**
+- **Review checker**
+- **Merge tool**
+- **Daily summary**
+
+↓
+
+* Wallet {infra}\
+  **Shared card**\
+  Hourly allowance
+    - *Used up*
+
+> Any one of them can empty it for the rest.
+{{< /once >}}
 
 *Five jobs, one card. The card ran out.*
 
@@ -33,7 +50,19 @@ GitHub offers two ways for a program to ask for things. The older way (REST) is 
 
 Here's what I'd skimmed past. GitHub's docs say a user gets 5,000 of those points per hour, and that this covers my personal keys and any app acting on my behalf. The older way has its own separate allowance, counted in plain requests. So there are two wallets, and a lot of my tools were crowding into the points one without anyone choosing that. My reviewers and bots looped on everyday GitHub commands that quietly spent from that wallet.
 
-![A timeline of one hour. A meter for the points wallet starts at 5,000 points per hour and drains as board scans fire, while two small background jobs tick steadily the whole time. At zero, the merge lane turns amber and reads waiting.](/images/posts/the-budget-everyone-shared-fig1-the-hour.svg "The points wallet drains. Merging waits.")
+{{< once title="Points wallet" tint="drain" >}}
+5,000 points an hour
+
+- 5,000
+- 0
+
+* **Board scans**
+* **Background jobs**
+* **Merge**\
+  *waiting*
+
+The points wallet drains. Merging waits.
+{{< /once >}}
 
 *The big scans did the heavy draining, two small background jobs ticked the whole hour, and merging was left waiting. The meter in the picture is the points wallet.*
 
@@ -53,7 +82,24 @@ That didn't survive my setup. My board belongs to my personal account, not an or
 
 ## The changes that worked
 
-![Two wallets. The points wallet has 5,000 points an hour and the other wallet has a separate limit. The review checker, the merge tool, and the merge have moved to the other wallet. Board scans stay on the points wallet behind a floor, and an automatic check guards that side.](/images/posts/the-budget-everyone-shared-fig3-two-wallets.svg "What moved to the other wallet, and what stayed behind a floor.")
+{{< once title="What moved, and what stayed" tint="wallets" >}}
+- **Points wallet**\
+  5,000 points an hour {75%}\
+  *floor*
+    - **Board scans**
+    - *Review checker*
+    - *Merge tool*
+    - *Merge*
+
+  **Automatic check**\
+  refuses new spenders
+- moved
+- **The other wallet**\
+  Separate limit {89%}
+    - **Review checker**
+    - **Merge tool**
+    - **Merge**
+{{< /once >}}
 
 *What moved to the other wallet, and what stayed behind a floor.*
 
@@ -72,7 +118,25 @@ The diet is simple too. The status record now runs every five minutes instead of
 
 ## Merging, before and after
 
-![Before and after for the merge tool. Before: it checks status through the points wallet, the budget hits zero, and the result reads checks failed. After: it reads checks through the other wallet with a 20 minute deadline, a rate limit goes to a separate result that means wait, and the merge is one call tied to the exact latest version the checks ran on.](/images/posts/the-budget-everyone-shared-fig2-merge-before-after.svg "The same merge tool, before and after.")
+{{< once title="The merge tool" tint="fork" sides="bad-good" >}}
+- *Before*
+    1. **Merge tool**
+    2. Checks through the points wallet\
+       **Points wallet**\
+       5,000 points an hour {6%}\
+       **0**
+    3. **Checks failed**
+- *After*
+    1. **Merge tool**\
+       20 minute deadline
+    2. Checks through the other wallet\
+       **The other wallet**\
+       Separate limit
+    - **Rate limit**\
+      means wait
+    - **One call**\
+      Tied to the exact latest version the checks ran on
+{{< /once >}}
 
 *The same merge tool, before and after.*
 
