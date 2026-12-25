@@ -36,11 +36,11 @@ Each stop gets one signature scene, chosen by the template from the page's stop,
 
 To add one, name it after the stop id and write:
 
-1. `layouts/partials/scenes/<id>.html`: layers, each a `span` holding an `svg` with `viewBox="0 0 320 180"`, painted with the `sc-*` classes. Its presence is what turns the scene on.
+1. `layouts/partials/scenes/<id>.html`: layers, each a `span` holding an `svg`, painted with the `sc-*` classes. All layers share one 16:9 `viewBox`, chosen so the drawing leaves the bottom right clear for the pause button. Its presence is what turns the scene on.
 2. The lite motion in `assets/css/extended/51-stop-scenes.css`.
 3. `assets/js/scenes/<id>.js`: `export default (art, hooks) => mount(art, hooks, draw, start)` with `mount` from `../scene-3d.js`, which draws the same composition in 3D on a 2D canvas.
 
-`layouts/partials/stop-scene.html` gives it the stage: the stop's tint, and a row under the picture for the pause button.
+`layouts/partials/stop-scene.html` gives it the stage: the stop's tint, with the pause button over the bottom right of the picture.
 
 ## The demo
 

@@ -90,5 +90,23 @@ class StopScenes(unittest.TestCase):
                 self.assertIn('class="map-guide"', guide)
 
 
+class StopSceneStyles(unittest.TestCase):
+    def rules(self, path):
+        css = re.sub(r"/\*.*?\*/", "", (ROOT / path).read_text(encoding="utf-8"), flags=re.S)
+        return [(s.strip(), body) for s, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css)]
+
+    def test_the_guide_card_is_ringed_on_keyboard_focus(self):
+        # the card clips its overflow, so an outline on the link inside it cannot be seen
+        ring = dict(self.rules("assets/css/guide-map.css")).get(".stop-guide:has(.map-guide:focus-visible)", "")
+        self.assertIn("outline:", ring)
+
+    def test_the_drawings_stroke_does_not_reach_the_pause_buttons_icon(self):
+        stroked = [s for s, body in self.rules("assets/css/extended/51-stop-scenes.css")
+                   if "stroke-width" in body and re.search(r"\bsvg\b", s)]
+        self.assertTrue(stroked)
+        for selector in stroked:
+            self.assertIn(".scene-art", selector)
+
+
 if __name__ == "__main__":
     unittest.main()

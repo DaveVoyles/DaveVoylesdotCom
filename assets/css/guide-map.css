@@ -246,6 +246,9 @@
    and all of it opens the guide */
 .stop-guide { position: relative; overflow: hidden; margin-top: var(--ds-space-6); border: 1px solid var(--ds-line-strong); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
 .stop-guide:has(.map-guide:hover) { box-shadow: var(--ds-shadow-2); }
+/* the card clips the link's own outline, so keyboard focus rings the card */
+.stop-guide:has(.map-guide:focus-visible) { outline: 3px solid var(--ds-primary); outline-offset: 3px; }
+.stop-guide:has(.map-guide:focus-visible) .map-guide { outline: none; }
 .stop-guide .ledger-thumb { display: block; width: 100%; border-radius: 0; }
 .stop-guide .stop-scene { border-radius: 0; }
 /* over the card's link, so the button still takes its own tap */
@@ -255,6 +258,8 @@
 .stop-guide .map-guide::after { position: static; translate: none; align-self: flex-start; font-size: var(--ds-fs-7); line-height: 1; color: var(--ds-stop-text); }
 .stop-guide--alone { border: 0; }
 .stop-guide--alone .stop-scene { border-radius: var(--ds-radius-lg); }
+/* a tall text column beside the scene must not leave it hanging at the top */
+.stop-guide:not(.stop-guide--alone) .stop-scene { display: flex; flex-direction: column; justify-content: center; }
 .stop-stories { margin-top: var(--ds-space-7); }
 .stop-stories h2 { margin: 0 0 var(--ds-space-4); font: 700 var(--ds-fs-h2) / 1.15 var(--ds-font-display); letter-spacing: -0.025em; }
 .stop-stories ul { list-style: none; margin: 0; padding: 0; }
@@ -272,7 +277,8 @@
 @media (min-width: 1024px) {
   .stop-guide:not(.stop-guide--alone) { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
   .stop-guide .map-guide { font-size: var(--ds-fs-7); }
-  .stop-guide--alone { max-width: 46rem; margin-inline: auto; }
+  /* alone, the scene spans the page like the header, wider than tall */
+  .stop-guide--alone .stop-scene > .scene-art { aspect-ratio: 21 / 9; }
 }
 
 /* ---------- you are here, above an agent post ---------- */

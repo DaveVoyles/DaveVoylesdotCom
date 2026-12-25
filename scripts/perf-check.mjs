@@ -449,6 +449,10 @@ async function shots(dir) {
       const got = (await state(page)).level;
       const text = `${width}px ${level} (got ${got}): mean change ${move.mean.toFixed(1)} of 255 over ${Math.round(move.area * 100)}% of the scene`;
       check(level === "still" ? move.area === 0 : move.mean >= 4, text);
+      // A slow full scene drops to lite, which must not skip the frame rate check.
+      if (level === "full" && width === 1440 && (await page.locator("[data-scene]").first().getAttribute("data-scene-src"))) {
+        check(got === "full", `${width}px: the full level holds (got ${got})`);
+      }
       if (got === "full") {
         const fps = await frameRate(page);
         check(fps >= 50, `${width}px full: ${fps.toFixed(0)} frames a second (limit 50)`);

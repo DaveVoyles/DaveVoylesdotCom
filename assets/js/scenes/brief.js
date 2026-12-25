@@ -39,13 +39,31 @@ function draw(view, t) {
     return Array.from({ length: 9 }, (_, n) => on(from[0] + ((to[0] - from[0]) * n) / 8, from[1] + ((to[1] - from[1]) * n) / 8, 1));
   });
 
+  // The ribbon band behind and the shadow under the map, both flat on the screen.
+  g.globalAlpha = 0.16;
+  g.beginPath();
+  [[-28, 155], [348, 61], [348, 117], [-28, 211]].forEach(([x, y]) => g.lineTo(x, y));
+  g.fillStyle = colour.stop;
+  g.fill();
+  g.beginPath();
+  g.ellipse(160, 161, 92, 6, 0, 0, Math.PI * 2);
+  g.fillStyle = colour.text;
+  g.fill();
+  g.globalAlpha = 1;
+  g.beginPath();
+  g.moveTo(-28, 155);
+  g.lineTo(348, 61);
+  g.strokeStyle = colour.surface;
+  g.lineWidth = 1.5;
+  g.stroke();
+
   [0, 1, 2]
     .map((i) => [i, [on(CREASE[i], TOP[i]), on(CREASE[i + 1], TOP[i + 1]), on(CREASE[i + 1], TOP[i + 1] + 112), on(CREASE[i], TOP[i] + 112)]])
     .sort((a, b) => view.depth(b[1]) - view.depth(a[1]))
     .forEach(([i, quad]) => view.face(quad, colour.surface, { tint: i === 1 ? [colour.stop, 0.3] : null }));
 
   ROADS.forEach((road) => view.line(lay(road), colour.ink, 3, { alpha: 0.16 }));
-  view.line(ROUTE.map(([x, y]) => on(x, y, 1)), colour.text, 4, { dash: [1, 9], offset: -t * 10 });
+  view.line(ROUTE.map(([x, y]) => on(x, y, 1)), colour.text, 6, { dash: [10, 9], offset: -t * 10 });
 
   const [sx, sy] = view.at(on(...ROUTE[0], 2));
   const dot = (x, y, radius, fill) => {
@@ -57,7 +75,7 @@ function draw(view, t) {
     g.lineWidth = 2.6;
     g.stroke();
   };
-  dot(sx, sy, 7, colour.ink);
+  dot(sx, sy, 8, colour.ink);
 
   const end = ROUTE[ROUTE.length - 1];
   const pulse = (t / 1.6) % 1;
@@ -69,13 +87,17 @@ function draw(view, t) {
   g.stroke();
   g.globalAlpha = 1;
 
-  // The walker: the whole route in five seconds, then again.
-  const at = ((t / 5) % 1) * (ROUTE.length - 1);
+  // The walker: the whole route in five seconds, then again. It fades in and out
+  // as lite's does, so it never sits on the start dot or jumps back.
+  const part = (t / 5) % 1;
+  const at = part * (ROUTE.length - 1);
   const i = Math.floor(at);
   const [x0, y0] = ROUTE[i];
   const [x1, y1] = ROUTE[i + 1];
   const [wx, wy] = view.at(on(x0 + (x1 - x0) * (at - i), y0 + (y1 - y0) * (at - i), 9));
-  dot(wx, wy, 8, colour.stop);
+  g.globalAlpha = Math.min(1, part / 0.08, (1 - part) / 0.08);
+  dot(wx, wy, 9, colour.stop);
+  g.globalAlpha = 1;
 
   const [px, tip] = view.at(on(...end, 2));
   const py = tip - 5 * (1 - Math.cos(t * 3.9));
@@ -92,4 +114,5 @@ function draw(view, t) {
   dot(px, py - 36, 8, colour.surface);
 }
 
-export default (art, hooks) => mount(art, hooks, draw, 0.7);
+// The first frame has the walker half way, as the picture at rest does.
+export default (art, hooks) => mount(art, hooks, draw, 2.5);

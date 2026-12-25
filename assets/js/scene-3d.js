@@ -1,5 +1,5 @@
 // The stops' signature scenes at the full level (plan 0009 D18): a little 3D
-// drawn on a 2D canvas, in the same 320 by 180 units as the picture at rest. No
+// drawn on a 2D canvas, in the units and viewBox of the picture at rest. No
 // library and no graphics context to lose but the canvas itself.
 //
 // mount(art, draw, start) follows the contract in docs/scenes.md. `draw(view, t)`
@@ -115,6 +115,7 @@ export default function mount(art, { lost }, draw, start) {
     tint: token("--ds-stop-tint"),
   });
 
+  const box = art.querySelector("svg").viewBox.baseVal;
   let clock = start;
   let last = null;
   let frame = 0;
@@ -127,10 +128,13 @@ export default function mount(art, { lost }, draw, start) {
       canvas.width = width;
       canvas.height = height;
     }
-    g.setTransform(width / 320, 0, 0, height / 180, 0, 0);
     // Opaque, so it covers the picture at rest underneath.
+    g.setTransform(1, 0, 0, 1, 0, 0);
     g.fillStyle = view.colour.tint;
-    g.fillRect(0, 0, 320, 180);
+    g.fillRect(0, 0, width, height);
+    // Fitted and centred as the svg fits its viewBox.
+    const fit = Math.min(width / box.width, height / box.height);
+    g.setTransform(fit, 0, 0, fit, (width - box.width * fit) / 2 - box.x * fit, (height - box.height * fit) / 2 - box.y * fit);
     g.lineCap = "round";
     g.lineJoin = "round";
     draw(view, clock);
