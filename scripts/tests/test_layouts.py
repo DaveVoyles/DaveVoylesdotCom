@@ -464,6 +464,20 @@ class SwitchTest(unittest.TestCase):
         self.assertEqual(html.count('class="fig-line fig-line--off"'), 2)
         self.assertEqual(html.count('class="fig-line fig-line--on is-current"'), 1)
 
+    def test_a_working_figure_names_each_result_without_printing_the_name_twice(self):
+        html = self.html('{{< switches title="T" >}}' + self.ONE + self.TWO + self.ALL + "{{< /switches >}}\n")
+        # The name stays in each line, so no result is unnamed, script or not.
+        for label in ("Sw A", "Sw B"):
+            self.assertIn(f'<p class="fig-label">{label}</p>', html)
+        css = (ROOT / "assets/css/extended/60-guide.css").read_text(encoding="utf-8")
+        # Off the screen only while the switches work, and still read aloud.
+        rule = re.search(r"\.fig-mode\.is-live \.fig-line > \.fig-label,\s*"
+                         r"\.fig--switches\.is-live \.fig-line > \.fig-label \{([^}]*)\}", css)
+        self.assertIsNotNone(rule)
+        self.assertIn("clip-path: inset(50%)", rule.group(1))
+        self.assertNotIn("display", rule.group(1))
+        self.assertNotIn("visibility", rule.group(1))
+
     def test_a_stepper_takes_one_switch_under_its_steps(self):
         html = self.html('{{< stepper title="S" >}}' + self.STEPS + "{{< mode >}}" + self.ON + self.OFF
                          + "{{< /mode >}}{{< /stepper >}}\n")

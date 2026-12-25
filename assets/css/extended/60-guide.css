@@ -252,7 +252,7 @@
 .fig-controls .fig-rail button {
   min-width: 0;
   word-break: normal; /* the theme would otherwise split a word */
-  overflow-wrap: normal;
+  overflow-wrap: anywhere; /* but a long path breaks before it spills */
   padding-inline: 3px;
   border: 2px solid transparent;
   border-radius: 12px;
@@ -432,8 +432,14 @@
 .post-content .is-live .fig-switch:has(input:focus-visible) { outline: 3px solid var(--ds-primary); outline-offset: 3px; }
 .fig-switch:has(input:focus-visible) input { outline: none; }
 .fig-mode .fig-switch { width: fit-content; }
-/* The switch already says the name; with no script the labels tell the two apart. */
-.fig-mode.is-live .fig-line > .fig-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* A label may be a long path: it wraps in a toggle, a switch and a heading too. */
+.fig-controls button,
+.fig-switch span,
+.fig-label { min-width: 0; overflow-wrap: anywhere; }
+/* The switch already says the name, so a working figure does not print it again
+   (screen readers still get it); with no script the names tell the lines apart. */
+.fig-mode.is-live .fig-line > .fig-label,
+.fig--switches.is-live .fig-line > .fig-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* With no switches there is nothing to ask the reader to turn. */
 .fig--switches:not(.is-live) .fig-ask { display: none; }
 .fig-mode { margin-top: var(--ds-space-4); }

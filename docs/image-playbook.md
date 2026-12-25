@@ -222,10 +222,12 @@ What is true with every one on.
 {{< /switches >}}
 ```
 
-It takes a `title`, two or more switches and exactly one `all-on`. With no
-script the switches and the `ask` are hidden and every line shows, each off line under its
-switch's name and the `all-on` words last, so write each to stand on its
-own: nothing adds the word "off" for you.
+It takes a `title`, two or more switches and exactly one `all-on`. While the
+switches work, a line is not headed by its switch's name (the switch says it;
+screen readers still get it). With no script the switches and the `ask` are
+hidden and every line shows, each off line under its switch's name and the
+`all-on` words last. So write each line to stand on its own: nothing adds the
+word "off" for you.
 
 ### A switch under a stepper
 

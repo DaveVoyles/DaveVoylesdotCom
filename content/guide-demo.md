@@ -158,7 +158,7 @@ Placeholder text for the first step.
 {{< step label="Second" >}}
 Placeholder text for the second step.
 {{< /step >}}
-{{< step label="Third" >}}
+{{< step label="src/placeholder_very_long_file_name_with_no_spaces.md" >}}
 Placeholder text for the third step.
 {{< /step >}}
 {{< mode >}}
