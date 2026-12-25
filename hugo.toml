@@ -95,10 +95,10 @@ ShowToc = true
 ShowPostNavLinks = true
 
 # The guide's map (plan 0009 D16): the drawn map page, a page per stop and the
-# map as the home hero. OFF on the live site. The content gate refuses it while
-# any stop lacks a published guide. To look at it locally:
-#   HUGO_PARAMS_GUIDEMAP=true hugo server
-guideMap = false
+# map as the home hero. ON, on Dave's word, 2026-12-25. The content gate refuses
+# it while any stop lacks a published guide. Setting it to false brings back the
+# text map page and the one-link ribbon on the home page.
+guideMap = true
 
 # Browser chrome colour: must match --ds-canvas.
 [params.assets]

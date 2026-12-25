@@ -185,6 +185,8 @@ class NextStop(unittest.TestCase):
             shutil.copytree(ROOT / name, site / name)
         shutil.copytree(ROOT / "content/stops", site / "content/stops")
         shutil.copy(ROOT / "hugo.toml", site)
+        config = site / "hugo.toml"
+        config.write_text(config.read_text(encoding="utf-8").replace("guideMap = true", "guideMap = false"), encoding="utf-8")
         files = {
             "brief-guide": post("Brief guide", "brief", "guide", extra='layout = "guide"\n'),
             "plain-guide": post("Plain guide", "delegate", "guide"),
