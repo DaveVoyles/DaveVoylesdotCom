@@ -106,7 +106,7 @@ I prefer advice-only triage that is clear about everything it shows in public, a
 | Cutoff discards all answers | Never being loudly wrong | Unknown forever; the bot looks alive while empty |
 | Advice only, says "I don't know" and carries on, answers kept | Helpful signal without false authority | Slightly more honesty about low confidence, which is worth it |
 
-{{< once title="A comment on a PR is not merge authority" >}}
+{{< once title="A comment on a PR is not merge authority" tint="arrows" >}}
 - **Advisory surface**
     1. Agent\
        **Marker comment**

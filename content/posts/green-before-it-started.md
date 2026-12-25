@@ -28,18 +28,18 @@ A required check is one your team has marked as the one that must pass before a 
 {{< once title="What green means" >}}
 Only one answer is a pass.
 
-1. Blocked\
-   Any required check failed or was cancelled?\
-   **Red**
-2. Review\
-   Any still queued or running?\
-   **Wait**
-3. Verified\
-   Every required check passed?\
-   **Green**
-4. Review\
-   Zero checks, or only skipped ones?\
-   **Wait**
+- Blocked\
+  Any required check failed or was cancelled?\
+  **Red**
+- Review\
+  Any still queued or running?\
+  **Wait**
+- Verified\
+  Every required check passed?\
+  **Green**
+- Review\
+  Zero checks, or only skipped ones?\
+  **Wait**
 {{< /once >}}
 
 *Only one of these is green.*

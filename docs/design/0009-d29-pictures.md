@@ -11,8 +11,16 @@ of these pictures had a hover caption.
 
 What the old pictures carried that the figures do not:
 
-- Arrows. Where arrows or a timeline joined steps, the figure uses a numbered list. In the
-  merge-authority figure the numbers stop before the merge button, which had no arrow.
+- Arrows. Where arrows or a timeline joined steps, the figure uses a numbered list. The
+  merge-authority figure also draws the arrows, because its post tells the reader to look for
+  the missing one: none leads to the merge button, and the numbers stop before it too. The
+  other figures that had arrows or a timeline carry the order as numbers only.
+- Where a picture had no order (the four "green" questions, for one), the figure is bulleted.
+- The bracket that joined the plain run and the flagged run to "Same pull request either way".
+  Its words are there, under both cards.
+- The scorecard's split bar is drawn again (13, 4 and 6 of 23). Its words, "13 caught",
+  "4 minor" and "6 missed", head the cards under it instead of sitting inside the bar.
+- The role colours of the other cards. The role words are there.
 - The unlabelled boxes of the two test-map pictures (test steps and their files). The words
   beside them are all there.
 - The two bars of the video picture are drawn again (long for sound, shorter for picture).
@@ -387,23 +395,23 @@ Post: `green-before-it-started`. Old list from the SVG source.
 |---|---|
 | What green means | What green means |
 | Only one answer is a pass. | Only one answer is a pass. |
-| Blocked | 1. Blocked |
+| Blocked | Blocked |
 | Any required check failed | Any required check failed or was cancelled? |
 | or was cancelled? | Red |
-| Red | 2. Review |
+| Red | Review |
 | Review | Any still queued or running? |
 | Any still queued | Wait |
-| or running? | 3. Verified |
+| or running? | Verified |
 | Wait | Every required check passed? |
 | Verified | Green |
-| Every required check passed? | 4. Review |
+| Every required check passed? | Review |
 | Green | Zero checks, or only skipped ones? |
 | Review | Wait |
 | Zero checks, or only |  |
 | skipped ones? |  |
 | Wait |  |
 
-Missing: none. New: 1, 2, 3, 4.
+Missing: none. New: none.
 
 ## 16. green-before-it-started-fig1-three-mistakes.png
 

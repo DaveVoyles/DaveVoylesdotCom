@@ -288,7 +288,11 @@ colours three labelled rows in each card (coral, gray, teal).
 italics is drawn on ink. `tint="roles"` colours the first list's three
 cards as human, agent and infra (blue, purple, gray). `tint="bars"` draws a
 long bar under a card's first nested row and a shorter one under its second.
+`tint="arrows"` boxes a card's nested rows and draws an arrow between the
+numbered ones; a bulleted run after them gets none. `tint="score"` puts one
+bar, split 13, 4 and 6 of 23, above three cards.
 `across="true"` puts short cards side by side when there is room.
+Number a list only when the old picture had an order.
 
 ## One real artifact per post
 

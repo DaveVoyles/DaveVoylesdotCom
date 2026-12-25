@@ -48,7 +48,7 @@ Nineteen changes passed that test, holding 23 findings a good reviewer should ha
 
 An AI reviewer does not give the identical review twice, so one sitting would have measured luck as much as skill. Every change in the exam was reviewed three times: 28 changes, 84 reviews in a full run. The run cost $60.14 at the published price, which works out to about 72 cents a review.
 
-{{< once title="The score: 23 findings" >}}
+{{< once title="The score: 23 findings" tint="score" >}}
 What the reviewer did with each one, over three sittings
 
 - **13 caught**\

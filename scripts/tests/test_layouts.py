@@ -429,6 +429,16 @@ class GuideTest(unittest.TestCase):
         self.assertIn('class="fig fig--once fig--bars"', html)
         self.assertIn('class="fig fig--once fig--across"', html)
 
+    def test_story_figure_takes_arrow_and_score_tints(self):
+        body = ('{{< once title="A" tint="arrows" >}}\n- One\n{{< /once >}}\n\n'
+                '{{< once title="S" tint="score" >}}\n- Two\n{{< /once >}}\n')
+        with tempfile.TemporaryDirectory() as tmp:
+            result, out = build(tmp, {"posts/story.md": page('title = "Story"', body)})
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            html = (out / "posts/story/index.html").read_text(encoding="utf-8")
+        self.assertIn('class="fig fig--once fig--arrows"', html)
+        self.assertIn('class="fig fig--once fig--score"', html)
+
     def test_folder_list_layer_rule_result_bar_and_step_labels(self):
         state = ("- **project/**\n  - src/\n\n* Project\\\n  indent with 4 spaces: Wins\n\n> Result.\n")
         body = ('{{< stepper title="S" >}}{{< step label="a" >}}\n' + state
