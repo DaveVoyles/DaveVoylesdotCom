@@ -1,8 +1,15 @@
 # HANDOFF — davevoyles.com
 
-**State (2026-12-24, Claude MBP-2):** [Plan 0009](docs/design/0009-agent-field-guide.md) is approved under the standing rule and its cards are the repository's issues labelled `plan:0009`. It turns the site into a field guide to AI agents: one line of eight stops, one look that Dave picks from three live mock-ups, covers drawn in code, and showpiece motion. Read the plan's "What a visitor sees at each stage" table before touching the menu, the home page or the map.
+**State (2026-12-25, Claude MBP-2):** [Plan 0009](docs/design/0009-agent-field-guide.md) is approved under the standing rule and its cards are the repository's issues labelled `plan:0009`. It turns the site into a field guide to AI agents: one line of eight stops, one look that Dave picks from three live mock-ups, covers drawn in code, and showpiece motion. Read the plan's "What a visitor sees at each stage" table before touching the menu, the home page or the map.
 
-**Cards:** D1 to D12, D16, D17, D22, D23, D27, D28 and D32 are done (D22 and D23 are the rebuilt stop 2 and stop 3 guides, live on Dave's go). The map, stop pages and reading progress are built and sit behind `params.guideMap`, off until the new guides for stops 1, 4 and 8 are published and Dave says so. The open issues labelled `plan:0009` are the rest.
+**Cards:** D1 to D12, D16, D17, D22, D23, D27, D28 and D32 are done (D22 and D23 are the rebuilt stop 2 and stop 3 guides, live on Dave's go). The map, stop pages and reading progress are built and sit behind `params.guideMap`, off until the new guides for stops 1, 4 and 8 are published and Dave says so.
+
+**Where the rest stands:**
+
+- Scenes (D18 to D21): merged, one for each of the eight stops. D18 to D20 stay open until both their scenes are visible to the public; today only the stop 2 and stop 3 guides show one.
+- Story pictures: D29 is pull request 358, held for Dave's answer on how its review comment gets posted; do not post one. D30 and D31 are built on local branches `0009-d30-pictures` and `0009-d31-pictures` on MBP-2, stacked on D29 and not pushed.
+- Rebuilt guides for stops 5, 6 and 7 (D24 to D26): private previews, waiting for Dave one at a time. Local only.
+- New guides for stops 1, 4 and 8 (D13 to D15): waiting on revised drafts. Local only.
 
 **The look:** direction B, "Daylight Ribbon", light theme. Build to [`docs/design/0009-brief.md`](docs/design/0009-brief.md): tokens, approved wording, four changes to try, and the checks every page card runs before review.
 
@@ -21,9 +28,11 @@
 - The map page still says "three posts". This is with Dave; do not change it.
 - The content gate's claim-safety date scan only matches an unindented lowercase `date`.
 - `hugo.IsExtended` is deprecated on newer Hugo.
+- Smaller follow-ups from the plan 0009 reviews are collected in issue 363.
 
 **Standing lessons:**
 
+- A pull request's independent reader posts its own review comment, with fleet's `fresh-read-post`, holding only what that reader checked at that head. Whoever runs the work never writes or posts it. Test runs and CI state go in the pull request description.
 - `make check` runs in the deploy job, so a new content gate must land in the same pull request as the change that makes every existing and scheduled post pass it. Otherwise publishing stops.
 - `make check` requires an internal `/posts/` link to have a real `content/posts/<slug>.md`. An alias is not enough for that gate.
 - The site builds on the hosted build's pinned engine (0.164.0) and on the newer local one (0.173). The pin stays; do not use a template field that only one of them has.
