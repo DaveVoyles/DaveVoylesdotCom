@@ -34,6 +34,12 @@ What the old pictures carried that the figures do not, or show another way:
 - Some role colours. The role words are there.
 - The empty chrome of two buttons cut off at the top of the token diagram.
 
+Role words the old pictures set as coloured capitals ("Verified", "Human", "Version A"
+and the like) are labels again, in the site's role colours, with matching borders.
+"Too much" and "Too little" take the old picture's red and gold borders. The four long
+card labels on the two self-approve and sticky-note pictures ("False path: negotiate the
+gate" and the like) are coloured but not set in capitals.
+
 Arrows, groups and amounts are drawn again. Arrows are CSS arrows (`chain`, `fork`,
 `desk`, `wallets`, `lanes`); the words that sat on an arrow sit above one. Amounts are
 bars, written in the body as `{94%}`, or the older `tint="meter"`, where a row in italics is
@@ -41,9 +47,10 @@ a sliver and bold italics is empty. See [the image playbook](../image-playbook.m
 
 On a phone the two cards of "Self-approve is not a second reviewer" and of the pasted-key
 picture stack: both texts are too long to read in two columns at 390px. Their captions say
-"left" and "right", so there the two names, "False path" and "Fix", sit side by side above
+"left" and "right", so there a legend of the two names, "False path" and "Fix", sits above
 the cards, in that order. Those two words are repeated and are hidden from screen readers,
-which hear each card's own label.
+which hear each card's own label. On the pasted-key picture, whose labels are only those
+two words, the cards' labels are then not shown, only read out.
 
 The token diagram names a config folder, a bot account and a script. Those were already
 published in the picture; they are now text.
@@ -449,15 +456,20 @@ Post: `one-rule-eight-copies`. Old list from the frames of the moving picture.
 | PARSER no | Auto reviewer |
 | PARSER yes | starts a review |
 | PARSER ? | Parser: ? |
-| PULL REQUEST | ↓ |
-| decide | decide |
-| one rule | one rule |
+| PULL REQUEST | decide |
+| decide | one rule |
+| one rule | Merge helper |
 | counted=yes | counted=yes |
+|  | Merge bot |
 |  | counted=yes |
+|  | Audit |
 |  | counted=yes |
+|  | Auto reviewer |
 |  | counted=yes |
 |  | ↓ |
 |  | Pull request |
+
+The four parser answers are struck through: the one rule replaced them.
 
 Missing: none. New: none.
 

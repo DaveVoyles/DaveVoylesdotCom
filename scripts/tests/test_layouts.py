@@ -557,6 +557,24 @@ class StoryFigureTest(unittest.TestCase):
         self.assertIn('<li class="fig-at" style="--ds-at:50%">Alert at 50%</li>', html)
         self.assertIn('<li class="fig-at" style="--ds-at:80%">Alert at 80%</li>', html)
 
+    def test_a_role_in_braces_colours_a_card_and_a_plain_first_line_is_its_label(self):
+        body = ('{{< once >}}\n- Verified · checks {verified}\\\n  Runs\n- **Too much** {blocked}\\\n  Link\n\n'
+                '{{< /once >}}\n\n{{< once >}}\n- Later {review}\\\n  One\n\n  Two\n- Plain\n{{< /once >}}\n')
+        result, html = story(body)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        card = '<li class="fig-role" style="--ds-role:var(--ds-{})">'
+        self.assertIn(card.format("verified") + '<span class="fig-tag">Verified · checks</span>', html)
+        # A bold first line is already a heading: the card only takes the colour.
+        self.assertIn(card.format("blocked") + '<strong>Too much</strong><br>', html)
+        self.assertRegex(html, re.escape(card.format("review")) + r'\s*<p><span class="fig-tag">Later</span>')
+        self.assertNotRegex(html, r"\{(verified|blocked|review)\}")
+
+    def test_a_home_path_in_code_may_break_before_its_last_folder(self):
+        result, html = story('{{< once >}}\n- `~/.config/gh-app`\n- `a/b`\n{{< /once >}}\n')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("<code>~/.config<wbr>/gh-app</code>", html)
+        self.assertIn("<code>a/b</code>", html)
+
     def test_a_lone_arrow_is_marked_so_it_can_be_centred(self):
         result, html = story('{{< once >}}\n- One\n\n↓\n\n- Two ↓\n{{< /once >}}\n')
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

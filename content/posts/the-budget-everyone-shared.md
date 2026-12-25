@@ -30,7 +30,7 @@ Keys that count against my account
 
 ↓
 
-* Wallet\
+* Wallet {infra}\
   **Shared card**\
   Hourly allowance
     - *Used up*

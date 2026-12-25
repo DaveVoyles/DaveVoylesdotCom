@@ -28,26 +28,30 @@ Here's how it got there. My agents open pull requests all day (a pull request is
 {{< once title="Four tools, one question" tint="parser" >}}
 - **Merge helper**\
   run by hand\
-  Parser: **yes**
+  Parser: ~~**yes**~~
 - **Merge bot**\
   lands on its own\
-  Parser: **no**
+  Parser: ~~**no**~~
 - **Audit**\
   checks after the fact\
-  Parser: **yes**
+  Parser: ~~**yes**~~
 - **Auto reviewer**\
   starts a review\
-  Parser: **?**
+  Parser: ~~**?**~~
 
-↓
+---
 
 * **decide**\
   one rule
 
-- `counted=yes`
-- `counted=yes`
-- `counted=yes`
-- `counted=yes`
+- **Merge helper**\
+  `counted=yes`
+- **Merge bot**\
+  `counted=yes`
+- **Audit**\
+  `counted=yes`
+- **Auto reviewer**\
+  `counted=yes`
 
 ↓
 

@@ -23,6 +23,9 @@
   In the body, {60%} draws a bar that full, {20-60%} a bar filled from 20 to 60,
   {2+98%} a bar in two parts, and a list item ending {at 50%} sits that far
   along its list's track. A paragraph that is only ↓ is a centred arrow.
+  A card's first line ending {verified}, {human}, {agent}, {review}, {blocked}
+  or {infra} borders the card in that colour, and a plain line there is its
+  label. A home path in code may break before its last folder.
 */ -}}
 {{- $tint := .Get "tint" -}}
 {{- if and $tint (not (in (slice "rows" "fix" "roles" "bars" "arrows" "fork" "chain" "score" "meter" "poster" "parser" "desk" "wallets" "lanes" "burst" "drain" "timeline") $tint)) -}}{{- errorf "once: tint can only be \"rows\", \"fix\", \"roles\", \"bars\", \"arrows\", \"fork\", \"chain\", \"score\", \"meter\", \"poster\", \"parser\", \"desk\", \"wallets\", \"lanes\", \"burst\", \"drain\" or \"timeline\", at %s" .Position -}}{{- end -}}
@@ -36,6 +39,9 @@
 {{- $html = replaceRE `\s*\{(\d+(?:\.\d+)?)\+(\d+(?:\.\d+)?)%\}(?:<br\s*/?>)?` `<i class="fig-level fig-level--two" style="--ds-a:${1}%;--ds-b:${2}%"></i>` $html -}}
 {{- $html = replaceRE `\s*\{(\d+(?:\.\d+)?)%\}(?:<br\s*/?>)?` `<i class="fig-level" style="--ds-to:${1}%"></i>` $html -}}
 {{- $html = replaceRE `<p>↓</p>` `<p class="fig-arrow" aria-hidden="true">↓</p>` $html -}}
+{{- $html = replaceRE `<li>(\s*<p>)?(<strong>[^<]*</strong>)\s*\{(verified|human|agent|review|blocked|infra)\}` `<li class="fig-role" style="--ds-role:var(--ds-${3})">${1}${2}` $html -}}
+{{- $html = replaceRE `<li>(\s*<p>)?([^<>{}]+?)\s*\{(verified|human|agent|review|blocked|infra)\}(?:<br\s*/?>)?` `<li class="fig-role" style="--ds-role:var(--ds-${3})">${1}<span class="fig-tag">${2}</span>` $html -}}
+{{- $html = replaceRE `(<code>~/[^<]*?)(/[^/<]*</code>)` `${1}<wbr>${2}` $html -}}
 {{- with .Get "head" -}}
   {{- $names := split . "|" -}}
   {{- if ne (len $names) 2 -}}{{- errorf "once: head takes two names, \"Left|Right\", at %s" $.Position -}}{{- end -}}

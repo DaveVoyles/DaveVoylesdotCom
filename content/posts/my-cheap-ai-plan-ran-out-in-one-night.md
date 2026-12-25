@@ -27,10 +27,10 @@ The answer is that the allowance and the bill were counting different things. Th
 {{< once title="Same night, two rulers" tint="meter" >}}
 124.9 million units, counted two ways
 
-- The bill\
+- The bill {verified}\
   **What the bill charged**
     - *Tiny*
-- The allowance\
+- The allowance {review}\
   **What the allowance counted**
     - Full weight
 

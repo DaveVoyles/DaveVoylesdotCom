@@ -292,7 +292,8 @@ long bar under a card's first nested row and a shorter one under its second.
 numbered ones; a bulleted run after them gets none. `tint="score"` puts one
 bar, split 13, 4 and 6 of 23, above three cards. `tint="meter"` draws a
 meter under each nested row: full, low for a row written in italics, empty
-for one in bold italics.
+for one in bold italics. The first meter in a card is amber and the second
+teal; in a pair of cards with role colours, each card's meters take its own.
 `across="true"` puts short cards side by side when there is room.
 Number a list only when the old picture had an order. Each option has a
 test in `scripts/tests/test_layouts.py`; a new one needs its own.
@@ -306,14 +307,23 @@ bulleted list right after the numbered one.
 the first list's two cards the blocked and verified borders. Write each
 card's first line in italics; it becomes the card's label. Add
 `head="False path|Fix"` when words around the figure say "left" and
-"right": below 640px, where the cards stack, the two names sit side by
-side above them. `sides` works with any `tint`.
+"right": below 640px, where the cards stack, a legend of the two names
+sits above them, and a `poster` card's own label is then read out but not
+shown. `sides` works with any `tint`. With `arrows` the labels are
+sentences, so they are not set in capitals.
+
+**A card with a role.** End a card's first line with `{verified}`,
+`{human}`, `{agent}`, `{review}`, `{blocked}` or `{infra}` to border the
+card in that colour. A plain first line also becomes its label, in
+capitals; a bold one stays a heading. The words must say the role or the
+state, so colour is never the only signal.
 
 **Numbers you can see.** In the body, `{94%}` draws a bar that full,
 `{62-95%}` a bar filled from 62 to 95, and `{1.8+98.1%}` a bar in two
 parts. A list item ending `{at 50%}` sits that far along its list's
 track (only the `burst` and `meter` tints draw one). The words beside a
 bar must say its number. A paragraph that is only `↓` is a centred arrow.
+A home path in code (`~/…`) may break before its last folder.
 
 **One picture each.** These draw one story picture, and read the list
 shapes written in that post; copy the post before using one again:

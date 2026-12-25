@@ -92,18 +92,18 @@ A stamp is a review that applies to one exact version of the code. "Looks good" 
 {{< once title="One door, then a click" tint="chain" >}}
 The helper has one way in
 
-1. Agent\
+1. Agent {agent}\
    **The helper**
-2. Review\
+2. Review {review}\
    **The one door**
-3. Verified · three checks
+3. Verified · three checks {verified}
     - A reason
     - Automatic checks passed
     - A stamp on this version
 
-* Human · no robot\
+* Human · no robot {human}\
   **Prints your step. You click.**
-* Agent · robot on\
+* Agent · robot on {agent}\
   **The robot clicks**\
   Same checks
 
@@ -137,16 +137,16 @@ The stamp is on version A. Then a "just fix the comment" update makes version B.
 {{< once title="House-standard stamp expires when the version changes" tint="chain" >}}
 ELI10: a stamp is a claim about **one exact pile of code**. Push version B after stamping A, and the lock looks for a stamp on B, finds none, says NO. Nobody has to remember that B kills A's stamp. The data does it.
 
-1. Version A\
+1. Version A {human}\
    **Push A → review → stamp on A**\
    House-standard stamp fits this exact version. Chat "looks good" is not enough.
-2. Tiny push\
+2. Tiny push {review}\
    **Push version B ("just fix the comment")**\
    Old "looks good" may still sit on the page. The latest code is now B.
-3. Lock says no\
+3. Lock says no {blocked}\
    **Looks for stamp on B → none → reject**\
    Stamp on A does not transfer. A helpful last-minute push does not ride an old review.
-4. Re-stamp\
+4. Re-stamp {verified}\
    **Review B → stamp on B → lock may continue**\
    Or print the merge command for you. Same floor with or without a GitHub App.
 

@@ -94,11 +94,11 @@ Routine work can run on its own after the checks. The short list always pauses.
 {{< once title="What runs, and what pauses" >}}
 After the checks, or always a person
 
-- Verified\
+- Verified {verified}\
   **Runs on its own**\
   Routine work\
   After the checks pass
-- Human\
+- Human {human}\
   **Always pauses**
     - Force-push
     - Secrets

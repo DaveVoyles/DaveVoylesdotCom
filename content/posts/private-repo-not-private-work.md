@@ -65,10 +65,10 @@ The recap has a checker that runs before the file is saved. It confirms that eve
 {{< once title="Checker" >}}
 shape, fields, links
 
-- **Too much**\
+- **Too much** {blocked}\
   broken link\
   ✕ **blocked**
-- **Too little**\
+- **Too little** {review}\
   2 of 12 usable {17%}\
   ✓ **passes**
 {{< /once >}}
@@ -109,14 +109,14 @@ I re-ran the practice on the same day. It wrote 14 rows, marked 13 public, and a
 {{< once title="Two questions, one flag" >}}
 They looked like one decision. They are two jobs.
 
-- On the row\
+- On the row {human}\
   **Safe to write about?**
-- Later\
+- Later {review}\
   **Anything internal in the text?**
 
 ↓
 
-- Shared\
+- Shared {blocked}\
   **One flag**
 
 The flag can be generous. The black-out step can be strict.
