@@ -4,13 +4,16 @@
   At rest, with no script and under reduced motion every row is simply there.
   It brings its own script, so only a page that uses it loads one.
   tint="rows" colours three labelled rows in each card; tint="fix" colours a
-  pair, the fault and then its fix (61-story-figures.css).
+  pair, the fault and then its fix; tint="roles" colours the first list's
+  cards as human, agent and infra; tint="bars" draws a long bar and a shorter
+  one under a card's two nested rows. across="true" puts the cards side by
+  side when there is room (61-story-figures.css).
 */ -}}
 {{- $tint := .Get "tint" -}}
-{{- if and $tint (not (in (slice "rows" "fix") $tint)) -}}{{- errorf "once: tint can only be \"rows\" or \"fix\", at %s" .Position -}}{{- end -}}
+{{- if and $tint (not (in (slice "rows" "fix" "roles" "bars") $tint)) -}}{{- errorf "once: tint can only be \"rows\", \"fix\", \"roles\" or \"bars\", at %s" .Position -}}{{- end -}}
 {{- $body := .Inner | .Page.RenderString (dict "display" "block") -}}
 {{- if in (string $body) "raw HTML omitted" -}}{{- errorf "once: a shortcode or raw HTML inside would be dropped, at %s" .Position -}}{{- end -}}
-<figure class="fig fig--once{{ with $tint }} fig--{{ . }}{{ end }}" data-once>
+<figure class="fig fig--once{{ with $tint }} fig--{{ . }}{{ end }}{{ if eq (.Get "across") "true" }} fig--across{{ end }}" data-once>
 {{- with .Get "title" }}
 <figcaption>{{ . }}</figcaption>
 {{- end }}

@@ -32,11 +32,51 @@ The correction went in afterward. The feature that lets me watch from my phone h
 
 I'm handing more of my coding work down a chain of agents, and the trust in that chain rests on one rule: **every run either has a window I can open or leaves proof behind, and a run with neither counts as not run.**
 
-![Three doors. The first is a window I can open: the phone app, a named session in the list, and a live view. The second is proof left behind: a screenshot at phone width, a screenshot at laptop width, and a note of what was tried. The third door is empty and marked neither equals not run.](/images/posts/if-i-cant-watch-it-it-didnt-run-window-or-proof.svg)
+{{< once title="Window or proof" >}}
+One of these, or it did not run.
+
+- **I can open it**
+    - Phone app
+    - Named session in the list
+    - Live view
+- **I can check what it left**
+    - Screenshot at phone width
+    - Screenshot at laptop width
+    - A note of what was tried
+- Empty\
+  **neither = NOT RUN**
+{{< /once >}}
 
 *Open it, or keep what it left. Neither means it did not run.*
 
-![The chain from Dave to Rex to an orchestrator to sub-agents, with three windows underneath: Hermex, the app that lists Hermes sessions, verified; the Claude Remote app blocked; and asking Rex](/images/posts/if-i-cant-watch-it-it-didnt-run-fig1-chain.png)
+{{< once title="Four hops, three windows" >}}
+Sunday, one window never opened.
+
+1. Human\
+   **Dave**
+2. Agent\
+   **Rex**\
+   on Muse
+3. Agent\
+   **Orchestrator**\
+   on the Pro
+4. Agent\
+   **Sub-agents**\
+   implementer, reviewer, critic, tester
+
+**Where I watch the work**
+
+* Verified\
+  **Hermex**\
+  Hermes test session showed
+* Blocked\
+  **Claude Remote app**\
+  Sunday: login rejected, no window
+* Agent\
+  **Ask Rex**
+
+> No window, no proof: counts as not run.
+{{< /once >}}
 
 *Four hops between me and the code, and three ways to watch them. Hermex is the app that lists Hermes sessions. On Sunday, the middle window never opened.*
 
@@ -60,7 +100,22 @@ Cloud sits last because it uses up plan usage. I keep it for the days when a lot
 
 Hermes taught me this part before Claude did. Bender launches every job with two small settings when it starts a job, a name for the source and a title. Those are what put the session in Hermex. Without them, Hermes tags the run as a throwaway "oneshot", and Hermex hides it. The machine, the work and the pull request at the end (the change a reviewer reads before it merges) are the same, and I can't see any of it while it happens. We checked this on November 12 with a session named "Bender: Hermex visibility test", and Bender's launcher now sets both every time so nobody has to remember them.
 
-![A plain run tagged oneshot and hidden next to a flagged run that shows up in Hermex, both ending at the same pull request](/images/posts/if-i-cant-watch-it-it-didnt-run-fig2-hidden-vs-named.png)
+{{< once title="Same work, same PR, one of them I can see" >}}
+- **Plain run**
+    1. `hermes chat -q`
+    2. Infra\
+       **Tagged oneshot**
+    3. Blocked\
+       **Hidden in Hermex, nothing to watch**
+- **Flagged run**
+    1. `--source cli -c "Bender: repo#12"`
+    2. Agent\
+       **Named session**
+    3. Verified\
+       **Visible in Hermex**
+
+> Review: **Same pull request either way**
+{{< /once >}}
 
 *Same job, same pull request. Two small settings only decide whether I get to watch. "Oneshot" is the throwaway tag Hermes gives an unlabeled run.*
 
@@ -82,7 +137,28 @@ A note costs nothing and tells me where to look. If a missing screenshot blocked
 
 I won't take a confident sentence with nothing behind it. Under the rule, the session should have written "not checked" in that cell. Its other work held up, since the note was sitting on the main copy with a record I could read. The window failed and the proof covered for it. The one sentence that claimed a window had nothing behind it.
 
-![A pull request's Proof section three ways: screenshots at both widths, a note on what was tried, or missing entirely](/images/posts/if-i-cant-watch-it-it-didnt-run-fig3-proof-outcomes.png)
+{{< once title=`A note keeps the work moving. A bare "done" doesn't count.` >}}
+The same pull request, three ways. Only the Proof section differs.
+
+- Verified\
+  **Proven**\
+  Both widths attached\
+  `## Proof`\
+  390 · 1440\
+  Counts as **Proven**
+- Review\
+  **Honest gap**\
+  Note, no pictures\
+  `## Proof`\
+  No screenshots. What was tried, and why.\
+  Counts as **Honest gap. Work keeps moving.**
+- Blocked\
+  **NOT RUN**\
+  "Done," nothing else\
+  ~~## Proof~~\
+  section missing\
+  Counts as **NOT RUN**
+{{< /once >}}
 
 *A note keeps the work moving. A missing Proof section means it didn't run.*
 

@@ -25,7 +25,16 @@ I set our checks up to work like that proofreader on purpose, because on a busy 
 
 **We fixed it by repairing the list and making the failing test name itself. When the fast check and the full run on the main branch disagree, the full run is the one I believe.**
 
-{{< motion-figure gif="/images/posts/ci-that-only-checked-what-you-touched-fig1-stale-map-skipped-the-step.gif" still="/images/posts/ci-that-only-checked-what-you-touched-fig1-stale-map-skipped-the-step-final.png" width="1280" height="2780" alt="A changed file is looked up in the test map. Two steps that list it are selected and run; the step whose entry does not list it is not selected and skipped. After the merge, the full run on the default branch runs every step, the skipped step goes red, and new work to this project pauses." >}}
+{{< once >}}
+1. **Changed file**
+2. **Test map**
+3. ✓ ✓ **Selected: runs**\
+   **Not selected: skipped**
+4. **Merged**
+5. **Full run on the default branch**\
+   ✓ ✓ ✕ **Red** ✓ ✓
+6. **Pushes to this project paused**
+{{< /once >}}
 
 *A changed file is looked up in the list. The tests that list it run, and the one that doesn't is skipped. After the merge, the full run runs everything, and the skipped test fails.*
 
@@ -37,7 +46,28 @@ You get speed, and in return you trust a list to know what depends on what.
 
 ## What happened, in order
 
-![Six steps. Two new files are added. The list still names only the old files. The fast check skips the step that loads the new files and shows green. The change is merged. The full run on the main line fails that skipped step. New changes pause while that branch is failing.](/images/posts/ci-that-only-checked-what-you-touched-timeline.svg)
+{{< once title="What happened, in order" >}}
+The fast check never saw the break.
+
+1. Infra\
+   **Files added**\
+   Two new library files, wired in.
+2. Review\
+   **Map still old**\
+   It lists only the old files.
+3. Review\
+   **Fast check**\
+   Skipped that step. Showed green.
+4. Human\
+   **Merged**\
+   Reviewed, then merged.
+5. Blocked\
+   **Full run**\
+   The skipped step fails.
+6. Blocked\
+   **New work pauses**\
+   The branch is failing, so new changes wait.
+{{< /once >}}
 
 *The fast check showed green because the list was stale. The full run is the one that failed.*
 
@@ -65,7 +95,15 @@ It points you toward a retry, and here a retry would have made things worse. The
 
 We regenerated that step's entry with the same tool that builds the map from the code, instead of editing it by hand. That's the real repair, and the pull request check now picks that step when those files change.
 
-{{< motion-figure gif="/images/posts/ci-that-only-checked-what-you-touched-fig2-map-entry-before-after.gif" still="/images/posts/ci-that-only-checked-what-you-touched-fig2-map-entry-before-after-final.png" width="1280" height="2000" alt="The map entry for one step, before and after. Before, the entry lists only its old files, so the changed file is not matched and the step is skipped. After, the entry also lists the two new files the step loads, and the same change now selects the step." >}}
+{{< once >}}
+- **Map entry (before)**\
+  Changed file\
+  Not selected: skipped
+- **Map entry (after)**\
+  Changed file\
+  Two new files the step loads\
+  ✓ **Now selected**
+{{< /once >}}
 
 *The map entry for one step, before and after. Before, it lists only the old files, so the change doesn't select the step. After, it also lists the two new files, and the same change does.*
 

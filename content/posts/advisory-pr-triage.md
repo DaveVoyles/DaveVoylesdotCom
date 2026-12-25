@@ -27,7 +27,36 @@ That's the rule I took from it, and it has two halves. **Triage is advice, so no
 
 You can get this wrong in two ways. One is a comment that feels like a decision to ship. The other is a bot that posts "unknown" forever while everyone points at its activity as proof it works. Either way, people stop reading the bot.
 
-![Typed answers discarded under a confidence floor until the public result is unknown, versus the fix that keeps the typed answer and badges low confidence](/images/posts/advisory-pr-triage-confidence-floor.png)
+{{< once title="The bot looked busy. Every typed answer was already gone." >}}
+A confidence floor borrowed from another classifier sat under every typed answer.
+
+- **Broken: floor as shredder**
+    1. Agent\
+       **Typed answers**\
+       Choice, score or slot
+    2. Review\
+       **Confidence floor**\
+       Cutoff under the line
+    3. Blocked\
+       **Discarded**\
+       Shape thrown away
+    4. Blocked\
+       **Public result: unknown**\
+       Busy bot, empty triage
+- **Fix: floor as annotation**
+    1. Agent\
+       **Typed answers**\
+       Keep the shape
+    2. Review\
+       **Confidence floor**\
+       Mark weak guesses
+    3. Verified\
+       **Shape survives**\
+       Humans can disagree
+    4. Verified\
+       **Low-confidence badge**\
+       Show the doubt
+{{< /once >}}
 
 *A cutoff that eats every answer leaves a busy bot and an empty triage. The fix keeps the answer and badges it "low confidence." (A "typed" answer is one with a declared category or score band.)*
 
@@ -37,7 +66,21 @@ I extend and operate the agent paths and the automatic checks that run on a prop
 
 So the advisory path is thin on purpose. It has a few checks and a short feed note, plus one comment that carries a marker so people can find it and one label from a single "triage" family. That is everything the bot shows in public, and nothing that starts work or merges a change reads those signals. The bot may help in the thread. It must not become the merge button by accident.
 
-![Two columns. The bot may leave a comment, set a label and post a feed note. It must never start a job or merge a change.](/images/posts/advisory-pr-triage-may-never.svg)
+{{< once title="Advice is not the merge" >}}
+It helps in the thread. It does not ship.
+
+- **Agent · may**\
+  The whole public list
+    - Leave a comment
+    - Set a label
+    - Post a feed note
+- **Blocked · never**\
+  Nothing that ships may read the advice
+    - Start a job
+    - Merge a change
+
+> Humans merge. The bot advises.
+{{< /once >}}
 
 *The bot may leave a comment, a label and a note. It must never start a job or merge a change.*
 
@@ -63,7 +106,31 @@ I prefer advice-only triage that is clear about everything it shows in public, a
 | Cutoff discards all answers | Never being loudly wrong | Unknown forever; the bot looks alive while empty |
 | Advice only, says "I don't know" and carries on, answers kept | Helpful signal without false authority | Slightly more honesty about low confidence, which is worth it |
 
-![Advisory comment, label, and feed stop before the human merge button, versus a false path where those signals land the change](/images/posts/advisory-pr-triage-advisory-vs-authority.png)
+{{< once title="A comment on a PR is not merge authority" >}}
+- **Advisory surface**
+    1. Agent\
+       **Marker comment**
+    2. Agent\
+       **triage/\* label**
+    3. Agent\
+       **Feed note**
+    - Infra\
+      **No arrow, on purpose**
+    - Human\
+      **Merge button**
+- **False path**
+    1. Agent\
+       **Marker comment**
+    2. Agent\
+       **triage/\* label**
+    3. Blocked\
+       **Auto-merge job**
+    4. Blocked\
+       **Change lands**\
+       Signals own the merge
+
+> The bot advises. A human merges.
+{{< /once >}}
 
 *A comment on a proposed change is not merge authority. Look for the arrow that is missing.*
 

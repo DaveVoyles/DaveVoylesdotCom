@@ -417,6 +417,18 @@ class GuideTest(unittest.TestCase):
             html = (out / "posts/story/index.html").read_text(encoding="utf-8")
         self.assertIn('class="fig fig--once fig--fix"', html)
 
+    def test_story_figure_takes_role_and_bar_tints_and_a_side_by_side_row(self):
+        body = ('{{< once title="R" tint="roles" >}}\n- One\n{{< /once >}}\n\n'
+                '{{< once title="B" tint="bars" >}}\n- Two\n{{< /once >}}\n\n'
+                '{{< once title="A" across="true" >}}\n- Three\n{{< /once >}}\n')
+        with tempfile.TemporaryDirectory() as tmp:
+            result, out = build(tmp, {"posts/story.md": page('title = "Story"', body)})
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            html = (out / "posts/story/index.html").read_text(encoding="utf-8")
+        self.assertIn('class="fig fig--once fig--roles"', html)
+        self.assertIn('class="fig fig--once fig--bars"', html)
+        self.assertIn('class="fig fig--once fig--across"', html)
+
     def test_folder_list_layer_rule_result_bar_and_step_labels(self):
         state = ("- **project/**\n  - src/\n\n* Project\\\n  indent with 4 spaces: Wins\n\n> Result.\n")
         body = ('{{< stepper title="S" >}}{{< step label="a" >}}\n' + state

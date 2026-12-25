@@ -23,7 +23,18 @@ For months before that Tuesday, my whole quality check was a feeling. A reviewer
 
 Think of it the way a teacher would. You sit them down with last year's exam, where every question already has an answer key, and you mark what they get right, what they half get, and what they walk straight past. My reviewer had never sat that exam. It had only done live homework, where nobody knew what it had missed.
 
-![The exam on one card: a stack of 19 past changes with real bugs in them, holding 23 things a reviewer should have caught, beside a smaller stack of 9 healthy changes included as controls. Each change was reviewed 3 times: 84 reviews in a full run](/images/posts/tested-my-reviewer-fig1-the-exam.png)
+{{< once title="The exam, built from my own history" >}}
+Sat on Tuesday, December 15, and marked against an answer key
+
+- **19 past changes**\
+  with real bugs in them, holding 23 things a good reviewer should have caught\
+  Every bug proven: the later fix touched the same lines.
+- **9 healthy changes**\
+  nothing wrong in them that we knew of, included as controls\
+  There to catch a reviewer that finds problems where none exist.
+
+> Each change reviewed 3 times: **84 reviews in a full run**
+{{< /once >}}
 
 *Nineteen changes that went out with real bugs, nine healthy ones as controls, every one reviewed three times.*
 
@@ -37,7 +48,21 @@ Nineteen changes passed that test, holding 23 findings a good reviewer should ha
 
 An AI reviewer does not give the identical review twice, so one sitting would have measured luck as much as skill. Every change in the exam was reviewed three times: 28 changes, 84 reviews in a full run. The run cost $60.14 at the published price, which works out to about 72 cents a review.
 
-![Scorecard: a bar of 23 findings split three ways: 13 caught, 4 raised only as minor notes, 6 not raised at all. Underneath: 84 reviews, $60.14 at the published price, about 72 cents a review](/images/posts/tested-my-reviewer-fig2-scorecard.png)
+{{< once title="The score: 23 findings" >}}
+What the reviewer did with each one, over three sittings
+
+- **13 caught**\
+  **Caught**\
+  raised clearly, on the change that introduced the bug
+- **4 minor**\
+  **Minor notes only**\
+  mentioned, but too quietly for a real bug: a half mark at best
+- **6 missed**\
+  **Not raised at all**\
+  in any of the three sittings
+
+> 84 reviews · $60.14 at list prices · about 72 cents a review
+{{< /once >}}
 
 *13 caught, 4 whispered, 6 walked straight past. At about 72 cents a review, the exam is cheap enough to re-run whenever the reviewing changes.*
 
@@ -51,7 +76,22 @@ The healthy changes told their own story. On a change with nothing wrong in it, 
 
 Every exam has a subject where the student is weakest, and this one was almost funny, because it was the same mistake my own tools had been making all month. The reviewer was worst at spotting changes that read a video's length from the file as a whole instead of from the picture inside it. A video file can honestly report a length its picture does not have, because the sound runs longer, and a tool that trusts the file's number reaches for frames that were never there. That one wrong measurement had already broken a string of my video tools in the weeks before, each in its own quiet way. The reviewer, reading those changes cold, caught the pattern in only 1 case out of 4. Everything else it missed, it missed scattered. This one it missed as a habit, and a habit is exactly the kind of thing an exam exists to expose, because a habit can be taught out.
 
-![Two panels. Left: the weakest subject, a video file with a long sound bar running past a shorter picture bar, caught in 1 of 4 cases. Right: what the misses became, a small stack of cards labelled candidate rules, written down and kept beside the exam, not switched on, with the next change to reviewing marked against the same exam](/images/posts/tested-my-reviewer-fig3-weakest-subject.png)
+{{< once title="Its weakest subject, and what the misses became" tint="bars" >}}
+One habit it missed, and where every miss went next
+
+- **The weakest subject**\
+  Reading a video's length from the file instead of the picture
+    - Sound
+    - Picture
+
+  **Caught in 1 of 4 cases**
+- **What the misses became**\
+  Every missed kind written down as a candidate rule
+
+  The candidates sit beside the exam, deliberately not switched on.
+
+  The next change to reviewing gets marked against the same exam, and the score either moves or it does not.
+{{< /once >}}
 
 *Its weakest subject was a habit rather than a scatter of misses, and a habit can be taught out.*
 
@@ -63,7 +103,22 @@ The misses did not go into a drawer. Each kind of bug the reviewer walked past i
 
 If an AI reviews anything for you, whether code, documents or contracts, you can build a smaller version of this in an afternoon, out of material you already have.
 
-![Six steps: pick 10 to 20 past changes, write the answer key, prove each one catchable, add healthy controls, run it three times, and keep the misses as written rules you have not switched on.](/images/posts/tested-my-reviewer-build-the-exam.svg)
+{{< once title="Build the exam" >}}
+Six steps. Keep the questions frozen.
+
+1. Human\
+   **Pick 10 to 20 past changes**
+2. Review\
+   **Write the answer key**
+3. Verified\
+   **Prove each one catchable**
+4. Agent\
+   **Add healthy controls**
+5. Human\
+   **Run it three times**
+6. Review\
+   **Keep the misses as written rules you have not switched on**
+{{< /once >}}
 
 *Six steps. Then leave the questions alone.*
 

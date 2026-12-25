@@ -66,6 +66,45 @@
 }
 .post-content:not(.guide-body) .fig--fix .fig-once-body li li:has(> em) strong { color: inherit; }
 
+/* With no title, the body is first and needs no gap above it. */
+.post-content:not(.guide-body) .fig--once > .fig-once-body:first-child { margin-top: 0; }
+
+/* across="true": three or so short cards side by side when there is room, so
+   a caption that says left, middle and right is true on a wide screen. */
+@media (min-width: 640px) {
+  .post-content:not(.guide-body) .fig--across .fig-once-body > ul {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  }
+}
+.post-content:not(.guide-body) .fig--across .fig-once-body li > ul { padding: 0; }
+.post-content:not(.guide-body) .fig--across .fig-once-body li li { list-style-type: ""; }
+
+/* tint="roles": the first list's three cards in the human (blue), agent
+   (purple) and infra (gray) role colours, for a post whose words name them. */
+.post-content:not(.guide-body) .fig--roles .fig-once-body > ul:first-of-type > li {
+  --ds-role: var(--ds-human);
+  border: 2px solid var(--ds-role);
+  background: color-mix(in srgb, var(--ds-role) 8%, var(--ds-canvas));
+}
+.post-content:not(.guide-body) .fig--roles .fig-once-body > ul:first-of-type > li:nth-child(2) { --ds-role: var(--ds-agent); }
+.post-content:not(.guide-body) .fig--roles .fig-once-body > ul:first-of-type > li:nth-child(3) { --ds-role: var(--ds-infra); }
+
+/* tint="bars": two nested rows, each with a bar; the second is shorter. The
+   bars are decoration to a screen reader, the row's words name them. */
+.post-content:not(.guide-body) .fig--bars .fig-once-body li > ul { padding: 0; }
+.post-content:not(.guide-body) .fig--bars .fig-once-body li li { list-style-type: ""; }
+.post-content:not(.guide-body) .fig--bars .fig-once-body li li::after {
+  content: "";
+  display: block;
+  height: var(--ds-space-3);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-review);
+}
+.post-content:not(.guide-body) .fig--bars .fig-once-body li li:nth-child(2)::after {
+  width: 73%;
+  background: var(--ds-verified);
+}
+
 /* The result bar arrives with the rows. */
 @media screen {
   .post-content .fig--once.is-waiting .fig-once-body > blockquote { opacity: 0; }

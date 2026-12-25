@@ -137,7 +137,7 @@ The gates ask narrow questions. Did the helper reject a form that listens on eve
 
 The operating system notices a dead process. It does not notice a stale path written inside a scheduled job. GitHub leaves the job waiting when no machine claims it. A group of tests stays green if it never tries the dangerous form of the listen address. The gates exist to check the pairings the machines will not check for you.
 
-{{< once title="System model: humans, agents, infra, honesty gates" >}}
+{{< once title="System model: humans, agents, infra, honesty gates" tint="roles" >}}
 OS notices a dead process. It does not notice stale pairings. Gates check what infra will not.
 
 - **Human**\

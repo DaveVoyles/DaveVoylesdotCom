@@ -285,7 +285,10 @@ and a bulleted list of two, or of six or more, sits side by side when
 there is room. `**Label**\` starts a card's heading line. `tint="rows"`
 colours three labelled rows in each card (coral, gray, teal).
 `tint="fix"` colours two (coral, teal); in it, a first row written in
-italics is drawn on ink.
+italics is drawn on ink. `tint="roles"` colours the first list's three
+cards as human, agent and infra (blue, purple, gray). `tint="bars"` draws a
+long bar under a card's first nested row and a shorter one under its second.
+`across="true"` puts short cards side by side when there is room.
 
 ## One real artifact per post
 
