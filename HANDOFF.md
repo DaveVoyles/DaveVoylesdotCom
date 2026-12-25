@@ -2,7 +2,7 @@
 
 **State (2026-12-24, Claude MBP-2):** [Plan 0009](docs/design/0009-agent-field-guide.md) is approved under the standing rule and its cards are the repository's issues labelled `plan:0009`. It turns the site into a field guide to AI agents: one line of eight stops, one look that Dave picks from three live mock-ups, covers drawn in code, and showpiece motion. Read the plan's "What a visitor sees at each stage" table before touching the menu, the home page or the map.
 
-**Cards:** D1 to D10, D12, D22, D32 are done (D22 is the rebuilt stop 2 guide, live on Dave's go). The open issues labelled `plan:0009` are the rest; D11 (covers for every post) is in review, and the new guides for stops 1, 4 and 8 wait on private previews.
+**Cards:** D1 to D12, D16, D17, D22, D23, D27, D28 and D32 are done (D22 and D23 are the rebuilt stop 2 and stop 3 guides, live on Dave's go). The map, stop pages and reading progress are built and sit behind `params.guideMap`, off until the new guides for stops 1, 4 and 8 are published and Dave says so. The open issues labelled `plan:0009` are the rest.
 
 **The look:** direction B, "Daylight Ribbon", light theme. Build to [`docs/design/0009-brief.md`](docs/design/0009-brief.md): tokens, approved wording, four changes to try, and the checks every page card runs before review.
 

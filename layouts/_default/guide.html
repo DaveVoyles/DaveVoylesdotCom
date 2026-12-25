@@ -28,8 +28,16 @@
     {{- end }}
   </header>
 
+  {{- /* The stop's scene tops its guide (plan 0009 D18), with params.guideMap on
+         or off. It takes a drawn cover's place, which is the same object; any
+         other cover, or one with a caption, stays. */}}
+  {{- $scene := "" }}
+  {{- if eq .Params.post_kind "guide" }}{{ with .Params.stop }}{{ $scene = partial "stop-scene.html" . }}{{ end }}{{ end }}
+  {{- $scene | safeHTML }}
   {{- $isHidden := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
+  {{- if not (and (findRE "scene-art" $scene) (strings.HasSuffix (.Param "cover.image" | default "") "-drawn.svg") (not (.Param "cover.caption"))) }}
   {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $isHidden) }}
+  {{- end }}
 
   <div class="post-content md-content guide-body"{{ with .File }} data-post="{{ .ContentBaseName }}"{{ end }}>
     {{- partial "post-body.html" . }}
