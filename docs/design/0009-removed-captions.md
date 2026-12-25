@@ -4,7 +4,9 @@ Words of Dave's that the plan removed because a change made them false. Nothing 
 
 ## Removed captions
 
-None yet.
+| Post | Caption | Why |
+|---|---|---|
+| `content/posts/give-your-agent-a-map.md` | "One map, three layers. The sheet closest to the work is the one that counts." | The cover it described was replaced by the drawn folded map (card D22, approved by Dave). |
 
 ## Removed sentences
 

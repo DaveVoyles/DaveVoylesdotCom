@@ -237,7 +237,7 @@ These steps make words public under Dave's name, or need something only he can d
 | ID | Step | Why it is held | When it is raised |
 |---|---|---|---|
 | H1 | Push and publish each of the three new guides (from D13, D14 and D15). | A post published as Dave, and a push to this public repository is already public. | As each private preview is ready, no more than two at a time. |
-| H2 | Push and publish each of the five rebuilt guides (from D22 to D26). | Changed words on live posts published as Dave. | As each private preview is ready, no more than two at a time. |
+| H2 | Push and publish each of the five rebuilt guides (from D22 to D26). | Changed words on live posts published as Dave. | As each private preview is ready, no more than two at a time. Stop 2 (D22): approved by Dave 2026-12-24, his words: "Publish stop 2". |
 | H3 | Switch the map live (the setting built in D16 and D17). | It depends on H1, and it changes the public front door. | With the go for the last of the three new guides. |
 | H4 | Withdrawn 2026-12-24. Visitor counting is not being added, on Dave's word, so there is nothing to sign up for. | n/a | n/a |
 | H5 | Real-phone check of each scene, in a phone browser and in the LinkedIn and X in-app browsers. | It needs a real phone in hand. | When Dave opens a stage on his phone. Until then the scene runs at lite on phones, so nothing waits on it. |
