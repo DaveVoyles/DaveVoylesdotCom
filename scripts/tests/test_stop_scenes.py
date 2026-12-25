@@ -26,6 +26,8 @@ FIXTURE = {
     "captioned": post("captioned", "meet", "guide", cover='caption = "Mine"\n'),
     "check-guide": post("check-guide", "check", "guide"),
     "brief-story": post("brief-story", "brief", "story"),
+    "remember-guide": post("remember-guide", "remember", "guide", cover='caption = "Mine"\n'),
+    "photo": post("photo", "remember", "guide", cover='caption = "Mine"\n').replace("-drawn.svg", ".png"),
 }
 
 
@@ -64,10 +66,28 @@ class StopScenes(unittest.TestCase):
         self.assertNotIn("data-phone-passed", html)
         self.assertNotIn("entry-cover", html)
 
-    def test_a_captioned_cover_stays(self):
+    def test_a_captioned_drawn_cover_gives_way_and_its_words_stay_under_the_scene(self):
         html = self.main(self.off, "posts/captioned")
         self.assertEqual(self.scenes(html), ["meet"])
+        self.assertNotIn("entry-cover", html)
+        self.assertNotIn("captioned-drawn.svg", html)
+        self.assertRegex(html, r'(?s)data-scene="meet".*<figcaption>Mine</figcaption>\s*</figure>')
+
+    def test_a_cover_that_is_not_drawn_stays(self):
+        html = self.main(self.off, "posts/photo")
+        self.assertEqual(self.scenes(html), ["remember"])
         self.assertIn("entry-cover", html)
+        self.assertEqual(html.count("<figcaption>Mine</figcaption>"), 1)
+
+    def test_stop_3s_guide_and_stop_4s_page_get_their_scenes(self):
+        html = self.main(self.off, "posts/remember-guide")
+        self.assertEqual(self.scenes(html), ["remember"])
+        self.assertNotIn("entry-cover", html)
+        self.assertIn("<figcaption>Mine</figcaption>", html)
+        equip = self.main(self.on, "stops/equip")
+        self.assertEqual(self.scenes(equip), ["equip"])
+        self.assertIn('data-scene-src="/js/scenes/equip.', equip)
+        self.assertIn("stop-guide--alone", equip)
 
     def test_stories_and_stops_without_a_scene_are_unchanged(self):
         for name in ("check-guide", "brief-story"):
@@ -99,6 +119,18 @@ class StopSceneStyles(unittest.TestCase):
         # the card clips its overflow, so an outline on the link inside it cannot be seen
         ring = dict(self.rules("assets/css/guide-map.css")).get(".stop-guide:has(.map-guide:focus-visible)", "")
         self.assertIn("outline:", ring)
+
+    def test_the_guide_card_answers_hover_with_its_border_not_a_shadow(self):
+        rules = dict(self.rules("assets/css/guide-map.css"))
+        hover = rules.get(".stop-guide:has(.map-guide:hover)", "")
+        self.assertIn("border-color:", hover)
+        self.assertNotIn("box-shadow", hover)
+
+    def test_a_narrow_phone_gets_the_44px_pause_button(self):
+        css = (ROOT / "assets/css/extended/51-stop-scenes.css").read_text(encoding="utf-8")
+        narrow = css[css.index("@media not all and (min-width: 640px)"):]
+        self.assertRegex(narrow, r"\.stop-scene > \.motion-btn \{[^}]*width: 44px")
+        self.assertRegex(narrow, r"\.stop-scene > \.motion-btn span \{[^}]*clip-path")
 
     def test_the_drawings_stroke_does_not_reach_the_pause_buttons_icon(self):
         stroked = [s for s, body in self.rules("assets/css/extended/51-stop-scenes.css")

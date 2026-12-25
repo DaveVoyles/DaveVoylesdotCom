@@ -47,12 +47,11 @@ function draw(view, t) {
   const { colour } = view;
   view.look(0.42 * Math.sin(t * 0.7), 0.22); // from a little above
 
+  // They bob but stay facing out: one turned edge-on reads as a stray stroke.
   const spark = ([x, y, z, size, fill], i) => {
-    const turn = t * 1.4 + i * 1.7;
     const up = y + 6 * Math.sin(t + i * 2);
-    const wide = size * 0.75 * Math.cos(turn);
-    const deep = size * 0.75 * Math.sin(turn);
-    view.face([[x, up - size, z], [x + wide, up, z + deep], [x, up + size, z], [x - wide, up, z - deep]], colour[fill], { width: 2.2 });
+    const wide = size * 0.75;
+    view.face([[x, up - size, z], [x + wide, up, z], [x, up + size, z], [x - wide, up, z]], colour[fill], { width: 2.2 });
   };
   SPARKS.filter((s) => s[2] > 0).forEach(spark);
 

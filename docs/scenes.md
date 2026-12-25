@@ -32,15 +32,15 @@ The loader does the rest: it waits for the text to paint, pauses the scene off s
 
 ## Stop scenes
 
-Each stop gets one signature scene, chosen by the template from the page's stop, so no post changes (plan 0009 D18 to D21). It tops the stop's guide (with `params.guideMap` on or off) and sits with the guide on the stop's page. On a guide it takes a drawn cover's place; any other cover, or one with a caption, stays. Stops 1 (`meet`, a signpost) and 2 (`brief`, a folded map) have one.
+Each stop gets one signature scene, chosen by the template from the page's stop, so no post changes (plan 0009 D18 to D21). It tops the stop's guide (with `params.guideMap` on or off) and sits with the guide on the stop's page. On a guide it takes a drawn cover's place, and that cover's caption, if it has one, is printed under the scene; any other cover stays. The front matter keeps the cover, so thumbnails and the social card do not change. Stops 1 (`meet`, a signpost), 2 (`brief`, a folded map), 3 (`remember`, an open notebook) and 4 (`equip`, an open toolbox) have one.
 
 To add one, name it after the stop id and write:
 
-1. `layouts/partials/scenes/<id>.html`: layers, each a `span` holding an `svg`, painted with the `sc-*` classes. All layers share one 16:9 `viewBox`, chosen so the drawing leaves the bottom right clear for the pause button. Its presence is what turns the scene on.
+1. `layouts/partials/scenes/<id>.html`: layers, each a `span` holding an `svg`, painted with the `sc-*` classes. All layers share one 16:9 `viewBox`, with the drawing in its vertical middle and the bottom right clear for the pause button. A stop with no guide shows its scene in a wider box, so move layers up and down there, not sideways. Its presence is what turns the scene on.
 2. The lite motion in `assets/css/extended/51-stop-scenes.css`.
-3. `assets/js/scenes/<id>.js`: `export default (art, hooks) => mount(art, hooks, draw, start)` with `mount` from `../scene-3d.js`, which draws the same composition in 3D on a 2D canvas.
+3. `assets/js/scenes/<id>.js`: `export default (art, hooks) => mount(art, hooks, draw, start)` with `mount` from `../scene-3d.js`, which draws the same composition in 3D on a 2D canvas. `scripts/tests/stop-scenes.test.mjs` runs it for many frames and fails if one is cut on any side or the drawing sits off the middle of the height; add the stop to its list.
 
-`layouts/partials/stop-scene.html` gives it the stage: the stop's tint, with the pause button over the bottom right of the picture.
+`layouts/partials/stop-scene.html` gives it the stage: the stop's tint, with the pause button over the bottom right of the picture; below 640px it is a 44px icon.
 
 ## The demo
 

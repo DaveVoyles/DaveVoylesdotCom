@@ -245,7 +245,7 @@
 /* the guide is the page's main thing: one card, its picture and a large title,
    and all of it opens the guide */
 .stop-guide { position: relative; overflow: hidden; margin-top: var(--ds-space-6); border: 1px solid var(--ds-line-strong); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
-.stop-guide:has(.map-guide:hover) { box-shadow: var(--ds-shadow-2); }
+.stop-guide:has(.map-guide:hover) { border-color: var(--ds-ink-muted); }
 /* the card clips the link's own outline, so keyboard focus rings the card */
 .stop-guide:has(.map-guide:focus-visible) { outline: 3px solid var(--ds-primary); outline-offset: 3px; }
 .stop-guide:has(.map-guide:focus-visible) .map-guide { outline: none; }
