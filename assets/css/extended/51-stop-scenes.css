@@ -425,8 +425,8 @@
 /* the clock's face beats twice as the boat leaves */
 @keyframes scene-chime {
   0%, 76%, 84%, 92%, 100% { transform: scale(1); }
-  80% { transform: scale(1.3); }
-  88% { transform: scale(1.2); }
+  80% { transform: scale(1.15); }
+  88% { transform: scale(1.1); }
 }
 
 /* the clock reaches twelve as the boat leaves, at 78% */

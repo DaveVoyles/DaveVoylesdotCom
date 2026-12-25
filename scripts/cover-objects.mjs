@@ -124,6 +124,16 @@ export const OBJECTS = {
 <rect class="w" x="104" y="94" width="22" height="24" rx="4"/>
 <rect class="w" x="194" y="94" width="22" height="24" rx="4"/>`,
 
+  "lantern": `
+<circle cx="160" cy="33" r="12" stroke-width="6"/>
+<path class="s" d="M128 62l14-18h36l14 18z"/>
+<path class="w" d="M132 74h56q16 30 0 60h-56q-16-30 0-60z"/>
+<path class="a" d="M160 85c5 13 16 18 16 28a16 16 0 0 1-32 0c0-10 11-15 16-28z"/>
+<path d="M160 129v5M121 74v60M199 74v60" stroke-width="5"/>
+<rect class="a" x="116" y="62" width="88" height="12" rx="4"/>
+<rect class="a" x="112" y="134" width="96" height="22" rx="6"/>
+<path class="tick" d="M98 88l-18-8M96 106H76M98 124l-18 8M222 88l18-8M224 106h20M222 124l18 8"/>`,
+
   "coffee-cup": `
 <path class="w" d="M200 80h14a24 24 0 0 1 0 48h-18v-14h16a10 10 0 0 0 0-20h-12z"/>
 <path class="a" d="M108 68h96v48a34 34 0 0 1-34 34h-28a34 34 0 0 1-34-34z"/>
