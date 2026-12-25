@@ -4,7 +4,8 @@
   the list at any height and is complete with no script.
   Context: dict "cards" bool. With cards (the map page) each stop opens to its
   guide and stories; without (the phone home page) each row is one link.
-  Styles: assets/css/guide-map.css. Scroll fill: assets/js/guide-map.js.
+  Styles: assets/css/guide-map.css. Scroll fill: assets/js/guide-map.js. The
+  "Read" marks show once assets/js/guide-progress.js adds .is-read to a stop.
 */ -}}
 {{- $cards := .cards }}
 <ol class="map-line{{ if $cards }} map-line--cards{{ end }}" aria-label="The Agent Field Guide">
@@ -22,7 +23,7 @@
     {{- if $cards }}
     <span class="map-node" aria-hidden="true">{{ $n }}</span>
     <div class="map-card">
-      <p class="map-num">Stop {{ $n }}{{ with $tag }} <span class="map-flag">{{ . }}</span>{{ end }}</p>
+      <p class="map-num">Stop {{ $n }}{{ with $tag }} <span class="map-flag">{{ . }}</span>{{ end }} <span class="map-read">Read</span></p>
       <h2><a class="map-name" href="{{ $url }}">{{ $stop.name }}</a></h2>
       <p class="map-sub">{{ $stop.subtitle }}</p>
       {{- $here := partial "stop-posts.html" $stop.id }}
@@ -45,7 +46,7 @@
     {{- else }}
     <a class="map-row" href="{{ $url }}">
       <span class="map-node" aria-hidden="true">{{ $n }}</span>
-      <span class="map-words"><span class="sr-only">Stop {{ $n }}: </span><span class="map-name">{{ $stop.name }}</span>{{ with $tag }} <span class="map-flag">{{ . }}</span>{{ end }} <span class="map-sub">{{ $stop.subtitle }}</span></span>
+      <span class="map-words"><span class="sr-only">Stop {{ $n }}: </span><span class="map-name">{{ $stop.name }}</span>{{ with $tag }} <span class="map-flag">{{ . }}</span>{{ end }} <span class="map-sub">{{ $stop.subtitle }}</span> <span class="map-read sr-only">Read</span></span>
     </a>
     {{- end }}
   </li>

@@ -47,8 +47,11 @@
 {{- /* DOM order: title block, table of contents, article. Below 1024px
        the contents are a closed fold-out under the title; above it
        40-reading.css moves the same element into a rail. */ -}}
+{{- /* 0 unless this is an agent post and params.guideMap is on (plan 0009 D17). */ -}}
+{{- $stopNo := partial "guide-stop-of.html" . -}}
 <div class="post-shell{{ if not $toc }} post-shell--no-toc{{ end }}">
   <header class="post-header">
+    {{- with $stopNo }}{{ partial "here-strip.html" . }}{{ end }}
     {{ partial "breadcrumbs.html" . }}
     {{- /* A visitor from a search engine sees where an older post sits. */}}
     {{- if and (eq .Type "posts") (lt .Date (time.AsTime "2026-01-01")) }}
@@ -92,6 +95,14 @@
   <div class="post-content md-content" data-post="{{ .File.ContentBaseName }}">
     {{- partial "post-body.html" . -}}
   </div>
+  {{- end }}
+
+  {{- with $stopNo }}
+  {{- /* A guide is read once the reader reaches this box. */}}
+  <div class="guide-next"{{ if eq $.Params.post_kind "guide" }} data-guide-end="{{ . }}"{{ end }}>
+    {{- partial "next-stop.html" . }}
+  </div>
+  {{- if eq $.Params.post_kind "guide" }}{{ partial "guide-progress-js.html" $ }}{{ end }}
   {{- end }}
 
   {{- partial "extend_post_content.html" . }}

@@ -8,11 +8,15 @@
 {{- $stop = index (dict "meet" 1 "brief" 2 "remember" 3 "equip" 4 "delegate" 5 "check" 6 "control" 7 "run" 8) . }}
 {{- if not $stop }}{{ errorf "guide: unknown stop %q in %s" . $.File.Path }}{{ end }}
 {{- end }}
+{{- /* 0 unless this is an agent post and params.guideMap is on (plan 0009 D17). */}}
+{{- $stopNo := partial "guide-stop-of.html" . }}
 <article class="post-single guide{{ with $stop }} stop-{{ . }}{{ end }}">
   <header class="post-header guide-header">
+    {{- with $stopNo }}{{ partial "here-strip.html" . }}{{ end }}
     {{- partial "breadcrumbs.html" . }}
     {{- with $stop }}
-    <p class="guide-kicker">Stop {{ . }} · Guide</p>
+    {{- /* The strip already names the stop. */}}
+    <p class="guide-kicker">{{ if not $stopNo }}Stop {{ . }} · {{ end }}Guide</p>
     {{- end }}
     {{- /* A lone "I" or "a" stays with the next word, so a balanced line never ends on it. */}}
     <h1 class="post-title">{{ replaceRE `(^| )(I|a|A) ` "${1}${2}\u00a0" .Title }}</h1>
@@ -43,8 +47,10 @@
   </p>
   {{- end }}
 
-  {{- /* The next-stop button goes here (plan 0009 D17). */}}
-  <div class="guide-next" data-next-stop></div>
+  {{- /* The next-stop button (plan 0009 D17). Empty with params.guideMap off. A
+         guide is read once the reader reaches this box. */}}
+  <div class="guide-next" data-next-stop{{ if and $stopNo (eq .Params.post_kind "guide") }} data-guide-end="{{ $stopNo }}"{{ end }}>{{ with $stopNo }}{{ partial "next-stop.html" . }}{{ end }}</div>
+  {{- if and $stopNo (eq .Params.post_kind "guide") }}{{ partial "guide-progress-js.html" . }}{{ end }}
 
   {{- partial "extend_post_content.html" . }}
   {{- partial "post_footer.html" . }}

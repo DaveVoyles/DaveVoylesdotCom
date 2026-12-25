@@ -1,11 +1,5 @@
 {{- /*
-  Where "Start at stop 1" goes (plan 0009 D16): the published guide at stop 1,
-  or the stop 1 page while there is none, so it never leads to a missing or a
-  draft page. The content gate keeps the live site from switching the map on
-  before that guide is published.
+  Where "Start at stop 1" goes (plan 0009 D16). The content gate keeps the live
+  site from switching the map on before the stop 1 guide is published.
 */ -}}
-{{- $url := "stops/meet/" | relURL -}}
-{{- range first 1 (partial "stop-posts.html" "meet").guides -}}
-{{- $url = .RelPermalink -}}
-{{- end -}}
-{{- return $url -}}
+{{- return partial "guide-stop-url.html" "meet" -}}

@@ -1,0 +1,15 @@
+{{- /*
+  The next-stop button (plan 0009 D17), on agent posts and stop pages. Stop 8 is
+  the end of the line, so it leads back to the map. The content gate looks for
+  data-next-link (scripts/check-next-stop.py). Context: this stop's number.
+*/ -}}
+{{- $n := . }}
+<p class="next-stop">
+  {{- if lt $n (len hugo.Data.stops) }}
+  {{- $next := index hugo.Data.stops $n }}
+  <a class="home-btn" data-next-link href="{{ partial "guide-stop-url.html" $next.id }}">Next stop: {{ add $n 1 }} · {{ $next.name }}</a>
+  <span class="map-sub">{{ $next.subtitle }}</span>
+  {{- else }}
+  <a class="home-btn" data-next-link href="{{ "start-here/" | relURL }}">See the whole map</a>
+  {{- end }}
+</p>

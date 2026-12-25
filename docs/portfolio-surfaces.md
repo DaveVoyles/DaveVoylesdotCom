@@ -81,15 +81,17 @@ Config: `[params.home]` in `hugo.toml`.
 
 ### The guide's map (switched off on the live site)
 
-`params.guideMap` in `hugo.toml` (plan 0009 D16). Look at it with `HUGO_PARAMS_GUIDEMAP=true hugo server`. With it on:
+`params.guideMap` in `hugo.toml` (plan 0009 D16 and D17). Look at it with `HUGO_PARAMS_GUIDEMAP=true hugo server`. With it on:
 
 - The hero is the map: "Start at stop 1", "See the whole map", and eight stops that are links (`layouts/partials/home-ribbon.html`; on a phone `map-line.html`).
 - "Start at stop 1" goes to the published guide at stop 1, or to the stop 1 page while there is none (`layouts/partials/guide-start-url.html`).
 - `/start-here/` is the drawn map in place of its text (`layouts/partials/guide-map.html`, `assets/js/guide-map.js`), with the title and description from the brief (`layouts/partials/map-words.html`) and no structured data.
 - Each stop has a page at `/stops/<id>/` (`content/stops/`, `layouts/stops/single.html`). Stop pages and the map list published posts only (`layouts/partials/stop-posts.html`). They mark "The Guide" as current in the menu and carry no structured data.
+- Every agent post has a "you are here" strip above it (`layouts/partials/here-strip.html`) and, after its words, a next-stop button (`layouts/partials/next-stop.html`); stop pages have the button too. The button goes to the next stop's published guide, or to that stop's page (`layouts/partials/guide-stop-url.html`). At stop 8 it leads to the map.
+- A stop counts as read when the reader reaches the end of its guide. The map and the home page mark it, and the map page has the count, "Clear my progress" and an undo (`assets/js/guide-progress.js`). The marks stay in the browser's local storage; where that is refused there are no marks and no panel.
 - Its styles are `assets/css/guide-map.css`, outside the site bundle, so the setting off changes no page.
 
-`make check` refuses the setting while any stop lacks a published guide (`scripts/check-guide-map.py`), and refuses a `config/` folder, which it does not read. The pull-request build also builds once with it on.
+`make check` refuses the setting while any stop lacks a published guide (`scripts/check-guide-map.py`), refuses a `config/` folder, which it does not read, and, with the setting on, fails an agent post or stop page with no next-stop link (`scripts/check-next-stop.py`). The pull-request build also builds once with it on and runs that last check.
 
 ### Common edits
 

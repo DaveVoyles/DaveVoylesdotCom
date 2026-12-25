@@ -4,7 +4,7 @@
 {{- partial "transitions.html" . }}
 {{- /* The map's own styles stay out of the site bundle, so with the setting off
        no page changes (plan 0009 D16). After the bundle: its rules win. */}}
-{{- if and (partial "guide-map-on.html" .) (or .IsHome .Params.guide_map (eq .Type "stops")) }}
+{{- if and (partial "guide-map-on.html" .) (or .IsHome .Params.guide_map (eq .Type "stops") (partial "guide-stop-of.html" .)) }}
 {{- $map := resources.Get "css/guide-map.css" | resources.Minify | fingerprint }}
 <link rel="stylesheet" href="{{ $map.RelPermalink }}" integrity="{{ $map.Data.Integrity }}">
 {{- end }}
