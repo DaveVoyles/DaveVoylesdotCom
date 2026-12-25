@@ -249,6 +249,8 @@
 /* Stepper and scrubber: every label under the control, the current one marked,
    in equal columns. Three fit a phone side by side; more wrap. */
 .fig-rail { display: grid; flex: 1 1 100%; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: var(--ds-space-1); }
+/* Six or more names: slightly narrower columns, so six fit one desktop row. */
+.fig-rail:has(> :nth-child(6)) { grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr)); }
 .fig-controls .fig-rail button {
   min-width: 0;
   word-break: normal; /* the theme would otherwise split a word */
