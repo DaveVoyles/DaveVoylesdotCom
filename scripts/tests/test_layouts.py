@@ -329,7 +329,7 @@ class GuideTest(unittest.TestCase):
         self.assertIn("zebrafish", entry["content"])
 
     def test_side_boxes(self):
-        for words in ("<h2>In your tool</h2>", "<dt>Claude Code</dt>", "<dt>Codex</dt>", "<dt>Cursor</dt>",
+        for words in ("<h2>In your tool</h2>", "<dt>Claude Code</dt>", "<dt>Codex</dt>", "<dt>Grok Build (formerly Cursor)</dt>",
                       "<h2>Try it today</h2>", "<p>Try this.</p>"):
             self.assertIn(words, self.html)
 

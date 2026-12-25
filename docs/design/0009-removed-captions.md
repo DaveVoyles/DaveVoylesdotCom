@@ -28,6 +28,7 @@ Taken out with its caption above (card D27). The file stays in `static/images/po
 | Post | Sentence | Why |
 |---|---|---|
 | `content/posts/agent-production-system.md` | "Series prev/next at the bottom of each part is generated from front matter once siblings are live." | The series previous and next links were removed (card D9); each part now links to its stop on the Stories page. |
+| `content/posts/agent-production-system.md` | "Parts ship on their scheduled `date` (auto-publish: `draft = false` + daily rebuild). Operator schedule (slugs + dates): [`docs/series/agent-production-system.md`](https://github.com/DaveVoyles/DaveVoylesdotCom/blob/main/docs/series/agent-production-system.md)." | Two internal notes under the series table, removed on Dave's word, 2026-12-25. |
 
 ## Replaced when the map is switched on
 
