@@ -1,6 +1,8 @@
 {{- with .cxt}} {{/* Apply proper context from dict */}}
 {{- if (and .Params.cover.image (not $.isHidden)) }}
-<figure class="entry-cover">
+{{- /* Site override: a drawn cover (scripts/render-covers.mjs) is marked here, so its
+       styles still apply where the picture's address is not its file name. */}}
+<figure class="entry-cover{{ if strings.HasSuffix .Params.cover.image "-drawn.svg" }} entry-cover--drawn{{ end }}">
     {{- $loading := cond $.IsSingle "eager" "lazy" }}
     {{- $addLink := (and site.Params.cover.linkFullImages $.IsSingle) }}
     {{- $prod := (hugo.IsProduction | or (eq site.Params.env "production")) }}

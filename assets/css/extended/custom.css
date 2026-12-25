@@ -882,14 +882,14 @@ kbd {
   color: var(--ds-plate-text);
 }
 /* Drawn covers (scripts/render-covers.mjs) are light already: no plate. */
-.post-single .entry-cover:has(img[src$="-drawn.svg"]) {
+.post-single .entry-cover.entry-cover--drawn {
   padding: 0;
   background: none;
 }
-.post-single .entry-cover:has(img[src$="-drawn.svg"]) :is(figcaption, p, a) {
+.post-single .entry-cover.entry-cover--drawn :is(figcaption, p, a) {
   color: var(--ds-ink-muted);
 }
-.entry-cover img[src$="-drawn.svg"] {
+.entry-cover.entry-cover--drawn img {
   border-radius: 14px;
 }
 /* A small lift on hover or focus; the picture is complete without it. */

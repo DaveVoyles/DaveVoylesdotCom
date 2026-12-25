@@ -81,6 +81,51 @@ post "$d" new 2026-11-10 "$GOOD_BODY
 This has **one** and **two** and **three** bold spans in a short post."
 expect_rule "bold rule fires" "$d" bold
 
+# 3b. figure markup is not prose: its bold spans and words do not count toward
+# the bold rule. Prose around figures still counts, and other rules still read
+# the figure text.
+FIG=''
+for name in toggle stepper scrubber pinned once sorter; do
+  FIG="$FIG
+
+{{< $name title=\"T\" >}}
+**one** **two** **three**
+{{< /$name >}}"
+done
+d="$(new_dir figbold)"
+post "$d" new 2026-11-10 "$GOOD_BODY$FIG
+
+This has **one** bold span."
+out="$(run "$d")"
+if echo "$out" | grep -q '^WARN'; then bad "bold inside figure markup was counted"; echo "$out" | sed 's/^/     /'; else ok "bold inside figure markup is not counted"; fi
+post "$d" new 2026-11-10 "$GOOD_BODY
+
+{{< once >}}
+x
+{{< /once >}}
+
+This has **one** and **two** bold spans between figures.
+
+{{% once %}}
+x
+{{% /once %}}"
+expect_rule "bold in prose between figures still counts" "$d" bold
+filler="$(printf 'word %.0s' $(seq 1 300))"
+post "$d" new 2026-11-10 "$GOOD_BODY
+
+{{< stepper title=\"T\" >}}
+$filler
+{{< /stepper >}}
+
+This has **one** and **two** bold spans."
+expect_rule "figure words do not raise the bold budget" "$d" bold
+post "$d" new 2026-11-10 "$GOOD_BODY
+
+{{< toggle title=\"T\" >}}
+That was the annoying part.
+{{< /toggle >}}"
+expect_rule "other rules still read figure text" "$d" retired-phrase
+
 # 4. em dash
 d="$(new_dir dash)"; post "$d" new 2026-11-10 "$GOOD_BODY
 

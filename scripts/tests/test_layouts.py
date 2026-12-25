@@ -260,6 +260,19 @@ class GuideTest(unittest.TestCase):
         self.assertIn("<strong>the fold</strong>", self.html)
         self.assertIn('<div class="highlight copy">', self.html)
 
+    def test_fold_out_starts_open_only_when_asked(self):
+        body = ('{{< deeper title="Shown" open="true" >}}\nokapi\n{{< /deeper >}}\n'
+                '{{< deeper title="Hidden" >}}\nx\n{{< /deeper >}}\n')
+        with tempfile.TemporaryDirectory() as tmp:
+            result, out = build(tmp, {"posts/open.md": page('title = "Open"\nlayout = "guide"', body)})
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            html = (out / "posts/open/index.html").read_text(encoding="utf-8")
+            index = json.loads((out / "index.json").read_text(encoding="utf-8"))
+        self.assertRegex(html, r'<details class="deeper" open>\s*<summary>.*?<span>Shown</span></summary>\s*'
+                               r'<div class="deeper-body" id="deeper-shown">')
+        self.assertRegex(html, r'<details class="deeper">\s*<summary>.*?<span>Hidden</span></summary>')
+        self.assertIn("okapi", index[0]["content"])
+
     def test_search_index_holds_the_fold_out_text(self):
         entry = next(e for e in self.index if e["title"] == "Guide")
         self.assertIn("zebrafish", entry["content"])
@@ -355,11 +368,37 @@ class GuideTest(unittest.TestCase):
             ("still-on-stepper", '{{< stepper title="T" >}}' + pin + step + '{{< /stepper >}}', "still is only for pinned"),
             ("still-on-scrubber", '{{< scrubber title="T" >}}' + pin + step + '{{< /scrubber >}}', "still is only for pinned"),
             ("unknown-tool", '{{< in-your-tool claude="a" codex="b" cursor="c" copilot="d" >}}', "would be dropped"),
+            ("open-false", '{{< deeper open="false" >}}x{{< /deeper >}}', 'open takes only "true"'),
+            ("open-bare-false", '{{< deeper open=false >}}x{{< /deeper >}}', 'open takes only "true"'),
+            ("open-empty", '{{< deeper open="" >}}x{{< /deeper >}}', 'open takes only "true"'),
+            ("open-word", '{{< deeper open="yes" >}}x{{< /deeper >}}', 'open takes only "true"'),
         ):
             with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
                 result, _ = build(tmp, {"posts/bad.md": page('title = "Bad"\nlayout = "guide"', body)})
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn(said, result.stdout + result.stderr)
+
+
+class DrawnCoverTest(unittest.TestCase):
+    """A drawn cover has no dark plate, however its picture is addressed."""
+
+    def test_only_a_drawn_cover_is_marked_and_the_styles_key_on_the_mark(self):
+        def post(title, image):
+            return page(f'title = "{title}"\n[cover]\nimage = "{image}"')
+
+        with tempfile.TemporaryDirectory() as tmp:
+            result, out = build(tmp, {
+                "posts/drawn.md": post("Drawn", "/images/posts/x-drawn.svg"),
+                "posts/dark.md": post("Dark", "/images/posts/x.svg"),
+            })
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            drawn = (out / "posts/drawn/index.html").read_text(encoding="utf-8")
+            dark = (out / "posts/dark/index.html").read_text(encoding="utf-8")
+        self.assertIn('<figure class="entry-cover entry-cover--drawn">', drawn)
+        self.assertIn('<figure class="entry-cover">', dark)
+        css = (ROOT / "assets/css/extended/custom.css").read_text(encoding="utf-8")
+        self.assertIn(".entry-cover.entry-cover--drawn", css)
+        self.assertNotIn('src$="-drawn.svg"', css)
 
 
 class SorterTest(unittest.TestCase):
