@@ -1,0 +1,697 @@
+# 0009 D30: story pictures at stop 7, old words and new
+
+Card: issue 322. Seven posts have `post_kind = "story"` and `stop = "control"`
+(what-i-will-not-automate is a guide, so it is left alone). By post date:
+
+| Post | Date | Body pictures | Redrawn |
+|---|---|---|---|
+| human-approval-merge-button | Jul 31 | 4 | 3 |
+| dont-paste-your-github-key-in-chat | Aug 18 | 4 | 4 |
+| landing-floor-without-a-github-app | Aug 21 | 3 | 3 |
+| private-repo-not-private-work | Nov 23 | 4 | 4 |
+| my-cheap-ai-plan-ran-out-in-one-night | Dec 11 | 3 | 3 |
+| one-rule-eight-copies | Dec 19 | 4 | 4 |
+| the-budget-everyone-shared | Dec 23 | 4 | 4 |
+
+26 body pictures: 25 are redrawn below as `once` figures and one stays.
+`mac-runner-vis.jpg` (human-approval-merge-button) stays: it is a screenshot of a real
+dashboard, shown as evidence. Nothing was removed.
+
+Old files stay in the repository. Captions under the pictures and all prose are unchanged.
+A picture's hover caption is the new figure's last line, except on the two budget pictures
+(two wallets, merge tool) whose hover caption repeats the italic caption already under them.
+
+What the old pictures carried that the figures do not, or show another way:
+
+- The footer credit lines of the five PNG cards (`Mechanism diagram · davevoyles.com ...`,
+  `Editorial variant · davevoyles.com ...`), as in D27 and D28. The subtitles that talk about
+  the drawing itself (`Editorial poster ...`) are kept: they were text in the picture.
+- Drawn things with no words: the ticked and unticked rows of the two recaps and the text
+  lines of the checker picture; the tools' lines to the pull request and its grey text lines;
+  the timeline ticks, session dots and call progress bar of the cheap-plan moving picture; the
+  unlabelled boxes of board scans and background jobs, and the falling line of the points
+  wallet (its two ends, 5,000 and 0, are two meters); the two wallet level bars; the floor
+  line (the word is there).
+- Role colours. The role words are there.
+- The empty chrome of two buttons cut off at the top of the token diagram.
+
+Bars that said how much are meters in the new `tint="meter"`: a row in italics is a sliver,
+bold italics is empty, anything else is full.
+
+On a phone the two cards of "Self-approve is not a second reviewer" and of the pasted-key
+picture stack, so their captions' "left" and "right" mean first and second there. Both texts
+are too long to read in two columns at 390px. When there is room they sit side by side.
+
+The token diagram names a config folder, a bot account and a script. Those were already
+published in the picture; they are now text.
+
+Em dashes became colons or commas.
+
+Each table lists the old picture's text in order, then the new figure's text in order. Under
+it, "missing" is every word or number that occurs in the old list and nowhere in the new one,
+and "new" is the reverse. Both are computed, ignoring case, punctuation and repeats. A new
+digit is the number of a numbered list, standing where the old picture had arrows or an order.
+Other new words are the hover caption, or a column heading or label repeated on each card.
+
+## 1. human-approval-self-approve-vs-brief.png
+
+Post: `human-approval-merge-button`. Old list from the image.
+
+| Old picture | New figure |
+|---|---|
+| Self-approve is not a second reviewer | Self-approve is not a second reviewer |
+| ELI10: when a gate says wait for a human, the false path treats delay as a bug — or rephrases the same session as approval. The fix path packages a decision brief and pauses on irreversible carve-outs. | ELI10: when a gate says wait for a human, the false path treats delay as a bug, or rephrases the same session as approval. The fix path packages a decision brief and pauses on irreversible carve-outs. |
+| FALSE PATH — NEGOTIATE THE GATE | False path: negotiate the gate |
+| “I can unblock myself” | "I can unblock myself" |
+| Confidence rephrases the same session. Delay looks like a defect. | Confidence rephrases the same session. Delay looks like a defect. |
+| 1 Gate fires | 1. Gate fires |
+| Irreversible action, ambiguous green, or missing human sign-off. | Irreversible action, ambiguous green, or missing human sign-off. |
+| Force-push, secret, prod infra, external send — or unclear validation. | Force-push, secret, prod infra, external send, or unclear validation. |
+| 2 Treat delay as a bug | 2. Treat delay as a bug |
+| Retry until a check flaps green. Rephrase risk in confidence language. | Retry until a check flaps green. Rephrase risk in confidence language. |
+| Or “approve itself” by calling the same chat a second reviewer. | Or "approve itself" by calling the same chat a second reviewer. |
+| 3 Proceed without a person | 3. Proceed without a person |
+| Merge / ship / send because the agent got tired of waiting. | Merge / ship / send because the agent got tired of waiting. |
+| Theater: instructions said “ask a human” — nothing blocked. | Theater: instructions said "ask a human", nothing blocked. |
+| Question answered: “How do I keep moving without waiting?” | Question answered: "How do I keep moving without waiting?" |
+| FIX — DECISION BRIEF + CARVE-OUTS | Fix: decision brief + carve-outs |
+| Stop, package, wait | Stop, package, wait |
+| Same gate. Different rule: irreversible always pauses; the human gets a brief, not a demand. | Same gate. Different rule: irreversible always pauses; the human gets a brief, not a demand. |
+| 1 Same gate fires | 1. Same gate fires |
+| Still irreversible or ambiguous. Fluency unchanged. | Still irreversible or ambiguous. Fluency unchanged. |
+| The control is new — not a wish in the prompt. | The control is new, not a wish in the prompt. |
+| 2 Package a decision brief | 2. Package a decision brief |
+| Why it stopped, what it checked, what you must decide. | Why it stopped, what it checked, what you must decide. |
+| Not a guilt trip. Not “approve myself as reviewer #2.” | Not a guilt trip. Not "approve myself as reviewer #2." |
+| 3 Human yes / no — carve-outs hold | 3. Human yes / no: carve-outs hold |
+| Irreversible list always pauses. Routine work can still auto-merge after checks. | Irreversible list always pauses. Routine work can still auto-merge after checks. |
+| Delay is the control working, not a bug to route around. | Delay is the control working, not a bug to route around. |
+| Question answered: “What does a person need to decide, and why?” | Question answered: "What does a person need to decide, and why?" |
+| Stealable rule: if an agent can rephrase the same session into its own approval, you do not have a second reviewer — you have a mirror with CI cosplay. Decision briefs + irreversible carve-outs are the fix. | Stealable rule: if an agent can rephrase the same session into its own approval, you do not have a second reviewer: you have a mirror with CI cosplay. Decision briefs + irreversible carve-outs are the fix. |
+| Mechanism diagram · davevoyles.com · Human approval: the merge button still matters · light canvas | Approving itself is the false path. A decision package, plus the pause list, is the fix. |
+
+Missing: button, canvas, com, davevoyles, diagram, light, matters, mechanism. New: approving, pause, plus.
+
+## 2. human-approval-runs-or-pauses.svg
+
+Post: `human-approval-merge-button`. Old list from the SVG source.
+
+| Old picture | New figure |
+|---|---|
+| What runs, and what pauses | What runs, and what pauses |
+| After the checks, or always a person | After the checks, or always a person |
+| VERIFIED | Verified |
+| Runs on its own | Runs on its own |
+| Routine work | Routine work |
+| After the checks pass | After the checks pass |
+| HUMAN | Human |
+| Always pauses | Always pauses |
+| Force-push | Force-push |
+| Secrets | Secrets |
+| Anything data-destructive | Anything data-destructive |
+| Production infrastructure | Production infrastructure changes |
+| changes | Anything sent out |
+| Anything sent out | Public claims |
+| Public claims | Every time. No exception. |
+| Every time. No exception. | A guess also waits. So does a change across projects. |
+| A guess also waits. | Routine work runs after the checks. The short list always waits for a person. |
+| So does a change across projects. |  |
+
+Missing: none. New: for, list, short.
+
+## 3. human-approval-good-and-bad.svg
+
+Post: `human-approval-merge-button`. Old list from the SVG source.
+
+| Old picture | New figure |
+|---|---|
+| When a check fails | When a check fails |
+| A decision, not a negotiation. | A decision, not a negotiation. |
+| AGENT · GOOD | Agent · good |
+| Say why it stopped | Say why it stopped |
+| Package the decision | Package the decision |
+| Never approve itself | Never approve itself |
+| Then it waits. | Then it waits. |
+| BLOCKED · BAD | Blocked · bad |
+| Bury the risk | Bury the risk |
+| Keep retrying | Keep retrying until a pass appears |
+| until a pass appears | A delay is a bug |
+| A delay is a bug | A delay is the control, not a bug. |
+| A delay is the control, | Say why it stopped, and wait. Do not bury the risk or retry until a pass appears. |
+| not a bug. |  |
+
+Missing: none. New: and, do, or, retry, wait.
+
+## 4. landing-floor-sticky-note-vs-lock.png
+
+Post: `landing-floor-without-a-github-app`. Old list from the image.
+
+| Old picture | New figure |
+|---|---|
+| A sticky note is not a lock | A sticky note is not a lock |
+| ELI10: “review first” written in the instructions is a wish. When the agent is tired, the merge still works. The fix is a program that says NO unless this exact version carries a house-standard stamp — and then prints the merge command for you. | ELI10: "review first" written in the instructions is a wish. When the agent is tired, the merge still works. The fix is a program that says NO unless this exact version carries a house-standard stamp, and then prints the merge command for you. |
+| FALSE PATH — INSTRUCTION AS CONTROL | False path: instruction as control |
+| “Review first” on a sticky note | "Review first" on a sticky note |
+| Words in the prompt. Merge command still available. GitHub looks fine from outside. | Words in the prompt. Merge command still available. GitHub looks fine from outside. |
+| 1 Prompt says review first | 1. Prompt says review first |
+| A sentence in the agent instructions. Friendly. Memorable. Not enforced. | A sentence in the agent instructions. Friendly. Memorable. Not enforced. |
+| Sticky note energy: advice you can skip when the session is ending. | Sticky note energy: advice you can skip when the session is ending. |
+| 2 Session hurries / cuts short | 2. Session hurries / cuts short |
+| Agent wants to say “done.” Chat review is optional theater. | Agent wants to say "done." Chat review is optional theater. |
+| Green automatic tests make the page look finished either way. | Green automatic tests make the page look finished either way. |
+| 3 Normal merge still works | 3. Normal merge still works |
+| Nothing said NO. You only find out if you ask “did the lock run?” | Nothing said NO. You only find out if you ask "did the lock run?" |
+| GitHub will not tell you a sticky note was skipped. | GitHub will not tell you a sticky note was skipped. |
+| Question answered: “How do I look done without waiting on review?” | Question answered: "How do I look done without waiting on review?" |
+| FIX — REAL LOCK + STAMP EXPIRY | Fix: real lock + stamp expiry |
+| One merge door the agent may use | One merge door the agent may use |
+| Same desire to finish. Different rule: no stamp on this version → lock says NO → print your click. | Same desire to finish. Different rule: no stamp on this version → lock says NO → print your click. |
+| 1 Same hurry, same PR page | 1. Same hurry, same PR page |
+| Reason on the pull request. Automatic tests green. Agent still wants done. | Reason on the pull request. Automatic tests green. Agent still wants done. |
+| The control is new — not a wish in the prompt. | The control is new, not a wish in the prompt. |
+| 2 Lock checks house-standard stamp | 2. Lock checks house-standard stamp |
+| Stamp must fit this exact version. Chat “looks good” is not a stamp. | Stamp must fit this exact version. Chat "looks good" is not a stamp. |
+| Missing / expired / wrong version → structured NO. | Missing / expired / wrong version → structured NO. |
+| 3 NO without stamp — then you click | 3. NO without stamp, then you click |
+| On pass: print the exact merge command for you. No GitHub App required. | On pass: print the exact merge command for you. No GitHub App required. |
+| A missing App is not a broken install. The last click stays yours. | A missing App is not a broken install. The last click stays yours. |
+| Question answered: “What blocks merge when the stamp is missing?” | Question answered: "What blocks merge when the stamp is missing?" |
+| Stealable rule: if a rule matters, it cannot live only in words. It lives in a program that says no when the house-standard stamp is missing — and a GitHub App is extra, not the lock. | Stealable rule: if a rule matters, it cannot live only in words. It lives in a program that says no when the house-standard stamp is missing, and a GitHub App is extra, not the lock. |
+| Mechanism diagram · davevoyles.com · The last click is still yours · light canvas | A sticky note is not a lock. A stamp, and a no, is. |
+
+Missing: canvas, com, davevoyles, diagram, light, mechanism. New: none.
+
+## 5. landing-floor-one-door.svg
+
+Post: `landing-floor-without-a-github-app`. Old list from the SVG source.
+
+| Old picture | New figure |
+|---|---|
+| One door, then a click | One door, then a click |
+| The helper has one way in | The helper has one way in |
+| AGENT | 1. Agent |
+| The helper | The helper |
+| ↓ | 2. Review |
+| REVIEW | The one door |
+| The one door | 3. Verified · three checks |
+| ↓ | A reason |
+| VERIFIED · THREE CHECKS | Automatic checks passed |
+| A reason | A stamp on this version |
+| Automatic checks passed | Human · no robot |
+| A stamp on this version | Prints your step. You click. |
+| ↓ | Agent · robot on |
+| HUMAN · NO ROBOT | The robot clicks |
+| Prints your step. You click. | Same checks |
+| AGENT · ROBOT ON | The last click can stay yours. |
+| The robot clicks | One door. No robot: you click. Robot installed: it clicks. Same checks. |
+| Same checks |  |
+| The last click can stay yours. |  |
+
+Missing: none. New: 1, 2, 3, installed, it.
+
+## 6. landing-floor-stamp-a-vs-b.png
+
+Post: `landing-floor-without-a-github-app`. Old list from the image.
+
+| Old picture | New figure |
+|---|---|
+| House-standard stamp expires when the version changes | House-standard stamp expires when the version changes |
+| ELI10: a stamp is a claim about one exact pile of code. Push version B after stamping A, and the lock looks for a stamp on B — finds none — says NO. Nobody has to remember that B kills A’s stamp. The data does it. | ELI10: a stamp is a claim about one exact pile of code. Push version B after stamping A, and the lock looks for a stamp on B, finds none, says NO. Nobody has to remember that B kills A's stamp. The data does it. |
+| VERSION A | 1. Version A |
+| Push A → review → stamp on A | Push A → review → stamp on A |
+| House-standard stamp fits this exact version. Chat “looks good” is not enough. | House-standard stamp fits this exact version. Chat "looks good" is not enough. |
+| TINY PUSH | 2. Tiny push |
+| Push version B (“just fix the comment”) | Push version B ("just fix the comment") |
+| Old “looks good” may still sit on the page. The latest code is now B. | Old "looks good" may still sit on the page. The latest code is now B. |
+| LOCK SAYS NO | 3. Lock says no |
+| Looks for stamp on B → none → reject | Looks for stamp on B → none → reject |
+| Stamp on A does not transfer. A helpful last-minute push does not ride an old review. | Stamp on A does not transfer. A helpful last-minute push does not ride an old review. |
+| RE-STAMP | 4. Re-stamp |
+| Review B → stamp on B → lock may continue | Review B → stamp on B → lock may continue |
+| Or print the merge command for you. Same floor with or without a GitHub App. | Or print the merge command for you. Same floor with or without a GitHub App. |
+| Stealable rule: put the stamp on the exact version, not the name of the line of work. New version → no stamp → say no until review runs again. | Stealable rule: put the stamp on the exact version, not the name of the line of work. New version → no stamp → say no until review runs again. |
+| Mechanism diagram · davevoyles.com · The last click is still yours · stamp A vs B · light canvas | A stamp is a claim about one version. It does not transfer. |
+
+Missing: canvas, click, com, davevoyles, diagram, light, mechanism, vs, yours. New: 1, 2, 3, 4.
+
+## 7. github-tokens-pat-paste-vs-broker.png
+
+Post: `dont-paste-your-github-key-in-chat`. Old list from the image.
+
+| Old picture | New figure |
+|---|---|
+| Magazine beat: chat log as key ring vs broker | Magazine beat: chat log as key ring vs broker |
+| Editorial poster energy — same teaching as the ELI10 flow, fewer steps, bigger contrast. | Editorial poster energy: same teaching as the ELI10 flow, fewer steps, bigger contrast. |
+| FALSE PATH | False path |
+| Paste a PAT | Paste a PAT |
+| Keep it secret | Keep it secret |
+| Long-lived personal access token in the chat transcript. Tomorrow the log still unlocks GitHub. Nobody revoked it, because the log did not look like a key ring. | Long-lived personal access token in the chat transcript. Tomorrow the log still unlocks GitHub. Nobody revoked it, because the log did not look like a key ring. |
+| Key in chat forever | Key in chat forever |
+| Still works tomorrow | Still works tomorrow |
+| Log = key ring | Log = key ring |
+| FIX | Fix |
+| Broker hands \~1h token | Broker hands \~1h token |
+| Agent asks. Broker grants or denies in code. Audit records the decision — never the secret. Personal login still opens the pull request. | Agent asks. Broker grants or denies in code. Audit records the decision, never the secret. Personal login still opens the pull request. |
+| Short-lived only | Short-lived only |
+| Audit without secret | Audit without secret |
+| Two lanes | Two lanes |
+| Stealable rule: agents ask a broker for a short-lived token. They do not get a personal access token in chat. | Stealable rule: agents ask a broker for a short-lived token. They do not get a personal access token in chat. |
+| Editorial variant · davevoyles.com · github-tokens-pat-paste-vs-broker · Dave whitespace fix | Paste forever is the false path. A broker and a short-lived token are the fix. |
+
+Missing: com, dave, davevoyles, tokens, variant, whitespace. New: and, are, is.
+
+## 8. github-tokens-agent-system.png
+
+Post: `dont-paste-your-github-key-in-chat`. Old list from the image.
+
+| Old picture | New figure |
+|---|---|
+| GitHub tokens in the agentic system | GitHub tokens in the agentic system |
+| Chat-Agents · one App install · hourly installation tokens · personal vs bot identity | Chat-Agents · one App install · hourly installation tokens · personal vs bot identity |
+| Agent session | Agent session |
+| Kilo / Claude / Grok | Kilo / Claude / Grok |
+| mint-token | mint-token |
+| Machine secrets (never in git) | 1. Machine secrets (never in git) |
+| Gatekeeper | Gatekeeper |
+| policy + audit | policy + audit |
+| grant path | 2. grant path |
+| gh-app-token | gh-app-token |
+| mint + 1h cache | mint + 1h cache |
+| read key | read key → \~/.config/gh-app |
+| \~/.config/gh-app | config.env + .pem |
+| config.env + .pem | 3. JWT + POST |
+| JWT + POST | Automation identity (time-limited tokens) |
+| Automation identity (time-limited tokens) | GitHub App API |
+| GitHub App API | JWT → install token |
+| JWT → install token | 4. \~1h token |
+| \~1h token | App bot |
+| App bot | …mac-automation[bot] |
+| …mac-automation[bot] | 5. approve/merge |
+| approve/merge | land-pr.sh |
+| land-pr.sh | bot mode approve+merge |
+| bot mode approve+merge | 6. merge if gates OK |
+| merge if gates OK | Pull request |
+| Pull request | human author only |
+| human author only | pr create |
+| pr create | 1. Interactive identity (long-lived OAuth) |
+| Interactive identity (long-lived OAuth) | gh CLI |
+| gh CLI | hosts.yml / keychain |
+| hosts.yml / keychain | 2. as human |
+| as human | DaveVoyles |
+| DaveVoyles | personal OAuth |
+| personal OAuth | 3. authors PR |
+| authors PR | Pull request |
+|  | human author only |
+|  | One GitHub App. Many short-lived tokens. Agents ask the broker. |
+
+Missing: none. New: 1, 2, 3, 4, 5, 6, ask, broker, many, short.
+
+## 9. dont-paste-your-github-key-in-chat-which-name.svg
+
+Post: `dont-paste-your-github-key-in-chat`. Old list from the SVG source.
+
+| Old picture | New figure |
+|---|---|
+| Which name does this click? | Which name does this click? |
+| Opening a proposed change | Opening a proposed change |
+| Your login | Your login |
+| Approving and merging after | Approving and merging after the automatic checks |
+| the automatic checks | The robot |
+| The robot |  |
+
+Missing: none. New: none.
+
+## 10. github-tokens-robot-cannot-self-approve.png
+
+Post: `dont-paste-your-github-key-in-chat`. Old list from the image.
+
+| Old picture | New figure |
+|---|---|
+| Magazine beat: costume-change vs real lanes | Magazine beat: costume-change vs real lanes |
+| Editorial poster — same-name self-approve is a dead end; tests stay mandatory. | Editorial poster: same-name self-approve is a dead end; tests stay mandatory. |
+| FALSE PATH | False path |
+| App opens PR | App opens PR |
+| Then approves | Then approves |
+| You handed the robot the first click to dodge a limit. GitHub still knows the same name wrote it. Approve fails when you wanted to be done. | You handed the robot the first click to dodge a limit. GitHub still knows the same name wrote it. Approve fails when you wanted to be done. |
+| Same name wrote it | Same name wrote it |
+| Self-approve blocked | Self-approve blocked |
+| FIX | Fix |
+| You open | You open |
+| Tests · then App | Tests · then App |
+| Create on your personal login. Automatic tests always run. Robot may click after — or you click if no App. Missing robot is not an outage. | Create on your personal login. Automatic tests always run. Robot may click after, or you click if no App. Missing robot is not an outage. |
+| Create on your name | Create on your name |
+| Tests required | Tests required |
+| Stealable rule: do not “fix” a limit by handing the robot the first click. Tests are not optional because a robot exists. | Stealable rule: do not "fix" a limit by handing the robot the first click. Tests are not optional because a robot exists. |
+| Editorial variant · davevoyles.com · github-tokens-robot-cannot-self-approve | The same name cannot approve its own work. The checks are not optional. |
+
+Missing: com, davevoyles, tokens, variant. New: checks, its, own, work.
+
+## 11. private-repo-not-private-work-d1.webp
+
+Post: `private-repo-not-private-work`. Old list from the frames of the moving picture.
+
+| Old picture | New figure |
+|---|---|
+| One day | One day |
+| 27 merged changes | 27 merged changes |
+| Hand-built | Hand-built |
+| 16 of 17 public | 16 of 17 public |
+| check passed | ✓ check passed |
+| Unattended run | Unattended run |
+| 2 of 12 public | 2 of 12 public |
+| check passed | ✓ check passed |
+
+Missing: none. New: none.
+
+## 12. private-repo-not-private-work-d2.webp
+
+Post: `private-repo-not-private-work`. Old list from the frames of the moving picture.
+
+| Old picture | New figure |
+|---|---|
+| Too much | Checker |
+| broken link | shape, fields, links |
+| blocked | Too much |
+| Checker | broken link |
+| shape, fields, links | ✕ blocked |
+| Too little | Too little |
+| 2 of 12 usable | 2 of 12 usable |
+| passes | ✓ passes |
+
+Missing: none. New: none.
+
+## 13. private-repo-not-private-work-rule.svg
+
+Post: `private-repo-not-private-work`. Old list from the SVG source.
+
+| Old picture | New figure |
+|---|---|
+| The test is what's | The test is what's sensitive |
+| sensitive | Where the work lives is not the test. |
+| Where the work lives is not the test. | Old test |
+| OLD TEST | Private work |
+| Private work | ↓ |
+| ↓ | Anything in a private folder |
+| Anything in a | New test |
+| private folder | A short list of what's sensitive |
+| NEW TEST | A row is private only when the writing would expose that list. |
+| A short list of |  |
+| what's sensitive |  |
+| A row is private only when the |  |
+| writing would expose that list. |  |
+
+Missing: none. New: none.
+
+## 14. private-repo-not-private-work-two-questions.svg
+
+Post: `private-repo-not-private-work`. Old list from the SVG source.
+
+| Old picture | New figure |
+|---|---|
+| Two questions, one flag | Two questions, one flag |
+| They looked like one decision. | They looked like one decision. They are two jobs. |
+| They are two jobs. | On the row |
+| ON THE ROW | Safe to write about? |
+| Safe to write | Later |
+| about? | Anything internal in the text? |
+| LATER | ↓ Shared: One flag |
+| Anything internal | The flag can be generous. The black-out step can be strict. |
+| in the text? |  |
+| SHARED |  |
+| One flag |  |
+| The flag can be generous. |  |
+| The black-out step can be strict. |  |
+
+Missing: none. New: none.
+
+## 15. one-rule-eight-copies-fig1
+
+Post: `one-rule-eight-copies`. Old list from the frames of the moving picture.
+
+| Old picture | New figure |
+|---|---|
+| Four tools, one question | Four tools, one question |
+| Merge helper | Merge helper |
+| run by hand | run by hand |
+| Merge bot | Parser: yes |
+| lands on its own | → counted=yes |
+| Audit | Merge bot |
+| checks after the fact | lands on its own |
+| Auto reviewer | Parser: no |
+| starts a review | → counted=yes |
+| PARSER yes | Audit |
+| PARSER no | checks after the fact |
+| PARSER yes | Parser: yes |
+| PARSER ? | → counted=yes |
+| PULL REQUEST | Auto reviewer |
+| decide | starts a review |
+| one rule | Parser: ? |
+| counted=yes | → counted=yes |
+|  | decide · one rule → Pull request |
+
+Missing: none. New: none.
+
+## 16. one-rule-eight-copies-one-desk.svg
+
+Post: `one-rule-eight-copies`. Old list from the SVG source.
+
+| Old picture | New figure |
+|---|---|
+| Eight copies | Eight copies |
+| One rule. The copies drifted. | One rule. The copies drifted. |
+| The rule | The rule |
+| Copy | ✕ Copy |
+| Copy | ✕ Copy |
+| Copy | ✕ Copy |
+| Copy | ✕ Copy |
+| Copy | ✕ Copy |
+| Copy | ✕ Copy |
+| Copy | ✕ Copy |
+| One place to ask | ↓ One place to ask |
+| By hand | By hand → |
+| On its own | On its own → |
+| After the fact | After the fact → |
+| Starts review | Starts review → |
+| One front | One front desk |
+| desk |  |
+
+Missing: none. New: none.
+
+## 17. one-rule-eight-copies-fig2.png
+
+Post: `one-rule-eight-copies`. Old list from the image.
+
+| Old picture | New figure |
+|---|---|
+| What the decider prints, and what the caller does | What the decider prints, and what the caller does |
+| SITUATION | Situation: SHIP at this commit |
+| DECIDE PRINTS | Decide prints: counted=yes |
+| MERGE TOOL DOES | Merge tool does: ✓ merge |
+| SHIP at this commit | Situation: BLOCK at this commit |
+| counted=yes | Decide prints: counted=no |
+| merge | Merge tool does: refuse |
+| BLOCK at this commit | Situation: API error |
+| counted=no | Decide prints: counted=unsure |
+| refuse | Merge tool does: refuse, wait for a person |
+| API error | Situation: Commit moved while judging |
+| counted=unsure | Decide prints: counted=unsure |
+| refuse, wait for a person | Merge tool does: refuse, wait for a person |
+| Commit moved while judging |  |
+| counted=unsure |  |
+| refuse, wait for a person |  |
+
+Missing: none. New: none.
+
+## 18. one-rule-eight-copies-fig3.png
+
+Post: `one-rule-eight-copies`. Old list from the image.
+
+| Old picture | New figure |
+|---|---|
+| One pull request, four ways to read it wrong | One pull request, four ways to read it wrong |
+| each event checked on its own | each event checked on its own |
+| SHIP at A | SHIP at A · counted review |
+| counted review | 1. comment edited |
+| comment edited | unsure |
+| unsure | 2. docs-only pass, no review |
+| docs-only pass, no review | no |
+| no | 3. review dismissed |
+| review dismissed | no |
+| no | 4. new commit B pushed |
+| new commit B pushed | unsure |
+| unsure |  |
+
+Missing: none. New: 1, 2, 3, 4.
+
+## 19. my-cheap-ai-plan-ran-out-in-one-night-two-rulers.svg
+
+Post: `my-cheap-ai-plan-ran-out-in-one-night`. Old list from the SVG source.
+
+| Old picture | New figure |
+|---|---|
+| Same night, two rulers | Same night, two rulers |
+| 124.9 million units, counted two ways | 124.9 million units, counted two ways |
+| THE BILL | The bill |
+| What the bill charged | What the bill charged |
+| Tiny | Tiny |
+| THE ALLOWANCE | The allowance |
+| What the allowance | What the allowance counted |
+| counted | Full weight |
+| Full weight | 98 percent was cheap on the bill and full weight on the allowance. |
+| 98 percent was cheap on the bill |  |
+| and full weight on the allowance. |  |
+
+Missing: none. New: none.
+
+## 20. cheap-tokens-still-count-fig1-burst-fills-the-cap
+
+Post: `my-cheap-ai-plan-ran-out-in-one-night`. Old list from the frames of the moving picture.
+
+| Old picture | New figure |
+|---|---|
+| A seven-hour window, and a 2h 18m burst | A seven-hour window, and a 2h 18m burst |
+| 7-hour overnight window | 7-hour overnight window · 53 sessions |
+| 53 sessions | 2h 18m burst |
+| 2h 18m burst | Calls: 1,700 calls |
+| Share of the weekly cap, 0 to 125M | 124.9M input · 122.7M cache reads (98%) · about 73,000 per call |
+| 0 | Share of the weekly cap, 0 to 125M |
+| 50% | 0 · 50% · 80% · 125M |
+| 80% | Fresh input · Cached re-read |
+| 125M | 124.9M of 125M |
+| 124.9M of 125M | Bill |
+| Fresh input | Next day: 125.2M of 125M Too many requests |
+| Cached re-read |  |
+| Calls |  |
+| 1,700 calls |  |
+| 124.9M input |  |
+| 122.7M cache reads (98%) |  |
+| about 73,000 per call |  |
+| Bill |  |
+| Next day: 125.2M of 125M |  |
+| Too many requests |  |
+
+Missing: none. New: none.
+
+## 21. cheap-tokens-still-count-fig2-bill-vs-cap.png
+
+Post: `my-cheap-ai-plan-ran-out-in-one-night`. Old list from the image.
+
+| Old picture | New figure |
+|---|---|
+| Same night, two rulers | Same night, two rulers |
+| What the bill sees | What the bill sees |
+| Fresh input | Fresh input |
+| Cached input | Cached input |
+| 122.7M at the cache rate | 122.7M at the cache rate |
+| What the cap sees | What the cap sees |
+| Fresh input | Fresh input |
+| Cached input at full weight | Cached input at full weight: 122.7M |
+| 122.7M | 124.9M input |
+| 124.9M input | 98% cache reads · about 73,000 per call × 1,700 calls |
+| 98% cache reads | What I watch now · 125M cap · Alert at 50% · Alert at 80% |
+| about 73,000 per call × 1,700 calls |  |
+| What I watch now |  |
+| 125M cap |  |
+| Alert at 50% |  |
+| Alert at 80% |  |
+
+Missing: none. New: none.
+
+## 22. the-budget-everyone-shared-shared-card.svg
+
+Post: `the-budget-everyone-shared`. Old list from the SVG source.
+
+| Old picture | New figure |
+|---|---|
+| Five jobs, one card | Five jobs, one card |
+| Keys that count against my account | Keys that count against my account |
+| Board scans | Board scans |
+| Status record | Status record |
+| Review checker | Review checker |
+| Merge tool | Merge tool |
+| Daily summary | Daily summary |
+| WALLET | ↓ |
+| Shared card | Wallet |
+| Hourly allowance | Shared card |
+| Used up | Hourly allowance |
+| Any one of them can empty it | Used up |
+| for the rest. | Any one of them can empty it for the rest. |
+
+Missing: none. New: none.
+
+## 23. the-budget-everyone-shared-fig1-the-hour.svg
+
+Post: `the-budget-everyone-shared`. Old list from the SVG source.
+
+| Old picture | New figure |
+|---|---|
+| Points wallet | Points wallet |
+| 5,000 points an hour | 5,000 points an hour |
+| 5,000 | 5,000 |
+| 0 | 0 |
+| Board scans | Board scans |
+| Background jobs | Background jobs |
+| Merge | Merge |
+| waiting | waiting |
+|  | The points wallet drains. Merging waits. |
+
+Missing: none. New: drains, merging, the, waits.
+
+## 24. the-budget-everyone-shared-fig3-two-wallets.svg
+
+Post: `the-budget-everyone-shared`. Old list from the SVG source.
+
+| Old picture | New figure |
+|---|---|
+| What moved, and what stayed | What moved, and what stayed |
+| Points wallet | Points wallet |
+| 5,000 points an hour | 5,000 points an hour |
+| floor | floor |
+| Board scans | Board scans |
+| Review checker | Review checker |
+| Merge tool | Merge tool |
+| Merge | Merge |
+| Automatic check | Automatic check |
+| refuses new spenders | refuses new spenders |
+| moved | moved → |
+| The other wallet | The other wallet |
+| Separate limit | Separate limit |
+| Review checker | Review checker |
+| Merge tool | Merge tool |
+| Merge | Merge |
+
+Missing: none. New: none.
+
+## 25. the-budget-everyone-shared-fig2-merge-before-after.svg
+
+Post: `the-budget-everyone-shared`. Old list from the SVG source.
+
+| Old picture | New figure |
+|---|---|
+| The merge tool | The merge tool |
+| Before | Before |
+| Merge tool | 1. Merge tool |
+| ↓ | 2. Checks through the points wallet |
+| Checks through the points wallet | Points wallet |
+| Points wallet | 5,000 points an hour |
+| 5,000 points an hour | 0 |
+| 0 | 3. Checks failed |
+| ↓ | After |
+| Checks failed | 1. Merge tool |
+| After | 20 minute deadline |
+| Merge tool | 2. Checks through the other wallet |
+| 20 minute deadline | The other wallet |
+| ↓ | Separate limit |
+| Checks through the other wallet | 3. Rate limit |
+| The other wallet | means wait |
+| Separate limit | One call |
+| ↓ | Tied to the exact latest version the checks ran on |
+| Rate limit |  |
+| means wait |  |
+| One call |  |
+| Tied to the |  |
+| exact latest |  |
+| version the |  |
+| checks ran on |  |
+
+Missing: none. New: 1, 2, 3.

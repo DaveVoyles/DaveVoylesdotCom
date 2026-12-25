@@ -290,7 +290,9 @@ cards as human, agent and infra (blue, purple, gray). `tint="bars"` draws a
 long bar under a card's first nested row and a shorter one under its second.
 `tint="arrows"` boxes a card's nested rows and draws an arrow between the
 numbered ones; a bulleted run after them gets none. `tint="score"` puts one
-bar, split 13, 4 and 6 of 23, above three cards.
+bar, split 13, 4 and 6 of 23, above three cards. `tint="meter"` draws a
+meter under each nested row: full, low for a row written in italics, empty
+for one in bold italics.
 `across="true"` puts short cards side by side when there is room.
 Number a list only when the old picture had an order.
 

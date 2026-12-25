@@ -151,6 +151,22 @@
 .post-content:not(.guide-body) .fig--score .fig-once-body > ul > li:nth-child(2) { border-color: var(--ds-review); }
 .post-content:not(.guide-body) .fig--score .fig-once-body > ul > li:nth-child(3) { border-color: var(--ds-blocked); }
 
+/* tint="meter": each nested row has a meter, full unless the row is italic
+   (low) or bold italic (empty). The meter is decoration: the words say it. */
+.post-content:not(.guide-body) .fig--meter .fig-once-body li > ul { padding: 0; }
+.post-content:not(.guide-body) .fig--meter .fig-once-body li li { list-style-type: ""; --ds-fill: 100%; }
+.post-content:not(.guide-body) .fig--meter .fig-once-body li li:has(> em) { --ds-fill: 6%; }
+.post-content:not(.guide-body) .fig--meter .fig-once-body li li:has(> em > strong) { --ds-fill: 0%; }
+.post-content:not(.guide-body) .fig--meter .fig-once-body li li em { font-style: normal; }
+.post-content:not(.guide-body) .fig--meter .fig-once-body li li::after {
+  content: "";
+  display: block;
+  height: var(--ds-space-3);
+  border-radius: var(--ds-radius-md);
+  background: linear-gradient(var(--ds-review) 0 0) left / var(--ds-fill) 100% no-repeat var(--ds-line);
+  print-color-adjust: exact;
+}
+
 /* The result bar arrives with the rows. */
 @media screen {
   .post-content .fig--once.is-waiting .fig-once-body > blockquote { opacity: 0; }

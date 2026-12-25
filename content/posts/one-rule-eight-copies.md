@@ -25,11 +25,50 @@ Here's how it got there. My agents open pull requests all day (a pull request is
 
 **If several tools have to agree on a yes, they need one place to ask, and that place has to say "I'm not sure" out loud instead of guessing.**
 
-{{< motion-figure gif="/images/posts/one-rule-eight-copies-fig1.webp" still="/images/posts/one-rule-eight-copies-fig1-final.png" width="1440" height="700" alt="Four tools on the left, each with its own small parser reading the same pull request on the right and showing a different answer: yes, no, yes, and a question mark. The parsers give way to one decide box in the middle, and all four now show counted=yes." >}}
+{{< once title="Four tools, one question" >}}
+- **Merge helper**\
+  run by hand\
+  Parser: **yes**\
+  → `counted=yes`
+- **Merge bot**\
+  lands on its own\
+  Parser: **no**\
+  → `counted=yes`
+* **Audit**\
+  checks after the fact\
+  Parser: **yes**\
+  → `counted=yes`
+* **Auto reviewer**\
+  starts a review\
+  Parser: **?**\
+  → `counted=yes`
+
+> **decide** · one rule → Pull request
+{{< /once >}}
 
 *Four tools, four answers to the same question. Once they all ask a single place, they all get the same answer.*
 
-![Eight copies of one rule. One is marked the rule, the drifted copies are crossed out, and then one front desk takes four arrows in.](/images/posts/one-rule-eight-copies-one-desk.svg)
+{{< once title="Eight copies" >}}
+One rule. The copies drifted.
+
+- **The rule**
+- ✕ Copy
+- ✕ Copy
+- ✕ Copy
+- ✕ Copy
+- ✕ Copy
+- ✕ Copy
+- ✕ Copy
+
+↓ **One place to ask**
+
+* By hand →
+* On its own →
+* After the fact →
+* Starts review →
+
+> **One front desk**
+{{< /once >}}
 
 *Eight copies of one rule. They disagreed in eleven places. One place to ask took over, and the four tools come to it.*
 
@@ -53,7 +92,20 @@ Every tool that merges, audits or starts a review now asks the decider. Only a c
 
 The part I care about most is what happens when the decider can't tell. It answers "unsure" with a reason, and it never says yes in that state. A failed lookup, an answer it can't read, a missing setting or an incomplete version number all land on unsure, and every caller treats unsure as no. That is what engineers call failing closed: when something breaks, the cost is a change that waits for a person, not one that merges without a review.
 
-![A four-row decision table. SHIP at this commit prints counted=yes and merges. BLOCK at this commit prints counted=no and refuses. An API error and a commit that moved while judging both print counted=unsure and refuse, waiting for a person.](/images/posts/one-rule-eight-copies-fig2.png)
+{{< once title="What the decider prints, and what the caller does" >}}
+- Situation: **SHIP at this commit**\
+  Decide prints: `counted=yes`\
+  Merge tool does: ✓ **merge**
+- Situation: **BLOCK at this commit**\
+  Decide prints: `counted=no`\
+  Merge tool does: refuse
+- Situation: **API error**\
+  Decide prints: `counted=unsure`\
+  Merge tool does: refuse, wait for a person
+- Situation: **Commit moved while judging**\
+  Decide prints: `counted=unsure`\
+  Merge tool does: refuse, wait for a person
+{{< /once >}}
 
 *Only the first row ends in a merge.*
 
@@ -68,7 +120,20 @@ The first version merged on a Saturday morning, and a second reviewing agent and
 
 The follow-up merged about an hour and a half after the first one, with the test count going from 133 to 137 checks. Each is a case where the code answered a slightly different question than the one being asked: approved at some point, rather than approved at this version, as it stood, by a review that's still in force.
 
-![A proposed change timeline. A counted SHIP lands at commit A. Four separate cases follow, each checked on its own: the comment is edited later, a docs-only change passes with no review, the review is dismissed, and a new commit B is pushed. The answers are unsure, no, no and unsure.](/images/posts/one-rule-eight-copies-fig3.png)
+{{< once title="One pull request, four ways to read it wrong" >}}
+each event checked on its own
+
+**SHIP at A** · counted review
+
+1. comment edited\
+   **unsure**
+2. docs-only pass, no review\
+   **no**
+3. review dismissed\
+   **no**
+4. new commit B pushed\
+   **unsure**
+{{< /once >}}
 
 *Approved at this version, as it stood, by a review that's still in force. Each event breaks one of those three.*
 

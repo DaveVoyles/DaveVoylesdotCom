@@ -37,7 +37,16 @@ For a while I built the recap by hand at the end of a long session. Then I set i
 
 The unattended version had decided that almost all of my work was too private to talk about. I fixed it that night, and the lesson is one I expect to keep relearning: **a privacy rule has to say what's sensitive, not where it lives, and a filter that throws away almost everything will pass every check you wrote for a filter that leaks.**
 
-![One day of work, 27 changes I had accepted, splits into two recaps. The hand-built recap marks 16 of 17 rows public. The unattended run marks 2 of 12 public. Both pass the check.](/images/posts/private-repo-not-private-work-d1.webp)
+{{< once title="One day" >}}
+27 merged changes
+
+- **Hand-built**\
+  16 of 17 public\
+  ✓ check passed
+- **Unattended run**\
+  2 of 12 public\
+  ✓ check passed
+{{< /once >}}
 
 *Same day, same 27 changes I had accepted. The hand-built recap kept 16 of 17 rows public; the unattended run kept 2 of 12. Both passed the checker.*
 
@@ -53,7 +62,16 @@ When I wrote that, I meant private as in personal or sensitive: a hostname on my
 
 The recap has a checker that runs before the file is saved. It confirms that every row is filled in and every link goes to a real change. Both files passed. Every check I had was written to stop the recap from saying too much. None of them could notice the recap saying too little, because a file with 2 usable rows out of 12 is perfectly well formed. It just doesn't do its job.
 
-![A checker that looks at shape, whether each row is filled in, and links. A file with a broken link is blocked. A thin file with 2 usable rows out of 12 passes straight through.](/images/posts/private-repo-not-private-work-d2.webp)
+{{< once title="Checker" >}}
+shape, fields, links
+
+- **Too much**\
+  broken link\
+  ✕ **blocked**
+- **Too little**\
+  2 of 12 usable\
+  ✓ **passes**
+{{< /once >}}
 
 *Every check stopped the recap from saying too much. Nothing stopped it from saying too little. "Usable" here means a row marked safe to write about that links to at least one change I had accepted.*
 
@@ -65,7 +83,18 @@ The change had two small parts.
 
 The first was the wording. The rule now starts from the opposite default: my own engineering work is public, whether the folder it lives in is private or public, and where it lives is never the test. A row gets marked private only when writing about it would expose something from a short list: hostnames, addresses or internal links; passwords or keys; family, child or personal data; client or employer confidential material; or unpublished drafts.
 
-![The old test reads private work as anything in a private folder. The new test is a short list of what's sensitive. Where the work lives is not the test.](/images/posts/private-repo-not-private-work-rule.svg)
+{{< once title="The test is what's sensitive" >}}
+Where the work lives is not the test.
+
+- Old test\
+  **Private work**\
+  ↓\
+  **Anything in a private folder**
+- New test\
+  **A short list of what's sensitive**
+
+> A row is private only when the writing would expose that list.
+{{< /once >}}
 
 *The old test was where the work lives. The new test is a short list.*
 
@@ -77,7 +106,18 @@ I re-ran the practice on the same day. It wrote 14 rows, marked 13 public, and a
 
 "Is this private" was really two questions sharing one flag. One is whether a piece of work should be written about at all, a judgment about content that belongs on the row. The other is whether the writing will leak names or links that should stay internal. That's a separate black-out step, and in my setup it happens later, when the blog bot turns a row into a post idea and strips out private project names and internal links before anything is drafted. The unattended run folded the second question into the first: it saw a private folder name and marked the whole row private. With the two jobs split, the flag can be generous and the redaction step can be strict.
 
-![Two questions side by side, both pointing at one flag. Left: is this safe to write about, a judgment that belongs on the row. Right: does the text name anything internal, a black-out that happens later.](/images/posts/private-repo-not-private-work-two-questions.svg)
+{{< once title="Two questions, one flag" >}}
+They looked like one decision. They are two jobs.
+
+- On the row\
+  **Safe to write about?**
+- Later\
+  **Anything internal in the text?**
+
+> ↓ Shared: **One flag**
+
+The flag can be generous. The black-out step can be strict.
+{{< /once >}}
 
 *Two questions were sharing one flag. The flag can stay generous once the black-out is its own step.*
 

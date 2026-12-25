@@ -8,11 +8,13 @@
   cards as human, agent and infra; tint="bars" draws a long bar and a shorter
   one under a card's two nested rows; tint="arrows" boxes a card's nested rows
   and draws arrows down its numbered ones; tint="score" puts one bar above
-  three cards, split 13, 4 and 6. across="true" puts the cards side by side
-  when there is room (61-story-figures.css).
+  three cards, split 13, 4 and 6; tint="meter" draws a meter under each nested
+  row, full, or low for an italic row, or empty for a bold italic one.
+  across="true" puts the cards side by side when there is room
+  (61-story-figures.css).
 */ -}}
 {{- $tint := .Get "tint" -}}
-{{- if and $tint (not (in (slice "rows" "fix" "roles" "bars" "arrows" "score") $tint)) -}}{{- errorf "once: tint can only be \"rows\", \"fix\", \"roles\", \"bars\", \"arrows\" or \"score\", at %s" .Position -}}{{- end -}}
+{{- if and $tint (not (in (slice "rows" "fix" "roles" "bars" "arrows" "score" "meter") $tint)) -}}{{- errorf "once: tint can only be \"rows\", \"fix\", \"roles\", \"bars\", \"arrows\", \"score\" or \"meter\", at %s" .Position -}}{{- end -}}
 {{- $body := .Inner | .Page.RenderString (dict "display" "block") -}}
 {{- if in (string $body) "raw HTML omitted" -}}{{- errorf "once: a shortcode or raw HTML inside would be dropped, at %s" .Position -}}{{- end -}}
 <figure class="fig fig--once{{ with $tint }} fig--{{ . }}{{ end }}{{ if eq (.Get "across") "true" }} fig--across{{ end }}" data-once>

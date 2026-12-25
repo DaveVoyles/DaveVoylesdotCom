@@ -24,7 +24,18 @@ The odd part was the money. The model was cheap, and almost everything I'd sent 
 
 The answer is that the allowance and the bill were counting different things. The bill gave a big discount for units the provider had already seen. The allowance didn't care, and counted every one of them at full weight. Ninety-eight percent of what my agents sent that night was cheap on the bill and full weight on the allowance.
 
-![The same 124.9 million units, measured twice. A short bar for what the bill charged, marked tiny. A full bar for what the allowance counted, marked full weight. Ninety-eight percent was cheap on the bill and full weight on the allowance.](/images/posts/my-cheap-ai-plan-ran-out-in-one-night-two-rulers.svg)
+{{< once title="Same night, two rulers" tint="meter" >}}
+124.9 million units, counted two ways
+
+- The bill\
+  **What the bill charged**
+    - *Tiny*
+- The allowance\
+  **What the allowance counted**
+    - Full weight
+
+> 98 percent was cheap on the bill and full weight on the allowance.
+{{< /once >}}
 
 *Same units, two rulers. The bill charged a tiny amount. The allowance counted them at full weight.*
 
@@ -32,7 +43,20 @@ The answer is that the allowance and the bill were counting different things. Th
 
 > In short: my agents re-send their whole conversation on every call, the provider caches most of it, and the cache made the bill tiny. The weekly cap counted each cached unit in full, so one night of normal work used the week. I now track the cap's unit, alert at 50 and 80 percent, and keep a tested fallback for when it runs dry.
 
-{{< motion-figure gif="/images/posts/cheap-tokens-still-count-fig1-burst-fills-the-cap.webp" still="/images/posts/cheap-tokens-still-count-fig1-burst-fills-the-cap-final.png" width="1600" height="1216" alt="One agent conversation growing call by call. Each call re-sends everything before it: a thin fresh-input slice on top of a growing block of cached re-read. Two meters underneath, the bill moving a hair per call while the weekly cap moves by the whole block, ending with the bill near zero and the cap full." >}}
+{{< once title="A seven-hour window, and a 2h 18m burst" tint="meter" >}}
+7-hour overnight window · 53 sessions
+
+- **2h 18m burst**\
+  Calls: **1,700 calls**\
+  **124.9M input** · **122.7M cache reads** (98%) · **about 73,000 per call**
+- **Share of the weekly cap, 0 to 125M**\
+  0 · 50% · 80% · 125M\
+  Fresh input · Cached re-read
+    - 124.9M of 125M
+    - *Bill*
+
+> Next day: 125.2M of 125M **Too many requests**
+{{< /once >}}
 
 ## How the night went
 
@@ -58,7 +82,22 @@ Providers know this, so they keep a copy of text they have already seen. The mod
 
 On price, that works in your favor. A helper that has already read about 73,000 units of a project pays the cheap rate to re-read them on its next turn. My mistake was assuming the allowance would follow the price. The discount plan counts cached input against the cap at full weight, and I hadn't done the multiplication: 73,000 units a call, times 1,700 calls.
 
-![Two columns for the same night. On the left, what the bill sees: a short bar for fresh input and a sliver for the cheap re-read. On the right, what the cap sees: the same fresh bar plus the re-read bar at full height. Same numbers, two rulers.](/images/posts/cheap-tokens-still-count-fig2-bill-vs-cap.png)
+{{< once title="Same night, two rulers" tint="meter" >}}
+- **What the bill sees**
+    - *Fresh input*
+    - *Cached input*
+
+  122.7M at the cache rate
+- **What the cap sees**
+    - *Fresh input*
+    - Cached input at full weight: **122.7M**
+
+**124.9M input**
+
+**98%** cache reads · about 73,000 per call × 1,700 calls
+
+> **What I watch now** · 125M cap · Alert at 50% · Alert at 80%
+{{< /once >}}
 
 ## What I changed
 
