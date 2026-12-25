@@ -67,7 +67,12 @@
   pointer-events: none;
 }
 .map-seg path { fill: none; stroke-width: var(--ds-stroke); stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.map-seg--track path { stroke: var(--ds-line); }
+.map-line:not(.map-line--cards) .map-seg--track path { stroke: var(--ds-line); }
+/* The map page's line is in colour from the first look, pale until the head
+   reaches it; the full strength one carries the home ribbon's shine and glow. */
+.map-line--cards .map-seg--track { opacity: 0.35; }
+.map-line--cards .map-seg--fill { filter: drop-shadow(0 4px 5px color-mix(in srgb, var(--ds-stop) 40%, transparent)); }
+.map-seg path.map-shine { stroke: var(--ds-surface); stroke-width: 2; opacity: 0.6; }
 /* The line's head fades over 40px, so it never ends in a flat cut. The 12px of
    padding keeps the stroke that runs outside the drawing inside the mask. */
 .is-drawing .map-seg--fill {
@@ -97,13 +102,13 @@
   font: 700 var(--ds-fs-3) / 1 var(--ds-font-display);
   transition: border-color var(--ds-dur-slow) var(--ds-ease);
 }
-.is-drawing .map-stop:not(.is-on) .map-node { border-color: var(--ds-line-strong); }
+.is-drawing .map-stop:not(.is-on) .map-node { border-color: color-mix(in srgb, var(--ds-stop) 45%, var(--ds-surface)); }
 
 /* a phone's home page: one row, one link */
 .map-line:not(.map-line--cards) .map-stop { --ds-gap: 2px; --ds-node-y: 24px; }
 .map-row { position: relative; display: block; min-height: 48px; padding: 4px 0 4px 64px; color: var(--ds-ink); line-height: 1.25; }
 /* the chevron sits on the name's line, so it takes no width from the subtitle */
-.map-row::after { content: ""; position: absolute; top: 10px; right: 3px; width: 7px; height: 7px; rotate: 45deg; border-top: 2px solid var(--ds-stop-text); border-right: 2px solid var(--ds-stop-text); }
+.map-row::after { content: ""; position: absolute; top: 10px; right: var(--ds-space-3); width: 7px; height: 7px; rotate: 45deg; border-top: 2px solid var(--ds-stop-text); border-right: 2px solid var(--ds-stop-text); }
 .map-row .map-name { font: 700 var(--ds-fs-3) / 1.25 var(--ds-font-display); }
 .map-row .map-flag { padding: 3px 8px; font-size: var(--ds-fs-1); vertical-align: 1px; }
 .map-row .map-sub { line-height: 1.25; }
@@ -113,7 +118,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 48px;
-  margin: var(--ds-space-3) 0 0 var(--ds-space-4);
+  margin: var(--ds-space-3) 0 0;
   vertical-align: top;
   color: var(--ds-ink);
   font-size: var(--ds-fs-3);
@@ -121,6 +126,10 @@
   text-decoration: underline;
   text-underline-offset: 0.25rem;
 }
+/* the space is the button's, so a link that wraps still starts at its edge.
+   Its own layer: over the moving backdrop its rounded end was redrawn a shade
+   differently after a pause, which the speed gate reads as motion. */
+.home--map .home-btn { margin-right: var(--ds-space-4); will-change: transform; }
 .home--map .home-ribbon { margin-top: var(--ds-space-5); }
 .home--map .ribbon-words { display: block; }
 .home--map .ribbon-words .map-sub { text-wrap: balance; }
@@ -199,7 +208,7 @@
   .home--map .ribbon--tablet { display: none; }
   /* it climbs into the space under the backdrop's slanted edge: the margin takes
      back the box's own space-6 and then space-7 more */
-  .home--map .ribbon--desktop { display: block; margin-block: calc((var(--ds-space-6) + var(--ds-space-7)) * -1) calc(7rem - var(--ds-space-8)); }
+  .home--map .ribbon--desktop { display: block; margin-block: calc((var(--ds-space-6) + var(--ds-space-7)) * -1) calc(9rem - var(--ds-space-8)); }
 }
 
 /* ---------- the map page ---------- */
@@ -217,7 +226,7 @@
   background: var(--ds-surface);
 }
 .map-card h2 { margin: 0; font: 700 var(--ds-fs-6) / 1.15 var(--ds-font-display); letter-spacing: -0.02em; }
-.map-card h2 a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--ds-ink); text-decoration: underline; text-decoration-color: var(--ds-stop); text-decoration-thickness: 3px; text-underline-offset: 0.3rem; }
+.map-card h2 a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--ds-ink); text-decoration: underline; text-decoration-color: var(--ds-stop); text-decoration-thickness: 3px; text-underline-offset: 0.4rem; text-decoration-skip-ink: none; }
 .map-stories summary { display: flex; align-items: center; gap: var(--ds-space-2); min-height: 48px; margin-top: var(--ds-space-2); cursor: pointer; font-size: var(--ds-fs-3); font-weight: 600; list-style: none; }
 .map-stories summary::-webkit-details-marker { display: none; }
 .map-stories summary::after { content: "+"; margin-left: auto; font-size: var(--ds-fs-5); color: var(--ds-stop-text); }
@@ -228,6 +237,15 @@
 .map-stories a span:last-child { text-wrap: balance; }
 .map-stories a:hover span:last-child { text-decoration: underline; text-underline-offset: 0.2rem; }
 
+/* A phone: the arrow sits on the "Guide" line and a story's title under its
+   label, so titles get the card's width and none is left with one word on a line. */
+@media not all and (min-width: 640px) {
+  .map-line--cards .map-card { margin-left: 58px; padding-inline: var(--ds-space-3); }
+  .map-line--cards .map-guide { padding-inline: var(--ds-space-3) var(--ds-space-2); }
+  .map-line--cards .map-guide::after { top: var(--ds-space-3); translate: none; }
+  .map-stories a { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+
 @media (min-width: 1024px) {
   /* cards to the left and right in turn, the ribbon winding between them */
   .map-line--cards .map-stop { --ds-gap: -48px; --ds-node-x: calc(50% - 48px); --ds-node-y: 44px; --ds-swing: 96px; --ds-stroke: 16px; pointer-events: none; }
@@ -236,6 +254,11 @@
   .map-line--cards .map-node { width: 48px; height: 48px; font-size: var(--ds-fs-4); }
   .map-line--cards .map-card { width: calc(50% - 96px); margin-left: 0; pointer-events: auto; }
   .map-line--cards .map-stop:nth-child(even) .map-card { margin-left: auto; }
+  /* the progress panel sits beside the title, so stop 1 starts higher */
+  .guide-map-head { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; column-gap: var(--ds-space-7); }
+  .guide-map-head > * { grid-column: 1; }
+  .guide-map-head .home-btn { justify-self: start; }
+  .guide-map-head .map-progress { grid-column: 2; grid-row: 1 / span 3; align-self: start; margin-top: 0; }
 }
 
 /* ---------- a stop page ---------- */

@@ -16,8 +16,8 @@
     {{- if lt $n (len hugo.Data.stops) }}
     {{- /* odd stretches swing right, even ones swing back */}}
     {{- $d := cond (eq (mod $n 2) 1) "M0 0C0 50 100 50 100 100" "M100 0C100 50 0 50 0 100" }}
-    <svg class="map-seg map-seg--track" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="{{ $d }}"/></svg>
-    <svg class="map-seg map-seg--fill" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><linearGradient id="map-seg-{{ $n }}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100"><stop offset="0" style="{{ printf "stop-color:var(--ds-stop-%d)" $n | safeCSS }}"/><stop offset="1" style="{{ printf "stop-color:var(--ds-stop-%d)" (add $n 1) | safeCSS }}"/></linearGradient><path d="{{ $d }}" stroke="url(#map-seg-{{ $n }})"/></svg>
+    <svg class="map-seg map-seg--track" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="{{ $d }}" stroke="url(#map-seg-{{ $n }})"/></svg>
+    <svg class="map-seg map-seg--fill" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><linearGradient id="map-seg-{{ $n }}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100"><stop offset="0" style="{{ printf "stop-color:var(--ds-stop-%d)" $n | safeCSS }}"/><stop offset="1" style="{{ printf "stop-color:var(--ds-stop-%d)" (add $n 1) | safeCSS }}"/></linearGradient><path d="{{ $d }}" stroke="url(#map-seg-{{ $n }})"/>{{ if $cards }}<path class="map-shine" d="{{ $d }}"/>{{ end }}</svg>
     {{- end }}
     {{- $tag := cond (eq $n 1) "Start" (cond (eq $n (len hugo.Data.stops)) "End" "") }}
     {{- if $cards }}

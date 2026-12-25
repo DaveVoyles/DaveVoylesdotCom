@@ -1,6 +1,6 @@
 # 0009 - The agent field guide: one line, one look, showpiece motion
 
-Status: approved 2026-12-24 by Dave (standing rule, plan 0077; the publishing steps are held for his go under Held for Dave; he has not reviewed this plan)
+Status: approved 2026-12-24 by Dave (standing rule, plan 0077; the publishing steps are held for his go under Held for Dave; he has not reviewed this plan). Built and live on 2026-12-25 with the map on; not `done`, see Execution Tracking.
 Supersedes: none   Superseded by: none   (amends plan 0008's motion and script limits; see ADR 0014)
 Model roster (proposed on the plan page 2026-12-24): cheap, standard, deep; caps: builders<=4 concurrent, deep=orchestrator+critic only
 Sources: a grilling session with Dave on 2026-12-24 (thirty decisions, archived as the [decision trail](trails/0009-agent-field-guide.html)); a content inventory and a visuals inventory of this repository on the same day; screenshots of the live site at 390 and 1440 pixels; a prior-art scan of learning maps and interactive explainers ([roadmap.sh](https://roadmap.sh/ai-agents), [Linear Method](https://linear.app/method), [samwho.dev](https://samwho.dev/load-balancing/), [The Pudding on scrollytelling](https://pudding.cool/process/how-to-implement-scrollytelling/), [web.dev on reduced motion](https://web.dev/articles/prefers-reduced-motion) and [Core Web Vitals](https://web.dev/articles/vitals)); [plan 0008](0008-blog-voice-and-visuals.md); the blog revamp hand-off note of 2026-12-23 in MainVault `10-Projects/Blog/`; a five-lens review and a critic premortem of this draft on 2026-12-24.
@@ -238,7 +238,7 @@ These steps make words public under Dave's name, or need something only he can d
 |---|---|---|---|
 | H1 | Push and publish each of the three new guides (from D13, D14 and D15). | A post published as Dave, and a push to this public repository is already public. | As each private preview is ready, no more than two at a time. Stop 1 (D13): approved by Dave 2026-12-25, his words: "Publish stop 1, dated today." Stop 8 (D15): approved by Dave 2026-12-25, his words: "Publish stop 4 and stop 8." Stop 4 (D14): approved by Dave 2026-12-25, the same words; on the voice check, the same day: "Keep "Your move" as the closing heading on stop 4, and exempt it from the repeated-heading check. Write down the reason." |
 | H2 | Push and publish each of the five rebuilt guides (from D22 to D26). | Changed words on live posts published as Dave. | As each private preview is ready, no more than two at a time. Stop 2 (D22): approved by Dave 2026-12-24, his words: "Publish stop 2". Stop 3 (D23): approved by Dave 2026-12-24, his words: "Publish stop 3". Stop 5 (D24): approved by Dave 2026-12-25, his words: "Publish stop 5". Stop 6 (D25): approved by Dave 2026-12-25, his words: "Publish stop 6". Stop 7 (D26): approved by Dave 2026-12-25, his words: "Publish stop 7. The Try-it line is approved. Remove the whole "This is part 6" line. Change the link text "part 2" to "human approval" and "part 5" to "claim safety". Keep the original August date." |
-| H3 | Switch the map live (the setting built in D16 and D17). | It depends on H1, and it changes the public front door. | With the go for the last of the three new guides. |
+| H3 | Switch the map live (the setting built in D16 and D17). | It depends on H1, and it changes the public front door. | With the go for the last of the three new guides. Approved by Dave 2026-12-25, his words: "Switch the map on". |
 | H4 | Withdrawn 2026-12-24. Visitor counting is not being added, on Dave's word, so there is nothing to sign up for. | n/a | n/a |
 | H5 | Real-phone check of each scene, in a phone browser and in the LinkedIn and X in-app browsers. | It needs a real phone in hand. | When Dave opens a stage on his phone. Until then the scene runs at lite on phones, so nothing waits on it. |
 
@@ -275,5 +275,12 @@ These steps make words public under Dave's name, or need something only he can d
 ## Execution Tracking
 
 The cards are this repository's issues carrying the label `plan:0009`: [open and closed cards for plan 0009](https://github.com/DaveVoyles/DaveVoylesdotCom/issues?q=label%3Aplan%3A0009). Each is titled `[0009/Dn]` and carries its blockers as native links, so the open, unblocked, unassigned cards are the work that can start. D2 (the mock-ups) and D4 (the outlines for Rex) belong to the planner; a single orchestrator works the rest.
+
+**State on 2026-12-25.** All 32 cards are closed, all eight guides are live, and the map is on (H3). The plan is not marked `done`, because these are unproven or unfinished:
+
+- The real-phone check (H5) has not been done. No scene has passed it, so phones get the lite level, and the success row "The full show is smooth on a real phone" is unproven.
+- [Issue 369](https://github.com/DaveVoyles/DaveVoylesdotCom/issues/369) stays open until `green-before-it-started` publishes on 2026-12-31 and its changed figures are checked on the live page. Two captions on it are Dave's to decide.
+- [Issue 330](https://github.com/DaveVoyles/DaveVoylesdotCom/issues/330): the reader test is still advisory.
+- [Issue 363](https://github.com/DaveVoyles/DaveVoylesdotCom/issues/363): small follow-ups from the reviews.
 
 Review comments, a correction for the record: on the night of 2026-12-24, the verdict comments on this plan's pull requests from 325 to 357 were posted by the orchestrator from independent readers' reports, not by the readers themselves. The reads were done; the comments are not the readers' own words, and some add the orchestrator's test runs and CI state. Pull request 292's verdict was posted by the planner the same way. From pull request 359 on, the independent reader posts its own comment, holding only what it checked itself. The merged pull requests are left as they are.
