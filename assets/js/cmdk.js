@@ -5,7 +5,7 @@
  */
 (function () {
   const root = document.documentElement.dataset.cmdkIndex;
-  const PAGES = [["About", "/about/"], ["Tags", "/tags/"], ["Archives", "/archives/"], ["Search", "/search/"], ["Graph", "/graph/"]];
+  const PAGES = [["The Guide", "/start-here/"], ["Stories", "/stories/"], ["About", "/about/"], ["Earlier work", "/earlier-work/"], ["Tags", "/tags/"], ["Archives", "/archives/"], ["Search", "/search/"]];
   let data = null, items = [], sel = 0, prev = null, pal = null, q = null, res = null;
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const hl = (s, i, n) => i < 0 ? esc(s) : esc(s.slice(0, i)) + "<mark>" + esc(s.slice(i, i + n)) + "</mark>" + esc(s.slice(i + n));

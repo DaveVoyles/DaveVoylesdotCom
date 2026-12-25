@@ -1,0 +1,8 @@
+{{- /* The posts dated 2026 or later, by date. Older ones are under Earlier work. */ -}}
+{{- define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+</header>
+{{- partial "year-list.html" (partial "agent-posts.html" .) }}
+<p class="onward"><a href="{{ "earlier-work/" | relURL }}">Earlier work</a></p>
+{{- end }}

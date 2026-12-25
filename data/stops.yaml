@@ -1,0 +1,26 @@
+# The eight stops, in order, with their approved names and subtitles
+# (docs/design/0009-brief.md). Read by the Stories page and the post foot.
+- id: meet
+  name: Meet
+  subtitle: What an agent is, and a safe first job
+- id: brief
+  name: Brief
+  subtitle: The instruction file that stops it guessing
+- id: remember
+  name: Remember
+  subtitle: Give it a memory you own
+- id: equip
+  name: Equip
+  subtitle: Skills, tools and the keys to your accounts
+- id: delegate
+  name: Delegate
+  subtitle: Hand off real work, to one agent or several
+- id: check
+  name: Check
+  subtitle: How to know the work is right
+- id: control
+  name: Control
+  subtitle: Approvals, privacy, keys and cost
+- id: run
+  name: Let it run
+  subtitle: Overnight and on a schedule, safely

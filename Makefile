@@ -49,6 +49,7 @@ test:
 	python3 scripts/tests/test_reader_test.py
 	python3 scripts/tests/test_stop_fields.py
 	python3 scripts/tests/test_layouts.py
+	python3 scripts/tests/test_wayfinding.py
 	node --test scripts/tests/scene-level.test.mjs
 	node --test scripts/tests/render-covers.test.mjs
 

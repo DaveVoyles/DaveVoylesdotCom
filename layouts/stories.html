@@ -1,0 +1,35 @@
+{{- /*
+  Stories (plan 0009 D9): the posts dated 2026 or later, grouped by stop, the
+  stop's guide first. Scheduled posts appear on their date, because Hugo leaves
+  them out of the build until then. Stops: data/stops.yaml. Styles: 40-reading.css.
+*/ -}}
+{{- define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+</header>
+{{- $posts := partial "agent-posts.html" . }}
+{{- range $i, $stop := hugo.Data.stops }}
+{{- $n := add $i 1 }}
+{{- $here := where $posts "Params.stop" $stop.id }}
+{{- $guides := where $here "Params.post_kind" "guide" }}
+{{- $stories := where $here "Params.post_kind" "!=" "guide" }}
+<section class="stop-group" id="{{ $stop.id }}" style="{{ printf "--ds-stop:var(--ds-stop-%d);--ds-stop-text:var(--ds-stop-%d-text)" $n $n | safeCSS }}">
+  <p class="stop-num">Stop {{ $n }}</p>
+  <h2>{{ $stop.name }}</h2>
+  <p class="stop-sub">{{ $stop.subtitle }}</p>
+  {{- if $here }}
+  <ul>
+    {{- range $guides }}
+    <li><a href="{{ .RelPermalink }}"><span class="post-kind">Guide</span> <span>{{ .Title }}</span></a></li>
+    {{- end }}
+    {{- range $stories }}
+    <li><a href="{{ .RelPermalink }}"><span class="post-kind">Story</span> <span>{{ .Title }}</span></a></li>
+    {{- end }}
+  </ul>
+  {{- end }}
+  {{- if not $stories }}
+  <p class="stop-empty">Stories land here as they are written.</p>
+  {{- end }}
+</section>
+{{- end }}
+{{- end }}

@@ -1,0 +1,29 @@
+{{- /* Pages grouped by year, then month. Used by Archives, /posts/ and Earlier work. */ -}}
+{{- range .GroupByPublishDate "2006" }}
+{{- if ne .Key "0001" }}
+<div class="archive-year">
+  <h2 class="archive-year-header" id="{{ .Key }}">
+    <a class="archive-header-link" href="#{{ .Key }}">{{ .Key }}</a>
+    <sup class="archive-count">&nbsp;{{ len .Pages }}</sup>
+  </h2>
+  {{- $year := .Key }}
+  {{- range .Pages.GroupByDate "January" }}
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="{{ $year }}-{{ .Key }}">
+      <a class="archive-header-link" href="#{{ $year }}-{{ .Key }}">{{ .Key }}</a>
+      <sup class="archive-count">&nbsp;{{ len .Pages }}</sup>
+    </h3>
+    <div class="archive-posts">
+      {{- range .Pages }}
+      <div class="archive-entry">
+        <h3 class="archive-entry-title">{{ .Title | markdownify }}</h3>
+        <div class="archive-meta">{{ partial "post_meta.html" . }}</div>
+        <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+  {{- end }}
+</div>
+{{- end }}
+{{- end }}

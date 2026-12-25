@@ -104,7 +104,7 @@ No script, style or font loads from another site. Libraries are pinned in `stati
 - `hugo.toml`: theme lock, menu, home params
 - `assets/css/extended/00-tokens.css`: tokens, fonts, focus and motion floor
 - `assets/css/extended/10-visual-grammar.css`: role labels and patterns
-- `assets/css/extended/20-chrome.css`: header, menu, footer, search palette, graph filters
+- `assets/css/extended/20-chrome.css`: header, menu, footer, search palette
 - `assets/css/extended/30-home.css`, `40-reading.css`, `custom.css`: home; posts and lists; aliases, About, figures
 - `layouts/_default/baseof.html`, `layouts/single.html`, `layouts/index.html`, `layouts/partials/header.html`, `footer.html`
 - `scripts/check-ds-tokens.sh`: token checker (`make check`)

@@ -29,7 +29,7 @@ A builder-first site where the author runs the systems he writes about (agent pr
 - About is driven by `[about]` front matter in `content/about.md`, not the Markdown body.
 - Topics are a controlled vocabulary of 6 buckets; tags reuse existing values (`docs/claim-safe-facts.md`, `CONTEXT.md`).
 - Do not edit `themes/PaperMod/`; overrides live in `layouts/` and `assets/`.
-- Terms: "Daylight Ribbon" (the light visual system), "Constellation" (About-page agent map), "Vault" (short wikilinked notes), see `CONTEXT.md`.
+- Terms: "Daylight Ribbon" (the light visual system), "Constellation" (About-page agent map), see `CONTEXT.md`.
 
 ## Brand Commitments
 - Name: Dave Voyles, with the guide mark and "The Agent Field Guide" (`docs/DESIGN.md`).

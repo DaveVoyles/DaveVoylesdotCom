@@ -6,6 +6,8 @@ date: 2026-07-24
 
 # 0010 — Home is a dashboard + magazine desk, not the full post archive
 
+> Amended by [ADR 0013](0013-one-line-of-stops-is-the-way-in.md) (plan 0009).
+
 ## Status
 
 Accepted

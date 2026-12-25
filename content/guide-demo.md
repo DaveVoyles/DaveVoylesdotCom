@@ -124,6 +124,15 @@ In src/legacy, the Nested file is closest, so it wins: indent with tabs.
 - In src/legacy, the Nested file is closest, so it wins: indent with tabs.
 {{< /once >}}
 
+{{< sorter title="Placeholder sorter" ask="Tap each one." >}}
+{{< job label="Placeholder job one" verdict="safe" >}}
+Placeholder reason.
+{{< /job >}}
+{{< job label="Placeholder job two" verdict="not-yet" >}}
+Placeholder reason.
+{{< /job >}}
+{{< /sorter >}}
+
 {{< deeper title="Placeholder file" >}}
 Placeholder text inside a fold-out.
 

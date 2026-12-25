@@ -1,0 +1,9 @@
+{{- /*
+  A page's article body. Some older posts name a retired vault note as
+  [[Title]]; it reads as the plain words. The capital first letter leaves shell
+  tests such as "[[ -f x ]]" alone.
+*/ -}}
+{{- $body := .Content | replaceRE `\[\[([A-Z][^\]<]*)\]\]` "$1" | safeHTML -}}
+{{- if not (.Param "disableAnchoredHeadings") -}}
+{{- partial "anchored_headings.html" $body -}}
+{{- else -}}{{ $body }}{{- end -}}
