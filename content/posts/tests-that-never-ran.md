@@ -11,8 +11,9 @@ stop = "check"
 post_kind = "story"
 cover_object = "clipboard"
 [cover]
-image = '/images/posts/tests-that-never-ran-cover.png'
-alt = 'A tray of four round lamps: three lit green with check marks, and one dark with a dashed outline. It stands for green checks that say nothing about the test nobody scheduled.'
+image = '/images/posts/tests-that-never-ran-drawn.svg'
+social = '/images/posts/tests-that-never-ran-drawn-social.png'
+alt = 'Clipboard on a pale pink background.'
 caption = 'Green means the checks you scheduled passed. It does not mean every test you wrote ran.'
 +++
 

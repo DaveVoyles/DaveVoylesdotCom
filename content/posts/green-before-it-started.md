@@ -11,9 +11,9 @@ stop = "check"
 post_kind = "story"
 cover_object = "traffic-light"
 [cover]
-image = "/images/posts/green-before-it-started-cover.png"
-social = "/images/posts/green-before-it-started-cover-social.png"
-alt = "A green status lamp glows over an empty factory assembly line, with still belts and vacant fixtures and no one at the stations."
+image = "/images/posts/green-before-it-started-drawn.svg"
+social = "/images/posts/green-before-it-started-drawn-social.png"
+alt = "Traffic light on a pale pink background."
 caption = "The line had the all-clear. Nothing had started."
 +++
 

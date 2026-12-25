@@ -12,8 +12,9 @@ stop = "check"
 post_kind = "story"
 cover_object = "fire-alarm"
 [cover]
-image = "/images/posts/green-suites-that-hid-holes-cover.png"
-alt = 'A bright green status panel beside an open hatch on the home network the checks never looked at'
+image = "/images/posts/green-checks-that-hid-holes-drawn.svg"
+social = "/images/posts/green-checks-that-hid-holes-drawn-social.png"
+alt = 'Fire alarm on a pale pink background.'
 caption = 'False confidence is worse than no check: green can mean we never asked the hard question.'
 +++
 

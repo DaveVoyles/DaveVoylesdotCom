@@ -11,10 +11,9 @@ stop = "check"
 post_kind = "story"
 cover_object = "bookmark"
 [cover]
-image = "/images/posts/ci-that-only-checked-what-you-touched-cover.png"
-social = '/images/posts/ci-that-only-checked-what-you-touched-cover-social.png'
-mobile = '/images/posts/ci-that-only-checked-what-you-touched-cover-portrait.png'
-alt = 'A changed file goes into a test map. One entry is missing a file, so its dashed arrow never reaches the step it should select. The pull request check runs only the selected steps and ends Green, with that step skipped. The full run on the default branch runs every step, and that same step fails, ending Red.'
+image = "/images/posts/ci-that-only-checked-what-you-touched-drawn.svg"
+social = '/images/posts/ci-that-only-checked-what-you-touched-drawn-social.png'
+alt = 'Bookmark on a pale pink background.'
 caption = 'The pull request check was honest about what it ran. It just did not know about everything the change could break.'
 +++
 

@@ -35,7 +35,7 @@ export function coverSvg(stop, object, { social = false } = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" ${size}>
 <style>
 g.art{fill:none;stroke:${ink};stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.w{fill:${white}}.a{fill:${fill}}.s{fill:${shade}}.k{fill:${ink};stroke:none}
+.w{fill:${white}}.a{fill:${fill}}.s{fill:${shade}}.k{fill:${ink};stroke:none}${OBJECTS[object].includes('class="l"') ? `.l{stroke:${white}}` : ""}
 .tick{stroke:${shade};stroke-width:5}.route{stroke:${shade};stroke-width:6;stroke-dasharray:10 9}
 </style>
 <rect width="320" height="180" fill="${tint}"/>
@@ -57,7 +57,21 @@ export function readFields(text) {
   return { stop: value("stop"), object: value("cover_object") };
 }
 
-export const altText = (object) => object.charAt(0).toUpperCase() + object.slice(1).replaceAll("-", " ");
+// The colour word for each stop's tint, in STOPS order, for the alt text.
+const TINTS = ["sky-blue", "blue", "indigo", "violet", "orchid", "pink", "coral", "amber"];
+// Drawings whose name alone would not say what is in the picture.
+const SHOWN = {
+  dominoes: "Falling dominoes",
+  house: "House with two computers inside",
+  "motion-sensor": "Motion sensor facing a walking figure",
+  window: "Two windows, one lit and one dark,",
+};
+
+/** The object's name, or with a stop the alt text: what the cover shows. */
+export function altText(object, stop) {
+  const name = object.charAt(0).toUpperCase() + object.slice(1).replaceAll("-", " ");
+  return stop ? `${SHOWN[object] ?? name} on a pale ${TINTS[STOPS.indexOf(stop)]} background.` : name;
+}
 
 /**
  * Writes `<base>.svg` and `<base>-social.png`, or neither: the PNG is shot in a
@@ -92,7 +106,7 @@ function main(slugs) {
 [cover]
 image = "${base}.svg"
 social = "${base}-social.png"
-alt = "${altText(object)}"`);
+alt = "${altText(object, stop)}"`);
   }
 }
 

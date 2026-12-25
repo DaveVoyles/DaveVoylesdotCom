@@ -13,8 +13,9 @@ stop = "delegate"
 post_kind = "guide"
 cover_object = "conveyor-belt"
 [cover]
-image = "/images/posts/agent-system-ops-floor.jpg"
-alt = "Illustration of a multi-agent production system: central orchestrator hub, agent nodes, eval checks, cloud hosts, and a human approval station"
+image = "/images/posts/agent-production-system-drawn.svg"
+social = "/images/posts/agent-production-system-drawn-social.png"
+alt = "Conveyor belt on a pale orchid background."
 caption = "Factory floor, not chatbot: one coordinator, a team of agents, checks on the work, and a human with the final say."
 +++
 

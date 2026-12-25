@@ -14,8 +14,9 @@ stop = "run"
 post_kind = "story"
 cover_object = "house"
 [cover]
-image = "/images/posts/docker-homelab-hosts.jpg"
-alt = "Mac Mini and NAS on a dark rack with container canisters, the computers at home where the helpers run"
+image = "/images/posts/where-my-agents-live-drawn.svg"
+social = "/images/posts/where-my-agents-live-drawn-social.png"
+alt = "House with two computers inside on a pale amber background."
 caption = "The helpers need a place to run. These two machines are that place."
 +++
 

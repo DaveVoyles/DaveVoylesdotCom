@@ -12,9 +12,9 @@ stop = "control"
 post_kind = "story"
 cover_object = "fuel-gauge"
 [cover]
-image = "/images/posts/cheap-tokens-still-count-cover.png"
-social = "/images/posts/cheap-tokens-still-count-cover-social.png"
-alt = 'A fuel gauge reading empty next to a receipt that shows almost nothing spent'
+image = "/images/posts/my-cheap-ai-plan-ran-out-in-one-night-drawn.svg"
+social = "/images/posts/my-cheap-ai-plan-ran-out-in-one-night-drawn-social.png"
+alt = 'Fuel gauge on a pale coral background.'
 caption = 'The bill said almost nothing. The gauge said empty.'
 +++
 

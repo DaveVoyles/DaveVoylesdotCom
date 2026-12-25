@@ -13,7 +13,7 @@ cover_object = "credit-card"
 [cover]
 image = "/images/posts/the-budget-everyone-shared-drawn.svg"
 social = "/images/posts/the-budget-everyone-shared-drawn-social.png"
-alt = "Credit card"
+alt = "Credit card on a pale coral background."
 caption = "Every agent was spending from it."
 +++
 

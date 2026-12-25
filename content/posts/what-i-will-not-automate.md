@@ -13,8 +13,9 @@ stop = "control"
 post_kind = "guide"
 cover_object = "stop-sign"
 [cover]
-image = "/images/posts/boundaries-irreversible-action-gate.jpg"
-alt = "Hand on a red irreversible-action gate control, with force-push, prod-destroying ops, and legal/compliance locked out"
+image = "/images/posts/what-i-will-not-automate-drawn.svg"
+social = "/images/posts/what-i-will-not-automate-drawn-social.png"
+alt = "Stop sign on a pale coral background."
 caption = "The system names the limits. A person still says yes or no."
 +++
 

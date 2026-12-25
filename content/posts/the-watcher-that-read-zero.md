@@ -11,8 +11,9 @@ stop = "run"
 post_kind = "story"
 cover_object = "motion-sensor"
 [cover]
-image = "/images/posts/the-watcher-that-read-zero-cover.png"
-alt = "A single dark monitor alone on a desk edge, its readout a flat bar with no fill, standing for a watcher that measured nothing"
+image = "/images/posts/the-watcher-that-read-zero-drawn.svg"
+social = "/images/posts/the-watcher-that-read-zero-drawn-social.png"
+alt = "Motion sensor facing a walking figure on a pale amber background."
 caption = "Nobody at the desk. The watcher said I had never left."
 +++
 

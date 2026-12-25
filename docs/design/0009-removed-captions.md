@@ -4,9 +4,15 @@ Words of Dave's that the plan removed because a change made them false. Nothing 
 
 ## Removed captions
 
+Of the rows below, those removed with the drawn covers (card D11) each pointed at something in the old picture that the new drawing does not show.
+
 | Post | Caption | Why |
 |---|---|---|
 | `content/posts/give-your-agent-a-map.md` | "One map, three layers. The sheet closest to the work is the one that counts." | The cover it described was replaced by the drawn folded map (card D22, approved by Dave). |
+| `content/posts/we-re-back.md` | "Yes, this is a real 1993 movie. No, I'm not sorry." | The cover is now a welcome mat, not the movie poster. |
+| `content/posts/help-that-nearly-spent-money.md` | "All it did was ask how the thing worked. The coins were a surprise." | The cover is now a coffee cup; there are no coins, and the post says no money was spent. |
+| `content/posts/human-approval-merge-button.md` | "Awaiting human review: code review passed, security scan cleared, and the merge button is still a human decision." | It read out the old picture's review screen; the cover is now a push button. |
+| `content/posts/merging-one-change-closed-the-next.md` | "In our run, the earlier change merged and its branch was removed, and then the waiting change closed. GitHub documents that this situation should be handled automatically, so this shows what we saw, not a general rule." | "This shows" pointed at the old time chart; the cover is now falling dominoes. |
 
 ## Removed sentences
 

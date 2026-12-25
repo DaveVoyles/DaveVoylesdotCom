@@ -13,9 +13,9 @@ stop = "control"
 post_kind = "story"
 cover_object = "push-button"
 [cover]
-image = "/images/posts/approve-and-merge-to-prod.jpg"
-alt = "An engineer reviewing a deployment authorization screen showing Approve & Merge to Production and Reject Deployment options, awaiting human review"
-caption = "Awaiting human review: code review passed, security scan cleared, and the merge button is still a human decision."
+image = "/images/posts/human-approval-merge-button-drawn.svg"
+social = "/images/posts/human-approval-merge-button-drawn-social.png"
+alt = "Push button on a pale coral background."
 +++
 
 This is **part 2** of the [Agent production system](/posts/agent-production-system/) series. Previous: [Eval gates are not optional theater](/posts/eval-gates-not-theater/). On the About page: [Human approval](/about/?node=human).

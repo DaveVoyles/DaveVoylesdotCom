@@ -14,8 +14,9 @@ stop = "delegate"
 post_kind = "story"
 cover_object = "game-controller"
 [cover]
-image = "/images/posts/xbox-monolithic-slas-to-agent-fleets.jpg"
-alt = "Fixed capacity held for the deadline promise, beside helpers sized to the work."
+image = "/images/posts/what-xbox-taught-me-about-ai-agents-drawn.svg"
+social = "/images/posts/what-xbox-taught-me-about-ai-agents-drawn-social.png"
+alt = "Game controller on a pale orchid background."
 caption = "Same pressure, different nouns: a fixed deadline promise versus gated, right-sized work."
 +++
 

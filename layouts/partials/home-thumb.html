@@ -1,14 +1,15 @@
 {{- /*
   Home thumbnail (plan 0008 / D7). 16 by 9 centre crop, WebP 480 by 270;
   a drawn (SVG) cover is served as it is.
-  Source: front matter `thumb` (optional override image, used when a cover crops
-  badly), else `cover.image`. Posts with neither, or whose file is missing, get a
-  token-coloured tile. Static images are mounted read-only at assets/thumbsrc
+  Source: a drawn cover (`-drawn.svg`) always; otherwise front matter `thumb`
+  (optional override image, used when a cover crops badly), else `cover.image`.
+  Posts with neither, or whose file is missing, get a token-coloured tile. Static images are mounted read-only at assets/thumbsrc
   (see [module] mounts in hugo.toml) so Hugo can resize them without moving them.
   Context: dict "page" . "eager" bool
 */ -}}
 {{- $page := .page }}
-{{- $src := $page.Params.thumb | default $page.Params.cover.image | default "" }}
+{{- $src := $page.Params.cover.image | default "" }}
+{{- if not (strings.HasSuffix $src "-drawn.svg") }}{{ $src = $page.Params.thumb | default $src }}{{ end }}
 {{- $img := "" }}
 {{- if $src }}{{ $img = resources.Get (printf "thumbsrc/%s" (path.Base $src)) }}{{ end }}
 {{- /* Animated GIF covers cannot be encoded to WebP, so Fill on one fails the

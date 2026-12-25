@@ -11,8 +11,9 @@ stop = "control"
 post_kind = "story"
 cover_object = "pinned-note"
 [cover]
-image = "/images/posts/one-rule-eight-copies-cover.png"
-alt = "Eight gold check badges in two columns on a dark background, meant to be identical, each slightly different: one thinner, one offset, one faded, one doubled."
+image = "/images/posts/one-rule-eight-copies-drawn.svg"
+social = "/images/posts/one-rule-eight-copies-drawn-social.png"
+alt = "Pinned note on a pale coral background."
 caption = "Same question, eight answers."
 +++
 

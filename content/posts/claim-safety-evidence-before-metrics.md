@@ -13,8 +13,9 @@ stop = "check"
 post_kind = "story"
 cover_object = "balance-scale"
 [cover]
-image = "/images/posts/claim-safety-fluent-not-true.jpg"
-alt = "Two steel plates on a bench, one honestly stamped, one only shiny"
+image = "/images/posts/claim-safety-evidence-before-metrics-drawn.svg"
+social = "/images/posts/claim-safety-evidence-before-metrics-drawn-social.png"
+alt = "Balance scale on a pale pink background."
 caption = "Agents sound finished. Sounding finished is not the same as true."
 +++
 

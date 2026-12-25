@@ -13,7 +13,7 @@ cover_object = "report-card"
 [cover]
 image = "/images/posts/tested-my-reviewer-drawn.svg"
 social = "/images/posts/tested-my-reviewer-drawn-social.png"
-alt = "Report card"
+alt = "Report card on a pale pink background."
 caption = "Last year's exam, this year's reviewer. The answer key was never in doubt."
 +++
 

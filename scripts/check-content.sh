@@ -172,8 +172,11 @@ ok "series covers unique"
 # --- series schedule data matches post front matter ---
 python3 scripts/sync-series-schedule.py --check
 
-# --- every agent post records a stop, a kind and a cover object ---
-python3 scripts/check-stop-fields.py "$POSTS_DIR" || err "stop-field gate failed (see docs/authoring-guide.md)"
+# --- every agent post records a stop, a kind and a cover object, and uses its drawn cover ---
+# The cover half needs the site's static files, so a run on fixture posts skips it.
+covers=()
+[[ "$POSTS_DIR" == content/posts ]] && covers=(static)
+python3 scripts/check-stop-fields.py "$POSTS_DIR" ${covers[@]+"${covers[@]}"} || err "stop-field gate failed (see docs/authoring-guide.md)"
 
 # --- claim-safety: about + modern/series posts ---
 scan_files=(content/about.md)

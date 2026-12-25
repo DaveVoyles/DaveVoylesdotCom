@@ -11,9 +11,9 @@ stop = "check"
 post_kind = "story"
 cover_object = "window"
 [cover]
-image = '/images/posts/if-i-cant-watch-it-it-didnt-run-cover.png'
-social = '/images/posts/if-i-cant-watch-it-it-didnt-run-cover-social.png'
-alt = 'Two identical monitors side by side, one lit with activity and one dark, standing for a run I can watch next to one I cannot'
+image = '/images/posts/if-i-cant-watch-it-it-didnt-run-drawn.svg'
+social = '/images/posts/if-i-cant-watch-it-it-didnt-run-drawn-social.png'
+alt = 'Two windows, one lit and one dark, on a pale pink background.'
 caption = 'Two windows into the same basement. Only one of them was on.'
 +++
 

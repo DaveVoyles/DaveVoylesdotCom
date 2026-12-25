@@ -12,10 +12,9 @@ stop = "equip"
 post_kind = "story"
 cover_object = "coffee-cup"
 [cover]
-image = '/images/posts/help-that-spent-money-cover.png'
-social = '/images/posts/help-that-spent-money-cover-social.png'
-alt = 'A cheerful little computer waving a red flag in bright sunshine while gold coins spill out of its side'
-caption = 'All it did was ask how the thing worked. The coins were a surprise.'
+image = '/images/posts/help-that-nearly-spent-money-drawn.svg'
+social = '/images/posts/help-that-nearly-spent-money-drawn-social.png'
+alt = 'Coffee cup on a pale violet background.'
 +++
 
 Asking a tool how it works should be the safest thing my AI assistants do all day. For one of my audio tools, it was a way to start spending money.

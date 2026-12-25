@@ -12,8 +12,9 @@ stop = "check"
 post_kind = "story"
 cover_object = "velvet-rope"
 [cover]
-image = '/images/posts/the-match-that-came-back-no-cover.png'
-alt = 'Found it. Said no. A green path labeled Search list, Match found, and Block merge. A side branch marked Printer cut off pulls the path down to Reported no, which ends at a red Merge passes.'
+image = '/images/posts/the-match-that-came-back-no-drawn.svg'
+social = '/images/posts/the-match-that-came-back-no-drawn-social.png'
+alt = 'Velvet rope on a pale pink background.'
 caption = 'The check found the name. The report that reached the guard said something else, and the guard believed the report.'
 +++
 

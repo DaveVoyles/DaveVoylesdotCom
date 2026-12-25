@@ -13,7 +13,7 @@ cover_object = "alarm-clock"
 [cover]
 image = "/images/posts/one-sleep-per-test-drawn.svg"
 social = "/images/posts/one-sleep-per-test-drawn-social.png"
-alt = "Alarm clock"
+alt = "Alarm clock on a pale amber background."
 caption = 'Every test went home. Its timer stayed behind and took a nap.'
 +++
 

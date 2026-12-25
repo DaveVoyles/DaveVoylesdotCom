@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 320 180">
+<style>
+g.art{fill:none;stroke:#0a2540;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.w{fill:#ffffff}.a{fill:#f33f7c}.s{fill:#c01c58}.k{fill:#0a2540;stroke:none}
+.tick{stroke:#c01c58;stroke-width:5}.route{stroke:#c01c58;stroke-width:6;stroke-dasharray:10 9}
+</style>
+<rect width="320" height="180" fill="#feeaf1"/>
+<path d="M0 138L320 50v56L0 180z" fill="#f33f7c" opacity=".16"/>
+<path d="M0 138L320 50" stroke="#ffffff" stroke-width="1.5"/>
+<ellipse cx="160" cy="161" rx="86" ry="5" fill="#c01c58" opacity=".16"/>
+<g class="art">
+<rect class="a" x="108" y="26" width="104" height="130" rx="14"/>
+<path class="w" d="M160 38c4 12 18 17 18 33a18 18 0 0 1-36 0c0-8 4-13 8-16 0 6 3 9 6 9 4-8 0-16 4-26z"/>
+<rect class="w" x="124" y="98" width="72" height="44" rx="6"/>
+<path class="s" d="M134 108h52v11h-19v15h-14v-15h-19z"/>
+<path d="M92 50q-14 18 0 36M76 40q-24 28 0 56M228 50q14 18 0 36M244 40q24 28 0 56"/>
+</g>
+</svg>

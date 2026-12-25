@@ -14,7 +14,7 @@ cover_object = "whiteboard"
 [cover]
 image = "/images/posts/two-agents-one-scratch-folder-drawn.svg"
 social = "/images/posts/two-agents-one-scratch-folder-drawn-social.png"
-alt = "Whiteboard"
+alt = "Whiteboard on a pale orchid background."
 caption = 'Give each working copy its own scratch space. A shared folder is where two assistants overwrite each other.'
 +++
 
