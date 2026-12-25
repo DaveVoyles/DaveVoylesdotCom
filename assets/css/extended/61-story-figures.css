@@ -545,7 +545,8 @@
 }
 .post-content:not(.guide-body) .fig.fig--burst .fig-once-body blockquote {
   padding: var(--ds-space-3);
-  border-left: 4px solid var(--ds-blocked);
+  border: 2px solid var(--ds-blocked);
+  border-radius: var(--ds-radius-md);
   background: var(--ds-canvas);
   font-size: var(--ds-fs-3);
 }
@@ -653,9 +654,9 @@
   margin: 0 0 0 var(--ds-space-2);
   padding: 0 0 var(--ds-space-4) var(--ds-space-5);
   border: 0;
-  border-left: 3px solid var(--ds-line-strong);
   border-radius: 0;
-  background: none;
+  background: linear-gradient(var(--ds-line-strong) 0 0) left / 2px 100% no-repeat;
+  print-color-adjust: exact;
 }
 .post-content:not(.guide-body) .fig--timeline .fig-once-body > ul > li:last-child { padding-bottom: 0; }
 .post-content:not(.guide-body) .fig--timeline .fig-once-body > ul > li::before {
@@ -663,7 +664,7 @@
   box-sizing: border-box;
   position: absolute;
   top: 0.25em;
-  left: -9px;
+  left: -6px;
   width: 15px;
   height: 15px;
   border: 3px solid var(--ds-ink-muted);
