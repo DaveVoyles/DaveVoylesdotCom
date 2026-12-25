@@ -19,3 +19,12 @@ Of the rows below, those removed with the drawn covers (card D11) each pointed a
 | Post | Sentence | Why |
 |---|---|---|
 | `content/posts/agent-production-system.md` | "Series prev/next at the bottom of each part is generated from front matter once siblings are live." | The series previous and next links were removed (card D9); each part now links to its stop on the Stories page. |
+
+## Replaced when the map is switched on
+
+Card D16. These stay in the file and show while `params.guideMap` is off. With it on, the words from the brief's approved table replace them. The page's body text is not shown then either; it stays in the file.
+
+| Page | Words | Replaced by |
+|---|---|---|
+| `content/start-here.md`, title | "Start Here: a map of agents, in plain English" | "The Agent Field Guide" |
+| `content/start-here.md`, description | "Every post on this site about AI agents, organised into one numbered map: where to start, what each neighbourhood covers, and what to read next. No programming background needed." | "A plain-English field guide in eight stops, from someone who works with agents every day." |

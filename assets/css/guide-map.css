@@ -1,0 +1,259 @@
+/* The guide's map (plan 0009 D16): the home hero's linked stops, the map page
+   and the stop pages. Loaded only with params.guideMap on
+   (layouts/partials/extend_head.html), so it is not part of the site bundle.
+   Tokens only. */
+
+/* ---------- shared words ---------- */
+.map-kind {
+  font: var(--ds-fs-1) / 1 var(--ds-font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ds-stop-text);
+}
+.map-flag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-ink);
+  color: var(--ds-on-btn);
+  font: 700 var(--ds-fs-2) / 1 var(--ds-font-body);
+  vertical-align: 2px;
+}
+.map-num { margin: 0; font-size: var(--ds-fs-3); font-weight: 600; color: var(--ds-stop-text); }
+.map-sub { display: block; margin: 0; font-size: var(--ds-fs-3); line-height: 1.35; color: var(--ds-ink-secondary); text-wrap: pretty; }
+.map-empty { text-wrap: balance; margin: var(--ds-space-3) 0 0; font-size: var(--ds-fs-3); color: var(--ds-ink-muted); }
+.map-guide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--ds-space-2);
+  min-height: 60px;
+  margin-top: var(--ds-space-3);
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-stop-tint);
+  color: var(--ds-ink);
+  font: 700 var(--ds-fs-4) / 1.3 var(--ds-font-display);
+  text-wrap: balance;
+}
+.map-guide:hover { box-shadow: var(--ds-shadow-1); }
+/* an arrow says the box is a link; the empty alternative keeps it unread */
+.map-guide { position: relative; padding-right: var(--ds-space-6); }
+.map-guide::after { content: "\2192"; content: "\2192" / ""; position: absolute; top: 50%; right: var(--ds-space-3); translate: 0 -50%; }
+
+/* ---------- the list on its ribbon ---------- */
+/* --ds-node-x and --ds-node-y place a stop's number; each stretch of ribbon runs
+   from it to the next one, across --ds-swing. */
+.map-line { list-style: none; margin: 0; padding: 0; }
+.map-stop {
+  --ds-gap: 12px;
+  --ds-node-x: 20px;
+  --ds-node-y: 32px;
+  --ds-swing: 14px;
+  --ds-stroke: 9px;
+  position: relative;
+  margin: 0;
+}
+.map-stop:nth-child(even) { --ds-node-x: 34px; }
+.map-stop + .map-stop { margin-top: var(--ds-gap); }
+.map-seg {
+  position: absolute;
+  top: var(--ds-node-y);
+  left: 20px;
+  width: var(--ds-swing);
+  height: calc(100% + var(--ds-gap));
+  overflow: visible;
+  pointer-events: none;
+}
+.map-seg path { fill: none; stroke-width: var(--ds-stroke); stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.map-seg--track path { stroke: var(--ds-line); }
+/* The line's head fades over 40px, so it never ends in a flat cut. The 12px of
+   padding keeps the stroke that runs outside the drawing inside the mask. */
+.is-drawing .map-seg--fill {
+  --ds-head: calc(var(--ds-fill, 1) * (100% + 40px));
+  box-sizing: content-box;
+  margin: -12px;
+  padding: 12px;
+  /* only the mask's alpha counts, so any opaque colour will do */
+  -webkit-mask-image: linear-gradient(var(--ds-ink) calc(var(--ds-head) - 40px), transparent var(--ds-head));
+  mask-image: linear-gradient(var(--ds-ink) calc(var(--ds-head) - 40px), transparent var(--ds-head));
+}
+.is-drawing .map-stop:not([style*="--ds-fill"]) .map-seg--fill { --ds-fill: 0; }
+.map-node {
+  position: absolute;
+  z-index: 1;
+  top: var(--ds-node-y);
+  left: var(--ds-node-x);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  translate: -50% -50%;
+  border: 3px solid var(--ds-stop);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font: 700 var(--ds-fs-3) / 1 var(--ds-font-display);
+  transition: border-color var(--ds-dur-slow) var(--ds-ease);
+}
+.is-drawing .map-stop:not(.is-on) .map-node { border-color: var(--ds-line-strong); }
+
+/* a phone's home page: one row, one link */
+.map-line:not(.map-line--cards) .map-stop { --ds-gap: 2px; --ds-node-y: 24px; }
+.map-row { position: relative; display: block; min-height: 48px; padding: 4px 0 4px 64px; color: var(--ds-ink); line-height: 1.25; }
+/* the chevron sits on the name's line, so it takes no width from the subtitle */
+.map-row::after { content: ""; position: absolute; top: 10px; right: 3px; width: 7px; height: 7px; rotate: 45deg; border-top: 2px solid var(--ds-stop-text); border-right: 2px solid var(--ds-stop-text); }
+.map-row .map-name { font: 700 var(--ds-fs-3) / 1.25 var(--ds-font-display); }
+.map-row .map-flag { padding: 3px 8px; font-size: var(--ds-fs-1); vertical-align: 1px; }
+.map-row .map-sub { line-height: 1.25; }
+
+/* ---------- home ---------- */
+.home-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin: var(--ds-space-3) 0 0 var(--ds-space-4);
+  vertical-align: top;
+  color: var(--ds-ink);
+  font-size: var(--ds-fs-3);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+.home--map .home-ribbon { margin-top: var(--ds-space-5); }
+.home--map .ribbon-words { display: block; }
+.home--map .ribbon-words .map-sub { text-wrap: balance; }
+.home--map .ribbon-head { display: block; }
+/* underlined at rest, in the stop's colour, so the words read as a link */
+.home--map .ribbon-words .map-name { font: 700 var(--ds-fs-4) / 1.2 var(--ds-font-display); text-decoration: underline; text-decoration-color: var(--ds-stop); text-decoration-thickness: 2px; text-underline-offset: 0.25rem; }
+.home--map .ribbon-words .map-flag { padding: 3px 8px; font-size: var(--ds-fs-1); }
+.ribbon--linked { container-type: inline-size; }
+.ribbon-stop { position: absolute; display: flex; gap: var(--ds-space-2); color: var(--ds-ink); }
+.ribbon-stop .ribbon-chip { position: static; flex: none; translate: none; }
+.home--map .ribbon-stop:hover .map-name { text-decoration-color: currentColor; }
+
+@media not all and (min-width: 640px) {
+  .home--map .home-ribbon { padding: 0 var(--ds-space-3); }
+  /* a short phone screen: tighter hero and rows, so more stops show at once */
+  @media (max-height: 740px) {
+    .home--map .home-hero.scene-host--backdrop { padding-top: var(--ds-space-4); }
+    .home--map .home-copy p { margin-top: var(--ds-space-1); line-height: 1.35; }
+    .home--map .home-btn,
+    .home--map .home-more { min-height: 44px; margin-top: var(--ds-space-2); }
+    .home--map .home-ribbon { margin-top: var(--ds-space-3); }
+    .home--map .map-line .map-stop { --ds-gap: 0px; }
+    .home--map .map-row { padding-block: 3px; }
+  }
+}
+
+@media (min-width: 640px) {
+  .home--map .map-line { display: none; }
+  .home--map .home-hero.scene-host--backdrop { padding-bottom: var(--ds-space-6); }
+  .home--map .home-ribbon { margin-top: var(--ds-space-6); }
+
+  /* two rows of four: words over the top row, under the bottom row */
+  .ribbon--tablet.ribbon--linked { margin: 5rem 0; }
+  .ribbon--tablet .ribbon-stop {
+    left: calc(-12.5cqw + 3px);
+    width: calc(25cqw - 6px);
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .ribbon--tablet li:nth-child(-n + 4) .ribbon-stop { bottom: -21px; flex-direction: column-reverse; }
+  .ribbon--tablet li:nth-child(n + 5) .ribbon-stop { top: -21px; }
+  .ribbon--tablet li:first-child .ribbon-stop { bottom: -25px; }
+}
+
+@media (min-width: 1024px) {
+  /* the words are dark ink, so the backdrop stops short of the ribbon's words,
+     yet far enough down that its slanted edge passes under the hero's buttons */
+  .home--map .home-hero .scene-art--backdrop { bottom: -4rem; }
+  /* two rows until the eight columns of words have room: the climbing ribbon
+     waits for 1052px of its own box (below), which is a 1100px screen */
+  .home--map .home-ribbon { container: map-ribbon / inline-size; display: flow-root; }
+  /* the box keeps its ribbon's margins inside, so they add to its own space-6
+     above and the next section's space-8 below; the full 5rem on top keeps the
+     words under the backdrop's foot */
+  .home--map .ribbon--tablet { display: block; margin-block: 5rem calc(5rem - var(--ds-space-8)); }
+  .home--map .ribbon--desktop { display: none; }
+  .home-more { margin-top: var(--ds-space-5); }
+  .ribbon--desktop .ribbon-stop {
+    top: -21px;
+    left: -21px;
+    width: calc(12.5cqw - 10px);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ribbon--desktop li:first-child .ribbon-stop,
+  .ribbon--desktop li:last-child .ribbon-stop { top: -25px; left: -25px; }
+}
+
+@container map-ribbon (min-width: 1052px) {
+  .home--map .ribbon--tablet { display: none; }
+  /* it climbs into the space under the backdrop's slanted edge: the margin takes
+     back the box's own space-6 and then space-7 more */
+  .home--map .ribbon--desktop { display: block; margin-block: calc((var(--ds-space-6) + var(--ds-space-7)) * -1) calc(7rem - var(--ds-space-8)); }
+}
+
+/* ---------- the map page ---------- */
+.main:has(> .guide-map),
+.main:has(> .stop-page) { max-width: calc(64rem + var(--gap) * 2); }
+.guide-map-head { padding: var(--ds-space-5) 0 var(--ds-space-6); }
+.guide-map-head h1 { margin: 0; font: 700 var(--ds-fs-title) / 1.05 var(--ds-font-display); letter-spacing: -0.03em; text-wrap: balance; }
+.guide-map-head p { margin: var(--ds-space-3) 0 0; max-width: 30em; font-size: var(--ds-fs-4); color: var(--ds-ink-secondary); text-wrap: balance; }
+.map-line--cards .map-stop { --ds-gap: 16px; }
+.map-line--cards .map-card {
+  margin-left: 60px;
+  padding: var(--ds-space-4) var(--ds-space-4) var(--ds-space-3);
+  border: 1px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+}
+.map-card h2 { margin: 0; font: 700 var(--ds-fs-6) / 1.15 var(--ds-font-display); letter-spacing: -0.02em; }
+.map-card h2 a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--ds-ink); text-decoration: underline; text-decoration-color: var(--ds-stop); text-decoration-thickness: 3px; text-underline-offset: 0.3rem; }
+.map-stories summary { display: flex; align-items: center; gap: var(--ds-space-2); min-height: 48px; margin-top: var(--ds-space-2); cursor: pointer; font-size: var(--ds-fs-3); font-weight: 600; list-style: none; }
+.map-stories summary::-webkit-details-marker { display: none; }
+.map-stories summary::after { content: "+"; margin-left: auto; font-size: var(--ds-fs-5); color: var(--ds-stop-text); }
+.map-stories[open] summary::after { content: "\2212"; }
+.map-stories ul { list-style: none; margin: 0; padding: 0; }
+.map-stories li { margin: 0; border-top: 1px solid var(--ds-line); }
+.map-stories a { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: var(--ds-space-2); align-items: baseline; min-height: 48px; padding: var(--ds-space-3) 0; font-size: var(--ds-fs-3); line-height: 1.4; }
+.map-stories a span:last-child { text-wrap: balance; }
+.map-stories a:hover span:last-child { text-decoration: underline; text-underline-offset: 0.2rem; }
+
+@media (min-width: 1024px) {
+  /* cards to the left and right in turn, the ribbon winding between them */
+  .map-line--cards .map-stop { --ds-gap: -48px; --ds-node-x: calc(50% - 48px); --ds-node-y: 44px; --ds-swing: 96px; --ds-stroke: 16px; pointer-events: none; }
+  .map-line--cards .map-stop:nth-child(even) { --ds-node-x: calc(50% + 48px); }
+  .map-line--cards .map-seg { left: calc(50% - 48px); }
+  .map-line--cards .map-node { width: 48px; height: 48px; font-size: var(--ds-fs-4); }
+  .map-line--cards .map-card { width: calc(50% - 96px); margin-left: 0; pointer-events: auto; }
+  .map-line--cards .map-stop:nth-child(even) .map-card { margin-left: auto; }
+}
+
+/* ---------- a stop page ---------- */
+.stop-head { padding: var(--ds-space-6) var(--ds-space-5); border-radius: var(--ds-radius-lg); background: var(--ds-stop-tint); }
+.stop-head h1 { margin: var(--ds-space-2) 0 0; font: 700 var(--ds-fs-title) / 1.05 var(--ds-font-display); letter-spacing: -0.03em; }
+.stop-head .map-sub { margin-top: var(--ds-space-3); font-size: var(--ds-fs-4); }
+.stop-guide { margin-top: var(--ds-space-6); }
+.stop-guide .map-guide { text-wrap: balance; }
+.stop-guide .ledger-thumb { width: 100%; max-width: 30rem; }
+.stop-guide .map-guide { max-width: 30rem; min-height: 72px; }
+.stop-stories { margin-top: var(--ds-space-7); }
+.stop-stories h2 { margin: 0 0 var(--ds-space-4); font: 700 var(--ds-fs-h2) / 1.15 var(--ds-font-display); letter-spacing: -0.025em; }
+.stop-stories ul { list-style: none; margin: 0; padding: 0; }
+.stop-stories li { display: flex; align-items: center; gap: var(--ds-space-4); margin: 0; padding: var(--ds-space-3) 0; border-top: 1px solid var(--ds-line); }
+.stop-stories .ledger-thumb { width: 6rem; }
+.stop-stories li > a:last-child { display: flex; flex-direction: column; justify-content: center; gap: var(--ds-space-2); min-height: 48px; font-size: var(--ds-fs-4); line-height: 1.35; }
+.stop-stories li > a:last-child span:last-child { text-wrap: balance; }
+.stop-stories li > a:last-child:hover span:last-child { text-decoration: underline; text-underline-offset: 0.2rem; }
+.stop-foot { margin: var(--ds-space-7) 0 0; }
+.stop-foot a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--ds-fs-3); font-weight: 600; text-decoration: underline; text-underline-offset: 0.25rem; }
+
+@media (min-width: 640px) {
+  .stop-guide { display: flex; align-items: center; gap: var(--ds-space-5); }
+  .stop-guide .ledger-thumb { flex: 0 0 55%; }
+  .stop-guide .map-guide { flex: 1; max-width: none; margin-top: 0; }
+  .stop-stories .ledger-thumb { width: 10rem; }
+}

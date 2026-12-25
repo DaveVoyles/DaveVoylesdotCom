@@ -8,7 +8,7 @@ help:
 	@echo "make check           - content gates + --ds-* token checker"
 	@echo "make check-voice     - voice check on posts dated 2026-11-01+ (exits 1 on a finding; PR job only)"
 	@echo "make series-schedule - regenerate data/series/*.yaml from post front matter"
-	@echo "make test            - regression suites for check-content.sh, topics_mapping.py, triage_stale_content.py, reader-test.py, the built layouts, the scene level rules and render-covers.mjs"
+	@echo "make test            - regression suites for check-content.sh, topics_mapping.py, triage_stale_content.py, reader-test.py, the built layouts, the guide map and its gate, the scene level rules and render-covers.mjs"
 	@echo "                       (live reader test, advisory: docs/reader-test.md)"
 	@echo "make perf            - phone speed gate, needs a global Playwright (docs/scenes.md); not run by CI"
 	@echo "make list-future     - posts waiting on publish date"
@@ -32,6 +32,7 @@ build: submodules
 check:
 	./scripts/check-content.sh
 	./scripts/check-ds-tokens.sh --token-file assets/css/extended/00-tokens.css assets/css/extended/
+	./scripts/check-ds-tokens.sh assets/css/guide-map.css
 
 check-voice:
 	./scripts/check-voice.sh
@@ -50,6 +51,7 @@ test:
 	python3 scripts/tests/test_stop_fields.py
 	python3 scripts/tests/test_layouts.py
 	python3 scripts/tests/test_wayfinding.py
+	python3 scripts/tests/test_guide_map.py
 	node --test scripts/tests/scene-level.test.mjs
 	node --test scripts/tests/render-covers.test.mjs
 

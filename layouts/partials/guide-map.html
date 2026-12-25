@@ -1,0 +1,15 @@
+{{- /*
+  The map page with the setting on (plan 0009 D16), in place of the text page at
+  /start-here/. Words: docs/design/0009-brief.md, "Approved wording".
+*/ -}}
+<div class="guide-map">
+  <header class="guide-map-head">
+    <h1>{{ (partial "map-words.html" .).title }}</h1>
+    <p>Eight stops. Start anywhere, or start at the beginning.</p>
+    <a class="home-btn" href="{{ partial "guide-start-url.html" . }}">Start at stop 1</a>
+    {{- /* D17: the reading-progress panel goes here. */}}
+  </header>
+  {{- partial "map-line.html" (dict "cards" true) }}
+</div>
+{{- $js := resources.Get "js/guide-map.js" | resources.Minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

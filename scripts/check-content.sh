@@ -178,6 +178,12 @@ covers=()
 [[ "$POSTS_DIR" == content/posts ]] && covers=(static)
 python3 scripts/check-stop-fields.py "$POSTS_DIR" ${covers[@]+"${covers[@]}"} || err "stop-field gate failed (see docs/authoring-guide.md)"
 
+# --- the guide's map is not switched on while a stop lacks a published guide ---
+# A run on fixture posts reads no config: only the environment can switch it on.
+map_config=()
+[[ "$POSTS_DIR" == content/posts ]] && map_config=(hugo.toml)
+python3 scripts/check-guide-map.py "$POSTS_DIR" ${map_config[@]+"${map_config[@]}"} || err "guide-map gate failed (params.guideMap, plan 0009 D16)"
+
 # --- claim-safety: about + modern/series posts ---
 scan_files=(content/about.md)
 while IFS= read -r -d '' file; do

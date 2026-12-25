@@ -5,7 +5,9 @@
 {{- $.Scratch.Add "index" slice -}}
 {{- range site.RegularPages -}}
     {{- if and (not .Params.searchHidden) (ne .Layout `archives`) (ne .Layout `search`) }}
-    {{- $.Scratch.Add "index" (dict "title" .Title "content" .Plain "permalink" .Permalink "summary" (.Summary | plainify | htmlUnescape)) -}}
+    {{- /* The map page with the map on is found by its own words, not the text it hides. */}}
+    {{- $words := partial "map-words.html" . }}
+    {{- $.Scratch.Add "index" (dict "title" (or $words.title .Title) "content" (or $words.description .Plain) "permalink" .Permalink "summary" (or $words.description (.Summary | plainify | htmlUnescape))) -}}
     {{- end }}
 {{- end -}}
 {{- $.Scratch.Get "index" | jsonify -}}

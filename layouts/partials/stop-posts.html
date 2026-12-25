@@ -1,0 +1,9 @@
+{{- /*
+  One stop's published posts (plan 0009 D16). Context: the stop id. Returns
+  dict "guides" "stories", newest first. A draft or a post dated in the future
+  is left out even in a preview build that renders them (hugo server -D -F).
+*/ -}}
+{{- $posts := where (partial "agent-posts.html" .) "Params.stop" . -}}
+{{- $posts = where $posts "Draft" false -}}
+{{- $posts = where $posts "PublishDate" "le" now -}}
+{{- return dict "guides" (where $posts "Params.post_kind" "guide") "stories" (where $posts "Params.post_kind" "!=" "guide") -}}

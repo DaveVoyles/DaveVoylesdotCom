@@ -6,6 +6,7 @@ author writes in a real post can fail this. Needs hugo and the PaperMod
 submodule, like the site build itself.
 """
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -56,9 +57,10 @@ class LayoutTest(unittest.TestCase):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
         cls.out = site / "public"
+        # These pages are the site with the guide's map off; HomeSwitchTest has both.
         subprocess.run(
             ["hugo", "--quiet", "--source", str(site), "--destination", str(cls.out)],
-            check=True,
+            check=True, env={**os.environ, "HUGO_PARAMS_GUIDEMAP": "false"},
         )
         cls.pages = {
             p.relative_to(cls.out).as_posix(): p.read_text(encoding="utf-8")
@@ -137,6 +139,43 @@ class LayoutTest(unittest.TestCase):
         self.assertTrue(summary.startswith("Write <p> or <a href> in a post."), summary)
         self.assertNotIn('<a href="/about/">', summary)
         self.assertNotIn("</p>", summary)
+
+
+class HomeSwitchTest(unittest.TestCase):
+    """The home page with the guide's map off and on (plan 0009 D16)."""
+
+    def home(self, value, guide_extra=""):
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp)
+            for name in ("layouts", "assets", "data", "themes/PaperMod", "content/stops"):
+                shutil.copytree(ROOT / name, site / name)
+            shutil.copy(ROOT / "hugo.toml", site)
+            (site / "content/posts").mkdir()
+            (site / "content/posts/hello.md").write_text(page(
+                'title = "Hello"\ndate = "2026-01-02"\nstop = "meet"\npost_kind = "guide"\n' + guide_extra),
+                encoding="utf-8")
+            out = site / "public"
+            subprocess.run(["hugo", "--quiet", "--source", str(site), "--destination", str(out)],
+                           check=True, env={**os.environ, "HUGO_PARAMS_GUIDEMAP": value})
+            return (out / "index.html").read_text(encoding="utf-8")
+
+    def test_off_keeps_the_one_button_to_the_map_page(self):
+        html = self.home("false")
+        self.assertIn('<a class="home-btn" href="/start-here/">See the whole map</a>', html)
+        self.assertNotIn("Start at stop 1", html)
+        self.assertEqual(html.count('class="ribbon-link"'), 1)
+
+    def test_on_starts_at_the_stop_1_guide_with_the_map_second(self):
+        html = self.home("true")
+        self.assertIn('<a class="home-btn" href="/posts/hello/">Start at stop 1</a>', html)
+        self.assertIn('<a class="home-more" href="/start-here/">See the whole map</a>', html)
+        self.assertNotIn('class="ribbon-link"', html)
+
+    def test_on_never_starts_at_a_draft_or_future_guide(self):
+        for extra in ("draft = true\n", 'publishDate = "2099-01-01"\n'):
+            with self.subTest(extra):
+                self.assertIn('<a class="home-btn" href="/stops/meet/">Start at stop 1</a>',
+                              self.home("true", extra))
 
 
 class ScenePagerTest(unittest.TestCase):

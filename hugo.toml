@@ -94,6 +94,12 @@ ShowToc = true
 # A post can opt out with `ShowPostNavLinks = false` in its front matter.
 ShowPostNavLinks = true
 
+# The guide's map (plan 0009 D16): the drawn map page, a page per stop and the
+# map as the home hero. OFF on the live site. The content gate refuses it while
+# any stop lacks a published guide. To look at it locally:
+#   HUGO_PARAMS_GUIDEMAP=true hugo server
+guideMap = false
+
 # Browser chrome colour: must match --ds-canvas.
 [params.assets]
 # Icons drawn from the header's guide mark (layouts/partials/guide-mark.html).

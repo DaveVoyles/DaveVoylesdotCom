@@ -43,3 +43,12 @@ jobs:
 
       - name: Build site (in memory)
         run: hugo --minify --renderToMemory
+
+      # The guide's map is off on the live site (params.guideMap, plan 0009 D16);
+      # this builds its hidden pages so they cannot rot. The variable is on this
+      # step only: `make check` above, like the deploy's, still refuses the
+      # switch while a stop lacks a published guide.
+      - name: Build site with the guide map on (in memory)
+        run: hugo --minify --renderToMemory
+        env:
+          HUGO_PARAMS_GUIDEMAP: "true"

@@ -1,0 +1,6 @@
+{{- /*
+  Is the guide's map switched on (params.guideMap, plan 0009 D16)? The same
+  test is written out in content/stops/_content.gotmpl, which cannot call a
+  partial.
+*/ -}}
+{{- return eq (lower (printf "%v" site.Params.guidemap)) "true" -}}
