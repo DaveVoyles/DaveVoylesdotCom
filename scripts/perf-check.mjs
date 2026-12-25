@@ -10,7 +10,8 @@
  *   node scripts/perf-check.mjs                     the demo scene at three levels, and the home page
  *   node scripts/perf-check.mjs --path /about/      another page, as a phone picks it
  *   --runs N          fewer runs while working (the gate is 5)
- *   --shots DIR       also save screenshots at 390 and 1440, and measure motion
+ *   --shots DIR       also save screenshots at 390 and 1440, measure motion, and
+ *                     count the full level's frames a second
  *   --break WHAT      miss one number on purpose: text, late, shift, tap or longtask
  *   --path "…?cover"  any page with a picture larger than its text above the headline
  *
@@ -202,6 +203,30 @@ const state = (page) =>
     };
   });
 
+// Brings the scene wholly on screen; one that is already there is left alone.
+const inView = (page) =>
+  page.evaluate(() => {
+    const art = document.querySelector("[data-scene]");
+    const box = art?.getBoundingClientRect();
+    if (box && (box.top < 0 || box.bottom > innerHeight)) art.scrollIntoView({ block: "center", behavior: "instant" });
+  });
+
+// Frames a second over two seconds, as the page sees them.
+const frameRate = (page) =>
+  page.evaluate(
+    () =>
+      new Promise((ok) => {
+        let frames = -1;
+        let from = 0;
+        const count = (now) => {
+          if (++frames === 0) from = now;
+          if (now - from < 2000) requestAnimationFrame(count);
+          else ok((frames * 1000) / (now - from));
+        };
+        requestAnimationFrame(count);
+      }),
+  );
+
 // The scene has started, probed its first second and settled.
 async function settle(page) {
   if (await page.locator("[data-scene]").count()) {
@@ -251,6 +276,14 @@ async function measure(url) {
   const script = (files.reduce((sum, f) => sum + f.bytes, 0) + gzipSync(inline).length) / 1024;
   const scene = files.find((f) => /scenes\/|backdrop/.test(f.name));
 
+  // A scene below the first screen (a guide's, on a phone) has to be on screen
+  // to move, and to be compared.
+  if (before.level) {
+    await inView(page);
+    await sleep(500);
+    Object.assign(before, await state(page));
+  }
+
   // Tap, then wait for the frame that shows the answer.
   const target = before.button ? ".motion-btn" : ".menu-btn";
   await page.evaluate(() => {
@@ -267,6 +300,7 @@ async function measure(url) {
   await page.tap(target); // leave the scene as it was
 
   // A finger scroll down the page and back.
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
   const from = await page.evaluate(() => performance.now());
   const { width, height } = page.viewportSize();
   for (const direction of [-1, 1]) {
@@ -379,6 +413,8 @@ async function shots(dir) {
     for (const level of ["full", "lite", "still"]) {
       const { context, page } = await open({ url: `${args.path}?scene=${level}`, throttle: false, viewport: { width, height } });
       await settle(page);
+      await inView(page);
+      await sleep(700);
       const first = await page.screenshot({ path: join(dir, `${slug}-${level}-${width}.png`) });
       await sleep(3000);
       const second = await page.screenshot({ path: join(dir, `${slug}-${level}-${width}-3s.png`) });
@@ -413,6 +449,10 @@ async function shots(dir) {
       const got = (await state(page)).level;
       const text = `${width}px ${level} (got ${got}): mean change ${move.mean.toFixed(1)} of 255 over ${Math.round(move.area * 100)}% of the scene`;
       check(level === "still" ? move.area === 0 : move.mean >= 4, text);
+      if (got === "full") {
+        const fps = await frameRate(page);
+        check(fps >= 50, `${width}px full: ${fps.toFixed(0)} frames a second (limit 50)`);
+      }
       await context.close();
     }
   }

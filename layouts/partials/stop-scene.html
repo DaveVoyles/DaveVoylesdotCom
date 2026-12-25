@@ -1,0 +1,10 @@
+{{- /*
+  A stop's signature scene (plan 0009 D18, docs/scenes.md): the box, its stage
+  and the pause button. Context: the stop id. Writes nothing for a stop with no
+  layouts/partials/scenes/<id>.html, so a new scene needs no change here.
+*/ -}}
+{{- if fileExists (printf "layouts/partials/scenes/%s.html" .) }}
+<div class="stop-scene">
+  {{- partial "scene.html" (dict "name" .) }}
+</div>
+{{- end }}

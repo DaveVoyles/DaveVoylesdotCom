@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""The stop scenes (plan 0009 D18): which pages get one, and what stays.
+
+The site's own layouts, assets and config build made-up content, with the
+guide's map off and on. Needs hugo and the PaperMod submodule.
+"""
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def post(title, stop, kind, extra="", cover=""):
+    return (f'+++\ntitle = "{title}"\ndate = "2026-01-02"\nstop = "{stop}"\n'
+            f'post_kind = "{kind}"\nlayout = "guide"\n{extra}'
+            f'[cover]\nimage = "/images/posts/{title}-drawn.svg"\n{cover}+++\n\nSome words.\n')
+
+
+FIXTURE = {
+    "brief-guide": post("brief-guide", "brief", "guide"),
+    "captioned": post("captioned", "meet", "guide", cover='caption = "Mine"\n'),
+    "check-guide": post("check-guide", "check", "guide"),
+    "brief-story": post("brief-story", "brief", "story"),
+}
+
+
+class StopScenes(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        site = Path(cls.tmp.name)
+        for name in ("layouts", "assets", "data", "themes/PaperMod", "content/stops"):
+            shutil.copytree(ROOT / name, site / name)
+        shutil.copy(ROOT / "hugo.toml", site)
+        (site / "content/posts").mkdir(parents=True)
+        for name, text in FIXTURE.items():
+            (site / f"content/posts/{name}.md").write_text(text, encoding="utf-8")
+        for value, out in (("false", "off"), ("true", "on")):
+            subprocess.run(["hugo", "--quiet", "--source", str(site), "--destination", str(site / out)],
+                           check=True, env={**os.environ, "HUGO_PARAMS_GUIDEMAP": value})
+        cls.off, cls.on = site / "off", site / "on"
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def main(self, out, address):
+        html = (out / address / "index.html").read_text(encoding="utf-8")
+        return html[html.index('<main class="main"'):html.index("</main>")]
+
+    def scenes(self, html):
+        return re.findall(r'<div class="scene-art scene-art--[a-z]+" data-scene="([a-z]+)" aria-hidden="true"', html)
+
+    def test_a_guide_gets_its_stops_scene_with_the_map_off_in_place_of_the_drawn_cover(self):
+        html = self.main(self.off, "posts/brief-guide")
+        self.assertEqual(self.scenes(html), ["brief"])
+        self.assertRegex(html, r'data-scene-src="/js/scenes/brief\.')
+        self.assertIn('class="motion-btn" hidden', html)
+        self.assertNotIn("data-phone-passed", html)
+        self.assertNotIn("entry-cover", html)
+
+    def test_a_captioned_cover_stays(self):
+        html = self.main(self.off, "posts/captioned")
+        self.assertEqual(self.scenes(html), ["meet"])
+        self.assertIn("entry-cover", html)
+
+    def test_stories_and_stops_without_a_scene_are_unchanged(self):
+        for name in ("check-guide", "brief-story"):
+            with self.subTest(name):
+                html = self.main(self.off, f"posts/{name}")
+                self.assertEqual(self.scenes(html), [])
+                self.assertIn("entry-cover", html)
+        check = self.main(self.on, "stops/check")
+        self.assertEqual(self.scenes(check), [])
+        self.assertIn('class="ledger-thumb', check)
+
+    def test_the_stop_page_shows_the_scene_instead_of_the_guides_thumbnail(self):
+        for stop in ("meet", "brief"):
+            with self.subTest(stop):
+                html = self.main(self.on, f"stops/{stop}")
+                self.assertEqual(self.scenes(html), [stop])
+                self.assertIn(f'data-scene-src="/js/scenes/{stop}.', html)
+                guide = html[html.index('class="stop-guide'):html.index('class="stop-stories"')]
+                self.assertNotIn("ledger-thumb", guide)
+                self.assertIn('class="map-guide"', guide)
+
+
+if __name__ == "__main__":
+    unittest.main()

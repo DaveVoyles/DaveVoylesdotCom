@@ -14,12 +14,25 @@
     <h1>{{ .Title }}</h1>
     <p class="map-sub">{{ $stop.subtitle }}</p>
   </header>
-  {{- /* D18 to D21: this stop's scene goes here. */}}
-  {{- range $here.guides }}
+  {{- /* The stop's scene (plan 0009 D18 to D21) sits with its first guide, in
+         place of the guide's thumbnail; a stop with no guide shows it alone. */}}
+  {{- $scene := partial "stop-scene.html" $stop.id }}
+  {{- $art := findRE "scene-art" $scene }}
+  {{- range $i, $guide := $here.guides }}
   <div class="stop-guide">
-    {{- partial "home-thumb.html" (dict "page" . "eager" true) }}
-    <a class="map-guide" href="{{ .RelPermalink }}"><span class="map-kind">Guide</span> <span>{{ .Title }}</span></a>
+    {{- if and $art (eq $i 0) }}
+    {{- $scene | safeHTML }}
+    {{- else }}
+    {{- partial "home-thumb.html" (dict "page" $guide "eager" true) }}
+    {{- end }}
+    <a class="map-guide" href="{{ $guide.RelPermalink }}"><span class="map-kind">Guide</span> <span>{{ $guide.Title }}</span></a>
   </div>
+  {{- else }}
+  {{- if $art }}
+  <div class="stop-guide stop-guide--alone">
+    {{- $scene | safeHTML }}
+  </div>
+  {{- end }}
   {{- end }}
   <section class="stop-stories" aria-labelledby="stop-stories">
     <h2 id="stop-stories">Stories from this stop</h2>

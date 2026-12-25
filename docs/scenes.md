@@ -30,6 +30,18 @@ The rules are in `assets/js/scene-level.mjs` and tested by `scripts/tests/scene-
 
 The loader does the rest: it waits for the text to paint, pauses the scene off screen and in a hidden tab, adds the "Pause motion" / "Play motion" button to anything that moves, and hides the picture from screen readers.
 
+## Stop scenes
+
+Each stop gets one signature scene, chosen by the template from the page's stop, so no post changes (plan 0009 D18 to D21). It tops the stop's guide (with `params.guideMap` on or off) and sits with the guide on the stop's page. On a guide it takes a drawn cover's place; any other cover, or one with a caption, stays. Stops 1 (`meet`, a signpost) and 2 (`brief`, a folded map) have one.
+
+To add one, name it after the stop id and write:
+
+1. `layouts/partials/scenes/<id>.html`: layers, each a `span` holding an `svg` with `viewBox="0 0 320 180"`, painted with the `sc-*` classes. Its presence is what turns the scene on.
+2. The lite motion in `assets/css/extended/51-stop-scenes.css`.
+3. `assets/js/scenes/<id>.js`: `export default (art, hooks) => mount(art, hooks, draw, start)` with `mount` from `../scene-3d.js`, which draws the same composition in 3D on a 2D canvas.
+
+`layouts/partials/stop-scene.html` gives it the stage: the stop's tint, and a row under the picture for the pause button.
+
 ## The demo
 
 `/scene-demo/` is a draft, so the live build never has it.
@@ -43,7 +55,8 @@ hugo server -D      # then http://localhost:1313/scene-demo/
 ```bash
 make perf                                   # the demo scene at all three levels, the home page, then /guide-demo/
 NODE_PATH=$(npm root -g) node scripts/perf-check.mjs --path /about/     # another page
-NODE_PATH=$(npm root -g) node scripts/perf-check.mjs --shots /tmp/shots # plus screenshots and the motion measure
+NODE_PATH=$(npm root -g) node scripts/perf-check.mjs --shots /tmp/shots # plus screenshots, the motion measure and the full level's frame rate
+HUGO_PARAMS_GUIDEMAP=true NODE_PATH=$(npm root -g) node scripts/perf-check.mjs --path /stops/brief/ # a stop page
 NODE_PATH=$(npm root -g) node scripts/perf-check.mjs --break longtask   # prove it can fail (text, late, shift, tap, longtask)
 ```
 

@@ -242,10 +242,19 @@
 .stop-head { padding: var(--ds-space-6) var(--ds-space-5); border-radius: var(--ds-radius-lg); background: var(--ds-stop-tint); }
 .stop-head h1 { margin: var(--ds-space-2) 0 0; font: 700 var(--ds-fs-title) / 1.05 var(--ds-font-display); letter-spacing: -0.03em; }
 .stop-head .map-sub { margin-top: var(--ds-space-3); font-size: var(--ds-fs-4); }
-.stop-guide { margin-top: var(--ds-space-6); }
-.stop-guide .map-guide { text-wrap: balance; }
-.stop-guide .ledger-thumb { width: 100%; max-width: 30rem; }
-.stop-guide .map-guide { max-width: 30rem; min-height: 72px; }
+/* the guide is the page's main thing: one card, its picture and a large title,
+   and all of it opens the guide */
+.stop-guide { position: relative; overflow: hidden; margin-top: var(--ds-space-6); border: 1px solid var(--ds-line-strong); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
+.stop-guide:has(.map-guide:hover) { box-shadow: var(--ds-shadow-2); }
+.stop-guide .ledger-thumb { display: block; width: 100%; border-radius: 0; }
+.stop-guide .stop-scene { border-radius: 0; }
+/* over the card's link, so the button still takes its own tap */
+.stop-guide .map-guide { position: static; gap: var(--ds-space-3); margin: 0; padding: var(--ds-space-5); border-radius: 0; background: none; font-size: var(--ds-fs-6); line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+.stop-guide .map-guide:hover { box-shadow: none; }
+.stop-guide .map-guide::before { content: ""; position: absolute; inset: 0; }
+.stop-guide .map-guide::after { position: static; translate: none; align-self: flex-start; font-size: var(--ds-fs-7); line-height: 1; color: var(--ds-stop-text); }
+.stop-guide--alone { border: 0; }
+.stop-guide--alone .stop-scene { border-radius: var(--ds-radius-lg); }
 .stop-stories { margin-top: var(--ds-space-7); }
 .stop-stories h2 { margin: 0 0 var(--ds-space-4); font: 700 var(--ds-fs-h2) / 1.15 var(--ds-font-display); letter-spacing: -0.025em; }
 .stop-stories ul { list-style: none; margin: 0; padding: 0; }
@@ -258,10 +267,12 @@
 .stop-foot a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--ds-fs-3); font-weight: 600; text-decoration: underline; text-underline-offset: 0.25rem; }
 
 @media (min-width: 640px) {
-  .stop-guide { display: flex; align-items: center; gap: var(--ds-space-5); }
-  .stop-guide .ledger-thumb { flex: 0 0 55%; }
-  .stop-guide .map-guide { flex: 1; max-width: none; margin-top: 0; }
   .stop-stories .ledger-thumb { width: 10rem; }
+}
+@media (min-width: 1024px) {
+  .stop-guide:not(.stop-guide--alone) { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .stop-guide .map-guide { font-size: var(--ds-fs-7); }
+  .stop-guide--alone { max-width: 46rem; margin-inline: auto; }
 }
 
 /* ---------- you are here, above an agent post ---------- */
