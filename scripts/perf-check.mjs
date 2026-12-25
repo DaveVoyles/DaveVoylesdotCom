@@ -12,6 +12,7 @@
  *   --runs N          fewer runs while working (the gate is 5)
  *   --shots DIR       also save screenshots at 390 and 1440, and measure motion
  *   --break WHAT      miss one number on purpose: text, late, shift, tap or longtask
+ *   --path "…?cover"  any page with a picture larger than its text above the headline
  *
  * Needs Playwright: NODE_PATH=$(npm root -g).
  */
@@ -70,8 +71,16 @@ const TYPES = {
   ".svg": "image/svg+xml", ".woff2": "font/woff2", ".png": "image/png", ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif", ".xml": "application/xml",
 };
+// A fixture: with ?cover, a picture larger than any text is painted above the
+// headline, as on a guide page. It is inline so that it paints with the words,
+// and padded so that Chromium does not discount it as a blank.
+const COVER = `<img alt="" width="342" height="160" style="display:block;max-width:100%" src="data:image/svg+xml;base64,${Buffer.from(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="342" height="160"><rect width="342" height="160" fill="#36496a"/><!--${"x".repeat(4000)}--></svg>`,
+).toString("base64")}">`;
+
 const server = createServer((req, res) => {
-  let file = join(site, normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)));
+  const { pathname, searchParams } = new URL(req.url, "http://x");
+  let file = join(site, normalize(decodeURIComponent(pathname)));
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
   if (!file.startsWith(site) || !existsSync(file)) return res.writeHead(404).end();
   const type = TYPES[extname(file)] || "application/octet-stream";
@@ -79,9 +88,11 @@ const server = createServer((req, res) => {
   res.writeHead(200, { "content-type": type, "cache-control": "no-store", ...(zip && { "content-encoding": "gzip" }) });
   const send = () => (zip ? createReadStream(file).pipe(createGzip()).pipe(res) : createReadStream(file).pipe(res));
   // --break late: the page paints on time, its headline and subline 1.5 s after.
-  if (args.break === "late" && extname(file) === ".html") {
-    const hide = "<style>h1,h1~p{animation:late 0s 1.5s both}@keyframes late{from{opacity:0}}</style>";
-    return res.end(gzipSync(readFileSync(file, "utf8") + hide));
+  if (extname(file) === ".html" && (args.break === "late" || searchParams.has("cover"))) {
+    let html = readFileSync(file, "utf8");
+    if (searchParams.has("cover")) html = html.replace(/<main\b[^>]*>/, (main) => main + COVER);
+    if (args.break === "late") html += "<style>h1,h1~p{animation:late 0s 1.5s both}@keyframes late{from{opacity:0}}</style>";
+    return res.end(gzipSync(html));
   }
   // --break text: a style sheet that takes three seconds holds the text back.
   if (args.break === "text" && type === "text/css") setTimeout(send, 3000);
@@ -103,14 +114,29 @@ const browser = await chromium.launch({
 // ---------- in the page ----------
 
 function watch() {
-  window.__gate = { text: null, headline: null, shifts: [], tasks: [] };
+  window.__gate = { text: null, headline: null, pictureLargest: false, shifts: [], tasks: [] };
   const seen = (type, each) =>
     new PerformanceObserver((list) => list.getEntries().forEach(each)).observe({ type, buffered: true });
-  // Every largest-paint candidate that is words, not a picture: the last one
-  // counts, so a small early label cannot stand in for a late headline.
-  seen("largest-contentful-paint", (e) => {
-    if (!e.url && e.element?.textContent.trim()) window.__gate.text = e.startTime;
+  // When the words were painted, the largest so far each time: the last one
+  // counts, so a small early label cannot stand in for a late headline. The
+  // browser's largest-paint list would not do: under a picture larger than any
+  // text it never names the text. It times the elements marked for it, so mark
+  // each one before its first paint.
+  const mark = (el) => el.setAttribute("elementtiming", "words");
+  new MutationObserver((records) => {
+    for (const node of records.flatMap((r) => [...r.addedNodes])) {
+      if (node.nodeType === 1) [node, ...node.querySelectorAll("*")].forEach(mark);
+    }
+  }).observe(document, { childList: true, subtree: true });
+  let largest = 0;
+  seen("element", (e) => {
+    const area = e.intersectionRect.width * e.intersectionRect.height;
+    if (e.name !== "text-paint" || area <= largest) return;
+    largest = area;
+    window.__gate.text = e.startTime;
   });
+  // Only to show that the cover fixture really is the largest paint.
+  seen("largest-contentful-paint", (e) => { window.__gate.pictureLargest = !!e.url; });
   // The first frame where the h1, and any paragraph beside it, can be seen.
   // Words that fade in are no paint candidate, so look as well.
   const shown = (el) => {
@@ -323,6 +349,16 @@ async function loading() {
   await context.close();
 }
 
+// A picture larger than any text must not hide when the text was painted.
+async function underCover() {
+  const { context, page } = await open({ url: `${DEMO}?cover` });
+  await settle(page);
+  const { text, pictureLargest } = await page.evaluate(() => window.__gate);
+  const at = text === null ? "never" : `${Math.round(text)} ms`;
+  check(pictureLargest && text !== null && text <= BUDGET.text.max, `text under a larger picture: painted ${at}, picture is the largest paint ${pictureLargest}`);
+  await context.close();
+}
+
 async function offScreen() {
   const { context, page } = await open({ url: DEMO, throttle: false });
   await settle(page);
@@ -442,6 +478,7 @@ try {
     await quiet("no WebGL", { init: `HTMLCanvasElement.prototype.getContext=()=>null` }, ["lite"]);
     await loading();
     await offScreen();
+    await underCover();
   } else {
     await gate("as a phone picks it", args.path);
     await arrives(args.path);
