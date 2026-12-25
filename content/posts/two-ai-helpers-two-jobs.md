@@ -39,7 +39,21 @@ In my house the two jobs have names. **Bender** is the engineering helper. **May
 
 Bender runs on one computer at home, the one I call the Mini. Maya runs on a different computer at home, the one I call the Pro. Both sit in roughly the same home setup of 20-plus containers I write about elsewhere. A container is a small program in its own box. I parked the shared front desks. A front desk is useful until every request leaves in one voice, and then the desk has become the product. Each helper has a direct door now. A silent door fails the check. A calendar request that hits the engineering door, or engineering work that hits the assistant, stops rather than guesses.
 
-![Two jobs, two doors: Bender on the Mini writes and reviews code, Maya on the Pro keeps the calendar, and each door has to say today's code back](/images/posts/two-helpers-two-jobs.svg)
+{{< once title="Two jobs, two doors" >}}
+Each helper has its own door. Today's code has to come back.
+
+- **Engineering: Bender**\
+  On the computer called the Mini\
+  Writes and reviews code\
+  Says today's code back\
+  Approves, but does not ship
+- **Assistant: Maya**\
+  On the computer called the Pro\
+  Calendar and reminders\
+  Says today's code back
+
+> You still decide what ships. Reminders stay up if review fails.
+{{< /once >}}
 
 *Bender engineers, on the Mini. Maya assists, on the Pro. Each door has to answer with today's code, and the person still decides what ships.*
 

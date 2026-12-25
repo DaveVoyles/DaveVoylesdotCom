@@ -40,7 +40,14 @@ The valuable part: confirm before email or money, keep durable facts where the h
 
 Muse's pitch is blunt: a personal helper anyone can use, reached by messaging, like texting a person. It runs on a dedicated computer Meta keeps secure (they call it a secure VM, a virtual machine), and a guard they call a Sentinel stops sensitive network moves unless they are allowed. Free for a useful amount of work, and paid tiers if you want more. [Meta's intro](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/).
 
-![Three plain names: helpers that stay, Muse's own secure computer, and a guard that stops sensitive network moves unless they are allowed](/images/posts/muse-plain-names.svg)
+{{< once title="Plain names" >}}
+- **Helpers that stay**\
+  Still there tomorrow
+- **Muse's computer**\
+  A secure machine for Muse
+- **The guard**\
+  Stops a sensitive move unless it is allowed
+{{< /once >}}
 
 *Helpers stay between sessions. Muse's computer is a secure machine made for it. The guard stops sensitive network moves unless they are allowed.*
 
@@ -61,7 +68,24 @@ Grok Bot can go further, mostly because it can run on your computer or server. I
 
 The tradeoff, once: Muse is simpler and faster to start, so it is a strong pilot. Grok Bot offers more once you wire the deeper access, so my mature desk still lives there. I am not pretending they are the same product at the same maturity. Easier setup is not a dunk on Grok Bot. Dad chose the first half. My desk still needs the second.
 
-![Muse wins the easy front door. Grok Bot wins the workshop: local computer, browser depth, and directing other coding helpers.](/images/posts/muse-simplicity-vs-functionality.png)
+{{< once title="Simplicity vs functionality" >}}
+ELI10: Muse is the easy front door. Grok Bot is the workshop in the back: your computer, your browser, and other coding agents you already pay for.
+
+- **Muse: pilot win**\
+  **Simpler on-ramp**\
+  Fast to first useful day. Messaging-simple. Free tier is real.
+    - **Start in minutes:** Less wiring before mail, drafts, and research feel useful.
+    - **One personal agent feel:** Secure VM + Sentinel: friendlier for non-technical day one (Dad's path).
+    - **Tradeoff:** Less of your local machine / multi-bot depth out of the box.
+- **Grok Bot: depth win**\
+  **Mature multi-bot desk**\
+  More setup. Far more reach once wired.
+    - **Your computer / server:** Drive the local environment when you allow it.
+    - **Your browser + connectors:** Broader permissions for real tools and sites.
+    - **Herd other coding agents:** Claude, Grok Build, ChatGPT: usage stays on those meters.
+
+> Stealable rule: "easier setup" is the pilot advantage, not a dunk. Pick Muse when the human needs friendly first. Keep Grok Bot when you need local depth.
+{{< /once >}}
 
 *Muse wins the easy front door. Grok Bot wins the workshop.*
 
@@ -79,7 +103,25 @@ I parked the Grok Bot rollout for him and started him on Muse instead. It was im
 
 I also gave him a notebook of his own, and I preload it. When something would help Dad's Muse helper, I add a skill, a standing note, or a "spin up this kind of helper" instruction to his private notebook. No public repo links. Next time his helper looks, the guidance is there. Dad does not have to learn GitHub. I do the gardener work.
 
-![Dad's parked Grok Bot path versus Muse plus his own notebook](/images/posts/muse-dad-muse-agent-vault.png)
+{{< once title="Helping Dad: park the hard setup, start where it's friendly" >}}
+ELI10: I had a Grok Bot plan for Dad's day-to-day work. Muse showed up easier to start, with a free tier. He began there. I still feed a second brain so his Muse agent gets better instructions over time.
+
+- **Parked path**\
+  **Grok Bot for Dad**\
+  Powerful, but more setup before it feels natural for non-technical day-one value.
+    1. **Build the plan:** How an agent would read mail, draft replies, and keep a binder of standing notes.
+    2. **Wire the stack:** Accounts, connectors, desk install: higher barrier before first useful day.
+    3. **Parked when Muse arrived:** Not "Grok Bot is bad": "Dad needed friendly first."
+- **Live path**\
+  **Muse + Dad's agent + vault**\
+  Same second-brain idea. Simpler on-ramp. I preload and update the vault.
+    1. **Dad starts on Muse (free tier):** Zero dollars so far for him. User-friendly enough to use heavily right away.
+    2. **Dad's Muse agent does the work:** Read email, draft replies, client docs, research.
+    3. **I update Dad's second-brain vault:** Private binder I preload. New skills / helper notes land before his next read.
+    4. **Next session is smarter:** His agent picks up the new instructions, without Dad learning GitHub.
+
+> Stealable rule: pick the agent that the human will actually use. Keep the durable brain portable so you can still compare platforms later.
+{{< /once >}}
 
 *Left: the heavier Grok Bot plan, parked. Right: Muse on the free tier, his helper on mail, client documents, and research, and me updating his notebook so the next session is smarter.*
 

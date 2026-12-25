@@ -28,7 +28,20 @@ I had picked the wrong thing to fence off. People reach for product names, conta
 
 When this goes wrong, parallel agents contaminate each other's evidence. A receipt that can't say which checkout it came from isn't worth much, and a checkpoint that falls back to whatever is lying around will approve the wrong thing. After that, the paper trail the agents exist to produce stops being something you can believe.
 
-![Two agents share one scratch folder, versus each working copy with its own space](/images/posts/per-checkout-isolation-shared-vs-checkout.png)
+{{< once title="Shared fixed /tmp vs per-checkout isolation" >}}
+- **Shared fixed /tmp**
+    - **Agent:** Agent A
+    - **Agent:** Agent B
+    - both write fixed names ↓
+    - **Infra:** One shared /tmp
+    - **Blocked:** Clobbered receipts, flaky tests
+- **Per-checkout isolation**
+    - **Agent:** Agent A in checkout 1
+    - **Agent:** Agent B in checkout 2
+    - each scheme owns its artifacts ↓
+    - **Infra:** Checkout 1 scratch, Checkout 2 scratch
+    - **Verified:** Gates read attributable receipts
+{{< /once >}}
 
 *Left: two agents share one scratch folder, so receipts get overwritten and tests fail in a way that looks like bad timing. Right: each checkout gets its own scratch space, so checkpoints read receipts they can trace back to that checkout.*
 
@@ -52,7 +65,21 @@ Once you treat product names as the boundary, you keep finding shared places tha
 
 The middle row is the trap. A product name sounds like a boundary, but nothing on disk enforces it. The line sits wherever the agent can really write.
 
-![One checkout owns every kind of file it produces](/images/posts/per-checkout-isolation-artifact-classes.png)
+{{< once title="Checkout owns every artifact class" >}}
+One checkout (worktree path)
+
+- **Agent:** Works only here
+- **Verified: Receipts**\
+  Named to this checkout
+- **Infra: Temp**\
+  No fixed /tmp names
+- **Review: Ledger**\
+  Observes, not proof
+- **Verified: Tests**\
+  Cannot collide
+
+> Product name is a label. The fence is the checkout.
+{{< /once >}}
 
 *One checkout owns every kind of file (the picture calls these file types): receipts, temp, ledger and tests, each scoped to that checkout.*
 
@@ -62,11 +89,33 @@ A human opens or assigns a checkout, which is a real folder and not a vibe. The 
 
 The checkpoint before a push reads receipts that name the checkout. If it can't tell which checkout it's looking at, it blocks. It doesn't go hunting for a friendly leftover. The session ledger sits beside all this as a camera and not a judge. It records what the session did, and it doesn't get a vote that overrides a failed check.
 
-![Can the check tell which working copy this is? Yes, the receipt names it and the check proceeds. No, and it stops without looking for a leftover.](/images/posts/two-agents-one-scratch-folder-which-copy.svg)
+{{< once title="Can the check tell?" >}}
+Which working copy this is.
+
+**Can the check tell which working copy this is?**
+
+- **Yes**\
+  The receipt names this working copy.\
+  **Proceed**
+- **No**\
+  Stop.\
+  Do not go looking for a leftover.
+{{< /once >}}
 
 *If the receipt names this working copy, the check proceeds. If it cannot tell, it stops, and it does not go looking for a leftover.*
 
-![Receipts follow the environment: an unbound fallback blesses the wrong leftover, while stopping rather than guessing names the checkout or blocks](/images/posts/per-checkout-isolation-receipts-follow-env.png)
+{{< once title="Receipts follow the environment" >}}
+- **Unbound fallback**
+    1. **Agent:** Agent in checkout A
+    2. **Review:** Cannot resolve receipt
+    3. **Infra:** Reads legacy shared folder
+    4. **Blocked:** Blesses the wrong leftover
+- **Fail closed**
+    1. **Agent:** Agent in checkout A
+    2. **Review:** Review path binding
+    3. **Verified:** Receipt names checkout A
+    4. **Verified:** Proceed, or block if unbound
+{{< /once >}}
 
 *Left: the agent can't find its own receipt, reads an old shared folder, and approves the wrong leftover. Right: the receipt names checkout A, and the checkpoint proceeds, or blocks if it can't tell.*
 
@@ -84,7 +133,25 @@ I want these named before someone "simplifies" the paths again.
 
 **Half-migrated machines.** One project's checkouts are separated while working copies on another machine still share the old code. Collisions "mysteriously" only happen on one machine, so re-sync the scheme everywhere parallel work can start.
 
-![Five failure modes on one glance](/images/posts/per-checkout-isolation-failure-modes.png)
+{{< once title="Five failure modes" tint="rows" >}}
+Red is the mode, gray is the symptom, teal is the fix.
+
+- - **Mode:** Fixed /tmp friendship
+  - **Symptom:** Last writer wins
+  - **Fix:** Per-checkout temp roots
+- - **Mode:** Unbound gate fallback
+  - **Symptom:** Legacy file greens the push
+  - **Fix:** Fail closed, delete fallback
+- - **Mode:** Ledger as authority
+  - **Symptom:** Diary treated as proof
+  - **Fix:** Gates read receipts
+- - **Mode:** Product-name fencing
+  - **Symptom:** Brand folder shared
+  - **Fix:** Checkout id in the path
+- - **Mode:** Half-migrated hosts
+  - **Symptom:** Isolated in one repo, shared on another host
+  - **Fix:** Re-sync everywhere
+{{< /once >}}
 
 *Five failure modes, each with its symptom and its fix.*
 

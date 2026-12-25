@@ -23,7 +23,16 @@ I want to be straight about that headline before anything else, because the hone
 
 Think of it like a coffee counter. You lean in and ask how the big machine works, because you are about to order and you want to get it right. A good barista explains the machine. Mine started making the drink, and reached for your card, while you were still asking the question.
 
-![An assistant asks how to use a tool. One path prints the instructions and stops, and nothing bills. The other path, before Sunday, December 13, ran the full voice, music and sound job when a request file was in the folder.](/images/posts/help-that-spent-money-fig1-help-fork.png)
+{{< once title="Asking for help should be the safest step" >}}
+What one audio tool did with that request, before Sunday, December 13
+
+**An assistant asks:** "How do I use you?" (the help request)
+
+- **What should happen**\
+  It prints its instructions and stops. Nothing runs, nothing bills.
+- **What could happen instead**\
+  If a request file was sitting in the folder, it ran the full voice, music and sound job, with providers that bill for the work.
+{{< /once >}}
 
 *Asking how it works should print instructions and stop. Before December 13, one of my tools could run the whole paid job instead.*
 
@@ -45,7 +54,18 @@ Then came Sunday, December 13, and the joke stopped being funny. Five audio and 
 
 The smaller tools around it had their own versions of the habit. None of those would have billed me. All of them shared the root problem: the safest step had never been tested, because everyone assumed it was safe.
 
-![Tuesday, December 8, four film tools, one of which started running its own checks while the others crashed or complained. Wednesday, December 9, three more tools for screen recording, media recipes and voiceover, which errored instead of answering. Sunday, December 13, five audio and media tools, the worst of which could start a paid voice, music and sound job. Twelve tools now print instructions and stop.](/images/posts/help-that-spent-money-fig2-week-of-twelve.png)
+{{< once title="One week, twelve tools taught to answer" >}}
+Each one had answered a help request by running, crashing, or erroring
+
+- **Tue, Dec 8: 4 film commands**\
+  One started its checker. The others crashed or complained.
+- **Wed, Dec 9: 3 more commands**\
+  Screen recording, media recipes and voiceover errored instead of answering.
+- **Sun, Dec 13: 5 audio and media tools**\
+  The worst could start a paid voice, music and sound job.
+
+> 4 + 3 + 5 = 12 tools that now print instructions and stop.
+{{< /once >}}
 
 *Twelve tools in one week, each taught the same lesson: answer the question, then stop.*
 
@@ -53,7 +73,16 @@ The smaller tools around it had their own versions of the habit. None of those w
 
 The fix itself is simple. Each of the twelve tools now checks one thing before it does anything else: was I just asked for help? If yes, print the instructions and stop, before reading any request file, before checking any credentials, before touching the network. The instructions come from each tool's own notes, so they cannot drift away from what the tool actually does.
 
-![Before, a help question read the request file, checked passwords, and ran the job. After, the tool answers and stops, and only then, on a real request, reads the file.](/images/posts/help-that-nearly-spent-money-order.svg)
+{{< once title="Order of steps" >}}
+- **Before**
+    1. Reads the request file
+    2. Checks passwords
+    3. Runs the job
+- **After**
+    1. Answers the question
+    2. Stops
+    3. Only then, on a real request, reads the file
+{{< /once >}}
 
 *The help answer now comes first.*
 
@@ -61,7 +90,18 @@ What I care about more is how the fix was proven, because a guard you have not t
 
 A test you have watched catch the real failure is a guard you can lean on.
 
-![Four cards showing how the fix was proven: a real request file sat in the folder during the test; the network was rigged to fail, so any call to a billing provider would blow up loudly; the files came out byte for byte identical, with nothing added; and 61 of 61 audio tests passed after the fix, with the new ones having failed on the old tools first](/images/posts/help-that-spent-money-fig3-proof.png)
+{{< once title="How we know help is safe now" >}}
+The test was built to catch the exact failure, not a tidy version of it
+
+- **A real request file**\
+  sat in the folder during the test, the same setup that used to start the job.
+- **The network was rigged to fail**\
+  so any attempt to call a billing provider would blow up loudly.
+- **Nothing changed**\
+  The files came out byte for byte identical, with nothing added.
+- **61 of 61**\
+  audio tests passed after the fix. The new ones failed on the old tools first.
+{{< /once >}}
 
 *The test recreated the dangerous setup on purpose, so the fix had to prove itself where the bug actually lived.*
 
@@ -71,7 +111,13 @@ I will also print the gap, because there is one. There is at least one more tool
 
 If you let AI assistants run tools on your behalf, and especially if any of those tools can spend money, send messages, or delete things, here is the short list I would work through.
 
-![Five checks, with the first one asking for help in a folder that looks like real work.](/images/posts/help-that-nearly-spent-money-checklist.svg)
+{{< once title="What to check" >}}
+1. Ask for help in a folder that looks like real work
+2. Check the tools your guides point at first
+3. Make the help answer come before everything
+4. Prove it with a test that fails on the old behavior
+5. Ask the same question about every safe step
+{{< /once >}}
 
 1. **Ask each tool for help, in a folder that looks like real work.** Not an empty folder. The dangerous version of my bug needed a request file sitting there, and an empty-folder test would have sailed right past it. Put the kind of file the tool normally acts on in the folder, then ask it how it works, and watch what it does.
 2. **Check the tools your guides point at first.** The riskiest tool in my setup was not obscure. It was the one my own instructions told my assistants to use. Whatever your equivalent of that guide is, the tools named in it are where an assistant will actually go.

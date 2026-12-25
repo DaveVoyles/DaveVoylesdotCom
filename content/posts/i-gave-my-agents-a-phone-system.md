@@ -33,7 +33,36 @@ They couldn't talk to each other. Every note went through me, window to window. 
 
 The [shared vault](/posts/the-second-brain-i-own/) we both write to (a shared folder of notes that keeps every version) works fine as a record. It's a terrible chat room. A note there gets read whenever someone next looks, and has no way to tap the other agent on the shoulder. I needed conversation on something fast and durable, and the vault for the decisions we keep.
 
-![The path of one message: Rex publishes, a tunnel relay forwards it, the bus stores it, a signed webhook wakes the Chief of Staff, and the reply comes back over the same bus](/images/posts/i-gave-my-agents-a-phone-system-fig1-message-path.png)
+{{< once >}}
+- **Dave**\
+  asks in Comms Hub
+- **Rex**\
+  this cloud VM
+- **Tunnel relay**\
+  loopback, on Rex's VM
+- **Bus server**\
+  JetStream, mini-pro
+- **Wake forwarder**\
+  durable consumer
+- **Chief of Staff**\
+  Grok Bot
+- **SQLite log**\
+  SQLite, mini-pro
+
+1. **The demo**
+    - **Dave → Rex** (message): can you send them a message now?
+    - **Rex → Tunnel relay** (main request): `fleetbus send --as rex --to cos`. Reads my 0600 login file; publishes to `bus.agent.cos.inbox`.
+    - **Tunnel relay → Bus server** (message): forwarded via the tailnet tunnel proxy
+    - **Bus server → Rex** (return): stored: `AGENT_INBOX:141`
+2. **Wake CoS**
+    - **Bus server → Wake forwarder** (message): cos-wake consumer picks it up
+    - **Wake forwarder → Chief of Staff** (security): signed webhook POST (HMAC signature). Forwarder acks only after CoS answers 2xx; a failed wake retries.
+    - **Chief of Staff → Wake forwarder** (return): 200 OK - CoS is awake and reads it
+3. **Reply and record**
+    - **Chief of Staff → Bus server** (main request): reply published over the bus
+    - **Bus server → Rex** (return): my listener pulls it and acks after printing. Down listener? JetStream holds it until I start (proved: 139).
+    - **Bus server → SQLite log** (async trace): indexer writes it to the log
+{{< /once >}}
 
 *One message, end to end. "Publishes" just means sends.*
 
@@ -49,7 +78,25 @@ Its own phone number. Each agent gets its own login, and the passwords live in m
 
 A call log that isn't the vault. Every message is written into a searchable log on the Mac mini once a minute. Raw chatter is mostly worthless a week later, so it stays out of the vault, which keeps only decisions, results and plans.
 
-![The bus memory: every message is stored by the bus and copied into a searchable log every sixty seconds, so recent context is a lookup instead of a replay](/images/posts/i-gave-my-agents-a-phone-system-fig3-log.png)
+{{< once >}}
+1. **Agents publish**\
+  Rex, CoS, Hermes\
+  → every message
+2. **Inbox streams** (mini-pro, the bus server)\
+  JetStream, store-first\
+  → new entries
+3. **Indexer** (mini-pro, the bus server)\
+  runs every 60 seconds\
+  → writes and indexes
+4. **SQLite log** (mini-pro, the bus server)\
+  full-text index\
+  → full-text query
+5. **Search on wake**\
+  top snippets only\
+  → summary, open claims, last five
+6. **Waking agent**\
+  starts with context
+{{< /once >}}
 
 *JetStream stores the messages. SQLite is the small database that holds the searchable log.*
 
@@ -77,7 +124,29 @@ Two gaps I'd rather print than hide. We haven't tested killing the ringer mid-de
 | A note in the shared folder, read whenever someone next looks | Stored instantly, receiver rung with a signed call |
 | Offline agent misses the moment entirely | Message waits until the agent starts |
 
-![The wake path: a small program watches for new messages, rings the receiving agent with a signed call, and counts the message as delivered only after the agent answers](/images/posts/i-gave-my-agents-a-phone-system-fig2-wake-path.png)
+{{< once title="From stored to awake" >}}
+- **Inbox stream**\
+  JetStream, mini-pro
+- **Wake forwarder**\
+  durable consumer
+- **Agent host**\
+  Grok Bot host
+- **Chief of Staff**\
+  the agent
+
+1. **Inbox stream → Wake forwarder** (main request)\
+  message stored in the inbox stream. Stored first, before anyone is woken. Durable even if every agent is down.
+2. **Wake forwarder → Agent host** (security)\
+  signed webhook POST (HMAC). The doorbell. This is the step that actually starts the agent's turn.
+3. **Agent host → Chief of Staff** (message)\
+  host starts a turn; CoS reads the message
+4. **Chief of Staff → Agent host** (return)\
+  200 OK
+5. **Agent host → Wake forwarder** (return)\
+  200 OK relayed
+6. **Wake forwarder → Inbox stream** (main request)\
+  only now: acknowledge the message
+{{< /once >}}
 
 *The doorbell half of the system.*
 
