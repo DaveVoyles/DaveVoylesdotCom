@@ -1,8 +1,10 @@
 // Reading progress (plan 0009 D17): the marks kept in the reader's browser,
 // including a browser that refuses to store them.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import test from "node:test";
+import { runInNewContext } from "node:vm";
 
 const createProgress = createRequire(import.meta.url)("../../assets/js/guide-progress.js");
 
@@ -72,4 +74,60 @@ test("storage that refuses reads and writes shows no marks and throws nothing", 
     assert.deepEqual(progress.read(), [], name);
     assert.equal(progress.usable(), false, name);
   }
+});
+
+// The map page's panel, run against stand-in elements.
+function mapPage(store) {
+  const element = () => {
+    const on = {};
+    return { hidden: true, textContent: "", focus() {}, addEventListener: (name, fn) => { on[name] = fn; }, click: () => on.click() };
+  };
+  const clear = element();
+  const undo = element();
+  const count = element();
+  const panel = { classList: { toggle() {} }, querySelector: (s) => (s === "[data-clear]" ? clear : undo) };
+  const on = {};
+  runInNewContext(readFileSync(new URL("../../assets/js/guide-progress.js", import.meta.url), "utf8"), {
+    window: { localStorage: store },
+    document: {
+      querySelector: (s) => (s === "[data-progress]" ? panel : null),
+      querySelectorAll: (s) => (s === "[data-count]" ? [count] : []),
+    },
+    addEventListener: (name, fn) => { on[name] = fn; },
+  });
+  return { clear, undo, comeBack: () => on.pageshow() };
+}
+
+test("reading a guide after a clear shows Clear again, and undo brings back both clears", () => {
+  const store = memory({ "guide-read": "[2]" });
+  const page = mapPage(store);
+  page.clear.click();
+  assert.equal(page.clear.hidden, true);
+  assert.equal(page.undo.hidden, false);
+  createProgress(() => store).add(3); // read another guide, then Back
+  page.comeBack();
+  assert.equal(page.clear.hidden, false);
+  assert.equal(page.undo.hidden, false);
+  page.clear.click();
+  assert.deepEqual(createProgress(() => store).read(), []);
+  page.undo.click();
+  assert.deepEqual(createProgress(() => store).read(), [2, 3]);
+});
+
+test("refused storage drops the map's panel before the first paint", () => {
+  const template = readFileSync(new URL("../../layouts/partials/guide-map.html", import.meta.url), "utf8");
+  const inline = template.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+  assert.ok(inline, "an inline script follows the panel");
+  const run = (localStorage) => {
+    const classes = [];
+    runInNewContext(inline, {
+      localStorage,
+      document: { currentScript: { previousElementSibling: { classList: { add: (c) => classes.push(c) } } } },
+    });
+    return classes;
+  };
+  assert.deepEqual(run(memory()), []);
+  assert.deepEqual(run(null), ["is-off"]);
+  assert.deepEqual(run({ ...memory(), getItem: refuse }), ["is-off"]);
+  assert.deepEqual(run({ ...memory(), setItem: refuse }), ["is-off"]);
 });

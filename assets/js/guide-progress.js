@@ -1,6 +1,6 @@
 /* Reading progress (plan 0009 D17). A stop is read when the reader reaches the
-   end of its guide; the map then marks it. The marks are stop numbers in this
-   browser's local storage and are sent nowhere. When the browser refuses storage
+   end of its guide; the maps and the guide's strip then mark it. The marks are
+   stop numbers in this browser's local storage and are sent nowhere.When the browser refuses storage
    there are no marks, no progress panel and no error. */
 (function () {
   const KEY = "guide-read";
@@ -37,9 +37,10 @@
       usable,
       read,
       add: (stop) => write([...read(), stop]),
-      // Returns what it removed, for undo.
-      clear() {
-        const before = read();
+      // Returns what undo brings back: what it removed now, plus what an
+      // earlier clear removed and undo has not yet restored.
+      clear(already = []) {
+        const before = [...new Set([...already, ...read()])].sort();
         write([]);
         return before;
       },
@@ -58,20 +59,22 @@
 
   function paint() {
     const read = progress.read();
-    document.querySelectorAll(".map-line [data-stop], .ribbon--linked [data-stop]").forEach((stop) => {
+    const usable = progress.usable();
+    document.querySelectorAll(".map-line [data-stop], .ribbon--linked [data-stop], .here-line [data-stop]").forEach((stop) => {
       stop.classList.toggle("is-read", read.includes(Number(stop.dataset.stop)));
     });
+    // The count: in the map's panel, and under a guide's next-stop button.
+    document.querySelectorAll("[data-count]").forEach((count) => { count.textContent = read.length; });
+    document.querySelectorAll("[data-read-count]").forEach((line) => { line.hidden = !usable; });
     if (!panel) return;
-    const usable = progress.usable();
     panel.classList.toggle("is-live", usable);
     panel.classList.toggle("is-off", !usable);
-    panel.querySelector("[data-count]").textContent = read.length;
-    clear.hidden = !!cleared || !read.length;
+    clear.hidden = !read.length;
     undo.hidden = !cleared;
   }
 
   clear?.addEventListener("click", () => {
-    cleared = progress.clear();
+    cleared = progress.clear(cleared || []);
     paint();
     undo.focus();
   });
@@ -88,6 +91,7 @@
     const reached = () => {
       if (end.getBoundingClientRect().top > innerHeight) return;
       progress.add(Number(end.dataset.guideEnd));
+      paint();
       removeEventListener("scroll", reached);
       removeEventListener("resize", reached);
     };

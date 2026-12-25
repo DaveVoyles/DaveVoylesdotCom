@@ -76,7 +76,7 @@ Approved with the pick on 2026-12-24, by Dave's delegation. A sentence in his vo
 | Video slot | Video for this stop: coming |
 | Tags on stops 1 and 8 | Start · End |
 | Section headings | Latest · Who is writing |
-| Small controls | Menu · Read · Pause motion · Play motion · Copy · Copied |
+| Small controls | Menu · Read · Pause motion · Play motion · Copy · Copied · Undo |
 | The stop 2 figure | Near beats far · Where is the agent working? · Wins · Overridden · Does not apply |
 | The figure's three results | At the project root, Project beats Global: indent with 4 spaces. · In the src folder, Project still wins: indent with 4 spaces. · In src/legacy, the Nested file is closest, so it wins: indent with tabs. |
 

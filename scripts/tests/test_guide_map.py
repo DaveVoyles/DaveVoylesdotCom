@@ -221,6 +221,22 @@ class NextStop(unittest.TestCase):
         self.assertEqual(self.next_link("stops/meet"), [("/posts/brief-guide/", "Next stop: 2 · Brief")])
         self.assertEqual(self.next_link("posts/brief-guide"), [("/stops/remember/", "Next stop: 3 · Remember")])
 
+    def test_under_the_button_a_guide_counts_and_a_story_links_its_stops_guide(self):
+        self.assertIn("<span data-count>0</span> of 8 stops read", self.page("posts/brief-guide"))
+        story = self.page("posts/check-story")
+        self.assertNotIn("data-read-count", story)
+        self.assertNotIn('class="next-more"', story)  # stop 6 has no guide yet
+        # A copy of the site with two more stories: stop 2 has a published guide, stop 3 only a draft.
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp, "site")
+            shutil.copytree(self.site, site, ignore=shutil.ignore_patterns("on", "off"))
+            for name, stop in (("brief-story", "brief"), ("remember-story", "remember")):
+                (site / f"content/posts/{name}.md").write_text(post(name, stop, "story"), encoding="utf-8")
+            out = build(site, site / "on", "true")
+            self.assertIn('<p class="next-more"><a href="/posts/brief-guide/"><span class="map-kind">Guide</span> '
+                          "<span>Brief guide</span></a></p>", self.page("posts/brief-story", out))
+            self.assertNotIn('class="next-more"', self.page("posts/remember-story", out))
+
     def test_the_last_stop_leads_back_to_the_map(self):
         for address in ("posts/last-story", "stops/run"):
             with self.subTest(address):

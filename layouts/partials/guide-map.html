@@ -11,12 +11,15 @@
            when the browser can store the marks. */}}
     <div class="map-progress" data-progress>
       <p class="map-count" role="status"><span data-count>0</span> of 8 stops read</p>
-      <p class="map-note">Your place is saved in this browser only.</p>
       <div class="map-actions">
         <button type="button" data-clear hidden>Clear my progress</button>
         <button type="button" data-undo hidden>Undo</button>
       </div>
+      <p class="map-note">Your place is saved in this browser only.</p>
     </div>
+    {{- /* Inline: a browser that refuses storage drops the panel before the first
+           paint, so the map never jumps when the deferred script arrives. */}}
+    <script>(() => { const panel = document.currentScript.previousElementSibling; try { const k = "guide-read-probe"; localStorage.getItem(k); localStorage.setItem(k, "1"); localStorage.removeItem(k); } catch { panel.classList.add("is-off"); } })();</script>
   </header>
   {{- partial "map-line.html" (dict "cards" true) }}
 </div>

@@ -8,6 +8,6 @@
   <a class="here-at" href="{{ printf "stops/%s/" $stop.id | relURL }}">Stop {{ $n }} of {{ len hugo.Data.stops }} · {{ $stop.name }}</a>
   <span class="map-sub">{{ $stop.subtitle }}</span>
   <span class="here-line" aria-hidden="true">
-    {{- range $i, $_ := hugo.Data.stops }}{{ $at := add $i 1 }}<i{{ if eq $at $n }} class="is-here"{{ end }} style="{{ printf "--ds-stop:var(--ds-stop-%d)" $at | safeCSS }}"></i>{{ end -}}
+    {{- range $i, $_ := hugo.Data.stops }}{{ $at := add $i 1 }}<i data-stop="{{ $at }}"{{ if eq $at $n }} class="is-here"{{ end }} style="{{ printf "--ds-stop:var(--ds-stop-%d)" $at | safeCSS }}"></i>{{ end -}}
   </span>
 </nav>

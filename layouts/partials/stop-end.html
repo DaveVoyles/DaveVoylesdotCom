@@ -1,0 +1,13 @@
+{{- /*
+  The end of an agent post (plan 0009 D17): the next-stop button, then under a
+  guide the count of stops read (shown by assets/js/guide-progress.js), or under
+  a story a link to its own stop's published guide. Context: dict "page", "n".
+*/ -}}
+{{- partial "next-stop.html" .n }}
+{{- if eq .page.Params.post_kind "guide" }}
+<p class="next-more" data-read-count hidden><a href="{{ "start-here/" | relURL }}"><span data-count>0</span> of {{ len hugo.Data.stops }} stops read</a></p>
+{{- else if eq .page.Params.post_kind "story" }}
+{{- range first 1 (partial "stop-posts.html" (index hugo.Data.stops (sub .n 1)).id).guides }}
+<p class="next-more"><a href="{{ .RelPermalink }}"><span class="map-kind">Guide</span> <span>{{ .Title }}</span></a></p>
+{{- end }}
+{{- end }}

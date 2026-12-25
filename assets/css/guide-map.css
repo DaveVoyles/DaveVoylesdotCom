@@ -272,6 +272,11 @@
 .here-line::before { content: ""; position: absolute; left: 0; right: 0; height: 3px; background: var(--ds-line-strong); }
 .here-line i { position: relative; width: 10px; height: 10px; border: 2px solid var(--ds-stop); border-radius: var(--ds-radius-full); background: var(--ds-surface); }
 .here-line i.is-here { width: 18px; height: 18px; border-color: var(--ds-ink); background: var(--ds-stop); }
+/* a finished stop's dot is ticked, as on the map */
+.here-line i.is-read { width: 18px; height: 18px; border-color: var(--ds-stop); background: var(--ds-ink); }
+.here-line i.is-read::after { content: ""; position: absolute; top: 2px; left: 4.5px; width: 3px; height: 7px; rotate: 45deg; border: solid var(--ds-on-btn); border-width: 0 2px 2px 0; }
+.here-line i.is-here.is-read { width: 22px; height: 22px; border-color: var(--ds-stop); box-shadow: 0 0 0 2px var(--ds-ink); }
+.here-line i.is-here.is-read::after { top: 4px; left: 6.5px; }
 
 /* ---------- the next stop ---------- */
 .next-stop { margin: var(--ds-space-7) 0; text-align: center; }
@@ -279,23 +284,30 @@
 .next-stop .map-sub { margin-top: var(--ds-space-3); text-wrap: balance; }
 /* the box around it brings no space of its own */
 .guide-next:not(:empty) { margin: 0; }
+/* under it: a guide's read count, or a story's link to its own stop's guide */
+.next-more .map-kind { margin-right: var(--ds-space-2); }
+.next-more { margin: calc(var(--ds-space-5) * -1) 0 var(--ds-space-7); text-align: center; }
+.next-more a { display: inline-block; min-height: 44px; padding: var(--ds-space-2) 0; color: var(--ds-ink); font-size: var(--ds-fs-3); line-height: 1.5; text-decoration: underline; text-underline-offset: 0.25rem; text-wrap: balance; }
 
 /* ---------- reading progress ---------- */
 /* Nothing to show without script; with it, the space is kept until the marks
    are read, so the map below does not jump. */
-.map-progress { display: none; max-width: 24rem; margin-top: var(--ds-space-5); padding: var(--ds-space-4) var(--ds-space-4) var(--ds-space-2); border: 1px solid var(--ds-line-strong); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
+/* the count and its button share a row, the note sits under them */
+.map-progress { display: none; flex-wrap: wrap; align-items: center; column-gap: var(--ds-space-3); max-width: 24rem; margin-top: var(--ds-space-5); padding: var(--ds-space-2) var(--ds-space-4) var(--ds-space-3); border: 1px solid var(--ds-line-strong); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
 @media (scripting: enabled) {
-  .map-progress { display: block; visibility: hidden; }
+  .map-progress { display: flex; visibility: hidden; }
 }
-.map-progress.is-live { display: block; visibility: visible; }
+.map-progress.is-live { display: flex; visibility: visible; }
 .map-progress.is-off { display: none; }
 .guide-map-head .map-progress p { margin: 0; font-size: var(--ds-fs-3); }
-.guide-map-head .map-progress .map-count { font: 700 var(--ds-fs-5) / 1.2 var(--ds-font-display); color: var(--ds-ink); }
-.guide-map-head .map-progress .map-note { margin-top: var(--ds-space-2); text-wrap: balance; }
-.map-actions { min-height: 44px; }
+.guide-map-head .map-progress .map-count { flex: 1 1 0; text-wrap: balance; font: 700 var(--ds-fs-4) / 1.2 var(--ds-font-display); color: var(--ds-ink); }
+.guide-map-head .map-progress .map-note { flex-basis: 100%; text-wrap: balance; }
+.map-actions { display: flex; gap: var(--ds-space-3); min-height: 44px; }
 .map-actions button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ds-ink); font: 600 var(--ds-fs-3) var(--ds-font-body); text-decoration: underline; text-underline-offset: 0.25rem; cursor: pointer; }
 
 /* ---------- the marks on a finished stop ---------- */
+/* with the map on, stop 1 is navy only once read; its tag says where to start */
+.home--map .ribbon-stops .is-start:not(.is-read) .ribbon-chip { border-color: var(--ds-stop); background: var(--ds-surface); box-shadow: none; color: var(--ds-ink); }
 .map-read { display: none; }
 .is-read .map-read { display: inline-block; }
 .map-num .map-read { margin-left: var(--ds-space-2); color: var(--ds-ink); font-weight: 700; }

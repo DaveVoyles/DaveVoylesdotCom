@@ -100,7 +100,7 @@
   {{- with $stopNo }}
   {{- /* A guide is read once the reader reaches this box. */}}
   <div class="guide-next"{{ if eq $.Params.post_kind "guide" }} data-guide-end="{{ . }}"{{ end }}>
-    {{- partial "next-stop.html" . }}
+    {{- partial "stop-end.html" (dict "page" $ "n" .) }}
   </div>
   {{- if eq $.Params.post_kind "guide" }}{{ partial "guide-progress-js.html" $ }}{{ end }}
   {{- end }}

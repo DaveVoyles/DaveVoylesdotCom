@@ -49,7 +49,7 @@
 
   {{- /* The next-stop button (plan 0009 D17). Empty with params.guideMap off. A
          guide is read once the reader reaches this box. */}}
-  <div class="guide-next" data-next-stop{{ if and $stopNo (eq .Params.post_kind "guide") }} data-guide-end="{{ $stopNo }}"{{ end }}>{{ with $stopNo }}{{ partial "next-stop.html" . }}{{ end }}</div>
+  <div class="guide-next" data-next-stop{{ if and $stopNo (eq .Params.post_kind "guide") }} data-guide-end="{{ $stopNo }}"{{ end }}>{{ with $stopNo }}{{ partial "stop-end.html" (dict "page" $ "n" .) }}{{ end }}</div>
   {{- if and $stopNo (eq .Params.post_kind "guide") }}{{ partial "guide-progress-js.html" . }}{{ end }}
 
   {{- partial "extend_post_content.html" . }}
