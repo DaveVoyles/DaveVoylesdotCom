@@ -34,7 +34,7 @@ Use only these (or softer paraphrases that do not inflate them):
 |--------|----------------|---------|
 | Microsoft tenure | **10+** years | Xbox, CSE, DX/DPE, Reactor |
 | Commerce / modernization | **~$50M** annual revenue | Xbox 360 commerce retirement, zero downtime framing |
-| Publishing pipeline | **12h → 30m** | Xbox game package publish SLA target |
+| Publishing pipeline | **12h → 30m** | Xbox game package publish time. The thirty minutes was reached, not only a target (confirmed by the owner, Dave, 2026-12-25) |
 | Homelab | **20+** Docker containers | Agent-operated host; hardened defaults |
 
 Do not invent new dollar amounts, headcount, latency, or “N agents in production” stats.

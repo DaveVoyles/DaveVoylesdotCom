@@ -71,6 +71,7 @@ Approved with the pick on 2026-12-24, by Dave's delegation. A sentence in his vo
 | Try it today (stop 2) | Start with the folder your agent touches most. Add the starter file, fill in three lines, and run your next task there. |
 | Try it today (stop 3) | Pick one thing that should still be true next month. Give it its own page in a file you own, then point your agent at that page. |
 | Try it today (stop 5) | Pick one small job and hand it to your agent. Say what it must not do without your yes, then check the work yourself before you count it. |
+| Try it today (stop 6) | Pick one job you give your agent. Write down the check it has to pass and the actions it must stop and ask you about, then run the job. |
 | Product name (approved by Dave 2026-12-25) | Grok Build (formerly Cursor) as the tool box label; Grok Build in sentences. Cursor was renamed on 2026-11-30; folder names such as `.cursor/` keep the old name. |
 | Follow line | New guides land here first. Follow along on LinkedIn or X. |
 | Kinds | Guide · Story |
