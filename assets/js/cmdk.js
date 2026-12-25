@@ -17,11 +17,12 @@
     pal.setAttribute("role", "dialog");
     pal.setAttribute("aria-modal", "true");
     pal.setAttribute("aria-label", "Search posts");
-    pal.innerHTML = '<div class="cmdk-box"><input class="cmdk-input" type="text" placeholder="Search posts..." autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cmdk-res"><ul id="cmdk-res" class="cmdk-res" role="listbox"></ul><div class="cmdk-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div></div>';
+    pal.innerHTML = '<div class="cmdk-box"><input class="cmdk-input" type="text" placeholder="Search posts..." autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cmdk-res"><button type="button" class="cmdk-close" aria-label="Close">×</button><ul id="cmdk-res" class="cmdk-res" role="listbox"></ul><div class="cmdk-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div></div>';
     document.body.appendChild(pal);
     q = pal.querySelector("input");
     res = pal.querySelector("ul");
     q.addEventListener("input", () => { sel = 0; run(); });
+    pal.querySelector(".cmdk-close").addEventListener("click", hide);
     pal.addEventListener("mousedown", (e) => { if (e.target === pal) hide(); });
     res.addEventListener("mousemove", (e) => {
       const li = e.target.closest("li[data-i]");
@@ -64,7 +65,7 @@
     if (e.key === "Escape") hide();
     else if (e.key === "ArrowDown") { e.preventDefault(); move(1); }
     else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
-    else if (e.key === "Enter") { const a = res.querySelector('[aria-selected="true"] a'); if (a) { e.preventDefault(); location.href = a.href; } }
+    else if (e.key === "Enter" && !e.target.closest(".cmdk-close")) { const a = res.querySelector('[aria-selected="true"] a'); if (a) { e.preventDefault(); location.href = a.href; } }
   });
 
   const nav = document.querySelector(".head-tools");
