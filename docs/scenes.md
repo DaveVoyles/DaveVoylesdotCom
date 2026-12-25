@@ -32,7 +32,7 @@ The loader does the rest: it waits for the text to paint, pauses the scene off s
 
 ## Stop scenes
 
-Each stop gets one signature scene, chosen by the template from the page's stop, so no post changes (plan 0009 D18 to D21). It tops the stop's guide (with `params.guideMap` on or off) and sits with the guide on the stop's page. On a guide it takes a drawn cover's place, and that cover's caption, if it has one, is printed under the scene; any other cover stays. The front matter keeps the cover, so thumbnails and the social card do not change. Stops 1 (`meet`, a signpost), 2 (`brief`, a folded map), 3 (`remember`, an open notebook) and 4 (`equip`, an open toolbox) have one.
+Each stop gets one signature scene, chosen by the template from the page's stop, so no post changes (plan 0009 D18 to D21). It tops the stop's guide (with `params.guideMap` on or off) and sits with the guide on the stop's page. On a guide it takes a drawn cover's place, and that cover's caption, if it has one, is printed under the scene; any other cover stays. The front matter keeps the cover, so thumbnails and the social card do not change. Stops 1 (`meet`, a signpost), 2 (`brief`, a folded map), 3 (`remember`, an open notebook), 4 (`equip`, an open toolbox), 5 (`delegate`, a coordinator handing jobs to three helpers) and 6 (`check`, work passing a gate) have one.
 
 To add one, name it after the stop id and write:
 

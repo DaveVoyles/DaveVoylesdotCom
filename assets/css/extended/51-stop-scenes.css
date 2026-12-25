@@ -17,7 +17,7 @@
 .guide > .stop-scene,
 .guide > .guide-scene { margin: 0 0 var(--ds-space-5); }
 /* a drawn cover's caption, moved under the scene that took its place */
-.guide-scene > figcaption { margin-top: var(--ds-space-2); font-size: var(--ds-fs-3); text-align: center; color: var(--ds-ink-muted); }
+.guide-scene > figcaption { margin-top: var(--ds-space-2); font-size: var(--ds-fs-3); text-align: center; text-wrap: balance; color: var(--ds-ink-muted); }
 
 .stop-scene > .scene-art > span,
 .stop-scene > .scene-art > span > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
@@ -37,6 +37,7 @@
 .stop-scene .sc-tick { fill: none; stroke: var(--ds-stop-text); stroke-width: 4; }
 .stop-scene .sc-band { fill: var(--ds-stop); fill-opacity: 0.16; stroke: none; }
 .stop-scene .sc-shade { fill: var(--ds-stop-text); fill-opacity: 0.16; stroke: none; }
+.stop-scene .sc-tread { fill: none; stroke-dasharray: 8 8; }
 .scene-art--brief .sc-route { stroke-width: 6; stroke-dasharray: 10 9; }
 /* at rest the ring reads as a stray oval, so only the motion shows it */
 .scene-art--brief > .l-ring { opacity: 0; }
@@ -72,6 +73,18 @@
 .scene-art--equip[data-scene-level="lite"] .l-tool-2 { animation: scene-rise 2.2s ease-in-out -1.3s infinite alternate; }
 .scene-art--equip[data-scene-level="lite"] .l-tool-3 { animation: scene-rise 1.5s ease-in-out -0.6s infinite alternate; }
 
+/* stop 5: a job goes down to the belt or up from it, its arm with it */
+.scene-art--delegate[data-scene-level="lite"] .l-job-1 { animation: scene-set-down 1.4s ease-in-out infinite alternate; }
+.scene-art--delegate[data-scene-level="lite"] .l-job-2 { animation: scene-pick-up 1.7s ease-in-out -0.6s infinite alternate; }
+.scene-art--delegate[data-scene-level="lite"] .l-job-3 { animation: scene-set-down 1.9s ease-in-out -1.1s infinite alternate; }
+.scene-art--delegate[data-scene-level="lite"] .l-tread { animation: scene-tread 1s linear infinite; }
+.scene-art--delegate[data-scene-level="lite"] .l-boss { animation: scene-nod 1.6s ease-in-out infinite alternate; }
+/* stop 6: one six second story, each part's first frame the picture at rest */
+.scene-art--check[data-scene-level="lite"] .l-lens { animation: scene-inspect 6s ease-in-out infinite; }
+.scene-art--check[data-scene-level="lite"] .l-arm { transform-origin: 44.1% 51.5%; animation: scene-lift-arm 6s ease-in-out infinite; }
+.scene-art--check[data-scene-level="lite"] .l-card { animation: scene-pass 6s ease-in-out infinite; }
+.scene-art--check[data-scene-level="lite"] .l-badge { transform-origin: 27.9% 26.4%; animation: scene-stamp 6s ease-in-out infinite; }
+
 /* after the shorthands above and more specific than them, or they reset it */
 .stop-scene > .scene-art[data-scene-level="lite"][data-scene-state] > span { animation-play-state: paused; }
 .stop-scene > .scene-art[data-scene-level="lite"][data-scene-state="playing"] > span { animation-play-state: running; }
@@ -93,6 +106,52 @@
 @keyframes scene-rise {
   from { transform: translateY(2%); }
   to { transform: translateY(-7%); }
+}
+
+@keyframes scene-set-down {
+  from { transform: translateY(0); }
+  to { transform: translateY(6.4%); }
+}
+
+@keyframes scene-pick-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6.4%); }
+}
+
+/* one dash and its gap, so the loop has no seam */
+@keyframes scene-tread {
+  from { transform: translateX(0); }
+  to { transform: translateX(4.1%); }
+}
+
+@keyframes scene-nod {
+  from { transform: translateY(0); }
+  to { transform: translateY(2%); }
+}
+
+@keyframes scene-inspect {
+  0%, 30%, 100% { transform: translateY(0); opacity: 1; }
+  12% { transform: translateY(-16.4%); }
+  42%, 90% { transform: translateY(0); opacity: 0; }
+}
+
+@keyframes scene-lift-arm {
+  0%, 34%, 90%, 100% { transform: rotate(0); }
+  45%, 76% { transform: rotate(-45deg); }
+}
+
+/* through the open gate, out of sight, and the next sheet where the first was */
+@keyframes scene-pass {
+  0%, 46% { transform: translateX(0); opacity: 1; }
+  68% { transform: translateX(35.9%); opacity: 1; }
+  74% { transform: translateX(35.9%); opacity: 0; }
+  76% { transform: translateX(0); opacity: 0; }
+  90%, 100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes scene-stamp {
+  0%, 28%, 44%, 100% { transform: scale(1); }
+  35% { transform: scale(1.18); }
 }
 
 @keyframes scene-float {
