@@ -14,6 +14,10 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 .main { max-width: calc(var(--nav-width) + var(--gap) * 2); }
 /* Every list kind carries .list on the body; the home page sizes itself. */
 .list:not(.is-home) .main { max-width: calc(var(--ds-column-list) + var(--gap) * 2); }
+/* Stories and Earlier work are plain pages: they take the home page's column
+   and gutters (.ledger in 30-home.css). */
+.main:has(> .stop-group),
+.main:has(> .archive-year) { max-width: 77rem; }
 .not-found { position: static; height: auto; padding: var(--ds-space-8) 0; }
 
 .post-shell {

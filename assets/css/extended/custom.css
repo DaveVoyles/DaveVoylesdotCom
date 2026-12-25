@@ -853,6 +853,17 @@ kbd {
   margin-bottom: 0;
 }
 
+/* Four buttons make two even rows on a phone, so none is left on its own. */
+@media not all and (min-width: 640px) {
+  .about-footer .about-ctas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .about-footer .about-cta {
+    justify-content: center;
+  }
+}
+
 @supports not (background: color-mix(in srgb, white 50%, black)) {
   .about-skills-web {
     background: var(--entry);

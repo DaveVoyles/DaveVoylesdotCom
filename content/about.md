@@ -239,7 +239,7 @@ id = "azure"
 label = "Azure / ADO"
 cluster = "production"
 x = 34
-y = 79
+y = 81
 detail = "Cloud and delivery surface: Azure services plus GitHub/ADO-style pipelines. Where platform work leaves the laptop and meets real SLAs."
 
 [[about.constellation.nodes]]
