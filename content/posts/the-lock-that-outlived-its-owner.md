@@ -29,7 +29,25 @@ That works until the program dies before it can clean up. If the computer restar
 
 **A lock should say who is holding it, so the next one in line can check whether that someone is still there.**
 
-![After the holder dies, a plain directory lock stays in place and every later run is refused. A lock with a name tag lets the next run read the pid, find nobody home, clear the lock, and carry on.](/images/posts/the-lock-that-outlived-its-owner-fig1-plain-vs-named.png)
+{{< once title="Plain lock vs a lock with a name tag" tint="arrows" across="true" >}}
+Review: **Holder dies**
+
+- **Plain lock**
+    1. Infra\
+       **Directory stays**
+    2. Blocked\
+       **Later run refused**
+- **Lock with a name tag**
+    1. Agent\
+       **Next run reads the pid**\
+       `pid 1421`
+    2. Review\
+       **`kill -0`**
+    3. Infra\
+       **Nobody home**
+    4. Verified\
+       **Clears the lock and carries on**
+{{< /once >}}
 
 *On the left, the sign stays up after its owner is gone, and every later attempt is refused. On the right, the sign carries a name, so the next attempt can check and carry on. The "pid" in the picture is the ID number a computer gives each running program.*
 
@@ -41,7 +59,18 @@ Now when another copy finds the sign up, it has something to check. It reads the
 
 That note matters more than it sounds. On the day something odd happens, I can see that a sign was cleared and why, instead of guessing.
 
-![A sign filled in as held by an example ID. The next arrival reads the number and asks if that program is still there. Yes means it waits. No means it takes the tag off, notes that it cleared the sign, and carries on.](/images/posts/the-lock-that-outlived-its-owner-name-on-the-sign.svg)
+{{< once title="Name on the sign" across="true" >}}
+1. In use\
+   **held by its ID**
+2. **Still there?**
+
+- **Yes**\
+  Waits
+- **No**\
+  Rips the tag off\
+  Logs cleared\
+  Carries on
+{{< /once >}}
 
 *The next arrival reads the name and asks whether that program is still there.*
 
@@ -76,7 +105,33 @@ When the program runs in the background, the copy that puts up the sign isn't th
 
 If the sign carried the starter's name, the very next check would look for the starter, find it gone, and decide the sign was abandoned, all while the real worker was still in the middle of a merge. So right after the worker starts, the program crosses out the starter's name and writes in the worker's.
 
-{{< motion-figure gif="/images/posts/the-lock-that-outlived-its-owner-fig2-pid-handoff.webp" still="/images/posts/the-lock-that-outlived-its-owner-fig2-pid-handoff-final.png" width="1600" height="1410" alt="The launcher takes the lock, spawns a worker, and exits. Without a hand-off, a second run sees the launcher's dead pid and barges in while the worker is still busy. With a hand-off, the pid file points at the worker and the second run backs off." >}}
+{{< once title="Hand the lock to the worker" tint="arrows" across="true" >}}
+1. Agent\
+   **Launcher takes the lock**
+2. Agent\
+   **Spawns worker**
+
+- **Without the hand-off**\
+  Launcher pid 1421
+    1. Infra\
+       **Launcher exits**
+    2. Blocked\
+       **Dead pid**
+    3. Review\
+       **Second run**
+    4. Blocked\
+       **Barges in**
+    5. Agent\
+       **Worker still busy**
+- **With the hand-off**\
+  ~~Launcher pid 1421~~ → Worker's pid 1488
+    1. Verified\
+       **Pid file points at the worker**
+    2. Infra\
+       **Launcher exits**
+    3. Verified\
+       **Second run backs off**
+{{< /once >}}
 
 *The starter puts up the sign and leaves. Unless the sign is handed over to the worker, the next arrival thinks the room is empty and walks in on a job that's still running.*
 

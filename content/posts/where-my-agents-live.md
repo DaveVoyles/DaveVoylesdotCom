@@ -30,7 +30,28 @@ I run **20+** boxed programs, split across two machines. A container is the box:
 
 The small computer is a Mac Mini M4. It does the thinking, the heavier programs and the helpers. Those boxes run under OrbStack, a lighter way to run them on Apple silicon than the usual desktop app. The storage box is a Synology. It holds the files, keeps download traffic inside a private tunnel, and owns the front door.
 
-![Two machines in the house: the Mac Mini does the thinking, and the Synology holds the files and the front door](/images/posts/where-agents-live-house.svg)
+{{< once title="Two machines, two jobs" >}}
+One house. The helpers need both.
+
+- Small computer\
+  **Does the thinking**\
+  Mac Mini
+    - Movie night
+    - The AI helpers
+    - The heavier programs
+
+  Boxed apps, run the same way
+- Storage box\
+  **Holds the files and the front door**\
+  Synology
+    - The household files
+    - One front door
+    - Downloads in a tunnel
+
+  If the tunnel drops, downloads stop
+
+> A failure on one side stays on that side.
+{{< /once >}}
 
 *The Mini does the thinking. The storage box holds the files, the front door, and the downloads that have to stay in a tunnel.*
 
@@ -78,7 +99,45 @@ A helper may propose and run routine work under the same checks as any other cha
 3. Pass the automatic checks, the same idea as a test that has to pass before a proposed change goes in.
 4. Stop and ask a person if it cannot be undone, or if it is unclear. A restored config or a simple restart can undo a mistake. Anything else waits.
 
-![The wrong path restarts a healthy stack because it felt stuck. The right path is plan, try it off to the side, pass the checks, and ask a person if it cannot be undone](/images/posts/docker-homelab-agent-ops-ladder.png "Restarting a healthy stack is not the job. The ladder is.")
+{{< once title=`"Restart because stuck" is not ops excellence` tint="arrows" >}}
+ELI10: the false path restarts a healthy stack on vibes. The fix path plans, applies in isolation, passes policy checks, and escalates anything irreversible.
+
+- False path: vibes ops\
+  **Felt stuck → restart**\
+  No plan, no isolation, no gate. Confidence dressed as urgency.
+    1. **Something looks slow**\
+       Dashboard lag, odd log line, or a chat that wants to "fix it."\
+       Household services still healthy: Plex mid-episode.
+    2. **Restart on vibes**\
+       Agent restarts the stack "because it felt stuck."\
+       No dry run. No scoped change. No human on irreversible bits.
+    3. **Blast radius hits movie night**\
+       Healthy services bounce. Trust in agent-ops drops.\
+       Theater: "agent-operated" without the same gates as code.
+
+  **Question answered:** "How do I look busy right now?"
+- Fix: agent-ops ladder\
+  **Plan → isolate → check → escalate**\
+  Same tools. Different rule: routine ops under the gate stack; irreversible always pauses.
+    1. **Plan the change**\
+       Concrete, diffable description, not a vague summary of intent.\
+       What will change, on which host, and how you roll back.
+    2. **Apply in isolation**\
+       Dry run or scoped/staged pass before anything touches a live service.\
+       Smaller blast radius than "restart the whole stack."
+    3. **Pass eval / policy checks**\
+       Automated gates the same way a test suite gates a pull request.\
+       Green means checked, not "the agent felt better."
+    4. **Escalate if irreversible**\
+       Anything you cannot undo with a config restore or a simple restart waits for a human.\
+       Bar: would I have approved this if I'd seen it before it ran?
+
+  **Question answered:** "Would I approve this before it ran?"
+
+> **Stealable rule:** agent-operated means propose and execute routine ops under the same gate stack as code, not root plus good intentions.
+
+Restarting a healthy stack is not the job. The ladder is.
+{{< /once >}}
 
 *Left side: how do I look busy? Right side: would I have approved this before it ran?*
 

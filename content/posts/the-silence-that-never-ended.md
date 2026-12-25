@@ -21,13 +21,28 @@ One render in about 25 hung during a loop test (running the same job over and ov
 
 It felt like a phone call where the other end goes silent. You say "hello?" and get nothing back. Maybe they're looking something up, maybe the line dropped, maybe they went to make a sandwich. All three sound identical, so you wait, and the longer you wait the less sure you are. What you want is a rule: if I hear nothing for a while, I say so, hang up, and tell you why I hung up.
 
-![Two phone calls. One keeps saying hello while the clock runs on. The other gets no answer, hangs up, says why, and the clock stops.](/images/posts/the-silence-that-never-ended-hang-up.svg)
+{{< once title="Silence or a finish line" >}}
+A call that nobody answers.
+
+- hello? hello?\
+  The clock keeps running.\
+  **No finish line**
+- No answer.\
+  Hang up and say why.\
+  **The clock stops**
+{{< /once >}}
 
 *A silent call can run on. A call with a finish line hangs up and says why.*
 
 That was my situation. I use a small film and design toolchain to make short product videos, and my AI coding assistants do most of the work on it. Under a loop test, about one in 25 of those builds went quiet and stayed that way. The trigger turned out to be one audio step that had been given no length. Give it a length and the stalls stopped. I still don't know why the unlimited version stalled only some of the time. **Every call to an outside tool needs a finish line, and when the call crosses it, it should say why.**
 
-![A render starts and branches three ways: finished; stopped at a deadline with the tool and wait time named; and the old way, marked with an X, hanging forever with no message.](/images/posts/the-silence-that-never-ended-d1.png)
+{{< once title="How a render ends" >}}
+**Render starts** ↓
+
+- **Finished**
+- **Stopped: deadline hit, tool + wait time named**
+- ✕ **Old way: hangs forever, no message**
+{{< /once >}}
 
 *A render should end one of two ways: it finishes, or it stops and says why. The old third way was hanging forever with nothing said.*
 
@@ -39,7 +54,20 @@ The catch is in the tool's own instructions. If you don't say how long the padde
 
 Swapping in padding that asks for a total length equal to the video's gave the same audio and 0 stalls in 150 runs. That's what I actually know: the trigger and the fix. What I can't tell you is what the tool was doing inside that chain of steps when it froze. Nobody traced it, so I'm not going to make up a story. I don't know.
 
-![Before: pad with no length, trim later, then mix stalled about 3 to 4 times in 100, cause unknown. After: pad to the video length, then mix gave 0 stalls in 150 with the same audio.](/images/posts/the-silence-that-never-ended-d2.png)
+{{< once title="One change to the audio step" tint="arrows" across="true" >}}
+- **Before**
+    1. Pad with no length
+    2. Trim later
+    3. Mix
+
+  **stalled \~3–4 in 100**\
+  cause unknown
+- **After**
+    1. Pad to video length
+    2. Mix
+
+  **0 stalls in 150 · same audio**
+{{< /once >}}
 
 *One change to the audio step. Padding with no length stalled about 3 or 4 times in 100. Padding to the video's length gave 0 stalls in 150, with the same audio.*
 

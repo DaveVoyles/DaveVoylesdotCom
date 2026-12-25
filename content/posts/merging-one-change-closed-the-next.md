@@ -25,7 +25,26 @@ Here's the setup. I like small changes, because I can follow what changed withou
 
 **Before it merges anything, the tool should move every waiting change off the one being merged, and refuse to merge if it can't.**
 
-![The observed path merges A, removes its head, and closes B. The revised path checks mergeability, retargets B to the default branch before merging, then merges and deletes A's head while B remains open.](/images/posts/landing-closed-the-next-pr-d1-incident-vs-revised-final.png)
+{{< once across="true" >}}
+- **Observed incident**\
+  Default branch\
+  B's head → B's base: A's head\
+  A merges\
+  A's head removed\
+  **B closed**
+- **Revised land step**\
+  Default branch\
+  B's head → B's base: Default branch\
+  Merge and delete A's head\
+  A's head removed\
+  **B open on default**
+
+1. **Check mergeable**
+2. **Retarget B before merge**
+3. **Merge and delete A's head**
+
+> If a retarget fails, stop and refuse to merge.
+{{< /once >}}
 
 *A and B stand in for two changes in a chain. The left path is what happened to us. The right path is the new order: check, move the waiting change to the main line, then merge and clean up. "Retargeting" in the picture means changing what a proposed change is built on.*
 
@@ -43,7 +62,17 @@ Closing B didn't by itself mean anything had been erased, and I don't know how m
 
 I want the tool to answer two questions before it touches anything the next change depends on. Can this change merge cleanly? And have the changes waiting on it been moved to the main line?
 
-![Two questions before it merges. Can this change be merged cleanly? Has every waiting change been moved to the main line? Yes to both, and it merges and cleans up. Anything else, and it stops.](/images/posts/merging-one-change-closed-the-next-two-questions.svg)
+{{< once title="Two questions" across="true" >}}
+Before it merges.
+
+1. Can this change be merged cleanly?
+2. Has every waiting change been moved to the main line?
+
+- **Yes to both**\
+  Merge and clean up
+- **Anything else**\
+  Stop
+{{< /once >}}
 
 *Yes to both, and the tool merges and cleans up. Anything else, and it stops.*
 
@@ -59,7 +88,19 @@ Only then does it look for open changes built on this one and move each of them 
 | Merge and cleanup | Merge, delete the branch | Same, but only after the checks and moves succeed |
 | The next change | Closed in our incident | Stays open for review |
 
-{{< motion-figure gif="/images/posts/landing-closed-the-next-pr-d2-merge-decision.gif" still="/images/posts/landing-closed-the-next-pr-d2-merge-decision-final.png" alt="The step that merges checks for a conflict and for an undecided answer. A waiting change that cannot be moved stops it. Only a clean run reaches the merge." >}}
+{{< once title="When the land step proceeds" >}}
+1. **Check mergeable**
+    - CONFLICTING → **Stop**\
+      Update from the default branch
+    - UNKNOWN before merge → **Short retry** → Check mergeable\
+      Still UNKNOWN → **Stop**
+    - MERGEABLE ↓
+2. **Find open dependents**
+3. **Retarget to default**
+    - Retarget fails → **Stop and refuse to merge**
+    - Retarget succeeds ↓
+4. **Merge and delete the head**
+{{< /once >}}
 
 *The flow in order. The tool stops on a conflict or an answer that stays undecided (the picture calls that UNKNOWN). A waiting change that can't be moved also stops it. Only a clean run reaches the merge. The undecided answer here is the one before the merge, not the separate printing quirk described below.*
 
