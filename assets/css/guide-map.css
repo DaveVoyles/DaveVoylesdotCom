@@ -285,7 +285,8 @@
 /* the box around it brings no space of its own */
 .guide-next:not(:empty) { margin: 0; }
 /* under it: a guide's read count, or a story's link to its own stop's guide */
-.next-more .map-kind { margin-right: var(--ds-space-2); }
+/* inline-block: the link's underline stays on the title, off the kind label */
+.next-more .map-kind { display: inline-block; margin-right: var(--ds-space-2); }
 .next-more { margin: calc(var(--ds-space-5) * -1) 0 var(--ds-space-7); text-align: center; }
 .next-more a { display: inline-block; min-height: 44px; padding: var(--ds-space-2) 0; color: var(--ds-ink); font-size: var(--ds-fs-3); line-height: 1.5; text-decoration: underline; text-underline-offset: 0.25rem; text-wrap: balance; }
 
