@@ -9,6 +9,17 @@ const FOCAL = 700; // how strong the perspective is
 const CENTRE = [160, 96]; // the point the scene turns about
 const LIGHT = [-0.4, -0.6, -0.7]; // from upper left, in front
 
+// The value at `p` (0 to 1) along [at, value] keys, eased between them, as a
+// lite level's CSS keyframes are.
+export function track(p, keys) {
+  const next = keys.findIndex(([at]) => at > p);
+  if (next < 1) return keys.at(next)[1];
+  const [from, a] = keys[next - 1];
+  const [to, b] = keys[next];
+  const s = (p - from) / (to - from);
+  return a + (b - a) * s * s * (3 - 2 * s);
+}
+
 function makeView(g, colour) {
   let yaw = 0;
   let pitch = 0;

@@ -24,6 +24,8 @@ def post(title, stop, kind, extra="", cover=""):
 FIXTURE = {
     "brief-guide": post("brief-guide", "brief", "guide"),
     "captioned": post("captioned", "meet", "guide", cover='caption = "Mine"\n'),
+    "control-guide": post("control-guide", "control", "guide"),
+    "delegate-guide": post("delegate-guide", "delegate", "guide"),
     "check-guide": post("check-guide", "check", "guide"),
     "brief-story": post("brief-story", "brief", "story"),
     "remember-guide": post("remember-guide", "remember", "guide", cover='caption = "Mine"\n'),
@@ -90,14 +92,24 @@ class StopScenes(unittest.TestCase):
         self.assertIn("stop-guide--alone", equip)
 
     def test_stories_and_stops_without_a_scene_are_unchanged(self):
-        for name in ("check-guide", "brief-story"):
+        for name in ("control-guide", "brief-story"):
             with self.subTest(name):
                 html = self.main(self.off, f"posts/{name}")
                 self.assertEqual(self.scenes(html), [])
                 self.assertIn("entry-cover", html)
-        check = self.main(self.on, "stops/check")
-        self.assertEqual(self.scenes(check), [])
-        self.assertIn('class="ledger-thumb', check)
+        control = self.main(self.on, "stops/control")
+        self.assertEqual(self.scenes(control), [])
+        self.assertIn('class="ledger-thumb', control)
+
+    def test_stops_5_and_6_get_their_scenes_on_the_guide_and_the_stop_page(self):
+        for stop in ("delegate", "check"):
+            with self.subTest(stop):
+                guide = self.main(self.off, f"posts/{stop}-guide")
+                self.assertEqual(self.scenes(guide), [stop])
+                self.assertNotIn("entry-cover", guide)
+                page = self.main(self.on, f"stops/{stop}")
+                self.assertEqual(self.scenes(page), [stop])
+                self.assertIn(f'data-scene-src="/js/scenes/{stop}.', page)
 
     def test_the_stop_page_shows_the_scene_instead_of_the_guides_thumbnail(self):
         for stop in ("meet", "brief"):
@@ -131,6 +143,20 @@ class StopSceneStyles(unittest.TestCase):
         narrow = css[css.index("@media not all and (min-width: 640px)"):]
         self.assertRegex(narrow, r"\.stop-scene > \.motion-btn \{[^}]*width: 44px")
         self.assertRegex(narrow, r"\.stop-scene > \.motion-btn span \{[^}]*clip-path")
+
+    def test_the_caption_under_a_scene_balances_its_lines(self):
+        caption = dict(self.rules("assets/css/extended/51-stop-scenes.css")).get(".guide-scene > figcaption", "")
+        self.assertIn("text-wrap: balance", caption)
+
+    def test_every_moving_layer_of_stops_5_and_6_moves_at_lite(self):
+        css = (ROOT / "assets/css/extended/51-stop-scenes.css").read_text(encoding="utf-8")
+        for stop in ("delegate", "check"):
+            markup = (ROOT / f"layouts/partials/scenes/{stop}.html").read_text(encoding="utf-8")
+            layers = re.findall(r'<span class="(l-[a-z0-9-]+)"', markup)
+            self.assertTrue(layers)
+            for layer in layers:
+                with self.subTest(f"{stop} {layer}"):
+                    self.assertIn(f'.scene-art--{stop}[data-scene-level="lite"] .{layer} {{', css)
 
     def test_the_drawings_stroke_does_not_reach_the_pause_buttons_icon(self):
         stroked = [s for s, body in self.rules("assets/css/extended/51-stop-scenes.css")

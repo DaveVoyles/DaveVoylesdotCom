@@ -17,7 +17,7 @@
 .guide > .stop-scene,
 .guide > .guide-scene { margin: 0 0 var(--ds-space-5); }
 /* a drawn cover's caption, moved under the scene that took its place */
-.guide-scene > figcaption { margin-top: var(--ds-space-2); font-size: var(--ds-fs-3); text-align: center; color: var(--ds-ink-muted); }
+.guide-scene > figcaption { margin-top: var(--ds-space-2); font-size: var(--ds-fs-3); text-align: center; text-wrap: balance; color: var(--ds-ink-muted); }
 
 .stop-scene > .scene-art > span,
 .stop-scene > .scene-art > span > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
@@ -37,6 +37,7 @@
 .stop-scene .sc-tick { fill: none; stroke: var(--ds-stop-text); stroke-width: 4; }
 .stop-scene .sc-band { fill: var(--ds-stop); fill-opacity: 0.16; stroke: none; }
 .stop-scene .sc-shade { fill: var(--ds-stop-text); fill-opacity: 0.16; stroke: none; }
+.stop-scene .sc-tread { fill: none; stroke-dasharray: 8 8; }
 .scene-art--brief .sc-route { stroke-width: 6; stroke-dasharray: 10 9; }
 /* at rest the ring reads as a stray oval, so only the motion shows it */
 .scene-art--brief > .l-ring { opacity: 0; }
@@ -72,6 +73,27 @@
 .scene-art--equip[data-scene-level="lite"] .l-tool-2 { animation: scene-rise 2.2s ease-in-out -1.3s infinite alternate; }
 .scene-art--equip[data-scene-level="lite"] .l-tool-3 { animation: scene-rise 1.5s ease-in-out -0.6s infinite alternate; }
 
+/* stop 5: one six second story, each part's first frame the picture at rest.
+   The jobs are sent farthest first, 22% of the cycle (1.32s) apart, so the arms
+   share one animation, each starting that much later. */
+.scene-art--delegate[data-scene-level="lite"] .l-hand { animation: scene-next-job 6s ease-in-out infinite; }
+.scene-art--delegate[data-scene-level="lite"] .l-job-1 { animation: scene-job-1 6s ease-in-out infinite; }
+.scene-art--delegate[data-scene-level="lite"] .l-job-2 { animation: scene-job-2 6s ease-in-out infinite; }
+.scene-art--delegate[data-scene-level="lite"] .l-job-3 { animation: scene-job-3 6s ease-in-out infinite; }
+.scene-art--delegate[data-scene-level="lite"] .l-arms-1 { animation: scene-reach 6s ease-in-out -3.36s infinite; }
+.scene-art--delegate[data-scene-level="lite"] .l-arms-2 { animation: scene-reach 6s ease-in-out -4.68s infinite; }
+.scene-art--delegate[data-scene-level="lite"] .l-arms-3 { animation: scene-reach 6s ease-in-out infinite; }
+.scene-art--delegate[data-scene-level="lite"] .l-tread { animation: scene-tread 1s linear infinite; }
+.scene-art--delegate[data-scene-level="lite"] .l-boss { animation: scene-nod 1.6s ease-in-out infinite alternate; }
+/* stop 6: one six second story, each part's first frame the picture at rest */
+.scene-art--check[data-scene-level="lite"] .l-lens { animation: scene-inspect 6s ease-in-out infinite; }
+.scene-art--check[data-scene-level="lite"] .l-arm { transform-origin: 39.2% 51.5%; animation: scene-lift-arm 6s ease-in-out infinite; }
+.scene-art--check[data-scene-level="lite"] .l-card { animation: scene-pass 6s ease-in-out infinite; }
+.scene-art--check[data-scene-level="lite"] .l-tick-1 { animation: scene-tick-1 6s ease-in-out infinite; }
+.scene-art--check[data-scene-level="lite"] .l-tick-2 { animation: scene-tick-2 6s ease-in-out infinite; }
+.scene-art--check[data-scene-level="lite"] .l-tick-3 { animation: scene-tick-3 6s ease-in-out infinite; }
+.scene-art--check[data-scene-level="lite"] .l-badge { transform-origin: 29.2% 35.1%; animation: scene-stamp 6s ease-in-out infinite; }
+
 /* after the shorthands above and more specific than them, or they reset it */
 .stop-scene > .scene-art[data-scene-level="lite"][data-scene-state] > span { animation-play-state: paused; }
 .stop-scene > .scene-art[data-scene-level="lite"][data-scene-state="playing"] > span { animation-play-state: running; }
@@ -93,6 +115,119 @@
 @keyframes scene-rise {
   from { transform: translateY(2%); }
   to { transform: translateY(-7%); }
+}
+
+/* gone while a job of its own leaves the hand, then the next one */
+@keyframes scene-next-job {
+  0%, 17%, 28%, 39%, 50%, 61%, 72%, 100% { opacity: 1; }
+  18%, 24%, 40%, 46%, 62%, 68% { opacity: 0; }
+}
+
+/* A job's way: held, done, then back in the hand (out of sight), onto the belt,
+   along it to its helper and up. */
+@keyframes scene-job-3 {
+  0%, 10% { transform: translate(0, 0); opacity: 1; }
+  16% { transform: translate(0, 0); opacity: 0; }
+  17%, 17.9% { transform: translate(-39.74%, 2.74%); opacity: 0; }
+  18% { transform: translate(-39.74%, 2.74%); opacity: 1; }
+  22% { transform: translate(-36.92%, 7.29%); opacity: 1; }
+  34%, 37% { transform: translate(0, 7.29%); opacity: 1; }
+  42%, 100% { transform: translate(0, 0); opacity: 1; }
+}
+
+@keyframes scene-job-2 {
+  0%, 10% { transform: translate(0, 0); opacity: 1; }
+  16% { transform: translate(0, 0); opacity: 0; }
+  17%, 39.9% { transform: translate(-24.87%, 2.74%); opacity: 0; }
+  40% { transform: translate(-24.87%, 2.74%); opacity: 1; }
+  44% { transform: translate(-22.05%, 7.29%); opacity: 1; }
+  56%, 59% { transform: translate(0, 7.29%); opacity: 1; }
+  64%, 100% { transform: translate(0, 0); opacity: 1; }
+}
+
+@keyframes scene-job-1 {
+  0%, 10% { transform: translate(0, 0); opacity: 1; }
+  16% { transform: translate(0, 0); opacity: 0; }
+  17%, 61.9% { transform: translate(-10%, 2.74%); opacity: 0; }
+  62% { transform: translate(-10%, 2.74%); opacity: 1; }
+  66% { transform: translate(-7.18%, 7.29%); opacity: 1; }
+  78%, 81% { transform: translate(0, 7.29%); opacity: 1; }
+  86%, 100% { transform: translate(0, 0); opacity: 1; }
+}
+
+/* timed for the first job sent (18% to 42%) */
+@keyframes scene-reach {
+  0%, 30%, 42%, 100% { transform: translateY(0); }
+  34%, 37% { transform: translateY(7.29%); }
+}
+
+/* one dash and its gap, so the loop has no seam */
+@keyframes scene-tread {
+  from { transform: translateX(0); }
+  to { transform: translateX(4.1%); }
+}
+
+@keyframes scene-nod {
+  from { transform: translateY(0); }
+  to { transform: translateY(2%); }
+}
+
+/* on the last line, away while the sheet moves, then down the new one */
+@keyframes scene-inspect {
+  0%, 8% { transform: translateY(0); opacity: 1; }
+  16% { transform: translateY(0); opacity: 0; }
+  17%, 54% { transform: translateY(-21.88%); opacity: 0; }
+  58%, 62% { transform: translateY(-21.88%); opacity: 1; }
+  66%, 70% { transform: translateY(-10.94%); opacity: 1; }
+  74%, 100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes scene-lift-arm {
+  0%, 8%, 52%, 100% { transform: rotate(0); }
+  18%, 42% { transform: rotate(-55deg); }
+}
+
+/* Through the open gate and past the far post; then a blank sheet slides in
+   behind the shut arm. The ticks and the badge take the same way out. */
+@keyframes scene-pass {
+  0%, 18% { transform: translateX(0); opacity: 1; }
+  42% { transform: translateX(54.36%); opacity: 1; }
+  46% { transform: translateX(54.36%); opacity: 0; }
+  47%, 52% { transform: translateX(-10%); opacity: 0; }
+  58%, 100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes scene-tick-1 {
+  0%, 18% { transform: translateX(0); opacity: 1; }
+  42% { transform: translateX(54.36%); opacity: 1; }
+  46% { transform: translateX(54.36%); opacity: 0; }
+  47%, 62% { transform: translateX(0); opacity: 0; }
+  64%, 100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes scene-tick-2 {
+  0%, 18% { transform: translateX(0); opacity: 1; }
+  42% { transform: translateX(54.36%); opacity: 1; }
+  46% { transform: translateX(54.36%); opacity: 0; }
+  47%, 70% { transform: translateX(0); opacity: 0; }
+  72%, 100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes scene-tick-3 {
+  0%, 18% { transform: translateX(0); opacity: 1; }
+  42% { transform: translateX(54.36%); opacity: 1; }
+  46% { transform: translateX(54.36%); opacity: 0; }
+  47%, 78% { transform: translateX(0); opacity: 0; }
+  80%, 100% { transform: translateX(0); opacity: 1; }
+}
+
+/* leaves with its sheet, and is stamped on the next once every line is ticked */
+@keyframes scene-stamp {
+  0%, 18% { transform: translateX(0) scale(1); opacity: 1; }
+  42% { transform: translateX(54.36%) scale(1); opacity: 1; }
+  46% { transform: translateX(54.36%) scale(1); opacity: 0; }
+  47%, 84% { transform: translateX(0) scale(1.5); opacity: 0; }
+  90%, 100% { transform: translateX(0) scale(1); opacity: 1; }
 }
 
 @keyframes scene-float {

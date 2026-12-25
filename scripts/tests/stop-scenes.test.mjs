@@ -62,7 +62,7 @@ const spread = (points, axis) =>
   points.reduce(([low, high], p) => [Math.min(low, p[axis]), Math.max(high, p[axis])], [Infinity, -Infinity]);
 
 test("every stop with a scene is checked", () => {
-  assert.deepEqual(STOPS.toSorted(), ["brief", "equip", "meet", "remember"]);
+  assert.deepEqual(STOPS.toSorted(), ["brief", "check", "delegate", "equip", "meet", "remember"]);
 });
 
 for (const id of STOPS) {
@@ -99,6 +99,63 @@ test("meet: the sparks face the viewer, never edge-on", async () => {
     return (right - left) / (bottom - top);
   }));
   assert.ok(thinnest >= 0.6, `a spark gets as thin as ${thinnest.toFixed(2)} of its height`);
+});
+
+test("delegate: each of the three jobs is lifted and set down, under its helper's head", async () => {
+  // a job's box is the only front face drawn in the stop colour with four corners and a 2.4 outline
+  const frames = (await record("delegate")).map((shapes) => ({
+    jobs: shapes.map((shape, i) => [shape, i]).filter(([s]) => s.width === 2.4 && s.colour === "--ds-ink" && s.points.length === 4),
+    heads: shapes.map((shape, i) => [shape, i]).filter(([s]) => s.width === 2.8 && s.points.length === 8),
+  }));
+  assert.ok(frames.every(({ jobs, heads }) => jobs.length === 3 && heads.length === 3));
+  assert.ok(frames.every(({ jobs, heads }) => jobs.every(([, i]) => heads.every(([, j]) => i < j))), "a head is painted over every arm");
+  for (const job of [0, 1, 2]) {
+    const [low, high] = frames.reduce(([low, high], { jobs }) => {
+      const top = spread(jobs[job][0].points, 1)[0];
+      return [Math.min(low, top), Math.max(high, top)];
+    }, [Infinity, -Infinity]);
+    assert.ok(high - low >= 10, `job ${job + 1} moves ${(high - low).toFixed(1)}`);
+  }
+});
+
+test("check: the arm lifts, and the work goes through only while it is up", async () => {
+  // the arm is the one shape outlined 3.2 wide, the card the one outlined 3.4
+  const frames = (await record("check")).map((shapes) => {
+    const arm = shapes.find((s) => s.width === 3.2 && s.colour === "--ds-ink");
+    const card = shapes.find((s) => s.width === 3.4 && s.colour === "--ds-ink");
+    return { rise: arm && spread(arm.points, 1), card: card && { x: spread(card.points, 0), y: spread(card.points, 1), alpha: card.alpha } };
+  });
+  assert.ok(frames.every(({ rise }) => rise));
+  assert.ok(frames.some(({ rise }) => rise[1] - rise[0] < 30), "shut");
+  assert.ok(frames.some(({ rise }) => rise[1] - rise[0] > 70), "open");
+  assert.ok(frames.some(({ card }) => card && card.x[0] > 165), "the work gets past the post");
+  // while the card is at the gate the arm is high above it
+  const under = frames.filter(({ card }) => card && card.alpha > 0.2 && card.x[1] > 140);
+  assert.ok(under.length > 0);
+  assert.ok(under.every(({ rise }) => rise[1] - rise[0] > 60), "the card never runs through a shut arm");
+});
+
+test("check: the work gets past the far post, and its badge never shows without it", async () => {
+  // the badge is the first twenty-cornered fill in the stop colour (the glass, painted later, is the other)
+  const frames = (await record("check")).map((shapes) => ({
+    card: shapes.find((s) => s.width === 3.4 && s.colour === "--ds-ink"),
+    badge: shapes.find((s) => s.colour === "--ds-stop" && s.points.length === 20),
+  }));
+  assert.ok(frames.some(({ card }) => card.alpha > 0.9 && spread(card.points, 0)[0] > 250), "past the far post");
+  const alone = frames.filter(({ card, badge }) => badge.alpha > card.alpha + 0.05);
+  assert.equal(alone.length, 0, `the badge shows without its sheet in ${alone.length} frames`);
+});
+
+test("delegate: each job goes from the coordinator's hand to its helper", async () => {
+  const lefts = [[], [], []];
+  for (const shapes of await record("delegate")) {
+    shapes.filter((s) => s.width === 2.4 && s.colour === "--ds-ink" && s.points.length === 4)
+      .forEach((job, i) => job.alpha > 0.9 && lefts[i].push(spread(job.points, 0)[0]));
+  }
+  lefts.forEach((seen, i) => {
+    assert.ok(Math.min(...seen) < 110, `job ${i + 1} starts at ${Math.min(...seen).toFixed(1)}, not in the hand`);
+    assert.ok(Math.max(...seen) - Math.min(...seen) > 30, `job ${i + 1} is not sent`);
+  });
 });
 
 test("remember: the note slides down behind the pages and comes back", async () => {
