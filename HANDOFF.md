@@ -7,9 +7,9 @@
 **Where the rest stands:**
 
 - Scenes (D18 to D21): merged, one for each of the eight stops. D18 to D20 stay open until both their scenes are visible to the public; with this change the stop 2, stop 3, stop 5 and stop 6 guides show one.
-- Story pictures: D29 is merged (pull request 358). D30 and D31 are built on local branches `0009-d30-pictures` and `0009-d31-pictures` on MBP-2, not pushed and with no pull request yet; D30 is in design fixes on 2026-12-25 and D31 follows it.
+- Story pictures: D29 is merged (pull request 358). D30 and D31 are built on local branches `0009-d30-pictures` and `0009-d31-pictures` on MBP-2, not pushed and with no pull request yet; D30 is held just under the design bar on 2026-12-25 (35 of 40, needs 36) and D31 follows it.
 - Rebuilt guide for stop 7 (D26): still held as a private preview, waiting for Dave. Local only.
-- New guides for stops 1, 4 and 8 (D13 to D15): waiting on revised drafts. Local only.
+- New guides for stops 1, 4 and 8 (D13 to D15): approved by Dave on 2026-12-25 and not yet published. Local only until their pull requests are opened.
 
 **The look:** direction B, "Daylight Ribbon", light theme. Build to [`docs/design/0009-brief.md`](docs/design/0009-brief.md): tokens, approved wording, four changes to try, and the checks every page card runs before review.
 
