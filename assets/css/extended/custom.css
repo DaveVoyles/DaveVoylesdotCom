@@ -91,10 +91,20 @@ kbd {
    assets/js/about-constellation.js.
    ========================================================================== */
 
+/* ds-alias-allow-begin */
+.about-page {
+  --radius: var(--ds-radius-lg); /* the cards and rows on every other page */
+}
+/* ds-alias-allow-end */
+
 .about-page {
   max-width: 58rem;
   margin: 0 auto;
   padding-bottom: calc(var(--gap) * 3);
+}
+
+.about-page :is(p, li, figcaption) {
+  text-wrap: pretty;
 }
 
 .about-section-head {
@@ -102,9 +112,11 @@ kbd {
 }
 
 .about-section-head h2 {
-  font-size: var(--ds-fs-4);
-  margin: 0 0 0.35rem;
-  letter-spacing: 0.02em;
+  font-family: var(--ds-font-display);
+  font-size: var(--ds-fs-h2);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin: 0 0 var(--ds-space-2);
 }
 
 .about-section-sub,
@@ -178,10 +190,18 @@ kbd {
 .about-headline {
   font-family: var(--ds-font-display);
   letter-spacing: -0.025em;
-  font-size: clamp(var(--ds-fs-6), 4vw, var(--ds-fs-7));
-  line-height: 1.15;
+  font-size: var(--ds-fs-title);
+  line-height: 1.1;
   margin: 0 0 var(--ds-space-4);
   font-weight: 700;
+}
+
+/* Between the cuts each sentence of the headline keeps to one line. */
+@media (min-width: 640px) {
+  .about-headline { font-size: var(--ds-fs-title-long); }
+}
+@media (min-width: 1024px) {
+  .about-headline { font-size: var(--ds-fs-title); }
 }
 
 .about-headline-main {
@@ -216,12 +236,14 @@ kbd {
   padding: 0.85rem var(--ds-space-4);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background:
-    linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--accent) 8%, var(--entry)),
-      var(--entry)
-    );
+  background: var(--entry);
+}
+
+@media (min-width: 640px) {
+  .about-status {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--ds-space-5);
+  }
 }
 
 .about-status-row {
@@ -245,27 +267,19 @@ kbd {
   max-width: 42rem;
 }
 
-@media (max-width: 640px) {
+@media not all and (min-width: 1024px) {
   .about-hero-main {
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  .about-hero-copy .about-badge {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .about-lede,
-  .about-location {
-    margin-left: auto;
-    margin-right: auto;
   }
 }
 
+/* A dark film on the light page: an inset plate, like the older pictures. */
 .about-film {
-  margin: 0 0 calc(var(--gap) * 1.5);
+  max-width: 44rem;
+  margin: 0 auto calc(var(--gap) * 1.5);
+  padding: var(--ds-space-3);
+  border-radius: var(--radius);
+  background: var(--ds-plate);
 }
 
 .about-film video {
@@ -273,8 +287,7 @@ kbd {
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--ds-radius-md);
   background: var(--ds-plate);
 }
 
@@ -293,7 +306,7 @@ kbd {
   font-size: var(--ds-fs-3);
   padding: 0.55rem var(--ds-space-4);
   border-radius: var(--ds-radius-full);
-  border: 1px solid var(--border);
+  border: 1px solid var(--ds-line-strong);
   background: var(--entry);
   color: var(--primary);
   text-decoration: none;
@@ -332,7 +345,6 @@ kbd {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: var(--ds-space-4) 0.85rem;
-  border-top: 2px solid var(--accent);
 }
 
 .about-stat-value {
@@ -368,18 +380,6 @@ kbd {
   margin-bottom: calc(var(--gap) * 2);
 }
 
-/* ds-alias-allow-begin */
-.about-constellation-figure {
-  --theme: var(--ds-plate);
-  --entry: var(--ds-plate);
-  --border: var(--ds-plate-line);
-  --primary: var(--ds-code-text);
-  --secondary: var(--ds-plate-text);
-  --content: var(--ds-plate-text);
-  --accent: var(--ds-stop-1);
-}
-/* ds-alias-allow-end */
-
 .about-constellation-figure {
   margin: 0;
   background: var(--entry);
@@ -393,16 +393,15 @@ kbd {
   display: block;
   width: 100%;
   height: auto;
-  min-height: 280px;
   background:
-    radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 55%),
+    radial-gradient(ellipse at 50% 45%, var(--ds-stop-3-tint), transparent 65%),
     var(--entry);
   border-radius: calc(var(--radius) - 2px);
   cursor: default;
 }
 
 .about-constellation-edge {
-  stroke: var(--border);
+  stroke: var(--ds-line-strong);
   stroke-width: 0.35;
   transition: stroke var(--ds-dur-fast) var(--ds-ease), stroke-opacity var(--ds-dur-fast) var(--ds-ease), stroke-width var(--ds-dur-fast) var(--ds-ease);
 }
@@ -438,10 +437,30 @@ kbd {
 }
 
 .about-constellation-label {
-  fill: var(--secondary);
-  font-size: 2.4px;
+  fill: var(--content);
+  /* Map units, so each width below keeps the words near 16px on screen. */
+  font-size: 5.1px;
+  transform: translateY(1.4px);
+  paint-order: stroke;
+  stroke: var(--entry);
+  stroke-width: 0.9px;
+  stroke-linejoin: round;
   pointer-events: none;
   transition: fill var(--ds-dur-fast) var(--ds-ease);
+}
+
+/* A phone map stops growing at 22rem; from 640px it fills the card. */
+.about-constellation-svg {
+  max-width: 22rem;
+  margin-inline: auto;
+}
+@media (min-width: 640px) {
+  .about-constellation-svg { max-width: none; }
+  .about-constellation-label { font-size: 3.15px; transform: none; }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .about-keys { display: none; }
 }
 
 .about-constellation-node:hover .about-constellation-dot,
@@ -462,8 +481,12 @@ kbd {
   fill: var(--primary);
 }
 
-.about-constellation-node.is-dimmed {
+/* Only the dot fades: a dimmed node's name stays readable. */
+.about-constellation-node.is-dimmed :is(.about-constellation-dot, .about-constellation-halo) {
   opacity: 0.28;
+}
+.about-constellation-node.is-dimmed .about-constellation-label {
+  fill: var(--ds-ink-muted);
 }
 
 .about-constellation-node.is-selected .about-constellation-dot {
@@ -543,7 +566,8 @@ kbd {
 }
 
 .about-node-detail-body code {
-  font-size: 0.82em;
+  white-space: nowrap;
+  font-size: 1em;
   color: var(--accent);
 }
 
@@ -565,7 +589,8 @@ kbd {
   color: var(--accent);
 }
 
-@media (max-width: 640px) {
+/* Below the desktop cut the map takes the full column, so its words stay legible. */
+@media not all and (min-width: 1024px) {
   .about-constellation-stage {
     grid-template-columns: 1fr;
   }
@@ -612,6 +637,11 @@ kbd {
 .about-skills-card h3 {
   font-size: var(--ds-fs-3);
   margin: 0;
+}
+
+/* These headings sit straight on their pills, with no head row between. */
+.about-skills-card h3 {
+  margin-bottom: var(--ds-space-3);
 }
 
 .about-skills-flag {
@@ -823,11 +853,19 @@ kbd {
   margin-bottom: 0;
 }
 
+/* Four buttons make two even rows on a phone, so none is left on its own. */
+@media not all and (min-width: 640px) {
+  .about-footer .about-ctas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .about-footer .about-cta {
+    justify-content: center;
+  }
+}
+
 @supports not (background: color-mix(in srgb, white 50%, black)) {
   .about-skills-web {
-    background: var(--entry);
-  }
-  .about-constellation-svg {
     background: var(--entry);
   }
 }

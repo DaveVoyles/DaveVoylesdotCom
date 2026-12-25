@@ -61,13 +61,14 @@ export const OBJECTS = {
 <circle class="s" cx="160" cy="108" r="12"/>`,
 
   "report-card": `
-<rect class="w" x="96" y="20" width="128" height="138" rx="10"/>
-<path class="a" d="M96 30a10 10 0 0 1 10-10h108a10 10 0 0 1 10 10v20H96z"/>
-<path d="M112 71h46M112 98h56M112 125h38"/>
-<path class="tick" d="M182 70l8 8 15-17M182 97l8 8 15-17"/>
-<path class="tick" d="M185 118l15 15M200 118l-15 15"/>
-<circle class="s" cx="224" cy="136" r="25"/>
-<path class="w" d="M224 121l4.4 9 9.9 1.4-7.2 7 1.7 9.9-8.8-4.7-8.8 4.7 1.7-9.9-7.2-7 9.9-1.4z"/>`,
+<rect class="w" x="66" y="34" width="172" height="118" rx="8"/>
+<path class="a" d="M66 42a8 8 0 0 1 8-8h156a8 8 0 0 1 8 8v20H66z"/>
+<path d="M66 92h172M66 122h172M126 62v90M164 62v90M202 62v90"/>
+<path d="M80 77h30M80 107h30M80 137h30"/>
+<g class="s"><circle cx="145" cy="77" r="8"/><circle cx="183" cy="107" r="8"/><circle cx="145" cy="137" r="8"/></g>
+<path class="a" d="M222 58l-10 36 14-7 8 13 5-38zM250 58l8 36-13-7-9 13-4-38z"/>
+<circle class="s" cx="236" cy="44" r="24"/>
+<path class="w" d="M236 30l4 9 10 1-7.500 7 2 10-8.500-5-8.500 5 2-10-7.500-7 10-1z"/>`,
 
   "telephone": `
 <path class="a" d="M112 78h96l30 66a9 9 0 0 1-8 13H90a9 9 0 0 1-8-13z"/>
@@ -219,11 +220,13 @@ export const OBJECTS = {
   "window": `
 <rect class="w" x="68" y="34" width="84" height="108" rx="4"/>
 <rect class="w" x="168" y="34" width="84" height="108" rx="4"/>
-<rect class="a" x="77" y="43" width="66" height="90"/>
-<rect class="s" x="177" y="43" width="66" height="90"/>
-<path d="M110 43v90M77 88h66M210 43v90M177 88h66"/>
+<rect x="77" y="43" width="66" height="90"/>
+<path class="a" d="M92 72h36l8 26H84z"/>
+<path d="M110 98v35M96 133h28M110 43v29"/>
+<rect class="k" x="177" y="43" width="66" height="90"/>
+<path class="l" d="M210 43v90M177 88h66"/>
 <path class="w" d="M60 142h100v11H60zM160 142h100v11H160z"/>
-<path d="M94 26v-6M110 26v-8M126 26v-6"/>`,
+<path class="tick" d="M110 26V16M84 28l-7-9M136 28l7-9M60 62H50M60 88H48M60 114H50"/>`,
 
   "clipboard": `
 <rect class="s" x="98" y="32" width="124" height="126" rx="10"/>

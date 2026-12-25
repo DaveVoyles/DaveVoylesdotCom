@@ -10,11 +10,12 @@ topics = ['Tech']
 stop = "brief"
 post_kind = "guide"
 cover_object = "folded-map"
+layout = "guide"
+video_coming = true
 [cover]
-image = '/images/posts/give-your-agent-a-map-drawn.svg'
-social = '/images/posts/give-your-agent-a-map-drawn-social.png'
-alt = 'Folded map on a pale blue background.'
-caption = "One map, three layers. The sheet closest to the work is the one that counts."
+image = "/images/posts/give-your-agent-a-map-drawn.svg"
+social = "/images/posts/give-your-agent-a-map-drawn-social.png"
+alt = "A folded map with a dotted route and a pin"
 +++
 
 People keep asking why my agents don't make stuff up as often as theirs do.
@@ -40,8 +41,20 @@ including Codex and Cursor. Claude Code runs the same play under its own
 name, CLAUDE.md, and a one-line import lets the two coexist. The format is
 stewarded as an open standard, so this isn't one vendor's trick.
 
-![One AGENTS.md file, read natively by most agent tools, with a one-line import bridge carrying it into Claude Code](/images/posts/give-your-agent-a-map-fig2-bridge.png)
-*One file, every tool. Most read it natively; Claude Code arrives by a one-line bridge.*
+{{< toggle title="One file, every tool" >}}
+{{< step label="Most tools" >}}
+`AGENTS.md` → Codex, Cursor, Aider and a growing list
+
+> Most read it natively.
+{{< /step >}}
+{{< step label="Claude Code" >}}
+`CLAUDE.md` holds one line: `@AGENTS.md`
+
+Claude Code reads `CLAUDE.md`, which imports the rest.
+
+> Claude Code arrives by a one-line bridge.
+{{< /step >}}
+{{< /toggle >}}
 
 ## The part most people miss: it layers
 
@@ -63,7 +76,56 @@ far.* My agents behave consistently across
 tools and sessions mostly because of this: every agent, everywhere, starts
 from the same map, with the local detail layered on top.
 
-![Three stacked layers of AGENTS.md files. Top: Global, which follows you everywhere, holding your voice, your preferences, and how you like work done. Middle: Project, one at the root of each repo or folder, holding what the project is, how it builds, and how it tests. Bottom: Nested, inside subfolders with their own rules, holding the local detail for that corner of the project. A rail down the side reads Near beats far](/images/posts/give-your-agent-a-map-fig1-layers.png)
+{{< toggle title="Near beats far" ask="Where is the agent working?" >}}
+{{< step label="At the project root" >}}
+Example
+
+- **project/**
+  - src/
+    - legacy/
+
+* Global\
+  indent with 2 spaces: Overridden
+* Project\
+  indent with 4 spaces: Wins
+* Nested\
+  indent with tabs: Does not apply
+
+> At the project root, Project beats Global: indent with 4 spaces.
+{{< /step >}}
+{{< step label="In the src folder" >}}
+Example
+
+- project/
+  - **src/**
+    - legacy/
+
+* Global\
+  indent with 2 spaces: Overridden
+* Project\
+  indent with 4 spaces: Wins
+* Nested\
+  indent with tabs: Does not apply
+
+> In the src folder, Project still wins: indent with 4 spaces.
+{{< /step >}}
+{{< step label="In src/legacy" >}}
+Example
+
+- project/
+  - src/
+    - **legacy/**
+
+* Global\
+  indent with 2 spaces: Overridden
+* Project\
+  indent with 4 spaces: Overridden
+* Nested\
+  indent with tabs: Wins
+
+> In src/legacy, the Nested file is closest, so it wins: indent with tabs.
+{{< /step >}}
+{{< /toggle >}}
 
 *Three layers: global at the top, then the project, then the nested file in the folder you are working in. Every layer applies, and the closest one wins.*
 
@@ -111,7 +173,24 @@ less, ask better questions, and waste less of the usage you pay for
 wandering around. (Agents meter that usage in tokens, the units of text
 they read and write.)
 
-![A three-step loop: the same mistake twice earns one line in the file, the next run reads it and the mistake stops, and stale lines get pruned](/images/posts/give-your-agent-a-map-fig3-failures.png)
+{{< stepper title="The file grows from failures" >}}
+{{< step label="Mistake twice" >}}
+One short rule goes into the file, in your words.
+
+> The same mistake twice earns one line in the file.
+{{< /step >}}
+{{< step label="Next run" >}}
+The mistake stops happening, quietly, every run after.
+
+> The next run reads it and the mistake stops.
+{{< /step >}}
+{{< step label="Prune" >}}
+stale line → deleted
+
+> Stale lines get pruned.
+{{< /step >}}
+{{< /stepper >}}
+
 *The file grows from failures, one earned line at a time, and gets pruned as it grows.*
 
 ## Steal this
@@ -119,7 +198,8 @@ they read and write.)
 Start with the folder your agents touch most. Drop this in, fill in the
 brackets, and you're done in five minutes:
 
-```markdown
+{{< deeper title="The starter file" id="starter-file" open="true" >}}
+```markdown {class="copy" title="AGENTS.md"}
 # AGENTS.md
 
 ## What this folder is
@@ -140,6 +220,7 @@ brackets, and you're done in five minutes:
 - [Naming or format conventions]
 - [Where finished work goes]
 ```
+{{< /deeper >}}
 
 Three lines filled in beats a perfect system nobody starts.
 
@@ -148,7 +229,8 @@ Three lines filled in beats a perfect system nobody starts.
 Nothing above requires a software project. Here is the same shape filled in
 for a video folder:
 
-```markdown
+{{< deeper title="The file for a video folder" id="video-folder-file" >}}
+```markdown {class="copy" title="AGENTS.md"}
 # AGENTS.md
 
 ## What this folder is
@@ -164,11 +246,14 @@ Raw footage, scripts, and finished videos. One subfolder per video.
 - Drafts go in scripts/; only I move a video to finished/
 - Captions on every export
 ```
+{{< /deeper >}}
 
 Same map, no code anywhere in it. A household admin folder, a research
 folder, a folder of family photos with rules about what never gets shared:
 the shape holds, because the agent's problem is the same in every folder.
 It does not know your rules until you write them down once.
+
+{{< in-your-tool claude="Claude Code uses its own name, `CLAUDE.md`. A one-line import inside `CLAUDE.md`, `@AGENTS.md`, lets the two coexist." codex="Codex reads `AGENTS.md` natively." cursor="Cursor reads `AGENTS.md` natively." >}}
 
 ## The takeaway
 
@@ -177,6 +262,10 @@ will keep getting better, but a smarter new hire still needs the tour, and
 the tour takes you five minutes, once, and pays off on every run after.
 
 Put a map in one folder today. Then, when it works, layer the next one.
+
+{{< try-it >}}
+Start with the folder your agent touches most. Add the starter file, fill in three lines, and run your next task there.
+{{< /try-it >}}
 
 ---
 

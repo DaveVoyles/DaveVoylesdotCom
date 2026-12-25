@@ -15,7 +15,6 @@ cover_object = "dominoes"
 image = '/images/posts/merging-one-change-closed-the-next-drawn.svg'
 social = '/images/posts/merging-one-change-closed-the-next-drawn-social.png'
 alt = "Falling dominoes on a pale amber background."
-caption = "In our run, the earlier change merged and its branch was removed, and then the waiting change closed. GitHub documents that this situation should be handled automatically, so this shows what we saw, not a general rule."
 +++
 
 The merge log said everything had gone fine. A reviewed change had been merged, the tool had tidied up after it, and then the next change in line closed. A real piece of work had to be rebuilt, and the only thing that had happened was a successful merge.

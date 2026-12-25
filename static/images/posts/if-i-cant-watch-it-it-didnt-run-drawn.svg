@@ -11,10 +11,12 @@ g.art{fill:none;stroke:#0a2540;stroke-width:3;stroke-linecap:round;stroke-linejo
 <g class="art">
 <rect class="w" x="68" y="34" width="84" height="108" rx="4"/>
 <rect class="w" x="168" y="34" width="84" height="108" rx="4"/>
-<rect class="a" x="77" y="43" width="66" height="90"/>
-<rect class="s" x="177" y="43" width="66" height="90"/>
-<path d="M110 43v90M77 88h66M210 43v90M177 88h66"/>
+<rect x="77" y="43" width="66" height="90"/>
+<path class="a" d="M92 72h36l8 26H84z"/>
+<path d="M110 98v35M96 133h28M110 43v29"/>
+<rect class="k" x="177" y="43" width="66" height="90"/>
+<path class="l" d="M210 43v90M177 88h66"/>
 <path class="w" d="M60 142h100v11H60zM160 142h100v11H160z"/>
-<path d="M94 26v-6M110 26v-8M126 26v-6"/>
+<path class="tick" d="M110 26V16M84 28l-7-9M136 28l7-9M60 62H50M60 88H48M60 114H50"/>
 </g>
 </svg>

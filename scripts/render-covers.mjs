@@ -35,7 +35,7 @@ export function coverSvg(stop, object, { social = false } = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" ${size}>
 <style>
 g.art{fill:none;stroke:${ink};stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.w{fill:${white}}.a{fill:${fill}}.s{fill:${shade}}.k{fill:${ink};stroke:none}.l{stroke:${white}}
+.w{fill:${white}}.a{fill:${fill}}.s{fill:${shade}}.k{fill:${ink};stroke:none}${OBJECTS[object].includes('class="l"') ? `.l{stroke:${white}}` : ""}
 .tick{stroke:${shade};stroke-width:5}.route{stroke:${shade};stroke-width:6;stroke-dasharray:10 9}
 </style>
 <rect width="320" height="180" fill="${tint}"/>

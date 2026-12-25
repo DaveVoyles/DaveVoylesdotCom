@@ -1,5 +1,6 @@
 # History
 
+- 2026-12-24: [Claude MBP-2] Published the rebuilt stop 2 guide, "Give Your Agent a Map" (plan 0009 card D22), on Dave's go ("Publish stop 2"): guide layout, three operable figures in place of three images, two starter-file fold-outs, in-your-tool and try-it boxes, drawn cover; published sentences unchanged.
 - 2026-12-24: Guide kit gained a `sorter` shortcode ("safe or not yet"): native fold-outs, no script, fixture tests and a placeholder demo entry.
 - 2026-09-21: Draft PR #181 nit — strip stock Archify role legend on `two-brains-bender-maya-decision-table.png`; legend is Human / Bender (indigo) / Maya (magenta) only. Skip-vs-steal copy unchanged. Left `draft = true`. Did not merge.
 - 2026-09-21: Draft PR #181 tip — deleted D5 two-surfaces; kept Dave decision PNG; markdown comparison table → rich Archify `two-brains-bender-maya-decision-table.png`; cadence so Decision is not two images. Left `draft = true`. Did not merge.

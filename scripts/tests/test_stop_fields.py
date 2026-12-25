@@ -183,6 +183,12 @@ class Covers(unittest.TestCase):
             with self.subTest(name):
                 self.assertIn("cover", self.errors(post, files))
 
+    def test_a_trailing_comment_on_a_cover_line_is_not_part_of_the_value(self):
+        for yaml in (False, True):
+            with self.subTest(yaml=yaml):
+                post = covered("a", yaml=yaml).replace('drawn.svg"', 'drawn.svg"  # the drawing')
+                self.assertEqual(self.errors(post), "")
+
     def test_a_second_picture_in_the_cover_block_fails(self):
         for key in ("mobile", "still", "mobile_still"):
             with self.subTest(key):

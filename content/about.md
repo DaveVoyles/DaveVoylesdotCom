@@ -158,7 +158,9 @@ github = "https://github.com/davevoyles"
 # it as "how my agent fleet works," not "what jobs I've held."
 [about.constellation]
 title = "My agent production system"
-subtitle = "A map of how I run multi-agent work in production — not a résumé timeline. Click a node for what it does; hover a skill pill to highlight a layer. Keys 1–4 filter clusters; Esc clears."
+subtitle = "A map of how I run multi-agent work in production — not a résumé timeline. Click a node for what it does; hover a skill pill to highlight a layer."
+# Shown after the subtitle, and hidden on touch screens.
+subtitle_keys = "Keys 1–4 filter clusters; Esc clears."
 
 [[about.constellation.nodes]]
 id = "orchestrator"
@@ -220,8 +222,8 @@ detail = "Automated checks before merge: tests, lint, claim safety, policy gates
 id = "mcp"
 label = "MCP"
 cluster = "agents"
-x = 65
-y = 58
+x = 68
+y = 59
 detail = "Model Context Protocol interfaces — structured tools so agents share one contract for vault search, boards, and external systems instead of ad-hoc scrapes."
 
 [[about.constellation.nodes]]
@@ -236,8 +238,8 @@ detail = "20+ containers on the homelab host: agents, runners, media, dashboards
 id = "azure"
 label = "Azure / ADO"
 cluster = "production"
-x = 38
-y = 78
+x = 34
+y = 81
 detail = "Cloud and delivery surface: Azure services plus GitHub/ADO-style pipelines. Where platform work leaves the laptop and meets real SLAs."
 
 [[about.constellation.nodes]]

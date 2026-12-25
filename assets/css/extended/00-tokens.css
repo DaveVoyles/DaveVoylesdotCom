@@ -130,6 +130,7 @@
   /* radius (site identity) */
   --ds-radius-sm: 4px;
   --ds-radius-md: 8px;
+  --ds-radius-lg: 14px; /* cards, rows and plates */
   --ds-radius-full: 999px;
 
   /* motion: the brief's easing, no overshoot */

@@ -69,7 +69,7 @@ def cover_fields(text):
         elif inside and (TOML_TABLE.match(line) if toml else re.match(r"\S", line)):
             inside = False
         elif inside:
-            m = re.match(r"""\s*([\w-]+)\s*[=:]\s*(["']?)(.*?)\2\s*$""", line)
+            m = re.match(r"""\s*([\w-]+)\s*[=:]\s*(["']?)(.*?)\2\s*(?:#.*)?$""", line)
             if m:
                 fields[m[1].lower()] = m[3]
     return fields
