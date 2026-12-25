@@ -206,6 +206,10 @@ document.addEventListener('keydown', (event) => {
     const isInSearchBox = searchBox?.contains(active);
 
     if (key === 'Escape') {
+        // In the Ctrl/Cmd-K palette, Escape closes the palette and nothing else.
+        if (active?.closest('#cmdk')) {
+            return;
+        }
         reset();
         return;
     }

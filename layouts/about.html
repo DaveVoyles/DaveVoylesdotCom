@@ -106,7 +106,7 @@
     <div class="about-section-head">
       <h2 id="about-constellation-title">{{ .title }}</h2>
       {{- with .subtitle }}
-      <p class="about-section-sub">{{ . }}</p>
+      <p class="about-section-sub">{{ . }}{{ with $a.constellation.subtitle_keys }} <span class="about-keys">{{ . }}</span>{{ end }}</p>
       {{- end }}
     </div>
     {{- partial "about-constellation.html" . }}

@@ -541,13 +541,16 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
   display: inline-flex;
   align-items: center;
   min-height: 48px;
-  padding: 0 var(--ds-space-5);
+  padding: 0 var(--ds-space-4);
   border: 1px solid var(--ds-line-strong);
   border-radius: var(--ds-radius-full);
   background: var(--ds-surface);
   color: var(--ds-ink);
   font-size: var(--ds-fs-3);
   font-weight: 600;
+}
+@media (min-width: 640px) {
+  .onward a { padding: 0 var(--ds-space-5); }
 }
 .onward a:hover { border-color: var(--ds-primary); color: var(--ds-link-hover); }
 .onward a.onward-main { border-color: var(--ds-btn); background: var(--ds-btn); color: var(--ds-on-btn); }

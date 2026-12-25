@@ -94,7 +94,7 @@ kbd {
 
 /* ds-alias-allow-begin */
 .about-page {
-  --radius: 14px; /* the cards and rows on every other page */
+  --radius: var(--ds-radius-lg); /* the cards and rows on every other page */
 }
 /* ds-alias-allow-end */
 
@@ -197,6 +197,14 @@ kbd {
   font-weight: 700;
 }
 
+/* Between the cuts each sentence of the headline keeps to one line. */
+@media (min-width: 640px) {
+  .about-headline { font-size: var(--ds-fs-title-long); }
+}
+@media (min-width: 1024px) {
+  .about-headline { font-size: var(--ds-fs-title); }
+}
+
 .about-headline-main {
   display: block;
   color: var(--primary);
@@ -260,14 +268,19 @@ kbd {
   max-width: 42rem;
 }
 
-@media (max-width: 640px) {
+@media not all and (min-width: 1024px) {
   .about-hero-main {
     flex-direction: column;
   }
 }
 
+/* A dark film on the light page: an inset plate, like the older pictures. */
 .about-film {
-  margin: 0 0 calc(var(--gap) * 1.5);
+  max-width: 44rem;
+  margin: 0 auto calc(var(--gap) * 1.5);
+  padding: var(--ds-space-3);
+  border-radius: var(--radius);
+  background: var(--ds-plate);
 }
 
 .about-film video {
@@ -275,8 +288,7 @@ kbd {
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--ds-radius-md);
   background: var(--ds-plate);
 }
 
@@ -428,7 +440,7 @@ kbd {
 .about-constellation-label {
   fill: var(--content);
   /* Map units, so each width below keeps the words near 16px on screen. */
-  font-size: 4.8px;
+  font-size: 5.1px;
   transform: translateY(1.4px);
   paint-order: stroke;
   stroke: var(--entry);
@@ -445,7 +457,11 @@ kbd {
 }
 @media (min-width: 640px) {
   .about-constellation-svg { max-width: none; }
-  .about-constellation-label { font-size: 3px; transform: none; }
+  .about-constellation-label { font-size: 3.15px; transform: none; }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .about-keys { display: none; }
 }
 
 .about-constellation-node:hover .about-constellation-dot,
@@ -466,8 +482,12 @@ kbd {
   fill: var(--primary);
 }
 
-.about-constellation-node.is-dimmed {
+/* Only the dot fades: a dimmed node's name stays readable. */
+.about-constellation-node.is-dimmed :is(.about-constellation-dot, .about-constellation-halo) {
   opacity: 0.28;
+}
+.about-constellation-node.is-dimmed .about-constellation-label {
+  fill: var(--ds-ink-muted);
 }
 
 .about-constellation-node.is-selected .about-constellation-dot {
@@ -618,6 +638,11 @@ kbd {
 .about-skills-card h3 {
   font-size: var(--ds-fs-3);
   margin: 0;
+}
+
+/* These headings sit straight on their pills, with no head row between. */
+.about-skills-card h3 {
+  margin-bottom: var(--ds-space-3);
 }
 
 .about-skills-flag {
