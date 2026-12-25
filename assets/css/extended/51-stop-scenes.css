@@ -14,7 +14,10 @@
 }
 .stop-scene > .scene-art { position: relative; inset: auto; aspect-ratio: 16 / 9; }
 .stop-scene > .motion-btn { bottom: var(--ds-space-2); right: var(--ds-space-2); }
-.guide > .stop-scene { margin-bottom: var(--ds-space-5); }
+.guide > .stop-scene,
+.guide > .guide-scene { margin: 0 0 var(--ds-space-5); }
+/* a drawn cover's caption, moved under the scene that took its place */
+.guide-scene > figcaption { margin-top: var(--ds-space-2); font-size: var(--ds-fs-3); text-align: center; color: var(--ds-ink-muted); }
 
 .stop-scene > .scene-art > span,
 .stop-scene > .scene-art > span > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
@@ -62,7 +65,7 @@
 .scene-art--brief[data-scene-level="lite"] .l-ring { transform-origin: 64.9% 41.6%; animation: scene-ring 1.6s ease-out infinite; }
 
 /* stops 3 and 4 move up and down only, which holds in a box wider than the drawing */
-.scene-art--remember[data-scene-level="lite"] .l-note { animation: scene-file 1.7s ease-in-out infinite alternate; }
+.scene-art--remember[data-scene-level="lite"] .l-note { animation: scene-file 4s ease-in-out infinite; }
 .scene-art--remember[data-scene-level="lite"] .l-chat-1 { animation: scene-fade 4s linear -1.6s infinite; }
 .scene-art--remember[data-scene-level="lite"] .l-chat-2 { animation: scene-fade 4s linear -2.2s infinite; }
 .scene-art--equip[data-scene-level="lite"] .l-tool-1 { animation: scene-rise 1.8s ease-in-out infinite alternate; }
@@ -73,9 +76,10 @@
 .stop-scene > .scene-art[data-scene-level="lite"][data-scene-state] > span { animation-play-state: paused; }
 .stop-scene > .scene-art[data-scene-level="lite"][data-scene-state="playing"] > span { animation-play-state: running; }
 
+/* at rest, down the gutter behind the pages, a moment there, and back */
 @keyframes scene-file {
-  from { transform: translateY(-2%); }
-  to { transform: translateY(5%); }
+  0%, 15%, 90%, 100% { transform: translateY(0); }
+  45%, 60% { transform: translateY(26.4%); }
 }
 
 /* 40% of the way is where the picture at rest has the bubble */

@@ -1,6 +1,6 @@
 // The stop scenes' full level (plan 0009 D18, D19): over many frames every
 // painted point stays inside the picture's viewBox, and the drawing sits in the
-// middle of it. A stand-in canvas records what each scene draws.
+// middle of its height. A stand-in canvas records what each scene draws.
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -10,31 +10,32 @@ const STOPS = readdirSync(new URL("assets/js/scenes/", ROOT))
   .map((file) => file.replace(/\.js$/, ""))
   .filter((id) => existsSync(new URL(`layouts/partials/scenes/${id}.html`, ROOT)) && id !== "backdrop");
 
-// The top and bottom of everything painted in 40 seconds of one scene.
-async function extent(id, box) {
-  let top = Infinity;
-  let bottom = -Infinity;
+const markup = (id) => readFileSync(new URL(`layouts/partials/scenes/${id}.html`, ROOT), "utf8");
+const viewBoxes = (id) => new Set([...markup(id).matchAll(/viewBox="([^"]+)"/g)].map((match) => match[1]));
+const viewBox = (id) => {
+  const [x, y, width, height] = [...viewBoxes(id)][0].split(" ").map(Number);
+  return { x, y, width, height };
+};
+
+// Every fill and stroke of 40 seconds of one scene, frame by frame.
+async function record(id) {
+  const frames = [];
   let path = [];
-  // Faint washes, such as stop 2's ribbon band, run off the picture on purpose.
-  const paint = () => {
-    if (g.globalAlpha <= 0.2) return;
-    for (const y of path) {
-      top = Math.min(top, y);
-      bottom = Math.max(bottom, y);
-    }
+  const paint = (colour) => {
+    frames.at(-1).push({ points: path, colour, alpha: g.globalAlpha, width: g.lineWidth });
   };
   const g = {
     globalAlpha: 1,
     beginPath: () => (path = []),
-    moveTo: (x, y) => path.push(y),
-    lineTo: (x, y) => path.push(y),
-    bezierCurveTo: (a, b, c, d, x, y) => path.push(b, d, y),
-    arc: (x, y, r) => path.push(y - r, y + r),
-    ellipse: (x, y, rx, ry) => path.push(y - ry, y + ry),
-    fill: paint,
-    stroke: paint,
+    moveTo: (x, y) => path.push([x, y]),
+    lineTo: (x, y) => path.push([x, y]),
+    bezierCurveTo: (a, b, c, d, x, y) => path.push([a, b], [c, d], [x, y]),
+    arc: (x, y, r) => path.push([x - r, y - r], [x + r, y + r]),
+    ellipse: (x, y, rx, ry) => path.push([x - rx, y - ry], [x + rx, y + ry]),
+    fill: () => paint(g.fillStyle),
+    stroke: () => paint(g.strokeStyle),
+    fillRect: () => frames.push([]), // each frame starts by painting its ground
     closePath() {},
-    fillRect() {},
     setLineDash() {},
     setTransform() {},
   };
@@ -47,33 +48,71 @@ async function extent(id, box) {
   globalThis.cancelAnimationFrame = () => {};
 
   const { default: scene } = await import(new URL(`assets/js/scenes/${id}.js`, ROOT));
+  const box = viewBox(id);
   const art = { clientWidth: 640, clientHeight: 360, append() {}, querySelector: () => ({ viewBox: { baseVal: box } }) };
   const control = scene(art, { lost() {} });
   control.play();
   for (let frame = 1; frame <= 800; frame++) next(frame * 50);
   control.destroy();
-  return { top, bottom };
+  return frames;
 }
+
+// The lowest and highest of one axis; a whole run is too many points to spread into Math.min.
+const spread = (points, axis) =>
+  points.reduce(([low, high], p) => [Math.min(low, p[axis]), Math.max(high, p[axis])], [Infinity, -Infinity]);
 
 test("every stop with a scene is checked", () => {
   assert.deepEqual(STOPS.toSorted(), ["brief", "equip", "meet", "remember"]);
 });
 
 for (const id of STOPS) {
-  const html = readFileSync(new URL(`layouts/partials/scenes/${id}.html`, ROOT), "utf8");
-  const boxes = new Set([...html.matchAll(/viewBox="([^"]+)"/g)].map((match) => match[1]));
-  const [x, y, width, height] = [...boxes][0].split(" ").map(Number);
+  const { x, y, width, height } = viewBox(id);
 
   test(`${id}: every layer shares one 16:9 viewBox`, () => {
-    assert.equal(boxes.size, 1);
+    assert.equal(viewBoxes(id).size, 1);
     assert.ok(Math.abs(width / height - 16 / 9) < 0.001);
   });
 
   test(`${id}: no frame is cut, and the drawing sits in the middle`, async () => {
-    const { top, bottom } = await extent(id, { x, y, width, height });
-    const above = top - y;
-    const below = y + height - bottom;
-    assert.ok(above >= 4 && below >= 4, `margins above ${above.toFixed(1)}, below ${below.toFixed(1)}`);
-    assert.ok(Math.abs(above - below) <= 24, `margins above ${above.toFixed(1)}, below ${below.toFixed(1)}`);
+    // Faint washes, such as stop 2's ribbon band, run off the picture on purpose,
+    // and so does the 1.5 wide line along that band's top edge.
+    const points = (await record(id)).flat()
+      .filter((shape) => shape.alpha > 0.2 && !(shape.width === 1.5 && shape.points.length === 2))
+      .flatMap((shape) => shape.points);
+    const [left, right] = spread(points, 0);
+    const [top, bottom] = spread(points, 1);
+    const margins = { left: left - x, right: x + width - right, above: top - y, below: y + height - bottom };
+    const shown = Object.entries(margins).map(([side, gap]) => `${side} ${gap.toFixed(1)}`).join(", ");
+    assert.ok(Object.values(margins).every((gap) => gap >= 4), `margins: ${shown}`);
+    // Only the height is centred: the bottom right is left clear for the pause button.
+    assert.ok(Math.abs(margins.above - margins.below) <= 24, `margins: ${shown}`);
   });
 }
+
+test("meet: the sparks face the viewer, never edge-on", async () => {
+  // the sparks are the four-cornered shapes outlined 2.2 wide
+  const sparks = (await record("meet")).flat().filter((shape) => shape.width === 2.2 && shape.points.length === 4);
+  assert.ok(sparks.length > 0);
+  const thinnest = Math.min(...sparks.map(({ points }) => {
+    const [left, right] = spread(points, 0);
+    const [top, bottom] = spread(points, 1);
+    return (right - left) / (bottom - top);
+  }));
+  assert.ok(thinnest >= 0.6, `a spark gets as thin as ${thinnest.toFixed(2)} of its height`);
+});
+
+test("remember: the note slides down behind the pages and comes back", async () => {
+  // the note's ribbon is its five-cornered fill; a page has eighteen points
+  const frames = (await record("remember")).map((shapes) => ({
+    ribbon: shapes.findIndex((shape) => shape.colour === "--ds-stop-text" && shape.points.length === 5),
+    page: shapes.findIndex((shape) => shape.colour === "--ds-surface" && shape.points.length === 18),
+    shapes,
+  }));
+  assert.ok(frames.every(({ ribbon, page }) => ribbon >= 0 && ribbon < page), "the pages are painted over the note");
+  const tops = frames.map(({ ribbon, shapes }) => spread(shapes[ribbon].points, 1)[0]);
+  assert.ok(Math.min(...tops) < 32, `highest ${Math.min(...tops).toFixed(1)}`);
+  assert.ok(Math.max(...tops) > 80, `lowest ${Math.max(...tops).toFixed(1)}`);
+  // lite: the same order of layers
+  const layers = markup("remember");
+  assert.ok(layers.indexOf('class="l-note"') < layers.indexOf('class="l-pages"'), "the lite note lies under the pages");
+});

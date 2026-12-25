@@ -27,6 +27,7 @@ FIXTURE = {
     "check-guide": post("check-guide", "check", "guide"),
     "brief-story": post("brief-story", "brief", "story"),
     "remember-guide": post("remember-guide", "remember", "guide", cover='caption = "Mine"\n'),
+    "photo": post("photo", "remember", "guide", cover='caption = "Mine"\n').replace("-drawn.svg", ".png"),
 }
 
 
@@ -65,15 +66,24 @@ class StopScenes(unittest.TestCase):
         self.assertNotIn("data-phone-passed", html)
         self.assertNotIn("entry-cover", html)
 
-    def test_a_captioned_cover_stays(self):
+    def test_a_captioned_drawn_cover_gives_way_and_its_words_stay_under_the_scene(self):
         html = self.main(self.off, "posts/captioned")
         self.assertEqual(self.scenes(html), ["meet"])
+        self.assertNotIn("entry-cover", html)
+        self.assertNotIn("captioned-drawn.svg", html)
+        self.assertRegex(html, r'(?s)data-scene="meet".*<figcaption>Mine</figcaption>\s*</figure>')
+
+    def test_a_cover_that_is_not_drawn_stays(self):
+        html = self.main(self.off, "posts/photo")
+        self.assertEqual(self.scenes(html), ["remember"])
         self.assertIn("entry-cover", html)
+        self.assertEqual(html.count("<figcaption>Mine</figcaption>"), 1)
 
     def test_stop_3s_guide_and_stop_4s_page_get_their_scenes(self):
         html = self.main(self.off, "posts/remember-guide")
         self.assertEqual(self.scenes(html), ["remember"])
-        self.assertIn("entry-cover", html)
+        self.assertNotIn("entry-cover", html)
+        self.assertIn("<figcaption>Mine</figcaption>", html)
         equip = self.main(self.on, "stops/equip")
         self.assertEqual(self.scenes(equip), ["equip"])
         self.assertIn('data-scene-src="/js/scenes/equip.', equip)

@@ -53,6 +53,18 @@ function draw(view, t) {
   g.globalAlpha = 1;
 
   view.face(lay(COVER, -7), colour.stop, { shade: false });
+
+  // The note, painted before the pages so they hide it as it slides down into
+  // the gutter: it rests above the book, is filed, and comes back.
+  const part = (t / 4) % 1;
+  const ease = (x) => x * x * (3 - 2 * x);
+  const filed = ease(Math.max(0, Math.min(1, (part - 0.15) / 0.3, (0.9 - part) / 0.3)));
+  const swing = 0.35 * Math.sin(t * 0.9) * (1 - filed);
+  const note = (x, y, z = 0) => [160 + (x - 160) * Math.cos(swing), y + 58 * filed, (x - 160) * Math.sin(swing) - 24 * (1 - filed) + z];
+  view.slab([[132, 26], [188, 26], [188, 78], [132, 78]].map(([x, y]) => note(x, y)), 6, colour.surface, colour.surface);
+  view.face([[167, 26], [181, 26], [181, 50], [174, 44], [167, 50]].map(([x, y]) => note(x, y, -1)), colour.text, { shade: false });
+  [[142, 44, 16], [142, 56, 20], [142, 66, 34]].forEach(([x, y, long]) => view.line([note(x, y, -1), note(x + long, y, -1)], colour.ink, 2.6));
+
   [PAGE, mirror(PAGE)].forEach((page) => view.face(lay(page), colour.surface, { shade: false }));
   view.line([on(160, 98, 1), on(160, 166, 1)], colour.ink, 2.6);
   WRITING.forEach(([curve, stroke, width, alpha]) => view.line(lay(bezier(...curve), 1), colour[stroke], width, { alpha }));
@@ -67,14 +79,6 @@ function draw(view, t) {
     view.line(flat([...outline, outline[0]]), colour.ink, 2.4, { dash: [7, 6], alpha });
     dots.forEach((x) => view.line(flat([[x, y], [x + 0.01, y]]), colour.ink, radius * 2, { alpha }));
   });
-
-  // The note sinks towards the page it is filed on, and comes up again.
-  const down = 6 * (1 - Math.cos(t * 1.9)) - 3;
-  const swing = 0.35 * Math.sin(t * 0.9);
-  const note = (x, y, z = 0) => [160 + (x - 160) * Math.cos(swing), y + down, (x - 160) * Math.sin(swing) - 24 + z];
-  view.slab([[132, 26], [188, 26], [188, 78], [132, 78]].map(([x, y]) => note(x, y)), 6, colour.surface, colour.surface);
-  view.face([[167, 26], [181, 26], [181, 50], [174, 44], [167, 50]].map(([x, y]) => note(x, y, -1)), colour.text, { shade: false });
-  [[142, 44, 16], [142, 56, 20], [142, 66, 34]].forEach(([x, y, long]) => view.line([note(x, y, -1), note(x + long, y, -1)], colour.ink, 2.6));
 }
 
 export default (art, hooks) => mount(art, hooks, draw, 0.3);

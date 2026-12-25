@@ -2,10 +2,19 @@
        be true is filed into it, while two chat bubbles fade away. The picture at
        rest (the still level) and, moved by CSS, the lite level.
        assets/js/scenes/remember.js draws the same composition in 3D. Lite moves
-       layers up and down only, so nothing drifts sideways in a wider box. */ -}}
+       layers up and down only, so nothing drifts sideways in a wider box. The
+       note lies between the cover and the pages, so the pages hide it as it
+       slides into the gutter. */ -}}
 <span><svg viewBox="-35 -10 390 219.375" focusable="false">
   <ellipse class="sc-shade" cx="160" cy="173" rx="108" ry="7"/>
   <path class="sc-a" d="M62 96C96 84 136 88 160 100C184 88 224 84 258 96V166C224 156 186 160 160 174C134 160 96 156 62 166Z"/>
+</svg></span>
+<span class="l-note"><svg viewBox="-35 -10 390 219.375" focusable="false">
+  <rect class="sc-w" x="132" y="26" width="56" height="52" rx="7"/>
+  <path class="sc-s" d="M167 26v24l7-6 7 6V26z"/>
+  <path class="sc-line" d="M142 44h16M142 56h20M142 66h34"/>
+</svg></span>
+<span class="l-pages"><svg viewBox="-35 -10 390 219.375" focusable="false">
   <path class="sc-w" d="M160 98C136 84 100 82 72 90V156C100 150 136 152 160 166Z"/>
   <path class="sc-w" d="M160 98C184 84 220 82 248 90V156C220 150 184 152 160 166Z"/>
   <path class="sc-road" d="M88 108c18-4 36-3 54 3M88 123c18-4 36-3 54 3M88 138c14-3 26-2 38 1M180 142c16-4 34-4 52-1"/>
@@ -19,9 +28,4 @@
 <span class="l-chat-2"><svg viewBox="-35 -10 390 219.375" focusable="false">
   <path class="sc-bubble" d="M232 24h40q9 0 9 9v13q0 9-9 9h-8v10l-11-10h-21q-9 0-9-9V33q0-9 9-9z"/>
   <circle class="sc-k" cx="238" cy="40" r="2.5"/><circle class="sc-k" cx="252" cy="40" r="2.5"/><circle class="sc-k" cx="266" cy="40" r="2.5"/>
-</svg></span>
-<span class="l-note"><svg viewBox="-35 -10 390 219.375" focusable="false">
-  <rect class="sc-w" x="132" y="26" width="56" height="52" rx="7"/>
-  <path class="sc-s" d="M167 26v24l7-6 7 6V26z"/>
-  <path class="sc-line" d="M142 44h16M142 56h20M142 66h34"/>
 </svg></span>

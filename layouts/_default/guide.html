@@ -29,13 +29,23 @@
   </header>
 
   {{- /* The stop's scene tops its guide (plan 0009 D18), with params.guideMap on
-         or off. It takes a drawn cover's place, which is the same object; any
-         other cover, or one with a caption, stays. */}}
+         or off. It takes a drawn cover's place, which is the same object, and
+         that cover's caption moves under it; any other cover stays. */}}
   {{- $scene := "" }}
   {{- if eq .Params.post_kind "guide" }}{{ with .Params.stop }}{{ $scene = partial "stop-scene.html" . }}{{ end }}{{ end }}
-  {{- $scene | safeHTML }}
   {{- $isHidden := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
-  {{- if not (and (findRE "scene-art" $scene) (strings.HasSuffix (.Param "cover.image" | default "") "-drawn.svg") (not (.Param "cover.caption"))) }}
+  {{- $swap := and (findRE "scene-art" $scene) (strings.HasSuffix (.Param "cover.image" | default "") "-drawn.svg") }}
+  {{- $caption := "" }}
+  {{- if and $swap (not $isHidden) }}{{ $caption = .Params.cover.caption }}{{ end }}
+  {{- with $caption }}
+  <figure class="guide-scene">
+    {{- $scene | safeHTML }}
+    <figcaption>{{ . | markdownify }}</figcaption>
+  </figure>
+  {{- else }}
+  {{- $scene | safeHTML }}
+  {{- end }}
+  {{- if not $swap }}
   {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $isHidden) }}
   {{- end }}
 
