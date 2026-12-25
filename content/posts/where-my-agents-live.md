@@ -34,8 +34,6 @@ The small computer is a Mac Mini M4. It does the thinking, the heavier programs 
 
 *The Mini does the thinking. The storage box holds the files, the front door, and the downloads that have to stay in a tunnel.*
 
-This is part 3 of the [series on how I run that system](/posts/agent-production-system/). The part before it is [why a person still has the last say](/posts/human-approval-merge-button/).
-
 ## Why the split matters
 
 Without a place to run, "many helpers" is one laptop session, one key, and one person watching a terminal.

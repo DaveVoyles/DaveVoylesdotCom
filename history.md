@@ -1,5 +1,6 @@
 # History
 
+- 2026-12-25: [Claude MBP-2] Removed the "part N" and "Previous" sentences from four posts (human approval, where my agents live, what Xbox taught me, claim safety) on Dave's word ("Change nothing else in them"); logged in docs/design/0009-removed-captions.md.
 - 2026-12-25: [Claude MBP-2] Published the stop 8 guide, "Let It Run" (plan 0009 card D15), dated today, on Dave's go ("Publish stop 4 and stop 8."): guide layout with four switches, a toggle and a night slider, three fold-outs, in-your-tool and try-it boxes, and a drawn lantern cover. On his word the all-four-on line reads "All four on: it can run while you are away." and "one lane" is cut. The stop 8 scene's clock now beats inside the gable (issue 363). A shared guide style changed with it: a stepper or slider with four or six step names no longer leaves one alone on a row, in every guide.
 - 2026-12-25: [Claude MBP-2] The stop 7 story pictures are redrawn as figures (plan 0009 card D30): 25 pictures in seven posts, published sentences and captions unchanged.
 - 2026-12-25: [Claude MBP-2] Published the stop 1 guide, "Meet Your Agent" (plan 0009 card D13), dated today, on Dave's go ("Publish stop 1, dated today."), with the real-desk passage in his own wording; the shared guide styles changed with it, so the other guides' steppers, captions, fold-outs, panels and headlines move too.
