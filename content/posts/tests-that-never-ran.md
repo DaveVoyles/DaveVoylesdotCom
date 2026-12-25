@@ -28,15 +28,16 @@ Picture a building inspector who walks the halls with a clipboard, ticks every r
 {{< once title="The board can be quiet while a case fails off it." >}}
 Listed checks pass. The unscheduled ticket never joins them.
 
-- **CI board**\
-  **All green**
+- **CI board** {verified}\
+  **All green** {verified}
     - lint: pass
     - types: pass
     - unit: pass
     - build: pass
-- **Unscheduled**\
-  **Red inside**
-    - **test**\
+- **Unscheduled** {blocked}\
+  **Red inside** {blocked}
+    - {blocked}\
+      **test**\
       failing, unseen
     - sealed
 
@@ -106,9 +107,9 @@ None of that touched the mixed file. As far as the checks were concerned, that f
 Ticked rooms were written down.
 
 - **On the list**
-    - Tick: Room
-    - Tick: Room
-    - Tick: Room
+    - *✓ Tick:* {verified} Room
+    - *✓ Tick:* {verified} Room
+    - *✓ Tick:* {verified} Room
     - Written down.
 - **Off the list**
     - Mixed file

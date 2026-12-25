@@ -49,7 +49,7 @@ One of these, or it did not run.
 
 *Open it, or keep what it left. Neither means it did not run.*
 
-{{< once title="Four hops, three windows" >}}
+{{< once title="Four hops, three windows" across="true" pair="true" >}}
 Sunday, one window never opened.
 
 1. Human\

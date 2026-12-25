@@ -40,7 +40,7 @@ A force-push overwrites the saved history of a shared project. It helps in clean
 
 Human approval sounds like a philosophy until you see what enforces it.
 
-{{< once title="Self-approve is not a second reviewer" tint="arrows" sides="bad-good" >}}
+{{< once title="Self-approve is not a second reviewer" tint="arrows" sides="bad-good" pair="true" >}}
 ELI10: when a gate says wait for a human, the false path treats delay as a bug, or rephrases the same session as approval. The fix path packages a decision brief and pauses on irreversible carve-outs.
 
 - *False path: negotiate the gate*\

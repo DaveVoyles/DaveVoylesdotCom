@@ -31,8 +31,9 @@
   draws that many dots.
   "tree" boxes a card's nested rows, joins the first card's and strikes out
   what is gone. pair="true" keeps two cards equal side by side and, stacked,
-  marks which is first and which second. abreast="true" keeps two short cards
-  side by side at every width, each under its own arrow.
+  marks which is first and which second; with across="true" it marks three
+  cards the same way. abreast="true" keeps two short cards side by side at
+  every width, each under its own arrow.
 */ -}}
 {{- $tint := .Get "tint" -}}
 {{- if and $tint (not (in (slice "rows" "fix" "roles" "bars" "arrows" "fork" "chain" "score" "meter" "poster" "parser" "desk" "wallets" "lanes" "burst" "drain" "timeline" "split" "table" "tree") $tint)) -}}{{- errorf "once: tint can only be \"rows\", \"fix\", \"roles\", \"bars\", \"arrows\", \"fork\", \"chain\", \"score\", \"meter\", \"poster\", \"parser\", \"desk\", \"wallets\", \"lanes\", \"burst\", \"drain\", \"timeline\", \"split\", \"table\" or \"tree\", at %s" .Position -}}{{- end -}}

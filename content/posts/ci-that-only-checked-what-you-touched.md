@@ -32,7 +32,7 @@ I set our checks up to work like that proofreader on purpose, because on a busy 
    **Not selected: skipped**
 4. **Merged**
 5. **Full run on the default branch**\
-   ✓ ✓ ✕ **Red** ✓ ✓
+   ✓ ✓ **✕ Red** {blocked} ✓ ✓
 6. **Pushes to this project paused**
 {{< /once >}}
 
@@ -57,7 +57,7 @@ The fast check never saw the break.
    It lists only the old files.
 3. Review\
    **Fast check**\
-   Skipped that step. Showed green.
+   Skipped that step. Showed *green* {verified}.
 4. Human\
    **Merged**\
    Reviewed, then merged.
@@ -98,9 +98,11 @@ We regenerated that step's entry with the same tool that builds the map from the
 {{< once >}}
 - **Map entry (before)**\
   Changed file\
+  {art map-before}\
   Not selected: skipped
 - **Map entry (after)**\
   Changed file\
+  {art map-after}\
   Two new files the step loads\
   ✓ **Now selected**
 {{< /once >}}

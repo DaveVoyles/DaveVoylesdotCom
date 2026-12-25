@@ -7,7 +7,7 @@
 **Where the rest stands:**
 
 - Scenes (D18 to D21): merged, one for each of the eight stops. With this change all eight guides show one.
-- Story pictures: D29, D30 and D31 are merged (pull requests 358, 370 and 374). Issue 369 tracks figures on stops 6 and 7 whose words name colours or sides the drawing does not show.
+- Story pictures: D29, D30 and D31 are merged (pull requests 358, 370 and 374). Pull request 375 made the stop 6 and 7 figures show the colours, sides and shapes their words name (issue 369, [sheet](docs/design/0009-369-figures.md)). The issue stays open until the live pages are checked at 390 and 1440; the sheet lists two captions left for Dave.
 - Guides: all eight are published (the five rebuilt ones, D22 to D26, and the three new ones, D13 to D15), each on Dave's go.
 
 **The look:** direction B, "Daylight Ribbon", light theme. Build to [`docs/design/0009-brief.md`](docs/design/0009-brief.md): tokens, approved wording, four changes to try, and the checks every page card runs before review.
