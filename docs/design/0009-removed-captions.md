@@ -31,7 +31,7 @@ Card D31. This was never shown on the page: it was the alt text of the second pi
 |---|---|---|
 | `content/posts/one-sleep-per-test.md` | "Both lanes side by side" | Not words the picture carried, and the lanes are not side by side on a phone. |
 
-Card D26, `content/posts/what-i-will-not-automate.md`. Five pictures were replaced by the two figures in the rebuilt guide, so their descriptions went with them. The four captions that showed under four of them are now lines inside the figure "Where the agent stops", with a full stop added (the second is split in two). The files stay in `static/images/posts/`.
+Card D26, `content/posts/what-i-will-not-automate.md`. Five pictures were replaced by the two figures in the rebuilt guide, so their descriptions went with them. The four captions that showed under four of them are now lines inside the figure "Where the agent stops", with a full stop added. The files stay in `static/images/posts/`.
 
 | Alt text | Caption |
 |---|---|

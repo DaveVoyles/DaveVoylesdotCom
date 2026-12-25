@@ -2,11 +2,11 @@
 
 **State (2026-12-25, Claude MBP-2):** [Plan 0009](docs/design/0009-agent-field-guide.md) is approved under the standing rule and its cards are the repository's issues labelled `plan:0009`. It turns the site into a field guide to AI agents: one line of eight stops, one look that Dave picks from three live mock-ups, covers drawn in code, and showpiece motion. Read the plan's "What a visitor sees at each stage" table before touching the menu, the home page or the map.
 
-**Cards:** D1 to D17, D22 to D29 and D32 are done (D22 and D23 are the rebuilt stop 2 and stop 3 guides, live on Dave's go; D24 is the rebuilt stop 5 guide, live since pull request 365; D25 is the rebuilt stop 6 guide, live since pull request 367; D13 is the new stop 1 guide, live since pull request 368; D15 is the new stop 8 guide, live since pull request 371; D14 is the new stop 4 guide, live since pull request 373; D26 is the rebuilt stop 7 guide, published on Dave's go by the change that records it here). The Grok Build rename in the stop 2 and stop 5 guides is live (pull request 366). The map, stop pages and reading progress are built and sit behind `params.guideMap`, off until Dave says so; every guide they list is published with this change.
+**Cards:** D1 to D32 are done (D22 and D23 are the rebuilt stop 2 and stop 3 guides, live on Dave's go; D24 is the rebuilt stop 5 guide, live since pull request 365; D25 is the rebuilt stop 6 guide, live since pull request 367; D13 is the new stop 1 guide, live since pull request 368; D15 is the new stop 8 guide, live since pull request 371; D14 is the new stop 4 guide, live since pull request 373; D26 is the rebuilt stop 7 guide, published on Dave's go by the change that records it here). The Grok Build rename in the stop 2 and stop 5 guides is live (pull request 366). The map, stop pages and reading progress are built and sit behind `params.guideMap`, off until Dave says so; every guide they list is published with this change.
 
 **Where the rest stands:**
 
-- Scenes (D18 to D21): merged, one for each of the eight stops. With this change all eight guides show one. D19's card is still open, though both its scenes are now on published guides.
+- Scenes (D18 to D21): merged, one for each of the eight stops. With this change all eight guides show one.
 - Story pictures: D29, D30 and D31 are merged (pull requests 358, 370 and 374). Issue 369 tracks figures on stops 6 and 7 whose words name colours or sides the drawing does not show.
 - Guides: all eight are published (the five rebuilt ones, D22 to D26, and the three new ones, D13 to D15), each on Dave's go.
 
