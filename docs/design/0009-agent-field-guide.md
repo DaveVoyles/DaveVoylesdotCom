@@ -276,9 +276,9 @@ These steps make words public under Dave's name, or need something only he can d
 
 The cards are this repository's issues carrying the label `plan:0009`: [open and closed cards for plan 0009](https://github.com/DaveVoyles/DaveVoylesdotCom/issues?q=label%3Aplan%3A0009). Each is titled `[0009/Dn]` and carries its blockers as native links, so the open, unblocked, unassigned cards are the work that can start. D2 (the mock-ups) and D4 (the outlines for Rex) belong to the planner; a single orchestrator works the rest.
 
-**State on 2026-12-25.** All 32 cards are closed, all eight guides are live, and the map is on (H3). The plan is not marked `done`, because these are unproven or unfinished:
+**State on 2026-12-25.** All 33 cards are closed (D1 to D32 in the table above, and D33, figure kit polish, added during the build as issue 343), all eight guides are live, and the map is on (H3). The planner walked the live site after the switch at 390 and 1440 wide: the home page, the map, the eight stop pages, the eight guides in order, a story, the count of stops read and the two retired addresses, with no failed check. The plan is not marked `done`, because these are unproven or unfinished:
 
-- The real-phone check (H5) has not been done. No scene has passed it, so phones get the lite level, and the success row "The full show is smooth on a real phone" is unproven.
+- The real-phone check (H5) has not been done. No scene has passed it, so phones get the lite level, and the success row "The full show is smooth on a real phone" is unproven. Nothing has been tried in Safari or with a screen reader either; every check so far ran in a headless Chromium.
 - [Issue 369](https://github.com/DaveVoyles/DaveVoylesdotCom/issues/369) stays open until `green-before-it-started` publishes on 2026-12-31 and its changed figures are checked on the live page. Two captions on it are Dave's to decide.
 - [Issue 330](https://github.com/DaveVoyles/DaveVoylesdotCom/issues/330): the reader test is still advisory.
 - [Issue 363](https://github.com/DaveVoyles/DaveVoylesdotCom/issues/363): small follow-ups from the reviews.
