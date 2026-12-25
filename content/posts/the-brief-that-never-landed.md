@@ -25,9 +25,40 @@ My script did the same thing. It starts an assistant in its own terminal window 
 
 **Sent is not received.** The check belongs on the receiver's side, and it has to look for something only that message could have put there. I learned the second half of that the same day, from my own fix.
 
-![Early pastes were dropped. The app started listening later, and those pastes landed.](/images/posts/the-brief-that-never-landed-timeline.svg)
+{{< once title="The paste was early" >}}
+1. **About 0.6 seconds**\
+  Prompt drawn
+2. **About 0.8 seconds**\
+  Ready check, too early
+3. **1 and 2.5 seconds**\
+  Those pastes dropped
+4. **About 3.6 to 6 seconds**\
+  The app starts listening
+5. **4, 5.5, and 8 seconds**\
+  Those pastes landed
+{{< /once >}}
 
-{{< motion-figure gif="/images/posts/the-brief-that-never-landed-fig1.webp" still="/images/posts/the-brief-that-never-landed-fig1-final.png" width="1600" height="920" alt="The first seconds of a session. An early paste misses, the opening screen still changes, and a submitted stamp sits beside an empty prompt." >}}
+{{< once title="The first eight seconds" >}}
+The stamp can say submitted while the prompt is still empty.
+
+Seconds: 0, 1, 2, 3, 4, 5, 6, 7, 8 →
+
+- **Screen**\
+  prompt drawn 0.6 s
+- **Dispatcher**\
+  ready check 0.8 s\
+  paste, Enter
+- **Listening**\
+  app starts accepting input (about 3.6–6 s)
+- **test pastes (timing runs)**
+    - 1 s: dropped
+    - 2.5 s: dropped
+    - 4 s: landed
+    - 5.5 s: landed
+    - 8 s: landed
+
+> submitted
+{{< /once >}}
 
 ## Why the screen fooled the check
 
@@ -43,7 +74,23 @@ On the bad run the ready check fired at 0.8 seconds. The paste hit a box that wa
 
 The script does not press Enter until it can see the message on screen. After pasting, it reads the screen several times a second, looking for the first plain words, or for the placeholder a long paste shows. A match counts only when there are more copies than just before the paste, so text already on screen cannot pass for the message. If nothing shows, it pastes again every three seconds, for up to fifteen, checking first so a late paste is never doubled. If the message never appears, it does not press Enter. It reports the handoff as **unconfirmed**: "I tried, and I could not see it arrive." Nothing downstream can quietly upgrade that to "ok."
 
-![If the pasted message shows up, press Enter. If it never shows, stop and mark the handoff unconfirmed.](/images/posts/the-brief-that-never-landed-fig2.png)
+{{< once title="Wait until you can see it" >}}
+Enter only after the message is on screen.
+
+1. Paste
+2. **Check:** Can I see it?
+
+- **Yes**
+    1. **Yes:** Enter
+    2. **Result:** submitted
+- **No**
+    1. **Wait:** wait 3 s
+    2. **Retry:** paste again, counter 1..5 → "Can I see it?"
+    3. after 15 s (5 tries)
+    4. **Stop:** unconfirmed. Enter never pressed
+
+> Both endings: submitted, or unconfirmed.
+{{< /once >}}
 
 *Enter waits until the message is visible. If it never shows, the path ends unconfirmed.*
 
@@ -55,7 +102,22 @@ The script still exits with a success signal when the handoff is shaky, on purpo
 
 There is a second check, on a different signal. If an assistant has produced no reply, and has no proposed change waiting for review (engineers call that change a pull request), twenty minutes after it started, the coordinator writes one "stalled" line to my feed. It does not kill the session, and it does not drop the claim. Twenty-seven minutes of silence now shows up as a line I can read.
 
-![The coordinator reads the result line, not the success signal. A twenty-minute check with no reply and no proposed change writes one stalled line. The session stays up.](/images/posts/the-brief-that-never-landed-fig4.png)
+{{< once title="Two checks on two signals" >}}
+The caller reads the result, not the exit code.
+
+- **Dispatcher**
+    - **Ask:** can I see my message?
+    - **Writes:** submitted / unconfirmed
+    - result, ~~exit code~~
+- **Orchestrator**
+    - **Reads:** the result, not the exit code
+    - **If unconfirmed:** failed worker, no retry for 24 h
+
+**Separate check**
+
+1. **Signal:** no reply and no pull request after 20 minutes
+2. **Feed:** one stalled line, no kill, no claim drop
+{{< /once >}}
 
 ## The safe mistake, the same morning
 
@@ -63,7 +125,19 @@ That fix went in just after midnight. The same morning was Thanksgiving. At the 
 
 The session opened with 29 lines of warnings about my permission settings. The input box scrolls to the cursor, so it showed only the wrapped tail of the message. The script was looking for the first few words, which were off screen, and it did not find the long-paste placeholder either.
 
-![Warnings fill the window, so the box shows only the end of the message. A search for the opening words fails. A search for the ending words finds one more copy than before the paste.](/images/posts/the-brief-that-never-landed-fig3.png)
+{{< once title="Start of the message, or the end" >}}
+The box shows the tail. The start is off screen.
+
+29 warning lines
+
+- **looks for the start**\
+  **Result:** unconfirmed
+- **looks for the end**\
+  before: 0 after: 1\
+  **Result:** submitted
+
+> count before vs after: in the first fix all along
+{{< /once >}}
 
 *The start of the message was off screen. The end was still in the box.*
 

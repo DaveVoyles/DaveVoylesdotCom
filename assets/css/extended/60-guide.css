@@ -529,11 +529,11 @@
 .fig-once-body { margin-top: var(--ds-space-4); }
 @media screen {
   .fig--once.is-waiting .fig-once-body > p,
-  .fig--once.is-waiting .fig-once-body > :is(ul, ol) > li { opacity: 0; }
+  .fig--once.is-waiting .fig-once-body li { opacity: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .fig--once.is-playing .fig-once-body > p,
-  .fig--once.is-playing .fig-once-body > :is(ul, ol) > li { animation: fig-arrive var(--ds-dur-slow) var(--ds-ease) backwards; }
+  .fig--once.is-playing .fig-once-body li { animation: fig-arrive var(--ds-dur-slow) var(--ds-ease) backwards; }
   .fig--once.is-playing .fig-once-body > :is(ul, ol) > li:nth-child(2),
   .fig--once.is-playing .fig-once-body > p:nth-child(2) { animation-delay: 200ms; }
   .fig--once.is-playing .fig-once-body > :is(ul, ol) > li:nth-child(3),

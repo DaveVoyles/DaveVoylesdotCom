@@ -1,0 +1,58 @@
+/*
+ * Story figures (plan 0009 D27, docs/image-playbook.md): inside an
+ * animate-once figure on a story page, each top-level list item is a card.
+ * A numbered list reads top to bottom; a bulleted one puts a pair, or six or
+ * more, side by side when there is room. Guides are left alone.
+ */
+.post-content:not(.guide-body) .fig-once-body > * { margin: var(--ds-space-4) 0 0; }
+.post-content:not(.guide-body) .fig-once-body > :first-child { margin-top: 0; }
+.post-content:not(.guide-body) .fig-once-body > p { font-size: var(--ds-fs-3); line-height: 1.45; }
+.post-content:not(.guide-body) .fig-once-body > :is(ul, ol) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-3);
+  padding: 0;
+}
+.post-content:not(.guide-body) .fig-once-body > ul:has(> li:nth-child(2):last-child),
+.post-content:not(.guide-body) .fig-once-body > ul:has(> li:nth-child(6)) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+.post-content:not(.guide-body) .fig-once-body > :is(ul, ol) > li {
+  margin: 0;
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 12px;
+  background: var(--ds-canvas);
+  font-size: var(--ds-fs-3);
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+/* An empty marker, not "none", keeps the list announced as a list in Safari. */
+.post-content:not(.guide-body) .fig-once-body > ul > li { list-style-type: ""; }
+.post-content:not(.guide-body) .fig-once-body > ol > li { list-style-position: inside; }
+.post-content:not(.guide-body) .fig-once-body li > :is(ul, ol) {
+  margin: var(--ds-space-2) 0 0;
+  padding-inline-start: var(--ds-space-5);
+}
+.post-content:not(.guide-body) .fig-once-body li li { margin: var(--ds-space-2) 0 0; }
+
+/* tint="rows": three labelled rows to a card, in the blocked, infra and
+   verified role colours. The labels say which is which. */
+.post-content:not(.guide-body) .fig--rows .fig-once-body li > ul { padding: 0; }
+.post-content:not(.guide-body) .fig--rows .fig-once-body li li {
+  list-style-type: "";
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: 2px solid var(--ds-blocked);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+}
+.post-content:not(.guide-body) .fig--rows .fig-once-body li li:nth-child(2) { border-color: var(--ds-infra); }
+.post-content:not(.guide-body) .fig--rows .fig-once-body li li:nth-child(3) { border-color: var(--ds-verified); }
+
+/* The result bar arrives with the rows. */
+@media screen {
+  .post-content .fig--once.is-waiting .fig-once-body > blockquote { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .post-content .fig--once.is-playing .fig-once-body > blockquote { animation: fig-arrive var(--ds-dur-slow) var(--ds-ease) 600ms backwards; }
+}

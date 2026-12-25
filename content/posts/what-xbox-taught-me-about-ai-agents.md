@@ -26,7 +26,31 @@ The publishing pipeline had a deadline promise. A **service-level agreement** is
 
 A clever model can write a change in thirty seconds. It cannot, by itself, own the decision of whether that change is allowed to touch production, and it should not be asked to. The helpers inherit that muscle. They do not replace it.
 
-![How the careful setup is shaped: work comes in, a coordinator applies the guardrails, the work runs, then someone can see what happened and a human can audit it](/images/posts/xbox-governance-first-agent-fleet.jpg "Governance sits above the conveyor: intake, coordinate, run, audit")
+{{< once title="Anatomy of a governance-first agent fleet architecture" >}}
+**Governance layer:** Microsoft Entra Agent ID, Accountable Sponsor
+
+Agent lifecycle flow
+
+1. **Task intake**
+    - Task Board (ADO/Jira)
+    - Inbox (Outlook)
+    - Cron/Schedule (ADO/Jira)
+    - Chat (Teams/Slack)
+2. **Scheduling & orchestration**
+    - Orchestrator
+    - State Database
+    - Guardrails Config
+3. **Execution (Managed Actors)**
+    - Permissions Boundary
+    - Tools with Permissions (Read, Write, Approve)
+4. **Observability & audit**
+    - Proof-of-Work Artifacts
+    - Quality Gates (CI for Content)
+    - Human-in-the-Loop Approval
+    - Audit Logs
+
+> Governance sits above the conveyor: intake, coordinate, run, audit
+{{< /once >}}
 
 ## The numbers I will stand behind
 
@@ -41,7 +65,16 @@ The commerce program is the clearest example. Retiring a path that still carried
 
 Publishing had the same shape at a different speed. Getting a game package from "ready" to "live" was a 12 hours to a 30-minute target problem: long tails, handoffs across teams, and a window that did not care how confident the person felt. The work was not "make people type faster." It was "remove every step that is not a real check, and make every real check automatic or explicitly owned."
 
-![From ready to live: 12 hours of long handoffs, then a 30-minute target once only the real checks remain](/images/posts/xbox-publish-12h-to-30m.svg)
+{{< once title="Ready to live" >}}
+- **Before**
+    1. Ready
+    2. Long handoffs: **12 hours**
+    3. Live
+- **After**
+    1. Ready
+    2. Only real checks: **30-minute target**
+    3. Live
+{{< /once >}}
 
 *Same package. The long tail was the handoffs that were not real checks.*
 
