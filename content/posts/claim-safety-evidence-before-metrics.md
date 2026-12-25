@@ -43,7 +43,40 @@ The collision usually looks like this:
 
 None of that needs a bad person. It needs a system that wants to sound done. If your agents can publish, this has to be a gate, not a preference you can skip on a Friday.
 
-![The false path ships a confident lie. The fix path runs the draft through the allowlist before anything is published.](/images/posts/claim-safety-ship-vs-gate.png "Sounds finished is the false path. Evidence before metrics is the fix.")
+{{< once title="Sounds finished is not a ship decision" >}}
+ELI10: a fluent draft can invent a round win. The false path ships on confidence. The fix path runs the same draft through an allowlist gate: evidence before metrics.
+
+- **False path: ship the shine**\
+  **"It sounds done"**\
+  Confidence finishes the sentence. Nobody asks for a source.
+    1. **Agent drafts a public line**\
+       Résumé, About page, or blog beat that needs to impress.\
+       Same calm tone for careful truth and confident lie.
+    2. **Round metric appears**\
+       "90% faster," "dozens of teams," "I built the framework."\
+       No before. No after. No authorship check.
+    3. **Ship because it sounds finished**\
+       Human skims. Model is sure. Page goes live.\
+       Theater: instructions said "don't invent": nothing blocked.
+    - **Question answered:** "Does this sentence sound impressive?"
+- **Fix: evidence before metrics**\
+  **Allowlist can say no**\
+  Same draft. Different rule: if it is not on the list, it does not ship.
+    1. **Same agent draft**\
+       Still wants a round win and a strong verb.\
+       Fluency is unchanged. The gate is new.
+    2. **Hit claim-safe allowlist**\
+       Numbers, titles, authorship verbs checked against a short public list.\
+       Prefer "12h → 30m" over invented "90%." Prefer "former."
+    3. **Publish · or block + escalate**\
+       On the list → publish. Missing evidence → rewrite or ask a person.\
+       Gate does not soften 90% into "almost 90%." It throws it out.
+    - **Question answered:** "Can we point at evidence for every clause?"
+
+**Stealable rule:** if your agents can publish, claim safety must be a gate that can block, not a wish in the prompt. Evidence before metrics. Confidence is not a ship decision.
+
+> Sounds finished is the false path. Evidence before metrics is the fix.
+{{< /once >}}
 
 *In plain words: the left path ships because it sounds done. The right path asks the allowlist, then publishes, or blocks and stops for a person.*
 
@@ -55,7 +88,20 @@ An agent drafts a line for a public page:
 
 That sentence sounds finished. It is also a liability if you cannot defend every clause, and sounding finished is how a wrong number gets through.
 
-![90% faster is struck through: no before, no after, no scope. The line that can survive is 12 hours to 30 minutes, with a before, an after, and a measurement.](/images/posts/claim-safety-measured-vs-round.svg)
+{{< once title="A number you can defend" >}}
+Round is not the same as measured.
+
+- **Blocked**\
+  ~~90% faster~~\
+  No before.\
+  No after.\
+  No scope.
+- **Verified**\
+  12 hours → 30 minutes\
+  Before.\
+  After.\
+  Measured.
+{{< /once >}}
 
 *In plain words: "90% faster" has no before, no after, and no scope. Twelve hours down to thirty minutes does.*
 
@@ -78,7 +124,20 @@ These are the same rules that bound [About](/about/) and this series. They live 
 
 The allowlist is short on purpose. Where a hard number does not exist yet, the words stay soft ("high-stakes platform work," "cross-team delivery"). That is the list refusing to invent a precision it does not own.
 
-![An agent draft and the source of truth meet the check, then the page is published or the check blocks and a person is asked.](/images/posts/claim-safety-validation-workflow.jpg "The draft meets the allowlist at the check. Publish only when the evidence holds.")
+{{< once title="The Claim Safety Validation Workflow" >}}
+1. **AI agent** drafts\
+   "Project Delta improved speed by 90%"
+2. **Source of truth**
+    - 10+ years at Microsoft
+    - ~$50M commerce program
+    - 20+ containers
+3. **Eval gate**\
+   "Project Delta cut latency by [90%]"
+    - **Publish**
+    - **No evidence:** Block / Escalate → Human approval
+
+> The draft meets the allowlist at the check. Publish only when the evidence holds.
+{{< /once >}}
 
 ## The same habit, on a résumé and at home
 
@@ -100,7 +159,34 @@ On the [About page](/about/), the diagram shows where these checks sit. When the
 | Always-impressive résumé drafts | Drafts that stop when evidence is missing |
 | Fixing one bad sentence after it is live | Checks that catch the pattern before it goes live |
 
-![A wish in the instructions on the left. On the right, a short list that can say no, and a résumé path tied to evidence.](/images/posts/claim-safety-theater-vs-real-light.png "Instructions are not a check. A short list that can block is.")
+{{< once title="Theater vs real claim safety" >}}
+ELI10: a polite wish in the prompt is decoration. An allowlist the agent cannot waive is a gate.
+
+- **Theater**\
+  **Sounds careful**
+    - **"Don't make things up"**\
+      Lives only in the instructions. Agent can still waive it by rephrasing.
+    - **Numbers that "sound about right"**\
+      Round wins for rhythm. No date. No source. Dies at "show me."
+    - **"I built X" for every tool you run**\
+      Verb inflation. Running hard ≠ authorship.
+    - **Fix after publish**\
+      Catch one bad sentence in public. Pattern keeps shipping.
+- **Real claim safety**\
+  **Can say no**
+    - **Allowlist the agent cannot waive**\
+      Short public list. If it is not on the list, it does not ship.
+    - **Numbers on the list, with context**\
+      10+ years · ~$50M · 12h → 30m · 20+ containers, or soft paraphrase.
+    - **"Extended and operates" when true**\
+      Honest authorship verb. Prefer humility over invention.
+    - **Gate before live**\
+      Block unsupported metrics, title drift, stolen authorship; then a person on the edge cases.
+
+**Stealable rule:** if your claim check never fails, you have decoration. A real system stops when the draft wants a metric that is not on the list.
+
+> Instructions are not a check. A short list that can block is.
+{{< /once >}}
 
 *In plain words: a polite wish in the instructions is not a check. Real claim safety is a short list that can say no.*
 

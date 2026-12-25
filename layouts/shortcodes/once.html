@@ -3,13 +3,14 @@
   A story figure for any post: its rows arrive once, when it scrolls into view.
   At rest, with no script and under reduced motion every row is simply there.
   It brings its own script, so only a page that uses it loads one.
-  tint="rows" colours three labelled rows in each card (61-story-figures.css).
+  tint="rows" colours three labelled rows in each card; tint="fix" colours a
+  pair, the fault and then its fix (61-story-figures.css).
 */ -}}
 {{- $tint := .Get "tint" -}}
-{{- if and $tint (ne $tint "rows") -}}{{- errorf "once: tint can only be \"rows\", at %s" .Position -}}{{- end -}}
+{{- if and $tint (not (in (slice "rows" "fix") $tint)) -}}{{- errorf "once: tint can only be \"rows\" or \"fix\", at %s" .Position -}}{{- end -}}
 {{- $body := .Inner | .Page.RenderString (dict "display" "block") -}}
 {{- if in (string $body) "raw HTML omitted" -}}{{- errorf "once: a shortcode or raw HTML inside would be dropped, at %s" .Position -}}{{- end -}}
-<figure class="fig fig--once{{ if $tint }} fig--rows{{ end }}" data-once>
+<figure class="fig fig--once{{ with $tint }} fig--{{ . }}{{ end }}" data-once>
 {{- with .Get "title" }}
 <figcaption>{{ . }}</figcaption>
 {{- end }}

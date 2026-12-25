@@ -26,7 +26,20 @@ I run a handful of small checks around my AI coding assistants, and one has a si
 
 Nobody was clever here and nothing was hacked. An ordinary line of script was telling the truth about the wrong thing. **A guard should stop rather than guess, and "no" because it looked is a very different answer from "no" because something broke.**
 
-![Two columns from one question, is the author in the list. Left, what the guard meant: Search, Found yes, Block merge. Right, what the shell reported: grep yes, printf cut off, Pipeline fail, Read as no, Merge passes.](/images/posts/the-match-that-came-back-no-d1.png)
+{{< once title="Meant vs reported" >}}
+**Is author in list?**
+
+- **What it meant**
+    1. Search
+    2. Found: yes
+    3. Block merge
+- **Shell reported**
+    1. grep: yes
+    2. printf: cut off
+    3. Pipeline: fail
+    4. Read as no
+    5. Merge passes
+{{< /once >}}
 
 *Same search, two answers. The guard meant "found it, block." The reader of the list was cut off, and the guard took that interruption for "no."*
 
@@ -63,7 +76,19 @@ That's how it surfaced for me. A set of tests that tries to sneak merges past th
 
 To check I wasn't telling myself a story, I reran the same setup on a plain Linux box with a couple hundred thousand lines and the match on the first one. The piped version said "no match" on all 50 runs. Handing the searcher the same text directly said "match" on all 50. With three lines, the piped version was fine every time.
 
-![Two lanes. Break: grep exits early, printf has no reader, pipefail reports fail, the guard reads no, and the merge passes. Fix: a here-string, one status to read, Block merge, with a lint that keeps the old pattern out.](/images/posts/the-match-that-came-back-no-d2.png)
+{{< once title="Where the no came from" >}}
+- **Break**
+    1. grep exits early
+    2. printf: no reader
+    3. pipefail: fail
+    4. Guard reads no
+    5. Merge passes
+- **Fix**
+    1. Here-string
+    2. One status
+    3. Block merge
+    - Lint
+{{< /once >}}
 
 *The "no" came from the reader of the list, not from the search. Hand the searcher the text directly, listen to its own answer, and let an automatic check keep the pipe from coming back. (A "here-string" is bash's way of handing a command some text directly, with no second command involved.)*
 
@@ -79,7 +104,29 @@ I want to be straight about what shipped. It removed the cut-off problem, but it
 
 The stricter version is the next step, not something my checks do today. It listens to all three answers and blocks on the third. That one extra branch is the rule itself: if the check never gave an honest answer, the guard says no.
 
-![Three answers from a search: found a match, read it all and found nothing, or broke. Today's check treats broke as not found and allows the change. The next step, not running yet, blocks when the search breaks.](/images/posts/the-match-that-came-back-no-three-answers.svg "Today, a broken search is treated as not found, and not found means allow. The next step listens to all three and blocks when the search breaks. That step is not running yet.")
+{{< once title=`Broke is not "not found"` >}}
+The search has three answers.
+
+- Found a match
+- Read it all, found nothing
+- Broke
+
+**Today · broke falls into "not found"**
+
+* **Not found means allow**\
+  A broken search is waved through\
+  This is what the check does now
+
+**Next step · not running yet**
+
+- **Listen to all three**\
+  Block when the search breaks\
+  Not something the checks do today
+
+When it cannot tell, it should say no.
+
+> Today, a broken search is treated as not found, and not found means allow. The next step listens to all three and blocks when the search breaks. That step is not running yet.
+{{< /once >}}
 
 ## What to ask your own team
 

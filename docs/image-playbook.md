@@ -283,6 +283,8 @@ each top-level list item is a card: a numbered list reads top to bottom,
 and a bulleted list of two, or of six or more, sits side by side when
 there is room. `**Label**\` starts a card's heading line. `tint="rows"`
 colours three labelled rows in each card (coral, gray, teal).
+`tint="fix"` colours two (coral, teal); in it, a first row written in
+italics is drawn on ink.
 
 ## One real artifact per post
 
