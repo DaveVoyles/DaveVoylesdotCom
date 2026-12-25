@@ -82,6 +82,9 @@
 }
 .post-content:not(.guide-body) .fig--across .fig-once-body li > ul { padding: 0; }
 .post-content:not(.guide-body) .fig--across .fig-once-body li li { list-style-type: ""; }
+/* Three narrow cards of boxed rows: less side padding, for the words. */
+.post-content:not(.guide-body) .fig--across .fig-once-body > ul > li:has(> ul > li.fig-role),
+.post-content:not(.guide-body) .fig--across .fig-once-body li > ul > li.fig-role { padding-inline: var(--ds-space-2); }
 
 /* tint="roles": the first list's three cards in the human (blue), agent
    (purple) and infra (gray) role colours, for a post whose words name them. */
@@ -889,6 +892,10 @@
   border-radius: var(--ds-radius-md);
 }
 .post-content:not(.guide-body) .fig-once-body .fig-say { font-style: normal; color: var(--ds-role); }
+/* A nested bulleted row with a role is a box: its list has no bullets and no
+   indent. */
+.post-content:not(.guide-body) .fig-once-body li > ul:has(> li.fig-role) { padding: 0; }
+.post-content:not(.guide-body) .fig-once-body li > ul:has(> li.fig-role) > li { list-style-type: ""; }
 
 /* {art name}: a wordless drawing, lines in the card's role colour unless a
    class says ink, good, bad or a plain line. */
@@ -916,6 +923,22 @@
 .post-content:not(.guide-body) .fig-once-body .fig-art--row + br { display: none; }
 .post-content:not(.guide-body) .fig-once-body :is(.fig-art--clock-item, .fig-art--clock-info) { height: 3.5rem; stroke-width: 6; }
 .post-content:not(.guide-body) .fig-once-body .fig-art--flag { height: 1.5rem; }
+/* A gray box with a teal sticker and a coral hatch open behind it, and a map
+   entry's row of files, before and after. Both take their own line. */
+.post-content:not(.guide-body) .fig-once-body .fig-art .shut { fill: var(--ds-surface); stroke: var(--ds-infra); }
+.post-content:not(.guide-body) .fig-once-body .fig-art .pass { fill: var(--ds-verified); stroke: var(--ds-verified); }
+.post-content:not(.guide-body) .fig-once-body .fig-art .tick { stroke: var(--ds-surface); stroke-width: 4; }
+.post-content:not(.guide-body) .fig-once-body .fig-art .dark { fill: var(--ds-ink); stroke: var(--ds-ink); }
+.post-content:not(.guide-body) .fig-once-body .fig-art--lan-hatch { display: block; height: 5rem; margin: var(--ds-space-2) 0 0; }
+.post-content:not(.guide-body) .fig-once-body .fig-art--cubby { display: block; margin: var(--ds-space-1) 0; }
+.post-content:not(.guide-body) .fig-once-body :is(.fig-art--map-before, .fig-art--map-after) {
+  display: block;
+  width: 100%;
+  max-width: 17rem;
+  height: auto;
+  margin: var(--ds-space-2) 0;
+}
+.post-content:not(.guide-body) .fig-once-body :is(.fig-art--map-before, .fig-art--map-after) + br { display: none; }
 /* A branch drawing: the main line, the two branches, the merge and the move. */
 .post-content:not(.guide-body) .fig-once-body :is(.fig-art--graph-observed, .fig-art--graph-revised) {
   display: block;
@@ -964,6 +987,26 @@
   .post-content:not(.guide-body) .fig--pair .fig-once-body > ul:has(> li:nth-child(2):last-child) > li + li::before {
     margin-inline-start: var(--ds-space-4);
     box-shadow: calc(-1 * var(--ds-space-4)) 0 0 var(--ds-line-strong);
+  }
+  /* With across, three cards get three squares, the card's own one filled, so
+     "left", "middle" and "right" still make sense. */
+  .post-content:not(.guide-body) .fig--across.fig--pair .fig-once-body > ul:has(> li:nth-child(3):last-child) > li::before {
+    content: "";
+    display: block;
+    width: var(--ds-space-3);
+    height: var(--ds-space-3);
+    margin-bottom: var(--ds-space-2);
+    background: var(--ds-role, var(--ds-ink-muted));
+    box-shadow: var(--ds-space-4) 0 0 var(--ds-line-strong), calc(2 * var(--ds-space-4)) 0 0 var(--ds-line-strong);
+    print-color-adjust: exact;
+  }
+  .post-content:not(.guide-body) .fig--across.fig--pair .fig-once-body > ul:has(> li:nth-child(3):last-child) > li:nth-child(2)::before {
+    margin-inline-start: var(--ds-space-4);
+    box-shadow: calc(-1 * var(--ds-space-4)) 0 0 var(--ds-line-strong), var(--ds-space-4) 0 0 var(--ds-line-strong);
+  }
+  .post-content:not(.guide-body) .fig--across.fig--pair .fig-once-body > ul:has(> li:nth-child(3):last-child) > li:nth-child(3)::before {
+    margin-inline-start: calc(2 * var(--ds-space-4));
+    box-shadow: calc(-2 * var(--ds-space-4)) 0 0 var(--ds-line-strong), calc(-1 * var(--ds-space-4)) 0 0 var(--ds-line-strong);
   }
 }
 

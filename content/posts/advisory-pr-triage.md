@@ -108,24 +108,33 @@ I prefer advice-only triage that is clear about everything it shows in public, a
 
 {{< once title="A comment on a PR is not merge authority" tint="arrows" >}}
 - **Advisory surface**
-    1. Agent\
+    1. {agent}\
+       Agent\
        **Marker comment**
-    2. Agent\
+    2. {agent}\
+       Agent\
        **triage/\* label**
-    3. Agent\
+    3. {agent}\
+       Agent\
        **Feed note**
-    - Infra\
+    - {infra}\
+      Infra\
       **No arrow, on purpose**
-    - Human\
+    - {human}\
+      Human\
       **Merge button**
 - **False path**
-    1. Agent\
+    1. {agent}\
+       Agent\
        **Marker comment**
-    2. Agent\
+    2. {agent}\
+       Agent\
        **triage/\* label**
-    3. Blocked\
+    3. {blocked}\
+       Blocked\
        **Auto-merge job**
-    4. Blocked\
+    4. {blocked}\
+       Blocked\
        **Change lands**\
        Signals own the merge
 

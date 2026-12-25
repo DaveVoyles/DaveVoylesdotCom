@@ -629,6 +629,24 @@ class StoryFigureTest(unittest.TestCase):
         self.assertIn('class="fig fig--once fig--tree fig--pair"', html)
         self.assertIn('class="fig fig--once fig--abreast"', html)
 
+    def test_three_cards_across_with_pair_say_which_is_which_when_stacked(self):
+        result, html = story('{{< once across="true" pair="true" >}}\n- One\n- Two\n- Three\n{{< /once >}}\n')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('class="fig fig--once fig--across fig--pair"', html)
+        css = (ROOT / "assets/css/extended/61-story-figures.css").read_text(encoding="utf-8")
+        three = ".fig--across.fig--pair .fig-once-body > ul:has(> li:nth-child(3):last-child) > li"
+        for card in ("::before", ":nth-child(2)::before", ":nth-child(3)::before"):
+            with self.subTest(card):
+                self.assertIn(three + card, css)
+
+    def test_the_drawings_of_a_hatch_a_cubby_and_a_map_entry_are_known(self):
+        names = ("lan-hatch", "cubby", "map-before", "map-after")
+        result, html = story("{{< once >}}\n" + "".join(f"- {{art {n}}} Words\n" for n in names) + "{{< /once >}}\n")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        for name in names:
+            with self.subTest(name):
+                self.assertIn(f'class="fig-art fig-art--{name}"', html)
+
 
 class DrawnCoverTest(unittest.TestCase):
     """A drawn cover has no dark plate, however its picture is addressed."""

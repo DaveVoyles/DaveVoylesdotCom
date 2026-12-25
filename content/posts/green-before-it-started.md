@@ -28,35 +28,44 @@ A required check is one your team has marked as the one that must pass before a 
 {{< once title="What green means" >}}
 Only one answer is a pass.
 
-- Blocked\
+- {blocked}\
+  Blocked\
   Any required check failed or was cancelled?\
-  **Red**
-- Review\
+  **Red** {blocked}
+- {review}\
+  Review\
   Any still queued or running?\
-  **Wait**
-- Verified\
+  **Wait** {review}
+- {verified}\
+  Verified\
   Every required check passed?\
-  **Green**
-- Review\
+  **Green** {verified}
+- {review}\
+  Review\
   Zero checks, or only skipped ones?\
-  **Wait**
+  **Wait** {review}
 {{< /once >}}
 
 *Only one of these is green.*
 
 > In short: green should mean every required check has run and passed on its newest try, with nothing still waiting to start.
 
-{{< once across="true" >}}
+{{< once across="true" pair="true" >}}
 - **Rerun**
-    - ✕ gates · failed · older · required
-    - ✓ gates · passed · newer · required
+    - {blocked}\
+      ✕ gates&nbsp;· failed&nbsp;· older&nbsp;· required
+    - {verified}\
+      ✓ gates&nbsp;· passed&nbsp;· newer&nbsp;· required
     - **merge tool: no**
 - **Not started**
-    - ✓ triage · passed
-    - ◌ gates · queued, no row yet · required
-    - **wait tool: green**
+    - {verified}\
+      ✓ triage&nbsp;· passed
+    - {review}\
+      ◌ gates&nbsp;· queued, no row yet&nbsp;· required
+    - **wait tool: *green* {verified}**
 - **Not required**
-    - ✕ content tests · failed · not required
+    - {blocked}\
+      ✕ content tests&nbsp;· failed&nbsp;· not required
     - **merge still open**
 {{< /once >}}
 
@@ -67,16 +76,16 @@ What the tool answered.
 
 - **Old failure still on the sheet**\
   The newest try had passed.\
-  Answered **No**\
-  Should have said **Green**\
+  Answered **No** {blocked}\
+  Should have said **Green** {verified}\
   Blocked, friendlier kind
 - **Required check not started**\
   It had no line on the sheet yet.\
-  Answered **Green**\
-  Should have said **Wait**\
+  Answered **Green** {verified}\
+  Should have said **Wait** {review}\
   Review, not a pass
-- **Red check nobody had to respect**\
-  Answered **Green**\
+- **_Red_ {blocked} check nobody had to respect**\
+  Answered **Green** {verified}\
   The failure was not required, so it could not stop the merge.
 {{< /once >}}
 
@@ -113,11 +122,11 @@ When you send a change to GitHub, it lines up the jobs that should run on it. A 
 {{< once title="Green before anything ran" >}}
 1. ✓ triage · passed\
    ◌ gates · queued, no row yet · required\
-   **old wait tool: green**
-2. **fixed wait tool: wait**
+   **old wait tool: *green* {verified}**
+2. **fixed wait tool: *wait* {review}**
 3. gates · in progress · required
 4. ✓ gates · passed · required\
-   **fixed wait tool: green**
+   **fixed wait tool: *green* {verified}**
 {{< /once >}}
 
 *A queued job has no line yet. The old wait tool read one passing check as green. The fixed tool waits until the required check has run and passed.*
