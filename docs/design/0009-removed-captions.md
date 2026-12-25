@@ -23,6 +23,14 @@ Taken out with its caption above (card D27). The file stays in `static/images/po
 ![A desk at dusk: a compact server beside a monitor of code, an open notebook, and a mug of coffee, from the day the bus endpoint got rebuilt from notes](/images/posts/i-gave-my-agents-a-phone-system-rebuild.webp)
 ```
 
+## Removed picture description
+
+Card D31. This was never shown on the page: it was the alt text of the second picture inside an italic caption in `one-sleep-per-test`. The figure that replaced that picture carries the picture's own title, "Two runs, with and without the cleanup". Its two lanes stack on a phone, so the description would be false as a title.
+
+| Post | Alt text | Why |
+|---|---|---|
+| `content/posts/one-sleep-per-test.md` | "Both lanes side by side" | Not words the picture carried, and the lanes are not side by side on a phone. |
+
 ## Removed sentences
 
 | Post | Sentence | Why |

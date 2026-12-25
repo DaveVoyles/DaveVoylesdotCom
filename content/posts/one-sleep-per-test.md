@@ -23,7 +23,22 @@ At 3:32 on a Sunday afternoon in December, on the Mac mini that runs my home ser
 
 **On a machine that also does other work, the automatic checks need a time limit, a process limit and a cleanup they own, and a guard you add for one of them can quietly spend another.**
 
-![From the six-hour hang, to three time limits on November 29, to the process limit on December 6.](/images/posts/one-sleep-per-test-fig1-timeline.png)
+{{< once title="From a six-hour hang to a full process table" tint="chain" >}}
+One spine: the November hang, the November 29 limits, and December 6
+
+1. Late November: the hang {blocked}\
+   waiting for Docker\
+   *job limit 360 min* {blocked} {100%}\
+   The guard asked Docker if it was alive. Docker never answered, so the job waited out the full six hours, twice.
+2. Nov 29: three time limits {verified}\
+   Docker check: **20 s**\
+   per test: **600 s**\
+   whole job: **45 min**\
+   The hang now fails in minutes, with a reason.
+3. Dec 6: a different limit {review}\
+   processes: 475 → about 2,270 after one run {85%}\
+   *limit 2,666: hit 3:32 PM* {blocked}
+{{< /once >}}
 
 A **self-hosted runner** is a machine you own that runs those checks. A **per-test timeout** caps one test and marks it failed. A **process limit** is the most programs one user may have at once: 2,666 on that Mac, and past it every new program fails to start.
 
@@ -49,7 +64,19 @@ That closes the connections it inherited, then sleeps for the timeout in the bac
 
 On my Mac, the sleep survived. The test and its shell ended, and the ten-minute sleep kept going with nobody waiting on it. A missing parent is handed to a starter process numbered 1, so every leftover sleep showed a parent of 1. One test and a 30-second timeout reproduced it: after bats exits, that sleep is still there, and its parent is 1. I've only seen this on my own Macs.
 
-![The test and its watchdog end. The sleep stays, and its parent is now 1.](/images/posts/one-sleep-per-test-fig2-watchdog.png)
+{{< once title="The sleep that outlived its test" tint="tree" pair="true" >}}
+What bats starts for every test, and what was still there&nbsp;afterwards
+
+- Test running {human}
+    - **test** {human}: running
+    - **watchdog shell** {agent}: started by bats
+    - **sleep 600** {review}: inside the&nbsp;watchdog
+- Test ended {blocked}
+    - ~~test~~: gone
+    - ~~watchdog shell~~: gone
+    - **sleep 600: still&nbsp;running** {review}\
+      parent: 1 (handed to the system)
+{{< /once >}}
 
 An open proposed change on the bats project, from July, says the step meant to stop the watchdog was stopping a process without an id, with the error hidden. I haven't tested whether that explains what I hit, and it may not fit what I saw, so I'll stick to what the machine showed, which was one leftover sleep per test.
 
@@ -59,7 +86,21 @@ A full run is about 1,809 tests, in four parallel jobs, and every test left a sl
 
 One run stayed roughly 400 short of 2,666, and the same jump showed up at 2:01, 2:38 and 3:11 without reaching the limit. A sleep lasts ten minutes and a run takes about five, so a second run soon after finds those sleeps still alive and only needs about 400 more.
 
-![Processes go from 475 to about 2,270, short of 2,666. Ten-minute sleeps outlast a five-minute run.](/images/posts/one-sleep-per-test-two-limits.svg)
+{{< once title="Two limits, one run" >}}
+- Processes {verified}\
+  Usual: 475 {18%}\
+  After one run: about 2,270 {85%}\
+  The limit: **2,666** {blocked}\
+  about 400 short of the limit
+- Time {review}\
+  Sleeps last 10 minutes\
+  A run takes about 5 minutes
+
+↓
+
+> {review}\
+> One run was fine. The second run met the first run's leftovers.
+{{< /once >}}
 
 *One run was fine. The second run met the first run's leftovers.*
 
@@ -73,9 +114,43 @@ The group alone would not be enough. Ten-minute sleeps outlast a five-minute run
 
 After the change was merged, two full runs went from 448 processes to 432 and from 435 to 432, and the log stopped about 1,800 leftover sleeps in each. Those are start and end readings, not a peak, and I haven't done the two-minutes-after check below. The parallel setting stayed at four. A run with no parallelism still finishes in 9 minutes 46 seconds, inside the ten-minute sleep, so the peak would not have moved, and it would only have been slower than the 4 minutes 29 seconds at four jobs. The leak is the same about 1,800 sleeps either way.
 
-![Without a cleanup, two runs reach 2,666. With one, the count stays near the start. Illustrative, not measured.](/images/posts/one-sleep-per-test-fig3-cleanup.webp)
+{{< once title="Two runs, with and without the cleanup" tint="arrows" across="true" >}}
+illustrative, not measured
 
-*Illustrative, not measured: the real after-fix readings are the start-and-end counts in the text above. Final frame: ![Both lanes side by side](/images/posts/one-sleep-per-test-fig3-cleanup-final.png)*
+- No cleanup {blocked}\
+  processes for runner user
+    1. 475 {10 tokens}
+    2. 1,600 {38 tokens}
+    3. 2,270 {56 tokens}
+    4. **2,666** {72 tokens}\
+       *limit 2,666* {blocked}\
+       **two jobs: could not start** {blocked}
+- With the cleanup {verified}\
+  processes for runner user
+    1. 475 {10 tokens}
+    2. 1,600 {38 tokens}
+    3. 610 {14 tokens}
+    4. **640** {16 tokens}\
+       *the cleanup stops about 1,800 leftover sleeps per run: the count stays near its start* {verified}
+
+Each token is a leftover sleep 600. A run leaves about 1,800 of them; each lives up to ten minutes.
+{{< /once >}}
+
+*Illustrative, not measured: the real after-fix readings are the start-and-end counts in the text above. Final frame:*
+
+{{< once title="Two runs, with and without the cleanup" across="true" >}}
+illustrative, not measured
+
+- No cleanup {blocked}\
+  processes for runner user: **2,666** {72 tokens}\
+  *limit 2,666* {blocked}\
+  **two jobs: could not start** {blocked}
+- With the cleanup {verified}\
+  processes for runner user: **640** {16 tokens}\
+  *the cleanup stops about 1,800 leftover sleeps per run: the count stays near its start* {verified}
+
+Each token is a leftover sleep 600. A run leaves about 1,800 of them; each lives up to ten minutes.
+{{< /once >}}
 
 ## What I'd check on a shared machine
 

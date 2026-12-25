@@ -302,6 +302,14 @@ show those names, above it the headings do. The first row is marked.
 Number a list only when the old picture had an order. Each option has a
 test in `scripts/tests/test_layouts.py`; a new one needs its own.
 
+**Trees and pairs.** `tint="tree"` boxes a card's nested rows (by their
+roles), joins the first card's with a line, and draws a struck row
+(`~~name~~`) muted with a red strike. `pair="true"` keeps the two cards
+of a two-item list equal and side by side from 640px; stacked, two small
+squares on each show which is first and which second, so a caption's
+"left" and "right" still make sense. `abreast="true"` keeps two short
+cards side by side at every width, each under an arrow in its colour.
+
 **Direction.** `tint="chain"` draws arrows from each card of a numbered
 list to the next, and on to a list after it, with no numbers.
 `tint="fork"` is `arrows` whose chain ends in two boxes side by side: a
@@ -323,7 +331,18 @@ card in that colour. A plain first line also becomes its label, in
 capitals; a bold one stays a heading. The words must say the role or the
 state, so colour is never the only signal. A `{94%}` bar inside takes the
 card's colour. Of two such cards side by side,
-a second one that holds a list gets the wider column (not with `meter`).
+a second one that holds a list gets the wider column (not with `meter` or
+`pair`). On a nested row the role also draws a lightly filled box. A card
+or paragraph that opens with the marker alone (`{review}\`) is bordered
+with no label. After **bold** or *italic* words the marker colours those
+words only.
+
+**Drawings and dots.** `{art name}` draws a wordless picture from
+`layouts/partials/figure-art.html` (folder, sign, lock-tag, sign-named,
+phone, clock, clock-item, clock-info, flag, row, graph-observed,
+graph-revised); an unknown name stops the build. `{12 tokens}` draws that
+many dots. Both are hidden from screen readers, so the words beside them
+must say what they show.
 
 **Numbers you can see.** In the body, `{94%}` draws a bar that full,
 `{62-95%}` a bar filled from 62 to 95, and `{1.8+98.1%}` a bar in two

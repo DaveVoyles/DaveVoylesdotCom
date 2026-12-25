@@ -7,7 +7,7 @@
 **Where the rest stands:**
 
 - Scenes (D18 to D21): merged, one for each of the eight stops. With this change the guides for stops 1, 2, 3, 5, 6 and 8 each show one. D19 is still open: its stop 4 scene is not on a published guide yet.
-- Story pictures: D29 and D30 are merged (pull requests 358 and 370). D31 has no pull request yet; it is on its local branch `0009-d31-pictures` on MBP-2.
+- Story pictures: D29 and D30 are merged (pull requests 358 and 370). D31 is in its own pull request on 2026-12-25. Issue 369 tracks figures on stops 6 and 7 whose words name colours or sides the drawing does not show.
 - Rebuilt guide for stop 7 (D26): still held as a private preview, waiting for Dave. Local only.
 - New guide for stop 4 (D14): approved by Dave on 2026-12-25 and not yet published. Local only until its pull request is opened.
 
