@@ -1,11 +1,11 @@
 {{- /*
   One state of a figure: {{< step label="..." >}} markdown {{< /step >}}
-  Only directly inside stepper, toggle, scrubber or pinned. `still` (markdown,
-  usually an image; may run over lines in backticks) is the picture for a
-  pinned step. The parent writes the HTML.
+  Only directly inside stepper, toggle, scrubber, pinned or mode. `still`
+  (markdown, usually an image; may run over lines in backticks) is the picture
+  for a pinned step. The parent writes the HTML.
 */ -}}
 {{- if not (and .Parent (.Get "label")) -}}{{- errorf "step: needs a figure around it and a label, at %s" .Position -}}{{- end -}}
-{{- if not (in (slice "stepper" "toggle" "scrubber" "pinned") .Parent.Name) -}}{{- errorf "step: only a stepper, toggle, scrubber or pinned can hold it, not %s, at %s" .Parent.Name .Position -}}{{- end -}}
+{{- if not (in (slice "stepper" "toggle" "scrubber" "pinned" "mode") .Parent.Name) -}}{{- errorf "step: only a stepper, toggle, scrubber, pinned or mode can hold it, not %s, at %s" .Parent.Name .Position -}}{{- end -}}
 {{- if and (.Get "still") (ne .Parent.Name "pinned") -}}{{- errorf "step: still is only for pinned; %s would drop it, at %s" .Parent.Name .Position -}}{{- end -}}
 {{- $body := .Inner | .Page.RenderString (dict "display" "block") -}}
 {{- $still := "" -}}

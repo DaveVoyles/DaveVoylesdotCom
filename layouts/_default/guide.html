@@ -14,7 +14,8 @@
     {{- with $stop }}
     <p class="guide-kicker">Stop {{ . }} · Guide</p>
     {{- end }}
-    <h1 class="post-title">{{ .Title }}</h1>
+    {{- /* A lone "I" or "a" stays with the next word, so a balanced line never ends on it. */}}
+    <h1 class="post-title">{{ replaceRE `(^| )(I|a|A) ` "${1}${2}\u00a0" .Title }}</h1>
     {{- with .Description }}
     <div class="post-description">{{ . }}</div>
     {{- end }}

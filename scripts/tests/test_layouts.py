@@ -278,6 +278,13 @@ class GuideTest(unittest.TestCase):
         self.assertRegex(html, r'<details class="deeper">\s*<summary>.*?<span>Hidden</span></summary>')
         self.assertIn("okapi", index[0]["content"])
 
+    def test_a_lone_word_in_the_title_stays_with_the_next(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result, out = build(tmp, {"posts/lone.md": page('title = "A desk I run on a shelf"\nlayout = "guide"')})
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            html = (out / "posts/lone/index.html").read_text(encoding="utf-8")
+        self.assertIn('<h1 class="post-title">A\u00a0desk I\u00a0run on a\u00a0shelf</h1>', html)
+
     def test_search_index_holds_the_fold_out_text(self):
         entry = next(e for e in self.index if e["title"] == "Guide")
         self.assertIn("zebrafish", entry["content"])
@@ -451,6 +458,89 @@ class SorterTest(unittest.TestCase):
             ("html", wrap % (self.SAFE + '{{< job label="x" verdict="safe" >}}<name>{{< /job >}}'), "would be dropped"),
             ("job-alone", self.SAFE, "only a sorter can hold it"),
             ("step-in-sorter", wrap % ('{{< step label="a" >}}x{{< /step >}}'), "can hold it"),
+        ):
+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
+                result, _ = build(tmp, {"posts/bad.md": page('title = "Bad"\nlayout = "guide"', body)})
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(said, result.stdout + result.stderr)
+
+
+class SwitchTest(unittest.TestCase):
+    """A board of switches, and the one switch under a stepper (plan 0009 D33)."""
+
+    ONE = '{{< switch label="Sw A" >}}Off **a**.{{< /switch >}}'
+    TWO = '{{< switch label="Sw B" >}}Off b.{{< /switch >}}'
+    ALL = '{{< all-on >}}All fine.{{< /all-on >}}'
+    STEPS = '{{< step label="s1" >}}x{{< /step >}}{{< step label="s2" >}}y{{< /step >}}'
+    ON = '{{< step label="Mode on" >}}Held.{{< /step >}}'
+    OFF = '{{< step label="Mode off" >}}Loose.{{< /step >}}'
+
+    def html(self, body):
+        with tempfile.TemporaryDirectory() as tmp:
+            result, out = build(tmp, {"posts/sw.md": page('title = "Sw"\nlayout = "guide"', body)})
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            return (out / "posts/sw/index.html").read_text(encoding="utf-8")
+
+    def test_every_line_is_in_the_page_and_every_switch_is_a_native_checkbox(self):
+        html = self.html('{{< switches title="T" ask="Which?" >}}' + self.ONE + self.TWO + self.ALL + "{{< /switches >}}\n")
+        self.assertIn('role="group" aria-label="Which?"', html)
+        for label in ("Sw A", "Sw B"):
+            self.assertIn(f'<label class="fig-switch"><input type="checkbox" role="switch" checked><span>{label}</span></label>', html)
+        for words in ("Off <strong>a</strong>.", "Off b.", "All fine."):
+            self.assertIn(words, html)
+        self.assertEqual(html.count('class="fig-line fig-line--off"'), 2)
+        self.assertEqual(html.count('class="fig-line fig-line--on is-current"'), 1)
+
+    def test_a_working_figure_names_each_result_without_printing_the_name_twice(self):
+        html = self.html('{{< switches title="T" >}}' + self.ONE + self.TWO + self.ALL + "{{< /switches >}}\n")
+        # The name stays in each line, so no result is unnamed, script or not.
+        for label in ("Sw A", "Sw B"):
+            self.assertIn(f'<p class="fig-label">{label}</p>', html)
+        css = (ROOT / "assets/css/extended/60-guide.css").read_text(encoding="utf-8")
+        # Off the screen only while the switches work, and still read aloud.
+        rule = re.search(r"\.fig-mode\.is-live \.fig-line > \.fig-label,\s*"
+                         r"\.fig--switches\.is-live \.fig-line > \.fig-label \{([^}]*)\}", css)
+        self.assertIsNotNone(rule)
+        self.assertIn("clip-path: inset(50%)", rule.group(1))
+        self.assertNotIn("display", rule.group(1))
+        self.assertNotIn("visibility", rule.group(1))
+
+    def test_a_stepper_takes_one_switch_under_its_steps(self):
+        html = self.html('{{< stepper title="S" >}}' + self.STEPS + "{{< mode >}}" + self.ON + self.OFF
+                         + "{{< /mode >}}{{< /stepper >}}\n")
+        self.assertIn('<input type="checkbox" role="switch" checked><span>Mode on</span>', html)
+        self.assertIn("Held.", html)
+        self.assertIn("Loose.", html)
+        self.assertIn('<span class="fig-count">1 of 2</span>', html)
+        self.assertLess(html.index('class="fig-panels"'), html.index('class="fig-mode"'))
+
+    def test_mistakes_stop_the_build(self):
+        board = '{{< switches title="T" >}}%s{{< /switches >}}'
+        both = self.ONE + self.TWO
+        step = '{{< stepper title="S" >}}' + self.STEPS + "%s{{< /stepper >}}"
+        mode = "{{< mode >}}" + self.ON + self.OFF + "{{< /mode >}}"
+        for name, body, said in (
+            ("no-title", "{{< switches >}}" + both + self.ALL + "{{< /switches >}}", "needs a title"),
+            ("one-switch", board % (self.ONE + self.ALL), "at least two switches"),
+            ("no-all-on", board % both, "exactly one all-on"),
+            ("two-all-on", board % (both + self.ALL + self.ALL), "exactly one all-on"),
+            ("prose", board % (both + " lost words " + self.ALL), "would be dropped"),
+            ("no-label", board % (both + "{{< switch >}}x{{< /switch >}}" + self.ALL), "needs a label"),
+            ("empty", board % (both + '{{< switch label="c" >}} {{< /switch >}}' + self.ALL), "needs words inside"),
+            ("empty-all-on", board % (both + "{{< all-on >}} {{< /all-on >}}"), "needs words inside"),
+            ("html", board % (both + "{{< all-on >}}<name>{{< /all-on >}}"), "would be dropped"),
+            ("extra-argument", board % (both + '{{< switch label="c" still="s" >}}x{{< /switch >}}' + self.ALL), "still would be dropped"),
+            ("all-on-argument", board % (both + '{{< all-on label="c" >}}x{{< /all-on >}}'), "takes no arguments"),
+            ("mode-argument", step % ('{{< mode ask="q" >}}' + self.ON + self.OFF + "{{< /mode >}}"), "takes no arguments"),
+            ("switch-alone", self.ONE, "only switches can hold it"),
+            ("all-on-alone", self.ALL, "only switches can hold it"),
+            ("step-in-switches", board % (both + self.ALL + self.ON), "can hold it"),
+            ("mode-alone", mode, "only a stepper can hold it"),
+            ("mode-in-toggle", '{{< toggle title="T" >}}' + self.STEPS + mode + "{{< /toggle >}}", "only a stepper can hold it"),
+            ("two-modes", step % (mode + mode), "only one mode"),
+            ("mode-one-step", step % ("{{< mode >}}" + self.ON + "{{< /mode >}}"), "exactly two steps"),
+            ("mode-three-steps", step % ("{{< mode >}}" + self.ON + self.OFF + self.ON + "{{< /mode >}}"), "exactly two steps"),
+            ("mode-prose", step % ("{{< mode >}}" + self.ON + " lost " + self.OFF + "{{< /mode >}}"), "would be dropped"),
         ):
             with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
                 result, _ = build(tmp, {"posts/bad.md": page('title = "Bad"\nlayout = "guide"', body)})

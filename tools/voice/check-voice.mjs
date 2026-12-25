@@ -65,7 +65,7 @@ function strip(body) {
 
 // A figure shortcode and everything inside it. Its bold and words are figure
 // markup, not prose.
-const FIGURE = /\{\{[<%]\s*(toggle|stepper|scrubber|pinned|once|sorter)(?=[\s>%])[\s\S]*?\{\{[<%]\s*\/\s*\1\s*[%>]\}\}/g;
+const FIGURE = /\{\{[<%]\s*(toggle|stepper|scrubber|pinned|once|sorter|switches)(?=[\s>%])[\s\S]*?\{\{[<%]\s*\/\s*\1\s*[%>]\}\}/g;
 
 const norm = (s) => s.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
 

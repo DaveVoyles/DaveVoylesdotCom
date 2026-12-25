@@ -438,7 +438,7 @@ async function arrives(url) {
   await context.close();
 }
 
-// Everything written in a figure's navy result bar is readable on it: links,
+// Everything written in a figure's result bar is readable on it: links,
 // bold and code too (4.5:1 or better). The guide demo must show each of those.
 async function barContrast(url) {
   const { context, page } = await open({ url, throttle: false });
