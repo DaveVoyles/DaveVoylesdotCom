@@ -1,0 +1,8 @@
+{{- /* Every post dated before 2026 (plan 0009 D9). Addresses are unchanged. */ -}}
+{{- define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+</header>
+{{- $posts := where site.RegularPages "Type" "posts" }}
+{{- partial "year-list.html" (where $posts "Date" "lt" (time.AsTime "2026-01-01")) }}
+{{- end }}

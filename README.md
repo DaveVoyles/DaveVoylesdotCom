@@ -25,7 +25,7 @@ Anyone can read it at davevoyles.com. No login, nothing to install.
 
 1. Fetch the theme once per fresh checkout: `make submodules`
 2. Start the preview with drafts and future-dated posts: `make preview`
-3. Open `http://localhost:1313/`, then try `/about/`, `/graph/` and `/archives/`.
+3. Open `http://localhost:1313/`, then try `/about/`, `/stories/` and `/earlier-work/`.
 
 ## How it fits together
 

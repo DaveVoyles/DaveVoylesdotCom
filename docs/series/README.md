@@ -58,7 +58,7 @@ Paste (edit topic/angle):
 > `series = ["Agent production system"]`, `series_weight = N`,  
 > `stop`, `post_kind`, `cover_object` (see `docs/authoring-guide.md`), then `[cover]`,  
 > add a row to `docs/series/agent-production-system.md`.  
-> Do **not** hand-write prev/next tables (auto from layout).  
+> Do **not** hand-write prev/next tables (there is no series navigation; the post links to its stop).  
 > Run `make check` before commit.  
 > If not ready to auto-ship, use **`draft = true`**.
 

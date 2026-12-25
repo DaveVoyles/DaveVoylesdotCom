@@ -6,6 +6,8 @@ date: 2026-07-18
 
 # 0004 — New `topics` taxonomy is additive, not a replacement for tags/categories
 
+> Amended by [ADR 0013](0013-one-line-of-stops-is-the-way-in.md) (plan 0009).
+
 ## Status
 
 Accepted

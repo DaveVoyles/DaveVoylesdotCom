@@ -1,5 +1,5 @@
 /*
- * The pages people read and browse: posts, vault notes and every list.
+ * The pages people read and browse: posts and every list.
  * One centred column, no bio rail; posts add a sticky table of contents at
  * wide widths. White cards and rows on the ice canvas, a border and no shadow.
  * Tokens only; breakpoints 640 / 1024 / 1440.
@@ -10,11 +10,10 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 .main { flex: 1 0 auto; width: 100%; min-height: 0; }
 
 /* ---- Columns ---- */
-/* --nav-width is the header's width; wide pages (home, About, graph) use it. */
+/* --nav-width is the header's width; wide pages (home, About) use it. */
 .main { max-width: calc(var(--nav-width) + var(--gap) * 2); }
 /* Every list kind carries .list on the body; the home page sizes itself. */
 .list:not(.is-home) .main { max-width: calc(var(--ds-column-list) + var(--gap) * 2); }
-.vault-note { max-width: var(--ds-column); margin-inline: auto; }
 .not-found { position: static; height: auto; padding: var(--ds-space-8) 0; }
 
 .post-shell {
@@ -59,8 +58,7 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 }
 
 /* ---- Title block ---- */
-.page-header,
-.vault-note .post-header { margin: var(--ds-space-6) 0 var(--ds-space-5); }
+.page-header { margin: var(--ds-space-6) 0 var(--ds-space-5); }
 .post-shell > .post-header { margin: 0 0 var(--ds-space-5); padding-top: var(--ds-space-6); }
 
 .post-title,
@@ -304,10 +302,8 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
   .post-footer .paginav .paginav-newer { grid-column: 2; text-align: right; }
 }
 
-/* Series, related posts and backlinks: a titled white panel of rows. */
-.series-nav,
-.related-posts,
-.backlinks {
+/* Related posts: a titled white panel of rows. */
+.related-posts {
   margin-top: var(--ds-space-7);
   padding: var(--ds-space-4) var(--ds-space-5);
   border: 1px solid var(--ds-line);
@@ -315,51 +311,86 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
   background: var(--ds-surface);
   font-size: var(--ds-fs-3);
 }
-.series-nav-title,
-.related-posts-title,
-.backlinks-title {
+.related-posts-title {
   margin: 0 0 var(--ds-space-1);
   font-family: var(--ds-font-display);
   font-size: var(--ds-fs-5);
   color: var(--ds-ink);
 }
-.series-nav-name,
-.series-nav-label,
-.backlinks-empty { color: var(--ds-ink-muted); }
-.series-nav-list,
-.series-nav-index,
-.related-posts-list,
-.backlinks-list { list-style: none; margin: 0; padding: 0; }
-.series-nav-index { list-style: decimal; padding-inline-start: 1.5rem; margin-top: var(--ds-space-3); }
-.series-nav-entry,
-.series-nav-index li,
-.related-posts-entry,
-.backlinks-list li { padding: var(--ds-space-1) 0; }
-.related-posts-entry + .related-posts-entry,
-.backlinks-list li + li { border-top: 1px solid var(--ds-line); }
-.series-nav-label { display: inline-block; min-width: 6.5rem; }
-.series-nav a,
+.related-posts-list { list-style: none; margin: 0; padding: 0; }
+.related-posts-entry { padding: var(--ds-space-1) 0; }
+.related-posts-entry + .related-posts-entry { border-top: 1px solid var(--ds-line); }
 .related-posts a,
-.backlinks a {
+.stop-link a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   color: var(--ds-ink);
   font-weight: 500;
 }
-.series-nav a:hover,
 .related-posts a:hover,
-.backlinks a:hover { color: var(--ds-link-hover); text-decoration: underline; }
-.series-nav-index-current { color: var(--ds-ink); }
-.backlinks-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-3); }
-.backlink-kind {
-  flex: none;
-  padding: 1px var(--ds-space-2);
+.stop-link a:hover { color: var(--ds-link-hover); text-decoration: underline; }
+.stop-link { margin-top: var(--ds-space-6); font-size: var(--ds-fs-3); }
+.stop-link a { text-decoration: underline; }
+
+/* The line above an older post's title. */
+.earlier-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--ds-space-3);
+  max-width: var(--ds-column);
+  margin-bottom: var(--ds-space-3);
+  padding: var(--ds-space-1) var(--ds-space-4);
   border: 1px solid var(--ds-line-strong);
-  border-radius: var(--ds-radius-full);
-  font-size: var(--ds-fs-1);
-  color: var(--ds-ink-muted);
+  border-radius: 12px;
+  background: var(--ds-surface);
+  font-size: var(--ds-fs-3);
+  color: var(--ds-ink-secondary);
 }
+.earlier-banner span { font-weight: 700; color: var(--ds-ink); }
+.earlier-banner a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-inline-start: auto;
+  text-decoration: underline;
+}
+
+/* ---- Stories: one card for each stop, edged in its colour ---- */
+.stop-group {
+  margin-top: var(--ds-space-5);
+  padding: var(--ds-space-5) var(--ds-space-5) var(--ds-space-3);
+  border: 1px solid var(--ds-line);
+  border-top: 6px solid var(--ds-stop);
+  border-radius: 14px;
+  background: var(--ds-surface);
+}
+.stop-num { font: 600 var(--ds-fs-2) var(--ds-font-mono); color: var(--ds-stop-text); }
+.stop-group h2 {
+  font: 700 var(--ds-fs-h2) / 1.15 var(--ds-font-display);
+  letter-spacing: -0.025em;
+  color: var(--ds-ink);
+}
+.stop-sub { font-size: var(--ds-fs-4); color: var(--ds-ink-secondary); text-wrap: balance; }
+.stop-group ul { list-style: none; margin: var(--ds-space-3) 0 0; padding: 0; }
+.stop-group li { border-top: 1px solid var(--ds-line); }
+.stop-group li a {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: var(--ds-space-2);
+  min-height: 48px;
+  padding: var(--ds-space-3) 0;
+  font-size: var(--ds-fs-3);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ds-ink);
+  text-wrap: pretty;
+}
+.stop-group li a:hover { color: var(--ds-link-hover); }
+.post-kind { font: 600 var(--ds-fs-1) var(--ds-font-mono); color: var(--ds-stop-text); }
+.stop-empty { padding: var(--ds-space-3) 0; font-size: var(--ds-fs-3); color: var(--ds-ink-muted); }
 
 /* ---- Table of contents: a fold-out below 1024px, a rail from there ---- */
 .post-toc-rail details.toc {
@@ -401,7 +432,7 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 /* assets/js/toc-active.js marks the section in view. */
 .post-toc-rail .toc a.active { color: var(--ds-ink); font-weight: 600; border-left-color: var(--ds-primary); background: var(--ds-stop-3-tint); }
 
-/* ---- Lists: tag, category, topic, section and vault pages ---- */
+/* ---- Lists: tag, category, topic and section pages ---- */
 .post-entry {
   margin-bottom: var(--ds-space-4);
   padding: var(--ds-space-5);
@@ -432,8 +463,7 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 
 /* Two cards to a row once there is room for two. */
 @media (min-width: 640px) {
-  .main:has(> .post-entry),
-  .vault-index {
+  .main:has(> .post-entry) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--ds-space-4);

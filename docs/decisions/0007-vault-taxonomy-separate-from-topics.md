@@ -1,14 +1,16 @@
 ---
 title: "Vault notes get their own taxonomy, separate from `topics`"
-status: accepted
+status: superseded
 date: 2026-07-19
 ---
 
 # 0007 — Vault notes get their own taxonomy, separate from `topics`
 
+> Superseded by [ADR 0013](0013-one-line-of-stops-is-the-way-in.md) (plan 0009).
+
 ## Status
 
-Accepted
+Superseded by ADR 0013. Before that: accepted
 
 ## Context and Problem Statement
 

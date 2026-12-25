@@ -1,11 +1,12 @@
 {{- /*
   Site override of PaperMod's post_nav_links.html. Same pool of pages as the
   theme (listed posts in the main section, so unlisted posts are skipped and
-  get no links themselves), but labelled by time: the older post sits on the
-  left, the newer one on the right. The theme calls the newer post "Prev",
+  get no links themselves), kept to the post's side of 2026. They are labelled
+  by time: the older post sits on the left, the newer one on the right. The theme calls the newer post "Prev",
   which reads backwards on a dated blog. Styles: 40-reading.css, "Older on the left".
 */ -}}
 {{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- $pages = partial "same-era.html" (dict "page" . "pages" $pages) }}
 {{- if and (gt (len $pages) 1) (in $pages .) }}
 {{- $older := $pages.Prev . }}
 {{- $newer := $pages.Next . }}

@@ -1,14 +1,16 @@
 ---
 title: "Graph view introduces the site's first client-side JS dependency"
-status: accepted
+status: superseded
 date: 2026-07-18
 ---
 
 # 0005 — Graph view introduces the site's first client-side JS dependency
 
+> Superseded by [ADR 0013](0013-one-line-of-stops-is-the-way-in.md) (plan 0009).
+
 ## Status
 
-Accepted
+Superseded by ADR 0013. Before that: accepted
 
 ## Context and Problem Statement
 

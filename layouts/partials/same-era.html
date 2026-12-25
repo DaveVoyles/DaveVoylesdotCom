@@ -1,0 +1,7 @@
+{{- /*
+  Narrows a list of pages to those from the same side of 2026 as one page, so
+  that older and newer links and related posts never lead a reader of the field
+  guide into Earlier work, or back. Call with (dict "page" . "pages" $pages).
+*/ -}}
+{{- $op := cond (lt .page.Date (time.AsTime "2026-01-01")) "lt" "ge" -}}
+{{- return where .pages "Date" $op (time.AsTime "2026-01-01") -}}

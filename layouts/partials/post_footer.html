@@ -1,8 +1,16 @@
 {{- /* The foot of a post, shared by single.html and guide.html. */ -}}
 <footer class="post-footer">
   {{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}
+  {{- /* From 2026 on, only the tags in data/post_tags.yaml are shown. */}}
+  {{- $shown := .GetTerms $tags }}
+  {{- if and (eq .Type "posts") (ge .Date (time.AsTime "2026-01-01")) }}
+  {{- $allowed := apply ((hugo.Data.post_tags).shown | default slice) "urlize" "." }}
+  {{- $kept := slice }}
+  {{- range $shown }}{{ if in $allowed (path.Base .RelPermalink) }}{{ $kept = $kept | append . }}{{ end }}{{ end }}
+  {{- $shown = $kept }}
+  {{- end }}
   <ul class="post-tags">
-    {{- range (.GetTerms $tags) }}
+    {{- range $shown }}
     <li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a></li>
     {{- end }}
   </ul>

@@ -8,11 +8,9 @@
   column and the same <details class="toc"> that toc.html emits is a
   closed fold-out between the title and the article. Plan 0004 D3 adds sticky positioning (CSS,
   assets/css/extended/40-reading.css) and scroll-spy active-link highlighting
-  (assets/js/toc-active.js, IntersectionObserver) to the rail. Plan 0004
-  D5 routes the article body through partials/render-wikilink-content.html
-  instead of plain .Content, so [[Note Title]] wikilinks resolve (ADR
-  0008) -- see that partial for why a direct render-link.html hook alone
-  can't intercept bare [[...]] syntax. Everything else in this file is
+  (assets/js/toc-active.js, IntersectionObserver) to the rail. The article
+  body goes through partials/post-body.html. A post dated before 2026 carries
+  the Earlier work banner under its breadcrumbs. Everything else in this file is
   copied verbatim from themes/PaperMod/layouts/single.html -- Hugo has no
   partial-only hook for the footer's tag list the way
   extend_post_content.html covers the content area, so a full override is
@@ -47,6 +45,10 @@
 <div class="post-shell{{ if not $toc }} post-shell--no-toc{{ end }}">
   <header class="post-header">
     {{ partial "breadcrumbs.html" . }}
+    {{- /* A visitor from a search engine sees where an older post sits. */}}
+    {{- if and (eq .Type "posts") (lt .Date (time.AsTime "2026-01-01")) }}
+    <p class="earlier-banner"><span>Earlier work</span> <time datetime="{{ .Date.Format "2006" }}">{{ .Date.Format "2006" }}</time> <a href="{{ "start-here/" | relURL }}">See the whole map</a></p>
+    {{- end }}
     <h1 class="post-title entry-hint-parent{{ if gt (strings.RuneCount .Title) 60 }} post-title--long{{ end }}">
       {{ .Title }}
       {{- if .Draft }}
@@ -83,7 +85,7 @@
 
   {{- if .Content }}
   <div class="post-content md-content" data-post="{{ .File.ContentBaseName }}">
-    {{- partial "render-wikilink-content.html" . -}}
+    {{- partial "post-body.html" . -}}
   </div>
   {{- end }}
 

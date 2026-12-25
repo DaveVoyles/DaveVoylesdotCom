@@ -10,8 +10,7 @@
 {{- $featuredCount := $home.featured_count | default 1 }}
 {{- $recentCount := $home.recent_count | default 5 }}
 
-{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
-{{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" }}
+{{- $pages := partial "agent-posts.html" . }}
 {{- $featured := first $featuredCount $pages }}
 {{- $recent := first $recentCount (after $featuredCount $pages) }}
 
@@ -64,7 +63,7 @@
       </li>
       {{- end }}
     </ol>
-    <p class="ledger-more"><a href="{{ "/archives/" | relURL }}">All {{ len $pages }} posts →</a></p>
+    <p class="ledger-more"><a href="{{ "stories/" | relURL }}">Stories →</a></p>
   </section>
 
   {{- with $home.who_line }}
@@ -103,8 +102,8 @@
       {{- /* Buckets named in params.home.topic_order lead, in that order; the rest follow by count. */ -}}
       {{- $order := $home.topic_order | default slice | uniq }}
       {{- $byName := dict }}
-      {{- /* len .Page.Pages is what the topic page lists; .Pages here would also count unlisted posts. */ -}}
-      {{- range $topics.ByCount }}{{ $n := len .Page.Pages }}{{ if $n }}{{ $byName = merge $byName (dict .Page.Title $n) }}{{ end }}{{ end }}
+      {{- /* Count only the posts dated 2026 or later; a bucket holding only older ones gets no chip. */ -}}
+      {{- range $topics.ByCount }}{{ $n := len (where .Page.Pages "Date" "ge" (time.AsTime "2026-01-01")) }}{{ if $n }}{{ $byName = merge $byName (dict .Page.Title $n) }}{{ end }}{{ end }}
       {{- $names := slice }}
       {{- range $order }}{{ if isset $byName . }}{{ $names = $names | append . }}{{ end }}{{ end }}
       {{- range $topics.ByCount }}{{ if and (isset $byName .Page.Title) (not (in $order .Page.Title)) }}{{ $names = $names | append .Page.Title }}{{ end }}{{ end }}
