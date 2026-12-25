@@ -1,5 +1,6 @@
 # History
 
+- 2026-12-24: [Claude MBP-2] Correction for the record: the verdict comments on plan 0009's pull requests 325 to 357 were posted by the orchestrator from independent readers' reports, not by the readers themselves, and some add the orchestrator's own test runs and CI state; pull request 292's was posted by the planner the same way. From pull request 359 on, the reader posts its own. The merged pull requests are unchanged.
 - 2026-12-24: [Claude MBP-2] Published the rebuilt stop 3 guide, "The second brain I own" (plan 0009 card D23), on Dave's go ("Publish stop 3"): guide layout, three operable figures in place of pictures, two fold-outs, two captions moved with their figures, in-your-tool and try-it boxes; published sentences unchanged.
 - 2026-12-24: [Claude MBP-2] Published the rebuilt stop 2 guide, "Give Your Agent a Map" (plan 0009 card D22), on Dave's go ("Publish stop 2"): guide layout, three operable figures in place of three images, two starter-file fold-outs, in-your-tool and try-it boxes, drawn cover; published sentences unchanged.
 - 2026-12-24: Guide kit gained a `sorter` shortcode ("safe or not yet"): native fold-outs, no script, fixture tests and a placeholder demo entry.
