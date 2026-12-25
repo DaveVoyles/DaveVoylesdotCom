@@ -1,0 +1,13 @@
+{{- /*
+  "You are here": the strip above an agent post (plan 0009 D17). The stop, its
+  subtitle and a small copy of the line. Context: the stop number.
+*/ -}}
+{{- $n := . }}
+{{- $stop := index hugo.Data.stops (sub $n 1) }}
+<nav class="here-strip" aria-label="You are here" style="{{ printf "--ds-stop:var(--ds-stop-%d);--ds-stop-text:var(--ds-stop-%d-text);--ds-stop-tint:var(--ds-stop-%d-tint)" $n $n $n | safeCSS }}">
+  <a class="here-at" href="{{ printf "stops/%s/" $stop.id | relURL }}">Stop {{ $n }} of {{ len hugo.Data.stops }} · {{ $stop.name }}</a>
+  <span class="map-sub">{{ $stop.subtitle }}</span>
+  <span class="here-line" aria-hidden="true">
+    {{- range $i, $_ := hugo.Data.stops }}{{ $at := add $i 1 }}<i data-stop="{{ $at }}"{{ if eq $at $n }} class="is-here"{{ end }} style="{{ printf "--ds-stop:var(--ds-stop-%d)" $at | safeCSS }}"></i>{{ end -}}
+  </span>
+</nav>

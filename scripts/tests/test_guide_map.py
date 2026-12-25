@@ -169,6 +169,139 @@ class Pages(unittest.TestCase):
         self.assertNotIn("/stops/", (self.on / "index.xml").read_text(encoding="utf-8"))
 
 
+next_spec = importlib.util.spec_from_file_location("next_gate", ROOT / "scripts/check-next-stop.py")
+next_gate = importlib.util.module_from_spec(next_spec)
+next_spec.loader.exec_module(next_gate)
+
+
+class NextStop(unittest.TestCase):
+    """The strip, the next-stop button and their gate (plan 0009 D17)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.site = site = Path(cls.tmp.name)
+        for name in ("layouts", "assets", "data", "themes/PaperMod"):
+            shutil.copytree(ROOT / name, site / name)
+        shutil.copytree(ROOT / "content/stops", site / "content/stops")
+        shutil.copy(ROOT / "hugo.toml", site)
+        files = {
+            "brief-guide": post("Brief guide", "brief", "guide", extra='layout = "guide"\n'),
+            "plain-guide": post("Plain guide", "delegate", "guide"),
+            "check-story": post("Check story", "check", "story"),
+            "last-story": post("Last story", "run", "story"),
+            "draft-guide": post("Draft guide", "remember", "guide", extra="draft = true\n"),
+            "future-story": post("Future story", "meet", "story", date="2099-01-01"),
+            "old-post": post("Old post", "meet", "story", date="2014-01-01"),
+        }
+        (site / "content/posts").mkdir(parents=True)
+        (site / "content/start-here.md").write_text(FIXTURE["start-here.md"], encoding="utf-8")
+        for name, text in files.items():
+            (site / f"content/posts/{name}.md").write_text(text, encoding="utf-8")
+        cls.off = build(site, site / "off", "false")
+        cls.on = build(site, site / "on", "true", "--buildFuture")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def page(self, address, out=None):
+        return ((out or self.on) / address / "index.html").read_text(encoding="utf-8")
+
+    def next_link(self, address):
+        return re.findall(r'data-next-link href="([^"]+)">([^<]+)</a>', self.page(address))
+
+    def test_each_agent_post_names_its_stop_and_the_next(self):
+        html = self.page("posts/check-story")
+        self.assertIn(">Stop 6 of 8 · Check</a>", html)
+        self.assertIn("How to know the work is right", html)
+        self.assertEqual(self.next_link("posts/check-story"), [("/stops/control/", "Next stop: 7 · Control")])
+
+    def test_next_stop_goes_to_a_published_guide_and_never_to_a_draft(self):
+        self.assertEqual(self.next_link("stops/meet"), [("/posts/brief-guide/", "Next stop: 2 · Brief")])
+        self.assertEqual(self.next_link("posts/brief-guide"), [("/stops/remember/", "Next stop: 3 · Remember")])
+
+    def test_under_the_button_a_guide_counts_and_a_story_links_its_stops_guide(self):
+        self.assertIn("<span data-count>0</span> of 8 stops read", self.page("posts/brief-guide"))
+        story = self.page("posts/check-story")
+        self.assertNotIn("data-read-count", story)
+        self.assertNotIn('class="next-more"', story)  # stop 6 has no guide yet
+        # A copy of the site with two more stories: stop 2 has a published guide, stop 3 only a draft.
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp, "site")
+            shutil.copytree(self.site, site, ignore=shutil.ignore_patterns("on", "off"))
+            for name, stop in (("brief-story", "brief"), ("remember-story", "remember")):
+                (site / f"content/posts/{name}.md").write_text(post(name, stop, "story"), encoding="utf-8")
+            out = build(site, site / "on", "true")
+            self.assertIn('<p class="next-more"><a href="/posts/brief-guide/"><span class="map-kind">Guide</span> '
+                          "<span>Brief guide</span></a></p>", self.page("posts/brief-story", out))
+            self.assertNotIn('class="next-more"', self.page("posts/remember-story", out))
+
+    def test_the_last_stop_leads_back_to_the_map(self):
+        for address in ("posts/last-story", "stops/run"):
+            with self.subTest(address):
+                self.assertEqual(self.next_link(address), [("/start-here/", "See the whole map")])
+
+    def test_only_a_guide_marks_its_stop_read_at_its_end(self):
+        for address, stop in (("posts/brief-guide", "2"), ("posts/plain-guide", "5")):
+            with self.subTest(address):
+                html = self.page(address)
+                self.assertIn(f'data-guide-end="{stop}"', html)
+                self.assertIn("/js/guide-progress", html)
+        for address in ("posts/check-story", "stops/brief"):
+            with self.subTest(address):
+                self.assertNotIn("data-guide-end", self.page(address))
+                self.assertNotIn("/js/guide-progress", self.page(address))
+
+    def test_an_older_post_has_neither_strip_nor_button(self):
+        html = self.page("posts/old-post")
+        self.assertNotIn("here-strip", html)
+        self.assertNotIn("data-next-link", html)
+
+    def test_off_has_no_strip_button_panel_or_script(self):
+        for path in self.off.rglob("*.html"):
+            html = path.read_text(encoding="utf-8")
+            for word in ("here-strip", "data-next-link", "data-guide-end", "map-progress", "guide-progress"):
+                self.assertNotIn(word, html, f"{word} in {path}")
+
+    def test_the_map_has_the_progress_words(self):
+        html = self.page("start-here")
+        for words in ("<span data-count>0</span> of 8 stops read", "Clear my progress",
+                      "Your place is saved in this browser only."):
+            self.assertIn(words, html)
+
+    def test_the_gate_passes_the_real_layouts_and_fails_a_dead_end(self):
+        bad, count = next_gate.dead_ends(self.site / "content/posts", self.on)
+        self.assertEqual((bad, count), ([], 8 + 5))
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp, "built")
+            shutil.copytree(self.on, out)
+            for address in ("posts/check-story", "stops/equip"):
+                page = out / address / "index.html"
+                page.write_text(page.read_text(encoding="utf-8").replace("data-next-link", ""), encoding="utf-8")
+            (out / "posts/last-story/index.html").unlink()
+            bad, _ = next_gate.dead_ends(self.site / "content/posts", out)
+        self.assertEqual(bad, ["stops/equip: no next-stop link", "posts/check-story: no next-stop link",
+                               "posts/last-story: no page was built"])
+
+    def run_gate(self, value):
+        return subprocess.run(
+            ["python3", str(ROOT / "scripts/check-next-stop.py"), str(self.site / "content/posts"),
+             str(self.site / "hugo.toml")], env=env(value), capture_output=True, text=True)
+
+    def test_the_gate_runs_only_with_the_setting_on(self):
+        template = self.site / "layouts/partials/next-stop.html"
+        real = template.read_text(encoding="utf-8")
+        template.write_text("", encoding="utf-8")
+        try:
+            off, on = self.run_gate(None), self.run_gate("true")
+        finally:
+            template.write_text(real, encoding="utf-8")
+        self.assertEqual(off.returncode, 0, off.stdout + off.stderr)
+        self.assertEqual(on.returncode, 1, on.stdout + on.stderr)
+        self.assertIn("no next-stop link", on.stderr)
+
+
 class Gate(unittest.TestCase):
     def missing(self, *posts):
         with tempfile.TemporaryDirectory() as tmp:

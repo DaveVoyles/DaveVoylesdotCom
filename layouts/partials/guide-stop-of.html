@@ -1,0 +1,11 @@
+{{- /*
+  The stop number (1 to 8) of an agent post, for its strip and next-stop button
+  (plan 0009 D17). 0 for every other page, and with params.guideMap off.
+  Context: a page.
+*/ -}}
+{{- $n := 0 -}}
+{{- if and (partial "guide-map-on.html" .) .IsPage (eq .Type "posts") (ge .Date (time.AsTime "2026-01-01")) -}}
+{{- $id := .Params.stop -}}
+{{- range $i, $stop := hugo.Data.stops }}{{ if eq $stop.id $id }}{{ $n = add $i 1 }}{{ end }}{{ end -}}
+{{- end -}}
+{{- return $n -}}

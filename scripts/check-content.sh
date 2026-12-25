@@ -184,6 +184,12 @@ map_config=()
 [[ "$POSTS_DIR" == content/posts ]] && map_config=(hugo.toml)
 python3 scripts/check-guide-map.py "$POSTS_DIR" ${map_config[@]+"${map_config[@]}"} || err "guide-map gate failed (params.guideMap, plan 0009 D16)"
 
+# --- with the map on, every agent post and stop page links to the next stop ---
+# It builds the real site, so a run on fixture posts skips it.
+if [[ "$POSTS_DIR" == content/posts ]]; then
+  python3 scripts/check-next-stop.py "$POSTS_DIR" hugo.toml || err "next-stop gate failed (params.guideMap, plan 0009 D17)"
+fi
+
 # --- claim-safety: about + modern/series posts ---
 scan_files=(content/about.md)
 while IFS= read -r -d '' file; do

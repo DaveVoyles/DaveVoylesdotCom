@@ -39,6 +39,7 @@
       {{- /* The map: the ribbon with its eight links, and on a phone the list. */}}
       {{- partial "home-ribbon.html" (dict "linked" true) }}
       {{- partial "map-line.html" (dict "cards" false) }}
+      {{- partial "guide-progress-js.html" . }}
       {{- else }}
       <a class="ribbon-link" href="{{ "start-here/" | relURL }}" tabindex="-1" aria-hidden="true"></a>
       {{- partial "home-ribbon.html" . }}

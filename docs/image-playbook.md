@@ -101,8 +101,9 @@ also measures.
 | `video_coming = true` | Shows "Video for this stop: coming". With neither, there is no slot. |
 
 The words between shortcodes are the main line, at the reading column.
-A place for the next-stop button sits under the video (card D17 fills
-it).
+With `params.guideMap` on, the next-stop button sits under the video, the
+"you are here" strip sits above the header, and the line above the title
+reads "Guide" (the strip names the stop).
 
 ### Boxes
 

@@ -1,0 +1,10 @@
+{{- /*
+  Where a link to a stop goes (plan 0009 D16, D17): its published guide, or the
+  stop's page while there is none, so it never leads to a missing or a draft
+  page. Context: the stop id.
+*/ -}}
+{{- $url := printf "stops/%s/" . | relURL -}}
+{{- range first 1 (partial "stop-posts.html" .).guides -}}
+{{- $url = .RelPermalink -}}
+{{- end -}}
+{{- return $url -}}

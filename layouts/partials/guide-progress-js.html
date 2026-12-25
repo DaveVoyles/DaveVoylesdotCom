@@ -1,0 +1,3 @@
+{{- /* Reading progress (plan 0009 D17): on the map, the home page's map and the guides. */ -}}
+{{- $js := resources.Get "js/guide-progress.js" | resources.Minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

@@ -1,5 +1,6 @@
-/* The guide's map (plan 0009 D16): the home hero's linked stops, the map page
-   and the stop pages. Loaded only with params.guideMap on
+/* The guide's map (plan 0009 D16, D17): the home hero's linked stops, the map
+   page, the stop pages, and on agent posts the "you are here" strip and the
+   next-stop button. Loaded only with params.guideMap on
    (layouts/partials/extend_head.html), so it is not part of the site bundle.
    Tokens only. */
 
@@ -164,6 +165,11 @@
   .ribbon--tablet li:nth-child(n + 5) .ribbon-stop { top: -21px; }
   .ribbon--tablet li:first-child .ribbon-stop { bottom: -25px; }
 }
+/* below about 700px the words under the second row run longer and reach
+   "Latest", so the ribbon keeps 1rem more under it there */
+@media (min-width: 640px) {
+  .home--map .ribbon--tablet { margin-bottom: clamp(5rem, (700px - 100vw) * 100, 6rem); }
+}
 
 @media (min-width: 1024px) {
   /* the words are dark ink, so the backdrop stops short of the ribbon's words,
@@ -256,4 +262,78 @@
   .stop-guide .ledger-thumb { flex: 0 0 55%; }
   .stop-guide .map-guide { flex: 1; max-width: none; margin-top: 0; }
   .stop-stories .ledger-thumb { width: 10rem; }
+}
+
+/* ---------- you are here, above an agent post ---------- */
+.here-strip { max-width: var(--ds-column); margin: 0 0 var(--ds-space-4);padding: var(--ds-space-2) var(--ds-space-4) var(--ds-space-4); border-radius: var(--ds-radius-lg); background: var(--ds-stop-tint); }
+.here-at { display: inline-flex; align-items: center; min-height: 44px; font: 700 var(--ds-fs-4) / 1.25 var(--ds-font-display); color: var(--ds-ink); text-decoration: underline; text-decoration-color: var(--ds-stop); text-decoration-thickness: 2px; text-underline-offset: 0.25rem; }
+/* the line again, small: eight dots on one stroke, this stop's one filled */
+.here-line { position: relative; display: flex; align-items: center; justify-content: space-between; max-width: 16rem; height: 18px; margin-top: var(--ds-space-3); }
+.here-line::before { content: ""; position: absolute; left: 0; right: 0; height: 3px; background: var(--ds-line-strong); }
+.here-line i { position: relative; width: 10px; height: 10px; border: 2px solid var(--ds-stop); border-radius: var(--ds-radius-full); background: var(--ds-surface); }
+.here-line i.is-here { width: 18px; height: 18px; border-color: var(--ds-ink); background: var(--ds-stop); }
+/* a finished stop's dot is ticked, as on the map */
+.here-line i.is-read { width: 18px; height: 18px; border-color: var(--ds-stop); background: var(--ds-ink); }
+.here-line i.is-read::after { content: ""; position: absolute; top: 2px; left: 4.5px; width: 3px; height: 7px; rotate: 45deg; border: solid var(--ds-on-btn); border-width: 0 2px 2px 0; }
+.here-line i.is-here.is-read { width: 22px; height: 22px; border-color: var(--ds-stop); box-shadow: 0 0 0 2px var(--ds-ink); }
+.here-line i.is-here.is-read::after { top: 4px; left: 6.5px; }
+
+/* ---------- the next stop ---------- */
+.next-stop { margin: var(--ds-space-7) 0; text-align: center; }
+.next-stop .home-btn { justify-content: center; margin: 0; box-shadow: var(--ds-shadow-1); }
+.next-stop .map-sub { margin-top: var(--ds-space-3); text-wrap: balance; }
+/* the box around it brings no space of its own */
+.guide-next:not(:empty) { margin: 0; }
+/* under it: a guide's read count, or a story's link to its own stop's guide */
+.next-more .map-kind { display: inline-block; margin-right: var(--ds-space-2); }
+.next-more { margin: calc(var(--ds-space-5) * -1) 0 var(--ds-space-7); text-align: center; }
+.next-more a { display: inline-block; min-height: 44px; padding: var(--ds-space-2) 0; color: var(--ds-ink); font-size: var(--ds-fs-3); line-height: 1.5; text-decoration: underline; text-underline-offset: 0.25rem; text-wrap: balance; }
+/* beside a kind label the underline is the title's alone, not the gap's */
+.next-more a:has(.map-kind) { text-decoration: none; }
+.next-more .map-kind + span { text-decoration: underline; text-underline-offset: 0.25rem; }
+
+/* ---------- reading progress ---------- */
+/* Nothing to show without script; with it, the space is kept until the marks
+   are read, so the map below does not jump. */
+/* the count and its button share a row, the note sits under them */
+.map-progress { display: none; flex-wrap: wrap; align-items: center; column-gap: var(--ds-space-3); max-width: 24rem; margin-top: var(--ds-space-5); padding: var(--ds-space-2) var(--ds-space-4) var(--ds-space-3); border: 1px solid var(--ds-line-strong); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
+@media (scripting: enabled) {
+  .map-progress { display: flex; visibility: hidden; }
+}
+.map-progress.is-live { display: flex; visibility: visible; }
+.map-progress.is-off { display: none; }
+.guide-map-head .map-progress p { margin: 0; font-size: var(--ds-fs-3); }
+/* never squeezed: with both buttons showing, they drop below it instead */
+.guide-map-head .map-progress .map-count { flex: 1 0 auto; white-space: nowrap; font: 700 var(--ds-fs-4) / 1.2 var(--ds-font-display); color: var(--ds-ink); }
+.guide-map-head .map-progress .map-note { flex-basis: 100%; text-wrap: balance; }
+.map-actions { display: flex; gap: var(--ds-space-3); min-height: 44px; }
+.map-actions button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ds-ink); font: 600 var(--ds-fs-3) var(--ds-font-body); text-decoration: underline; text-underline-offset: 0.25rem; cursor: pointer; }
+
+/* ---------- the marks on a finished stop ---------- */
+/* with the map on, stop 1 is navy only once read; its tag says where to start */
+.home--map .ribbon-stops .is-start:not(.is-read) .ribbon-chip { border-color: var(--ds-stop); background: var(--ds-surface); box-shadow: none; color: var(--ds-ink); }
+.map-read { display: none; }
+.is-read .map-read { display: inline-block; }
+.map-num .map-read { margin-left: var(--ds-space-2); color: var(--ds-ink); font-weight: 700; }
+.map-num .map-read::before { content: "\2713\00a0"; content: "\2713\00a0" / ""; color: var(--ds-stop-text); }
+.map-line .is-read .map-node,
+.home--map .ribbon-stops .is-read .ribbon-chip { border-color: var(--ds-stop); background: var(--ds-ink); color: var(--ds-on-btn); }
+.home--map .ribbon-stops .is-read .ribbon-chip { position: relative; }
+.map-line .is-read .map-node::after,
+.home--map .ribbon-stops .is-read .ribbon-chip::after {
+  content: "\2713";
+  content: "\2713" / "";
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--ds-surface);
+  border-radius: var(--ds-radius-full);
+  /* the home ribbon's stops carry only their fill colour */
+  background: var(--ds-stop-text, var(--ds-ink));
+  color: var(--ds-on-btn);
+  font: 700 var(--ds-fs-1) / 1 var(--ds-font-body);
 }
