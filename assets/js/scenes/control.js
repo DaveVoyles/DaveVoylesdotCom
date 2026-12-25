@@ -11,6 +11,14 @@ const oval = (cx, cy, rx, ry = rx, n = 16) => Array.from({ length: n }, (_, i) =
   return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)];
 });
 const at = (z) => ([x, y]) => [x, y, z];
+// Where an arm's elbow is, given its shoulder, its hand and its two lengths.
+const elbowOf = (sx, sy, hx, hy, upper, fore) => {
+  const d = Math.hypot(hx - sx, hy - sy);
+  const [ux, uy] = [(hx - sx) / d, (hy - sy) / d];
+  const along = (upper * upper - fore * fore + d * d) / (2 * d);
+  const out = Math.sqrt(Math.max(0, upper * upper - along * along));
+  return [sx + ux * along - uy * out, sy + uy * along + ux * out];
+};
 const CYCLE = 6; // seconds, as the lite level's
 
 function draw(view, t) {
@@ -100,7 +108,10 @@ function draw(view, t) {
   view.slab(rect(136, 92 + down, 28, 9).map(at(-10)), 8, colour.ink, colour.ink);
   view.face(rect(147, 83 + down, 6, 9).map(at(-11)), colour.ink, flat);
   view.face(oval(150, 77 + down, 8).map(at(-12)), colour.stop, { shade: false, width: 2.4 });
-  sleeve([[180, 88 + down], [167, 58 + down], [151, 68 + down]], -13);
+  // The arm bends at the elbow to follow the stamp; the shoulder stays still.
+  const [ex, ey] = elbowOf(180, 88, 151, 68 + down, 32.7, 18.87);
+  sleeve([[180, 88], [ex, ey], [151, 68 + down]], -13);
+  view.face(oval(ex, ey, 4).map(at(-13.8)), colour.stop, { shade: false, width: 2.4 });
   hand(150, 69 + down, -14);
 }
 
