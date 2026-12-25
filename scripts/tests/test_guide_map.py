@@ -42,7 +42,8 @@ FIXTURE = {
     "posts/draft-guide.md": post("Draft guide", "meet", "guide", extra="draft = true\n"),
     "posts/future-guide.md": post("Future guide", "equip", "guide", date="2099-01-01"),
     "posts/future-story.md": post("Future story", "check", "story", date="2099-01-01"),
-    "start-here.md": '+++\ntitle = "Start"\nurl = "/start-here/"\nguide_map = true\n+++\n\nThe old words.\n',
+    "start-here.md": '+++\ntitle = "Old title"\ndescription = "Old description."\nurl = "/start-here/"\n'
+                     'guide_map = true\n+++\n\nThe old words.\n',
 }
 
 
@@ -129,6 +130,23 @@ class Pages(unittest.TestCase):
             found = re.findall(pattern, html)
             self.assertEqual(found[:8], list(STOPS))
             self.assertEqual(len(found) % 8, 0)
+
+    def test_map_page_has_the_approved_title_and_description_only_when_on(self):
+        sub = "A plain-English field guide in eight stops, from someone who works with agents every day."
+        for out, title, description in ((self.off, "Old title", "Old description."),
+                                        (self.on, "The Agent Field Guide", sub)):
+            with self.subTest(out.name):
+                html = (out / "start-here/index.html").read_text(encoding="utf-8")
+                self.assertIn(f"<title>{title} | Dave Voyles</title>", html)
+                self.assertIn(f'<meta name="description" content="{description}">', html)
+                self.assertIn(f'<meta property="og:title" content="{title}">', html)
+                self.assertIn(f'<meta name="twitter:title" content="{title}">', html)
+                for name in ("index.json", "index.xml"):
+                    self.assertIn(title, (out / name).read_text(encoding="utf-8"))
+        for name in ("start-here/index.html", "index.json", "index.xml"):
+            text = (self.on / name).read_text(encoding="utf-8")
+            for old in ("Old title", "Old description", "The old words"):
+                self.assertNotIn(old, text, name)
 
     def test_stop_pages_stay_out_of_the_feed(self):
         self.assertNotIn("/stops/", (self.on / "index.xml").read_text(encoding="utf-8"))

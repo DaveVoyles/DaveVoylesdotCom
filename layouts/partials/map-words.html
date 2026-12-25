@@ -1,0 +1,12 @@
+{{- /*
+  The map page's title and description with params.guideMap on (plan 0009 D16),
+  from the approved table in docs/design/0009-brief.md. Context: a page. An
+  empty dict for every other page, and with the setting off, so callers write
+  `or $words.title .Title`. The words they replace are kept in
+  docs/design/0009-removed-captions.md.
+*/ -}}
+{{- $words := dict -}}
+{{- if and .Params.guide_map (partial "guide-map-on.html" .) -}}
+{{- $words = dict "title" "The Agent Field Guide" "description" "A plain-English field guide in eight stops, from someone who works with agents every day." -}}
+{{- end -}}
+{{- return $words -}}

@@ -4,9 +4,9 @@
 */ -}}
 <div class="guide-map">
   <header class="guide-map-head">
-    <h1>The Agent Field Guide</h1>
+    <h1>{{ (partial "map-words.html" .).title }}</h1>
     <p>Eight stops. Start anywhere, or start at the beginning.</p>
-    <a class="home-btn" href="{{ "stops/meet/" | relURL }}">Start at stop 1</a>
+    <a class="home-btn" href="{{ partial "guide-start-url.html" . }}">Start at stop 1</a>
     {{- /* D17: the reading-progress panel goes here. */}}
   </header>
   {{- partial "map-line.html" (dict "cards" true) }}

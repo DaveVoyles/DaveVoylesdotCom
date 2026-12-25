@@ -26,7 +26,7 @@
         <h1>Get more out of your AI agents.</h1>
         <p>A plain-English field guide in eight stops, from someone who works with agents every day.</p>
         {{- if $mapOn }}
-        <a class="home-btn" href="{{ "stops/meet/" | relURL }}">Start at stop 1</a>
+        <a class="home-btn" href="{{ partial "guide-start-url.html" . }}">Start at stop 1</a>
         <a class="home-more" href="{{ "start-here/" | relURL }}">See the whole map</a>
         {{- else }}
         <a class="home-btn" href="{{ "start-here/" | relURL }}">See the whole map</a>

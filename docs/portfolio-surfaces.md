@@ -84,7 +84,8 @@ Config: `[params.home]` in `hugo.toml`.
 `params.guideMap` in `hugo.toml` (plan 0009 D16). Look at it with `HUGO_PARAMS_GUIDEMAP=true hugo server`. With it on:
 
 - The hero is the map: "Start at stop 1", "See the whole map", and eight stops that are links (`layouts/partials/home-ribbon.html`; on a phone `map-line.html`).
-- `/start-here/` is the drawn map in place of its text (`layouts/partials/guide-map.html`, `assets/js/guide-map.js`).
+- "Start at stop 1" goes to the published guide at stop 1, or to the stop 1 page while there is none (`layouts/partials/guide-start-url.html`).
+- `/start-here/` is the drawn map in place of its text (`layouts/partials/guide-map.html`, `assets/js/guide-map.js`), with the title and description from the brief (`layouts/partials/map-words.html`) and no structured data.
 - Each stop has a page at `/stops/<id>/` (`content/stops/`, `layouts/stops/single.html`). Stop pages and the map list published posts only (`layouts/partials/stop-posts.html`).
 - Its styles are `assets/css/guide-map.css`, outside the site bundle, so the setting off changes no page.
 
