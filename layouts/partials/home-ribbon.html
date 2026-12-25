@@ -99,12 +99,13 @@
     <li{{ if eq $n 1 }} class="is-start"{{ else if eq $n 8 }} class="is-end"{{ end }} style="{{ printf "left:%.2f%%;top:%.2f%%;--ds-stop:var(--ds-stop-%d)" (div (mul 100.0 (index $at 0)) $layout.w) (div (mul 100.0 (index $at 1)) $layout.h) $n | safeCSS }}">
       {{- if $linked }}
       {{- $stop := index hugo.Data.stops (sub $n 1) }}
-      <a class="ribbon-stop" href="{{ printf "stops/%s/" $stop.id | relURL }}"><span class="ribbon-chip" aria-hidden="true">{{ $n }}</span><span class="ribbon-words"><span class="sr-only">Stop {{ $n }}: </span><span class="map-name">{{ $stop.name }}</span> <span class="map-sub">{{ $stop.subtitle }}</span></span></a>
+      {{- /* "Start" and "End" sit beside the name, as in the phone list. */}}
+      <a class="ribbon-stop" href="{{ printf "stops/%s/" $stop.id | relURL }}"><span class="ribbon-chip" aria-hidden="true">{{ $n }}</span><span class="ribbon-words"><span class="sr-only">Stop {{ $n }}: </span><span class="ribbon-head"><span class="map-name">{{ $stop.name }}</span>{{ if eq $n 1 }} <span class="map-flag">Start</span>{{ else if eq $n 8 }} <span class="map-flag">End</span>{{ end }}</span> <span class="map-sub">{{ $stop.subtitle }}</span></span></a>
       {{- else }}
       <span class="ribbon-chip">{{ $n }}</span>
-      {{- end }}
       {{- if eq $n 1 }} <span class="ribbon-tag ribbon-tag--{{ $layout.start }}">Start</span>{{ end }}
       {{- if eq $n 8 }} <span class="ribbon-tag ribbon-tag--{{ $layout.end }}">End</span>{{ end -}}
+      {{- end }}
     </li>
     {{- end }}
   </ol>

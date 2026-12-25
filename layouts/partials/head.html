@@ -128,8 +128,9 @@
 {{- partial "templates/opengraph.html" . }}
 {{- partial "templates/twitter_cards.html" . }}
 {{- /* The theme's structured data would describe the drawn map as a post with
-       the old title and text, so the map page carries none. */}}
-{{- if not $words.title }}
+       the old title and text, and a stop page (which has no date) as a post
+       dated 0001-01-01, so neither carries any. */}}
+{{- if not (or $words.title (eq .Type "stops")) }}
 {{- partial "templates/schema_json.html" . }}
 {{- end }}
 {{- end -}}

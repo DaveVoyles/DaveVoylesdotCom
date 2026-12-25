@@ -86,10 +86,10 @@ Config: `[params.home]` in `hugo.toml`.
 - The hero is the map: "Start at stop 1", "See the whole map", and eight stops that are links (`layouts/partials/home-ribbon.html`; on a phone `map-line.html`).
 - "Start at stop 1" goes to the published guide at stop 1, or to the stop 1 page while there is none (`layouts/partials/guide-start-url.html`).
 - `/start-here/` is the drawn map in place of its text (`layouts/partials/guide-map.html`, `assets/js/guide-map.js`), with the title and description from the brief (`layouts/partials/map-words.html`) and no structured data.
-- Each stop has a page at `/stops/<id>/` (`content/stops/`, `layouts/stops/single.html`). Stop pages and the map list published posts only (`layouts/partials/stop-posts.html`).
+- Each stop has a page at `/stops/<id>/` (`content/stops/`, `layouts/stops/single.html`). Stop pages and the map list published posts only (`layouts/partials/stop-posts.html`). They mark "The Guide" as current in the menu and carry no structured data.
 - Its styles are `assets/css/guide-map.css`, outside the site bundle, so the setting off changes no page.
 
-`make check` refuses the setting while any stop lacks a published guide (`scripts/check-guide-map.py`). The pull-request build also builds once with it on.
+`make check` refuses the setting while any stop lacks a published guide (`scripts/check-guide-map.py`), and refuses a `config/` folder, which it does not read. The pull-request build also builds once with it on.
 
 ### Common edits
 

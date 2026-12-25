@@ -148,6 +148,23 @@ class Pages(unittest.TestCase):
             for old in ("Old title", "Old description", "The old words"):
                 self.assertNotIn(old, text, name)
 
+    def test_a_stop_page_marks_the_guide_in_the_menu_and_carries_no_structured_data(self):
+        for stop in STOPS:
+            with self.subTest(stop):
+                html = (self.on / "stops" / stop / "index.html").read_text(encoding="utf-8")
+                current = re.findall(r'<a href="[^"]*?/([a-z-]+)/" aria-current="page">', html)
+                self.assertEqual(current, ["start-here"])
+                self.assertNotIn("application/ld+json", html)
+                self.assertNotIn("0001-01-01", html)
+
+    def test_linked_ribbon_tags_sit_beside_the_stop_name(self):
+        html = self.main(self.on, "")
+        self.assertNotIn("ribbon-tag", html)
+        for name, tag in (("Meet", "Start"), ("Let it run", "End")):
+            self.assertEqual(len(re.findall(
+                rf'<span class="map-name">{name}</span> <span class="map-flag">{tag}</span></span> '
+                r'<span class="map-sub">', html)), 2, name)
+
     def test_stop_pages_stay_out_of_the_feed(self):
         self.assertNotIn("/stops/", (self.on / "index.xml").read_text(encoding="utf-8"))
 
@@ -188,6 +205,20 @@ class Gate(unittest.TestCase):
         ):
             with self.subTest(config=config, env=value):
                 self.assertEqual(gate.is_on(config, {} if value is None else {"HUGO_PARAMS_GUIDEMAP": value}), on)
+
+    def test_a_config_folder_fails_the_gate_because_it_is_not_read(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            config = Path(tmp, "hugo.toml")
+            config.write_text("[params]\nguideMap = false\n", encoding="utf-8")
+            args = ["python3", str(ROOT / "scripts/check-guide-map.py"), tmp, str(config)]
+            ok = subprocess.run(args, env=env(), capture_output=True, text=True)
+            self.assertEqual(ok.returncode, 0, ok.stdout + ok.stderr)
+            folder = Path(tmp, "config/_default")
+            folder.mkdir(parents=True)
+            (folder / "params.toml").write_text("guideMap = true\n", encoding="utf-8")
+            refused = subprocess.run(args, env=env(), capture_output=True, text=True)
+            self.assertEqual(refused.returncode, 1, refused.stdout + refused.stderr)
+            self.assertIn("config/", refused.stderr)
 
     def check_content(self, value, posts):
         with tempfile.TemporaryDirectory() as tmp:

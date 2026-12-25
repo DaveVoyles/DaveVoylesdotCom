@@ -8,8 +8,9 @@ build cannot switch the map on with a hole in it. The pull-request job builds
 the hidden pages with the environment variable on that one build step only,
 after the gate has run, so it needs no way round this.
 
-It fails closed: any value but "false" counts as on, and a guide it cannot
-date counts as unpublished.
+It fails closed: any value but "false" counts as on, a guide it cannot date
+counts as unpublished, and a config/ folder beside the config file is refused,
+because Hugo would read settings from it that this gate does not.
 """
 
 import importlib.util
@@ -68,6 +69,10 @@ def stops_without_a_guide(posts_dir, now):
 
 
 def main(posts_dir, config=None):
+    if config and Path(config).parent.joinpath("config").is_dir():
+        print("ERROR: a config/ folder exists and this gate reads only hugo.toml; "
+              "keep the settings in hugo.toml", file=sys.stderr)
+        return 1
     text = Path(config).read_text(encoding="utf-8") if config else ""
     if not is_on(text, os.environ):
         print("OK:    guide map is off")
