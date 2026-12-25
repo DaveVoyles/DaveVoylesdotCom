@@ -41,14 +41,14 @@ function makeView(g, colour) {
     at: (point) => flat(turn(point)),
     depth: (points) => points.reduce((sum, p) => sum + turn(p)[2], 0) / points.length,
     // A flat piece: filled, darkened by how far it faces from the light, outlined.
-    face(points, fill, { stroke = colour.ink, width = 2.6, tint, shade = true } = {}) {
+    face(points, fill, { stroke = colour.ink, width = 2.6, tint, shade = true, alpha = 1 } = {}) {
       const turned = points.map(turn);
       path(turned.map(flat), true);
-      g.globalAlpha = 1;
+      g.globalAlpha = alpha;
       g.fillStyle = fill;
       g.fill();
       if (tint) {
-        g.globalAlpha = tint[1];
+        g.globalAlpha = tint[1] * alpha;
         g.fillStyle = tint[0];
         g.fill();
       }
@@ -58,16 +58,17 @@ function makeView(g, colour) {
         const v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
         const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
         const lit = Math.abs(n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]) / (Math.hypot(...n) * Math.hypot(...LIGHT) || 1);
-        g.globalAlpha = 0.28 * (1 - lit);
+        g.globalAlpha = 0.28 * (1 - lit) * alpha;
         g.fillStyle = colour.ink;
         g.fill();
       }
-      g.globalAlpha = 1;
+      g.globalAlpha = alpha;
       if (stroke) {
         g.strokeStyle = stroke;
         g.lineWidth = width;
         g.stroke();
       }
+      g.globalAlpha = 1;
     },
     line(points, stroke, width = 2.6, { dash = [], offset = 0, alpha = 1 } = {}) {
       path(points.map(view.at), false);

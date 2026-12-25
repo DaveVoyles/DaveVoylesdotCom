@@ -54,6 +54,7 @@ test:
 	python3 scripts/tests/test_guide_map.py
 	python3 scripts/tests/test_stop_scenes.py
 	node --test scripts/tests/scene-level.test.mjs
+	node --test scripts/tests/stop-scenes.test.mjs
 	node --test scripts/tests/render-covers.test.mjs
 	node --test scripts/tests/guide-progress.test.mjs
 
