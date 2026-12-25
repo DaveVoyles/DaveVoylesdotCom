@@ -11,9 +11,9 @@ stop = "brief"
 post_kind = "guide"
 cover_object = "folded-map"
 [cover]
-image = '/images/posts/give-your-agent-a-map-cover.png'
-social = '/images/posts/give-your-agent-a-map-cover-social.png'
-alt = 'A paper map spread on a wooden desk in warm sunlight, its dotted route running beneath three translucent layered sheets in amber, teal, and coral, each etched with a floor plan'
+image = '/images/posts/give-your-agent-a-map-drawn.svg'
+social = '/images/posts/give-your-agent-a-map-drawn-social.png'
+alt = 'Folded map on a pale blue background.'
 caption = "One map, three layers. The sheet closest to the work is the one that counts."
 +++
 

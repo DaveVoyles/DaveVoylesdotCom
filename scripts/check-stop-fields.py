@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Gate: every agent post (dated 2026 or later) records its place on the line.
 
-Run by check-content.sh. Usage: check-stop-fields.py <posts-dir>
+Run by check-content.sh. Usage: check-stop-fields.py <posts-dir> [<static-dir>]
+With a static dir, an agent post must also use its drawn cover and share image.
 Field names and values are documented in docs/authoring-guide.md.
 
 It fails closed: a post whose date it cannot read is an error. Plain Python,
@@ -55,13 +56,49 @@ def top_level_fields(text):
     return None
 
 
-def check(posts_dir):
+def cover_fields(text):
+    """The keys of the [cover] table (TOML) or the cover mapping (YAML)."""
+    toml = text.lstrip().startswith("+++")
+    start = r"\s*\[cover\]\s*(#.*)?$" if toml else r"cover:\s*(#.*)?$"
+    fields, inside = {}, False
+    for line in text.lstrip().split("\n")[1:]:
+        if line.strip() == ("+++" if toml else "---"):
+            break
+        if re.match(start, line):
+            inside = True
+        elif inside and (TOML_TABLE.match(line) if toml else re.match(r"\S", line)):
+            inside = False
+        elif inside:
+            m = re.match(r"""\s*([\w-]+)\s*[=:]\s*(["']?)(.*?)\2\s*$""", line)
+            if m:
+                fields[m[1].lower()] = m[3]
+    return fields
+
+
+def cover_errors(path, text, static_dir):
+    """An agent post's [cover] names its own two drawn files, and no other picture."""
+    cover = cover_fields(text)
+    errors = []
+    for key, suffix in (("image", "-drawn.svg"), ("social", "-drawn-social.png")):
+        want = f"/images/posts/{path.stem}{suffix}"
+        if cover.get(key) != want:
+            errors.append(f'cover.{key} must be "{want}" in {path}: '
+                          f"node scripts/render-covers.mjs {path.stem}")
+        elif not Path(static_dir, want.lstrip("/")).is_file():
+            errors.append(f"cover file {want} is missing for {path}")
+    errors += [f"cover.{key} would show another picture than the drawn cover, in {path}"
+               for key in ("mobile", "still", "mobile_still") if key in cover]
+    return errors
+
+
+def check(posts_dir, static_dir=None):
     """Return (error messages, number of agent posts)."""
     errors = []
     objects, guides = {}, {}
     count = 0
     for path in sorted(Path(posts_dir).rglob("*.md")):
-        fields = top_level_fields(path.read_text(encoding="utf-8-sig"))
+        text = path.read_text(encoding="utf-8-sig")
+        fields = top_level_fields(text)
         # A bare title is a test stub, not a post: nothing to date or publish.
         if fields is not None and set(fields) <= {"title"}:
             continue
@@ -78,6 +115,8 @@ def check(posts_dir):
         if int(year[1]) < 2026:
             continue
         count += 1
+        if static_dir is not None:
+            errors += cover_errors(path, text, static_dir)
         stop, kind, obj = (fields.get(k, "") for k in ("stop", "post_kind", "cover_object"))
         for name, value in (("stop", stop), ("post_kind", kind), ("cover_object", obj)):
             if not value:
@@ -100,14 +139,15 @@ def check(posts_dir):
     return errors, count
 
 
-def main(posts_dir):
-    errors, count = check(posts_dir)
+def main(posts_dir, static_dir=None):
+    errors, count = check(posts_dir, static_dir)
     for message in errors:
         print(f"ERROR: {message}", file=sys.stderr)
     if not errors:
-        print(f"OK:    stop, post_kind and cover_object ({count} agent posts)")
+        what = "stop, post_kind and cover_object" + (", drawn covers" if static_dir else "")
+        print(f"OK:    {what} ({count} agent posts)")
     return 1 if errors else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1]))
+    sys.exit(main(*sys.argv[1:3]))

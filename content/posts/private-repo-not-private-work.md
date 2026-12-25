@@ -11,9 +11,9 @@ stop = "control"
 post_kind = "story"
 cover_object = "folder"
 [cover]
-image = '/images/posts/private-repo-not-private-work-cover.png'
-social = '/images/posts/private-repo-not-private-work-cover-social.png'
-alt = 'A row of twelve plain gray folders, ten of them stamped PRIVATE.'
+image = '/images/posts/private-repo-not-private-work-drawn.svg'
+social = '/images/posts/private-repo-not-private-work-drawn-social.png'
+alt = 'Folder on a pale coral background.'
 caption = 'Ten of twelve stamped private. Nothing in them was secret.'
 +++
 

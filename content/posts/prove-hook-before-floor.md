@@ -13,7 +13,7 @@ cover_object = "padlock"
 [cover]
 image = "/images/posts/prove-hook-before-floor-drawn.svg"
 social = "/images/posts/prove-hook-before-floor-drawn-social.png"
-alt = "Padlock"
+alt = "Padlock on a pale pink background."
 caption = "A sticky note is not a control. The lock is."
 +++
 

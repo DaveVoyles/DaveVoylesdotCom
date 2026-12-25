@@ -12,8 +12,9 @@ stop = "delegate"
 post_kind = "story"
 cover_object = "pager"
 [cover]
-image = "/images/posts/two-brains-bender-maya-cover.png"
-alt = 'Two separate desks, one for coding and one for a personal planner, each with its own door and a shared one-time check stamp'
+image = "/images/posts/two-ai-helpers-two-jobs-drawn.svg"
+social = "/images/posts/two-ai-helpers-two-jobs-drawn-social.png"
+alt = 'Pager on a pale orchid background.'
 caption = 'Two jobs, two doors. One helper that does everything is a coordination problem dressed as convenience.'
 +++
 

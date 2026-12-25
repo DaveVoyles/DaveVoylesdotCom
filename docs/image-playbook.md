@@ -65,8 +65,9 @@ PW_DIR=<dir whose node_modules has playwright> \
 An agent post's cover is **drawn in code** ([ADR 0015](decisions/0015-covers-are-drawn-in-code.md)):
 one simple object, no words, tinted by the post's stop. There are no
 variants and no pick; the choice is the object, recorded as
-`cover_object` in front matter. Posts that have not been moved over yet
-keep their old covers.
+`cover_object` in front matter. `make check` fails an agent post that
+does not name its own two drawn files, repeats an object, or keeps a
+`mobile`, `still` or `mobile_still` picture in `[cover]`.
 
 1. Set `stop` and `cover_object` in the post's front matter.
 2. If the object is new, draw it in `scripts/cover-objects.mjs`. An
@@ -74,12 +75,13 @@ keep their old covers.
 3. Run `node scripts/render-covers.mjs <slug>` (needs Chrome, or set
    `CHROME`). It writes `static/images/posts/<slug>-drawn.svg` (16 by 9)
    and `<slug>-drawn-social.png` (1200 by 630).
-4. Put the `[cover]` lines it prints in the front matter. `alt` is the
-   object's name.
+4. Put the `[cover]` lines it prints in the front matter. `alt` names
+   the object and the stop's tint.
 
 Colours come from `assets/css/extended/00-tokens.css`. After changing a
-drawing or a stop colour, render the affected posts again; nothing checks
-that for you. A cover never also appears in the body. The series script
+drawing or a stop colour, render the affected posts again; `make test`
+fails on a committed SVG that no longer matches the drawing code (it does
+not open the share PNG). A cover never also appears in the body. The series script
 (`scripts/new-series-post.sh`) does steps 3 and 4 itself when you pass it
 a stop and an object that is already drawn.
 

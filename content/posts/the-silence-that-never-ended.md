@@ -11,9 +11,9 @@ stop = "run"
 post_kind = "story"
 cover_object = "hourglass"
 [cover]
-image = '/images/posts/the-silence-that-never-ended-cover.png'
-social = '/images/posts/the-silence-that-never-ended-cover-social.png'
-alt = 'A render progress bar stops partway while a flat line labeled silence runs on off the edge, with a small tag reading no error, no finish.'
+image = '/images/posts/the-silence-that-never-ended-drawn.svg'
+social = '/images/posts/the-silence-that-never-ended-drawn-social.png'
+alt = 'Hourglass on a pale amber background.'
 caption = 'No error and no finish. The render just stopped.'
 +++
 

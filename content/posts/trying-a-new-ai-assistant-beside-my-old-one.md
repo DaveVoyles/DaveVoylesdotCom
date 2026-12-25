@@ -12,8 +12,9 @@ stop = "meet"
 post_kind = "story"
 cover_object = "front-door"
 [cover]
-image = "/images/posts/muse-second-brain-hub.png"
-alt = "Second brain hub across Grok Bot and Muse"
+image = "/images/posts/trying-a-new-ai-assistant-beside-my-old-one-drawn.svg"
+social = "/images/posts/trying-a-new-ai-assistant-beside-my-old-one-drawn-social.png"
+alt = "Front door on a pale sky-blue background."
 caption = "One vault you own; two agents that read from it."
 +++
 

@@ -11,9 +11,9 @@ stop = "run"
 post_kind = "story"
 cover_object = "envelope"
 [cover]
-image = '/images/posts/old-is-not-done-cover.png'
-social = '/images/posts/old-is-not-done-cover-social.png'
-alt = 'A to-do list where an old card has been muted to gray while a red flag on it is still raised.'
+image = '/images/posts/old-is-not-done-drawn.svg'
+social = '/images/posts/old-is-not-done-drawn-social.png'
+alt = 'Envelope on a pale amber background.'
 caption = 'Muted because it was old. Still needs action.'
 +++
 

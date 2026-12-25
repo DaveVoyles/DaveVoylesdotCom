@@ -1,12 +1,16 @@
 // Covers drawn in code (plan 0009 D10). Node only: no browser, no dependencies.
 // Fixtures only: this runs in the daily publish job, so no post can fail it.
 import assert from "node:assert/strict";
-import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import { OBJECTS } from "../cover-objects.mjs";
 import { STOPS, altText, coverSvg, readFields, writeCover } from "../render-covers.mjs";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
 test("every object draws at every stop, small, self-contained and wordless", () => {
   for (const object of Object.keys(OBJECTS)) {
@@ -37,6 +41,38 @@ test("front matter values are read whole, from TOML or YAML, above any table", (
   const yaml = "---\nstop: meet\ncover_object: \"welcome-mat\"\n---\n";
   assert.deepEqual(readFields(yaml), { stop: "meet", object: "welcome-mat" });
   assert.equal(altText("folded-map"), "Folded map");
+});
+
+// Reads only the drawings, never a post, so that no post can fail it.
+test("every committed drawing is what the drawing code draws today", () => {
+  const current = new Set(STOPS.flatMap((stop) => Object.keys(OBJECTS).map((object) => coverSvg(stop, object))));
+  const dir = join(ROOT, "static/images/posts");
+  for (const name of readdirSync(dir).filter((file) => file.endsWith("-drawn.svg"))) {
+    assert.ok(current.has(readFileSync(join(dir, name), "utf8")),
+      `${name} is stale: run node scripts/render-covers.mjs ${name.replace("-drawn.svg", "")}`);
+  }
+});
+
+test("the alt text names the object and the tint", () => {
+  assert.equal(altText("folded-map", "brief"), "Folded map on a pale blue background.");
+  assert.equal(altText("window", "check"), "Two windows, one lit and one dark, on a pale pink background.");
+});
+
+test("the series scaffold finishes when the browser fails", () => {
+  const dir = mkdtempSync(join(tmpdir(), "scaffold-test-"));
+  try {
+    cpSync(join(ROOT, "scripts"), join(dir, "scripts"), { recursive: true });
+    cpSync(join(ROOT, "assets/css/extended"), join(dir, "assets/css/extended"), { recursive: true });
+    mkdirSync(join(dir, "content/posts"), { recursive: true });
+    mkdirSync(join(dir, "static/images/posts"), { recursive: true });
+    const run = spawnSync("bash", [join(dir, "scripts/new-series-post.sh"), "a-post", "1", "2026-05-01", "check", "key"],
+      { encoding: "utf8", env: { ...process.env, CHROME: "/usr/bin/false" } });
+    assert.equal(run.status, 0, run.stderr);
+    assert.match(run.stdout, /node scripts\/render-covers\.mjs a-post/);
+    assert.doesNotMatch(readFileSync(join(dir, "content/posts/a-post.md"), "utf8"), /^\[cover\]/m);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("a cover is written whole or not at all", () => {

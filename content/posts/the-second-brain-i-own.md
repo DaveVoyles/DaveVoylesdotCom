@@ -13,7 +13,7 @@ cover_object = "notebook"
 [cover]
 image = "/images/posts/the-second-brain-i-own-drawn.svg"
 social = "/images/posts/the-second-brain-i-own-drawn-social.png"
-alt = "Notebook"
+alt = "Notebook on a pale indigo background."
 caption = "Chat memory is RAM. The vault is the drive you keep."
 +++
 

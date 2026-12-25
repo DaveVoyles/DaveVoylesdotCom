@@ -48,7 +48,8 @@ posts.
 
 **Covers:** an agent post's cover is drawn in code from its `stop` and
 `cover_object` ([image playbook](image-playbook.md#the-cover-rule)); `make check`
-fails if the `[cover]` image path is missing.
+fails an agent post whose `[cover]` does not name its drawing and share image, or
+whose files are missing.
 
 ## Stop, kind and cover object (plan 0009)
 Every post dated 2026 or later records where it sits on the line of eight
@@ -298,7 +299,7 @@ Edit the front matter as needed:
 - `stop`, `post_kind`, `cover_object` — required; see
   [Stop, kind and cover object](#stop-kind-and-cover-object-plan-0009).
 - `[cover]` — fill `stop` and `cover_object`, then run the command in the
-  comment. `alt` is the object's name.
+  comment. `alt` names the object and the stop's tint.
 
 Write the post body as Markdown below the closing `+++`.
 

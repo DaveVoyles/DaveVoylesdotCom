@@ -13,8 +13,9 @@ stop = "control"
 post_kind = "story"
 cover_object = "rubber-stamp"
 [cover]
-image = "/images/posts/landing-floor-locked-hatch.jpg"
-alt = "Locked steel hatch in a dark factory floor, the landing gate that will not lift without a stamp"
+image = "/images/posts/landing-floor-without-a-github-app-drawn.svg"
+social = "/images/posts/landing-floor-without-a-github-app-drawn-social.png"
+alt = "Rubber stamp on a pale coral background."
 caption = "If the rule matters, it lives in the lock, not in a sticky note."
 +++
 

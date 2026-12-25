@@ -11,9 +11,9 @@ stop = "run"
 post_kind = "story"
 cover_object = "door-sign"
 [cover]
-image = "/images/posts/the-lock-that-outlived-its-owner-cover.png"
-social = "/images/posts/the-lock-that-outlived-its-owner-cover-social.png"
-alt = "A closed lock with a small blank name tag hanging from its shackle, standing in for a lock that records who holds it."
+image = "/images/posts/the-lock-that-outlived-its-owner-drawn.svg"
+social = "/images/posts/the-lock-that-outlived-its-owner-drawn-social.png"
+alt = "Door sign on a pale amber background."
 caption = "A lock that only says \"busy\" can't tell you whether anyone is still busy."
 +++
 

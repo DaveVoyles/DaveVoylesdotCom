@@ -4,7 +4,7 @@
 // Grid: 320 x 180. Keep the drawing inside x 60 to 260 and y 20 to 158: the
 // share image trims 6 units off the top and bottom.
 // Outlines are navy ink by default. Fills: w white, a the stop's colour,
-// s the stop's dark shade, k solid ink (no outline).
+// s the stop's dark shade, k solid ink (no outline), l a white line.
 // A picture is complete at rest, and carries no words.
 
 export const OBJECTS = {
@@ -88,4 +88,268 @@ export const OBJECTS = {
 <path class="tick" d="M179 87l8 7-8 7"/>
 <path d="M96 96h30M96 108h20"/>
 <rect class="s" x="182" y="130" width="34" height="11" rx="4"/>`,
+
+  "welcome-mat": `
+<path class="a" d="M94 52h132l34 92H60z"/>
+<path d="M104 64h112l26 68H78z"/>
+<path d="M94 52l2-10M116 52v-10M138 52v-10M160 52v-10M182 52v-10M204 52v-10M226 52l-2-10M60 144l-4 12M88 144l-2 12M116 144v12M144 144v12M176 144v12M204 144v12M232 144l2 12M260 144l4 12"/>
+<g class="w" transform="rotate(-8 134 98)"><path d="M134 68c14 0 16 16 12 36h-24c-4-20-2-36 12-36zM123 111h22c2 20-24 20-22 0z"/></g>
+<g class="w" transform="rotate(8 186 98)"><path d="M186 68c14 0 16 16 12 36h-24c-4-20-2-36 12-36zM175 111h22c2 20-24 20-22 0z"/></g>`,
+
+  "front-door": `
+<rect class="w" x="108" y="20" width="104" height="130" rx="4"/>
+<rect class="a" x="120" y="32" width="80" height="118"/>
+<path class="w" d="M136 68a24 24 0 0 1 48 0z"/>
+<path d="M160 44v24"/>
+<rect x="134" y="82" width="22" height="52" rx="3"/>
+<rect x="164" y="82" width="22" height="52" rx="3"/>
+<circle class="w" cx="189" cy="108" r="6"/>
+<rect class="s" x="92" y="150" width="136" height="9" rx="3"/>
+<path d="M88 66v12M80 58h16"/>
+<path class="w" d="M80 58h16l-3 14H83z"/>`,
+
+  "signpost": `
+<path class="w" d="M153 24h14v132h-14z"/>
+<path class="a" d="M104 34h88l20 17-20 17h-88z"/>
+<path class="s" d="M216 80h-88l-20 17 20 17h88z"/>
+<path class="w" d="M120 120h68l16 13-16 13h-68z"/>
+<path d="M118 51h62M144 97h58"/>
+<path d="M122 156h76" stroke-width="6"/>`,
+
+  "toolbox": `
+<path d="M128 70V52a8 8 0 0 1 8-8h48a8 8 0 0 1 8 8v18" stroke-width="10"/>
+<rect class="a" x="72" y="70" width="176" height="84" rx="10"/>
+<path class="s" d="M72 80a10 10 0 0 1 10-10h156a10 10 0 0 1 10 10v24H72z"/>
+<rect class="w" x="104" y="94" width="22" height="24" rx="4"/>
+<rect class="w" x="194" y="94" width="22" height="24" rx="4"/>`,
+
+  "coffee-cup": `
+<path class="w" d="M200 80h14a24 24 0 0 1 0 48h-18v-14h16a10 10 0 0 0 0-20h-12z"/>
+<path class="a" d="M108 68h96v48a34 34 0 0 1-34 34h-28a34 34 0 0 1-34-34z"/>
+<ellipse class="s" cx="156" cy="68" rx="48" ry="9"/>
+<path d="M84 154h144" stroke-width="7"/>
+<path d="M134 52c-10-10 10-16 0-28M156 48c-10-10 10-16 0-28M178 52c-10-10 10-16 0-28"/>`,
+
+  "conveyor-belt": `
+<rect class="w" x="62" y="108" width="196" height="32" rx="16"/>
+<circle class="s" cx="80" cy="124" r="9"/><circle class="s" cx="120" cy="124" r="9"/><circle class="s" cx="160" cy="124" r="9"/><circle class="s" cx="200" cy="124" r="9"/><circle class="s" cx="240" cy="124" r="9"/>
+<path d="M90 140v18M230 140v18" stroke-width="7"/>
+<rect class="a" x="78" y="66" width="44" height="42" rx="4"/>
+<rect class="a" x="140" y="66" width="44" height="42" rx="4"/>
+<rect class="a" x="202" y="66" width="44" height="42" rx="4"/>
+<path d="M100 66v16M162 66v16M224 66v16"/>
+<path class="tick" d="M118 36h74M178 22l16 14-16 14"/>`,
+
+  "parcel": `
+<path class="a" d="M82 62l78 30v64l-78-30z"/>
+<path class="s" d="M238 62l-78 30v64l78-30z"/>
+<path class="w" d="M82 62l78-30 78 30-78 30z"/>
+<path class="a" d="M112 50.5l78 30 18-7-78-30z"/>
+<path class="a" d="M190 80.500v28l18-7V73.500z"/>
+<path class="w" d="M96 98l40 15v22l-40-15z"/>
+<path d="M104 110l24 9"/>`,
+
+  "pager": `
+<rect class="a" x="80" y="56" width="160" height="96" rx="20"/>
+<path class="s" d="M104 56V42a6 6 0 0 1 6-6h44a6 6 0 0 1 6 6v14z"/>
+<rect class="w" x="96" y="70" width="128" height="44" rx="8"/>
+<path d="M110 84h68M110 99h44" stroke-width="5"/>
+<circle class="s" cx="206" cy="92" r="6"/>
+<rect class="w" x="100" y="126" width="30" height="14" rx="7"/>
+<rect class="w" x="145" y="126" width="30" height="14" rx="7"/>
+<rect class="s" x="190" y="126" width="30" height="14" rx="7"/>
+<path d="M190 38q14 4 18 16M198 24q22 8 28 28"/>`,
+
+  "game-controller": `
+<path class="a" d="M116 48h88c30 0 42 30 48 64 6 36-4 44-18 42-16-3-22-30-40-30h-68c-18 0-24 27-40 30-14 2-24-6-18-42 6-34 18-64 48-64z"/>
+<path class="w" d="M112 68h14v13h13v14h-13v13h-14V95H99V81h13z"/>
+<circle class="w" cx="206" cy="72" r="8"/><circle class="w" cx="206" cy="104" r="8"/><circle class="s" cx="190" cy="88" r="8"/><circle class="s" cx="222" cy="88" r="8"/>
+<path d="M148 66h8M164 66h8" stroke-width="6"/>
+<path d="M160 48c0-14 18-10 18-24"/>`,
+
+  "gate": `
+<path class="s" d="M68 40h20v118H68zM232 40h20v118h-20z"/>
+<path class="w" d="M64 28h28v13H64zM228 28h28v13h-28z"/>
+<path class="a" d="M98 62h124v14H98zM98 98h124v14H98zM98 134h124v14H98z"/>
+<path class="a" d="M108 134l92-58h22l-92 58z"/>
+<path class="w" d="M98 52h14v104H98zM208 52h14v104h-14z"/>
+<path d="M88 66h10M88 138h10" stroke-width="8"/>
+<path d="M222 104h10" stroke-width="8"/>`,
+
+  "wristband": `
+<path class="a" fill-rule="evenodd" d="M160 34c54 0 94 22 94 52v20c0 30-40 52-94 52s-94-22-94-52V86c0-30 40-52 94-52zm0 14c-42 0-76 14-76 32s34 32 76 32 76-14 76-32-34-32-76-32z"/>
+<path d="M66 88c0 28 42 50 94 50s94-22 94-50"/>
+<path class="w" d="M108 116q52 14 104 0v30q-52 14-104 0z"/>
+<circle class="s" cx="128" cy="138" r="7"/>
+<path d="M146 134v14M154 135v14M164 135v14M170 134v14M180 133v14" stroke-width="3"/>`,
+
+  "bookmark": `
+<path class="s" d="M64 52q50-16 96 8 46-24 96-8v100q-50-14-96 8-46-22-96-8z"/>
+<path class="w" d="M74 44q46-12 86 12 40-24 86-12v96q-46-10-86 12-40-22-86-12z"/>
+<path d="M90 70q24-4 46 6M90 92q24-4 46 6M90 114q24-4 46 6M184 76q22-10 46-6M184 98q22-10 46-6M184 120q22-10 46-6"/>
+<path class="a" d="M142 24h36v134l-18-18-18 18z"/>
+<circle class="w" cx="160" cy="40" r="6"/>`,
+
+  "balance-scale": `
+<path class="w" d="M153 42h14v104h-14z"/>
+<path class="s" d="M120 146h80l10 12H110z"/>
+<path d="M88 34l144 20" stroke-width="7"/>
+<circle class="a" cx="160" cy="44" r="10"/>
+<path d="M88 34l-24 60M88 34l24 60M232 54l-24 56M232 54l24 56"/>
+<path class="a" d="M60 94h56a28 20 0 0 1-56 0z"/>
+<path class="a" d="M204 110h56a28 20 0 0 1-56 0z"/>
+<rect class="s" x="76" y="74" width="24" height="20" rx="3"/>`,
+
+  "traffic-light": `
+<path d="M160 142v16M136 158h48" stroke-width="7"/>
+<rect class="s" x="128" y="20" width="64" height="124" rx="16"/>
+<circle class="w" cx="160" cy="44" r="15"/>
+<circle class="w" cx="160" cy="82" r="15"/>
+<circle class="a" cx="160" cy="120" r="15"/>
+<path d="M128 34h-18l18 18M128 72h-18l18 18M128 110h-18l18 18M192 34h18l-18 18M192 72h18l-18 18M192 110h18l-18 18"/>
+<path class="tick" d="M208 120h22M205 137l18 11"/>`,
+
+  "fire-alarm": `
+<rect class="a" x="108" y="26" width="104" height="130" rx="14"/>
+<path class="w" d="M160 38c4 12 18 17 18 33a18 18 0 0 1-36 0c0-8 4-13 8-16 0 6 3 9 6 9 4-8 0-16 4-26z"/>
+<rect class="w" x="124" y="98" width="72" height="44" rx="6"/>
+<path class="s" d="M134 108h52v11h-19v15h-14v-15h-19z"/>
+<path d="M92 50q-14 18 0 36M76 40q-24 28 0 56M228 50q14 18 0 36M244 40q24 28 0 56"/>`,
+
+  "window": `
+<rect class="w" x="68" y="34" width="84" height="108" rx="4"/>
+<rect class="w" x="168" y="34" width="84" height="108" rx="4"/>
+<rect class="a" x="77" y="43" width="66" height="90"/>
+<rect class="s" x="177" y="43" width="66" height="90"/>
+<path d="M110 43v90M77 88h66M210 43v90M177 88h66"/>
+<path class="w" d="M60 142h100v11H60zM160 142h100v11H160z"/>
+<path d="M94 26v-6M110 26v-8M126 26v-6"/>`,
+
+  "clipboard": `
+<rect class="s" x="98" y="32" width="124" height="126" rx="10"/>
+<rect class="w" x="110" y="46" width="100" height="102" rx="3"/>
+<path class="a" d="M132 46V32a5 5 0 0 1 5-5h12a11 11 0 0 1 22 0h12a5 5 0 0 1 5 5v14z"/>
+<path d="M122 68h12v12h-12zM122 94h12v12h-12zM122 120h12v12h-12z"/>
+<path d="M146 74h50M146 100h50M146 126h36"/>
+<path class="tick" d="M124 72l5 6 11-13M124 98l5 6 11-13"/>`,
+
+  "velvet-rope": `
+<path class="a" d="M94 58q66 96 132 0v20q-66 92-132 0z"/>
+<path class="w" d="M76 52h16v96H76zM228 52h16v96h-16z"/>
+<circle class="s" cx="84" cy="44" r="13"/><circle class="s" cx="236" cy="44" r="13"/>
+<path class="s" d="M62 158c0-14 44-14 44 0zM214 158c0-14 44-14 44 0z"/>
+<rect class="s" x="90" y="56" width="11" height="24" rx="4"/><rect class="s" x="219" y="56" width="11" height="24" rx="4"/>`,
+
+  "stop-sign": `
+<path class="w" d="M153 118h14v40h-14z"/>
+<path class="a" d="M135 20h50l35 35v50l-35 35h-50l-35-35V55z"/>
+<path class="l" d="M139 29h42l30 30v42l-30 30h-42l-30-30V59z"/>
+<path class="w" d="M141 112c-6-8-14-18-18-28-2-6 6-8 10-3l8 10V55c0-8 11-8 11 0v22-29c0-8 11-8 11 0v29-26c0-8 11-8 11 0v28-18c0-8 11-8 11 0v34c0 12-6 21-13 25h-22c-4-2-7-5-9-8z"/>`,
+
+  "key": `
+<g transform="rotate(-18 160 90)">
+<path class="a" d="M140 80h104v20h-12v24h-16v-12h-10v18h-16v-30h-50z"/>
+<circle class="a" cx="112" cy="90" r="42"/>
+<circle class="w" cx="102" cy="90" r="15"/>
+</g>`,
+
+  "push-button": `
+<path class="w" d="M76 118h168v26a12 12 0 0 1-12 12H88a12 12 0 0 1-12-12z"/>
+<ellipse class="s" cx="160" cy="118" rx="84" ry="18"/>
+<path class="a" d="M108 114V92c0-52 104-52 104 0v22c-18 14-86 14-104 0z"/>
+<path d="M124 88c3-17 17-25 30-26" class="l"/>
+<path class="tick" d="M160 40V22M112 52L98 38M208 52l14-14"/>`,
+
+  "rubber-stamp": `
+<path class="a" d="M142 62c-18-14-10-42 18-42s36 28 18 42c-6 8-6 20 0 30h-36c6-10 6-22 0-30z"/>
+<path class="s" d="M108 92h104a8 8 0 0 1 8 8v20H100v-20a8 8 0 0 1 8-8z"/>
+<path class="w" d="M96 120h128v12H96z"/>
+<rect x="100" y="141" width="120" height="17" rx="4" stroke-dasharray="14 7"/>
+<path class="tick" d="M146 149l8 5 18-11"/>`,
+
+  "pinned-note": `
+<g transform="rotate(5 160 92)">
+<path class="w" d="M98 40h124v92l-26 26H98z"/>
+<path class="a" d="M222 132l-26 26v-26z"/>
+<path d="M116 74h88M116 96h88M116 118h56"/>
+</g>
+<path d="M162 46l-10 20" stroke-width="4"/>
+<circle class="s" cx="168" cy="36" r="17"/>
+<circle class="a" cx="168" cy="36" r="7"/>`,
+
+  "folder": `
+<path class="s" d="M76 46a8 8 0 0 1 8-8h50l16 16h86a8 8 0 0 1 8 8v86H76z"/>
+<path class="w" d="M92 62h136v60H92z"/>
+<path class="a" d="M62 82a6 6 0 0 1 6-7h184a6 6 0 0 1 6 7l-12 68a9 9 0 0 1-9 7H83a9 9 0 0 1-9-7z"/>
+<rect class="w" x="136" y="112" width="48" height="24" rx="12" stroke="none"/>
+<path d="M152 123v-5a8 8 0 0 1 16 0v5M148 123h24v9h-24z"/>`,
+
+  "fuel-gauge": `
+<path class="a" d="M66 150v-26a94 94 0 0 1 188 0v26z"/>
+<path class="w" d="M82 138v-14a78 78 0 0 1 156 0v14z"/>
+<path d="M92 124h12M112 76l8 8M160 56v12M208 76l-8 8M228 124h-12"/>
+<path class="tick" d="M90 118a70 70 0 0 1 10-28"/>
+<path d="M160 126L100 112" stroke-width="7"/>
+<circle class="k" cx="160" cy="126" r="11"/>
+<path class="s" d="M192 96h20v30h-20z"/>
+<path d="M212 104h7v17q7 4 7-3v-16l-8-8M196 102h12"/>`,
+
+  "lighthouse": `
+<path class="s" d="M86 44l52 6v10l-52 14zM234 44l-52 6v10l52 14z"/>
+<path class="w" d="M136 66h48l14 82h-76z"/>
+<path class="a" d="M133 84h54l4 22h-62zM126 126h68l3 16h-74z"/>
+<rect class="w" x="142" y="42" width="36" height="24"/>
+<path class="s" d="M136 44l24-22 24 22zM130 64h60v8h-60z"/>
+<path d="M160 44v20"/>
+<path class="a" d="M82 158q12-18 34-10 10-8 24-2h52q22-8 38 12z"/>`,
+
+  "dominoes": `
+<path d="M62 154h196" stroke-width="5"/>
+<g transform="rotate(68 108 152)"><rect class="w" x="80" y="76" width="28" height="76" rx="4"/><path d="M80 114h28"/><path d="M94 95h.1M94 133h.1" stroke-width="9"/></g>
+<g transform="rotate(42 160 152)"><rect class="a" x="132" y="72" width="28" height="80" rx="4"/><path d="M132 112h28"/><path d="M146 92h.1M140 126h.1M152 138h.1" stroke-width="9"/></g>
+<g transform="rotate(20 199 152)"><rect class="w" x="171" y="70" width="28" height="82" rx="4"/><path d="M171 111h28"/><path d="M185 90h.1M179 124h.1M191 138h.1" stroke-width="9"/></g>
+<rect class="a" x="224" y="70" width="28" height="82" rx="4"/><path d="M224 111h28"/><path d="M238 90h.1M238 132h.1" stroke-width="9"/>`,
+
+  "envelope": `
+<rect class="w" x="70" y="42" width="180" height="112" rx="8"/>
+<path d="M74 150l62-54M246 150l-62-54"/>
+<path class="a" d="M70 48l80 62q10 7 20 0l80-62a8 8 0 0 0-8-6H78a8 8 0 0 0-8 6z"/>
+<circle class="s" cx="160" cy="113" r="17"/>
+<path class="l" d="M160 104v10M160 122h.1"/>`,
+
+  "door-sign": `
+<path class="a" d="M132 22h56a16 16 0 0 1 16 16v104a16 16 0 0 1-16 16h-56a16 16 0 0 1-16-16V38a16 16 0 0 1 16-16zm28 14a21 21 0 1 0 .1 0zM149 34l-20-12h16l12 12z"/>
+<rect class="w" x="128" y="90" width="64" height="56" rx="8"/>
+<circle class="s" cx="160" cy="118" r="18"/>
+<path class="l" stroke-width="6" d="M150 118h20"/>`,
+
+  "hourglass": `
+<path class="w" d="M116 34h88c0 30-24 42-36 56 12 14 36 26 36 56h-88c0-30 24-42 36-56-12-14-36-26-36-56z"/>
+<path class="a" d="M134 62h52c-8 12-20 18-26 28-6-10-18-16-26-28zM122 144c4-20 22-22 38-36 16 14 34 16 38 36z"/>
+<path d="M160 90v20" stroke-dasharray="3 6"/>
+<rect class="s" x="100" y="22" width="120" height="13" rx="5"/>
+<rect class="s" x="100" y="145" width="120" height="13" rx="5"/>
+<path d="M108 35v110M212 35v110" stroke-width="5"/>`,
+
+  "motion-sensor": `
+<path class="s" d="M66 40h16v100H66z"/>
+<rect class="w" x="82" y="54" width="42" height="72" rx="8"/>
+<path class="a" d="M124 62c36 6 36 50 0 56z"/>
+<path d="M124 76h22M124 90h27M124 104h22"/>
+<circle class="s" cx="103" cy="68" r="5"/>
+<path class="route" d="M166 68q16 22 0 44M184 56q26 34 0 68"/>
+<circle class="a" cx="236" cy="54" r="13"/>
+<path d="M234 74l-6 40M228 114l-16 34M228 114l20 14 2 24M232 82l-18 14M232 82l16 18h10" stroke-width="7"/>`,
+
+  "house": `
+<path class="s" d="M204 34h20v36h-20z"/>
+<path class="w" d="M84 76h152v80H84z"/>
+<path class="a" d="M64 84l96-64 96 64z"/>
+<circle class="w" cx="160" cy="58" r="11"/>
+<path d="M92 140h136"/>
+<rect class="a" x="100" y="120" width="56" height="20" rx="6"/>
+<path d="M112 130h.1" stroke-width="7"/>
+<rect class="s" x="172" y="94" width="46" height="46" rx="6"/>
+<path class="l" d="M184 102v24M196 102v24M208 102v24"/>
+<path d="M106 156v-6M214 156v-6"/>`,
 };

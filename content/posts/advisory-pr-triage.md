@@ -11,9 +11,9 @@ stop = "check"
 post_kind = "story"
 cover_object = "wristband"
 [cover]
-image = "/images/posts/advisory-pr-triage-cover.png"
-social = "/images/posts/advisory-pr-triage-cover-social.png"
-alt = "Three purple chips joined by a line stop at a coral bar, short of a dashed blue circle that stands for the human merge button."
+image = "/images/posts/advisory-pr-triage-drawn.svg"
+social = "/images/posts/advisory-pr-triage-drawn-social.png"
+alt = "Wristband on a pale pink background."
 caption = "Advisory triage stops before the ship button; a confidence floor that eats every typed answer is worse than a quiet bot."
 +++
 

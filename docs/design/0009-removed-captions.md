@@ -4,7 +4,13 @@ Words of Dave's that the plan removed because a change made them false. Nothing 
 
 ## Removed captions
 
-None yet.
+Removed with the drawn covers (card D11): each pointed at something in the old picture that the new drawing does not show.
+
+| Post | Caption | Why |
+|---|---|---|
+| `content/posts/we-re-back.md` | "Yes, this is a real 1993 movie. No, I'm not sorry." | The cover is now a welcome mat, not the movie poster. |
+| `content/posts/help-that-nearly-spent-money.md` | "All it did was ask how the thing worked. The coins were a surprise." | The cover is now a coffee cup; there are no coins, and the post says no money was spent. |
+| `content/posts/human-approval-merge-button.md` | "Awaiting human review: code review passed, security scan cleared, and the merge button is still a human decision." | It read out the old picture's review screen; the cover is now a push button. |
 
 ## Removed sentences
 

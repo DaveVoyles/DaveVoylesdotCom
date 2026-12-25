@@ -143,6 +143,53 @@ class Gate(unittest.TestCase):
         self.assert_passes(toml_post(date="'2014-05-01'", stop=None, kind=None, obj=None))
 
 
+def covered(slug, extra="", social=True, image=None, yaml=False):
+    """A good post named `slug` with the [cover] lines of a drawn cover."""
+    cover = {"image": image or f"/images/posts/{slug}-drawn.svg"}
+    if social:
+        cover["social"] = f"/images/posts/{slug}-drawn-social.png"
+    if yaml:
+        lines = "".join(f'  {k}: "{v}"\n' for k, v in cover.items())
+        return ('---\ndate: 2026-05-01\nstop: check\npost_kind: story\n'
+                f'cover_object: key\ncover:\n{lines}{extra}---\n\nBody.\n')
+    lines = "".join(f'{k} = "{v}"\n' for k, v in cover.items())
+    return toml_post(table=f"[cover]\n{lines}{extra}")
+
+
+class Covers(unittest.TestCase):
+    def errors(self, post, files=("drawn.svg", "drawn-social.png")):
+        with tempfile.TemporaryDirectory() as tmp:
+            posts, static = Path(tmp, "posts"), Path(tmp, "static")
+            posts.mkdir()
+            (static / "images/posts").mkdir(parents=True)
+            Path(posts, "a.md").write_text(post, encoding="utf-8")
+            for name in files:
+                (static / "images/posts" / f"a-{name}").write_text("x")
+            return "\n".join(gate.check(posts, static)[0])
+
+    def test_a_drawn_cover_passes_in_toml_and_yaml(self):
+        self.assertEqual(self.errors(covered("a")), "")
+        self.assertEqual(self.errors(covered("a", yaml=True)), "")
+
+    def test_lacking_the_drawing_or_the_share_image_fails(self):
+        for name, post, files in (
+            ("no cover block", toml_post(), ("drawn.svg", "drawn-social.png")),
+            ("old picture", covered("a", image="/images/posts/old.png"), ("drawn.svg", "drawn-social.png")),
+            ("another post's drawing", covered("b"), ("drawn.svg", "drawn-social.png")),
+            ("no social line", covered("a", social=False), ("drawn.svg", "drawn-social.png")),
+            ("no drawing file", covered("a"), ("drawn-social.png",)),
+            ("no share file", covered("a"), ("drawn.svg",)),
+        ):
+            with self.subTest(name):
+                self.assertIn("cover", self.errors(post, files))
+
+    def test_a_second_picture_in_the_cover_block_fails(self):
+        for key in ("mobile", "still", "mobile_still"):
+            with self.subTest(key):
+                post = covered("a", extra=f'{key} = "/images/posts/old.gif"\n')
+                self.assertIn(f"cover.{key}", self.errors(post))
+
+
 class EndToEnd(unittest.TestCase):
     def run_script(self, *posts):
         with tempfile.TemporaryDirectory() as tmp:

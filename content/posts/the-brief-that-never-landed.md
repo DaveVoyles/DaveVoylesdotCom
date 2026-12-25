@@ -11,9 +11,9 @@ stop = "delegate"
 post_kind = "story"
 cover_object = "parcel"
 [cover]
-image = "/images/posts/the-brief-that-never-landed-cover.png"
-social = "/images/posts/the-brief-that-never-landed-cover-social.png"
-alt = "A terminal window with an empty prompt and a blinking cursor, a small sticky note with a check mark on the monitor edge, and a paper airplane lying on the desk in front of it"
+image = "/images/posts/the-brief-that-never-landed-drawn.svg"
+social = "/images/posts/the-brief-that-never-landed-drawn-social.png"
+alt = "Parcel on a pale orchid background."
 caption = "Sent, said the dispatcher. The prompt disagreed."
 +++
 

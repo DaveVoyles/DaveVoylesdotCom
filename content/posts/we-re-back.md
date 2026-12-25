@@ -5,9 +5,9 @@ draft: false
 tags: ["Meta"]
 topics: ["AI and Agents", "Gaming", "Tech"]
 cover:
-  image: "/images/posts/were-back-dinosaur-story.jpg"
-  alt: "We're Back! A Dinosaur's Story"
-  caption: "Yes, this is a real 1993 movie. No, I'm not sorry."
+  image: "/images/posts/we-re-back-drawn.svg"
+  social: "/images/posts/we-re-back-drawn-social.png"
+  alt: "Welcome mat on a pale sky-blue background."
 stop: "meet"
 post_kind: "story"
 cover_object: "welcome-mat"

@@ -14,8 +14,9 @@ stop = "control"
 post_kind = "story"
 cover_object = "key"
 [cover]
-image = "/images/posts/github-tokens-pat-in-chat.jpg"
-alt = "A long-lived access key left exposed on an open laptop in a dark ops room"
+image = "/images/posts/dont-paste-your-github-key-in-chat-drawn.svg"
+social = "/images/posts/dont-paste-your-github-key-in-chat-drawn-social.png"
+alt = "Key on a pale coral background."
 caption = "Agents do not get a long-lived key in chat."
 +++
 

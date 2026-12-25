@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 320 180">
+<style>
+g.art{fill:none;stroke:#0a2540;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.w{fill:#ffffff}.a{fill:#f33f7c}.s{fill:#c01c58}.k{fill:#0a2540;stroke:none}.l{stroke:#ffffff}
+.tick{stroke:#c01c58;stroke-width:5}.route{stroke:#c01c58;stroke-width:6;stroke-dasharray:10 9}
+</style>
+<rect width="320" height="180" fill="#feeaf1"/>
+<path d="M0 138L320 50v56L0 180z" fill="#f33f7c" opacity=".16"/>
+<path d="M0 138L320 50" stroke="#ffffff" stroke-width="1.5"/>
+<ellipse cx="160" cy="161" rx="86" ry="5" fill="#c01c58" opacity=".16"/>
+<g class="art">
+<path class="a" fill-rule="evenodd" d="M160 34c54 0 94 22 94 52v20c0 30-40 52-94 52s-94-22-94-52V86c0-30 40-52 94-52zm0 14c-42 0-76 14-76 32s34 32 76 32 76-14 76-32-34-32-76-32z"/>
+<path d="M66 88c0 28 42 50 94 50s94-22 94-50"/>
+<path class="w" d="M108 116q52 14 104 0v30q-52 14-104 0z"/>
+<circle class="s" cx="128" cy="138" r="7"/>
+<path d="M146 134v14M154 135v14M164 135v14M170 134v14M180 133v14" stroke-width="3"/>
+</g>
+</svg>

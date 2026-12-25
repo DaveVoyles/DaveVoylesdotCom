@@ -3,7 +3,8 @@
 # Usage: ./scripts/new-series-post.sh <slug> <series_weight> <ISO-date> [<stop> <cover_object>]
 # Example: ./scripts/new-series-post.sh my-topic 9 2026-09-25T09:00:00-04:00 check kite
 # With a stop and an object drawn in scripts/cover-objects.mjs, the cover is
-# drawn too. Otherwise the post gets no [cover] and the command to run is printed.
+# drawn too. Otherwise, or if the browser fails, the post gets no [cover] and the
+# command to run is printed; `make check` fails until the cover is there.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -78,10 +79,11 @@ write_post
 drawn=""
 if [[ -n "$stop" && -n "$object" ]] && node -e \
   'import("./scripts/cover-objects.mjs").then((m) => process.exit(Object.hasOwn(m.OBJECTS, process.argv[1]) ? 0 : 1))' \
-  "$object"; then
-  # Draw first: the post only names the files once they exist.
-  node scripts/render-covers.mjs "$slug" >/dev/null
-  alt="$(tr '-' ' ' <<<"$object" | awk '{ $0 = toupper(substr($0,1,1)) substr($0,2) } 1')"
+  "$object" &&
+  # Draw first: the post only names the files once they exist. A failed
+  # browser skips the block, and the command to run is printed below.
+  printed="$(node scripts/render-covers.mjs "$slug")"; then
+  alt="$(sed -n 's/^alt = "\(.*\)"$/\1/p' <<<"$printed")"
   write_post "
 [cover]
 image = \"/images/posts/${slug}-drawn.svg\"
@@ -97,7 +99,7 @@ echo "  1. Edit title/description/body (claim-safe)."
 if [[ -n "$drawn" ]]; then
   echo "  2. Cover drawn: static/images/posts/${slug}-drawn.svg"
 else
-  echo "  2. Fill stop and cover_object (docs/authoring-guide.md), draw the object in scripts/cover-objects.mjs, then run:"
+  echo "  2. No cover yet. Set stop and cover_object (docs/authoring-guide.md), draw a new object in scripts/cover-objects.mjs, then run:"
   echo "       node scripts/render-covers.mjs ${slug}"
   echo "     and paste the [cover] lines it prints at the end of the front matter."
 fi

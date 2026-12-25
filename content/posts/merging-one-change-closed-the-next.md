@@ -12,12 +12,9 @@ stop = "run"
 post_kind = "story"
 cover_object = "dominoes"
 [cover]
-image = '/images/posts/landing-closed-the-next-pr-cover-direction-2.gif'
-still = '/images/posts/landing-closed-the-next-pr-cover-direction-2-final.png'
-social = '/images/posts/landing-closed-the-next-pr-cover-direction-2-social.png'
-mobile = '/images/posts/landing-closed-the-next-pr-cover-direction-2-portrait.gif'
-mobile_still = '/images/posts/landing-closed-the-next-pr-cover-direction-2-portrait-final.png'
-alt = "Time chart of our incident with three lanes: the main line of the project, an earlier change, and a waiting change built on top of it. The earlier change merges, its branch is removed, and then the waiting change closes. Its work is still drawn on the chart, because closing it did not by itself erase anything."
+image = '/images/posts/merging-one-change-closed-the-next-drawn.svg'
+social = '/images/posts/merging-one-change-closed-the-next-drawn-social.png'
+alt = "Falling dominoes on a pale amber background."
 caption = "In our run, the earlier change merged and its branch was removed, and then the waiting change closed. GitHub documents that this situation should be handled automatically, so this shows what we saw, not a general rule."
 +++
 

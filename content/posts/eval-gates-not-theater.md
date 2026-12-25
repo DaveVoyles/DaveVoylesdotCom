@@ -13,8 +13,9 @@ stop = "check"
 post_kind = "guide"
 cover_object = "gate"
 [cover]
-image = "/images/posts/agent-eval-gates.jpg"
-alt = "Illustration of checkpoint arches with a person still in control"
+image = "/images/posts/eval-gates-not-theater-drawn.svg"
+social = "/images/posts/eval-gates-not-theater-drawn-social.png"
+alt = "Gate on a pale pink background."
 caption = "Green continues. Amber pauses. Decoration is when everything is green by default."
 +++
 
