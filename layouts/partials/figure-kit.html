@@ -27,7 +27,11 @@
 {{- /* Every label under the control, the current one marked; a tap jumps to it. */ -}}
 {{- if ne $kind "toggle" }}
 <span class="fig-rail">
-{{- range $i, $s := $steps }}<button type="button" data-show="{{ $i }}" aria-pressed="{{ if $i }}false{{ else }}true{{ end }}">{{ $s.label }}</button>{{ end -}}
+{{- range $i, $s := $steps }}
+{{- /* A short first word ("In") stays with the next; a path may break after "/". */ -}}
+{{- $text := replaceRE `^(\S{1,2}) ` (printf "${1}%s" "\u00a0") $s.label -}}
+{{- $text = replace $text "/" (printf "/%s" "\u200b") -}}
+<button type="button" data-show="{{ $i }}" aria-pressed="{{ if $i }}false{{ else }}true{{ end }}">{{ $text }}</button>{{ end -}}
 </span>
 {{- end -}}
 </div>

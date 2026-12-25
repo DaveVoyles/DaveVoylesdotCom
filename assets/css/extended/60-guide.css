@@ -275,6 +275,13 @@
   border-radius: 12px;
   background: var(--ds-stop-tint, var(--ds-canvas));
 }
+/* A phone has no width to spare: the rows inside keep their lines. */
+@media not all and (min-width: 640px) {
+  .fig.is-live .fig-panels,
+  .fig-results { padding: var(--ds-space-2); }
+  .post-content .fig .fig-panels li.state,
+  .post-content .fig .fig-results li.state { padding-inline: var(--ds-space-2); }
+}
 .guide-body .fig.is-live .fig-panel { margin: 0; padding: 0; border: 0; }
 .fig.is-live .fig-panel > :first-child:not(.fig-label),
 .fig.is-live .fig-panel > .fig-label + * { margin-top: 0; }
@@ -504,6 +511,7 @@
   .post-content .fig-switch input { appearance: auto; width: 24px; height: 24px; }
   .post-content .fig-switch input::before { content: none; }
   .post-content .fig-controls button[aria-pressed="true"] { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
+  .post-content .folder.is-current > .folder-name { forced-color-adjust: none; border-color: Highlight; background: Canvas; color: CanvasText; }
   .post-content details.sort-job--safe[open] summary::after { forced-color-adjust: none; background: CanvasText; }
   .post-content details.sort-job--not-yet[open] summary::after { forced-color-adjust: none; border-color: CanvasText; background-image: linear-gradient(CanvasText, CanvasText); }
 }
