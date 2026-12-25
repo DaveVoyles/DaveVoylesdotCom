@@ -70,6 +70,7 @@ Approved with the pick on 2026-12-24, by Dave's delegation. A sentence in his vo
 | Guide labels | Go deeper · In your tool · Try it today · Stories from this stop · Next stop |
 | Try it today (stop 2) | Start with the folder your agent touches most. Add the starter file, fill in three lines, and run your next task there. |
 | Try it today (stop 3) | Pick one thing that should still be true next month. Give it its own page in a file you own, then point your agent at that page. |
+| Try it today (stop 5) | Pick one small job and hand it to your agent. Say what it must not do without your yes, then check the work yourself before you count it. |
 | Follow line | New guides land here first. Follow along on LinkedIn or X. |
 | Kinds | Guide · Story |
 | Who is writing | Former senior TPM at Xbox and Microsoft, now an evangelist at Salesforce. I write about what happens when AI agents do real work, and what I changed so they do it well. |
