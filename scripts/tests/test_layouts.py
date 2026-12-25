@@ -273,6 +273,13 @@ class GuideTest(unittest.TestCase):
         self.assertRegex(html, r'<details class="deeper">\s*<summary>.*?<span>Hidden</span></summary>')
         self.assertIn("okapi", index[0]["content"])
 
+    def test_a_lone_word_in_the_title_stays_with_the_next(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result, out = build(tmp, {"posts/lone.md": page('title = "A desk I run on a shelf"\nlayout = "guide"')})
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            html = (out / "posts/lone/index.html").read_text(encoding="utf-8")
+        self.assertIn('<h1 class="post-title">A\u00a0desk I\u00a0run on a\u00a0shelf</h1>', html)
+
     def test_search_index_holds_the_fold_out_text(self):
         entry = next(e for e in self.index if e["title"] == "Guide")
         self.assertIn("zebrafish", entry["content"])
