@@ -53,6 +53,7 @@ Card D26, `content/posts/what-i-will-not-automate.md`. Five pictures were replac
 | `content/posts/what-xbox-taught-me-about-ai-agents.md` | "This is part 4 of the [Agent production system](/posts/agent-production-system/) series. The previous part is [where the helpers live](/posts/where-my-agents-live/)." | The series part and previous lines, removed on Dave's word, 2026-12-25. |
 | `content/posts/claim-safety-evidence-before-metrics.md` | "This is **part 5** of the [Agent production system](/posts/agent-production-system/) series. Previous: [From Xbox SLAs to agent fleets](/posts/what-xbox-taught-me-about-ai-agents/)." | The series part and previous lines, removed on Dave's word, 2026-12-25. |
 | `content/posts/what-i-will-not-automate.md` | "This is **part 6** of the [Agent production system](/posts/agent-production-system/) series. Previous: [Claim safety](/posts/claim-safety-evidence-before-metrics/). Later: [GitHub tokens](/posts/dont-paste-your-github-key-in-chat/) and [the last click](/posts/landing-floor-without-a-github-app/)." | The whole series line, removed on Dave's word, 2026-12-25. |
+| `content/posts/human-approval-merge-button.md` | "On the About page: [Human approval](/about/?node=human)." | The opening paragraph once its series sentences were gone, removed on Dave's word, 2026-12-25. |
 
 ## Changed link texts
 

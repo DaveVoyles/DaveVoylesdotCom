@@ -18,8 +18,6 @@ social = "/images/posts/human-approval-merge-button-drawn-social.png"
 alt = "Push button on a pale coral background."
 +++
 
-On the About page: [Human approval](/about/?node=human).
-
 People picture a factory with the lights out and nobody on the floor. That is not what I run, and it is not what I want. A factory that never stops for a person also never stops for a bad idea dressed up as a tidy edit.
 
 An agent is a program that writes code or words for you, and can use tools, in a chat or a queue of jobs. A proposed change, what engineers call a pull request, is a suggested edit to a project's files. Someone, or something, asks for it to be accepted, and reviewers say yes or no. Merging means accepting that change into the main line, so it becomes part of what ships.
