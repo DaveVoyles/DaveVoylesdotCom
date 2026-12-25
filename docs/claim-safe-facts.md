@@ -36,6 +36,7 @@ Use only these (or softer paraphrases that do not inflate them):
 | Commerce / modernization | **~$50M** annual revenue | Xbox 360 commerce retirement, zero downtime framing |
 | Publishing pipeline | **12h → 30m** | Xbox game package publish time. The thirty minutes was reached, not only a target (confirmed by the owner, Dave, 2026-12-25) |
 | Homelab | **20+** Docker containers | Agent-operated host; hardened defaults |
+| Skills library | more than **100** skills | Dave's skills library holds more than a hundred skills; 105 counted in the library on 2026-12-24 |
 
 Do not invent new dollar amounts, headcount, latency, or “N agents in production” stats.
 
