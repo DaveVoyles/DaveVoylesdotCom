@@ -114,10 +114,6 @@ The tests were all about loss.
 
 Two gaps I'd rather print than hide. We haven't tested killing the ringer mid-delivery (the design says the worst case is a duplicate ring, never a loss). And the bus hasn't survived a Mac mini reboot, because the mini hasn't rebooted since install, and its encrypted disk needs a person there at startup anyway. That check waits for the next restart.
 
-![A desk at dusk: a compact server beside a monitor of code, an open notebook, and a mug of coffee, from the day the bus endpoint got rebuilt from notes](/images/posts/i-gave-my-agents-a-phone-system-rebuild.webp)
-
-*The rebuild desk. Everything the bus needed from that machine fit in a set of notes and one careful afternoon.*
-
 | Before the bus | After the bus |
 |---|---|
 | I copy-paste messages between two agent windows | Agents message each other directly, in seconds |

@@ -2,13 +2,16 @@
 
 Card: issue 319. Posts with `post_kind = "story"` at `meet`, `brief`, `remember`, `equip` or
 `delegate` held 27 body pictures (26 images and one looping figure), under the card's limit of
-thirty. 24 are redrawn below as `once` figures. Three stay:
+thirty. 24 are redrawn below as `once` figures, one is removed and two stay.
+
+Removed: `i-gave-my-agents-a-phone-system-rebuild.webp`, a generated photo whose caption
+presented it as the real desk. The picture line and caption are kept verbatim in
+[0009-removed-captions.md](0009-removed-captions.md). The two that stay:
 
 | Kept | Post | Why |
 |---|---|---|
 | `xbox-partner-center-game-setup.jpg` | what-xbox-taught-me-about-ai-agents | A screenshot of the real product. |
 | `two-brains-bender-maya-bender.png` | two-ai-helpers-two-jobs | Character art with no words; not a card or a GIF. |
-| `i-gave-my-agents-a-phone-system-rebuild.webp` | i-gave-my-agents-a-phone-system | A desk scene with no labels or numbers; not a card or a GIF. It looks generated, so it is not counted as evidence. |
 
 No story at `remember` or `brief` had a body picture. Old files stay in the repository.
 
