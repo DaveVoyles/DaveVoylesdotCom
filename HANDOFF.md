@@ -7,7 +7,7 @@
 **Where the rest stands:**
 
 - Scenes (D18 to D21): merged, one for each of the eight stops. D18 to D20 stay open until both their scenes are visible to the public; today only the stop 2, stop 3 and stop 5 guides show one.
-- Story pictures: D29 is merged (pull request 358). D30 and D31 are in progress on 2026-12-25 in their own pull requests.
+- Story pictures: D29 is merged (pull request 358). D30 and D31 are built on local branches `0009-d30-pictures` and `0009-d31-pictures` on MBP-2, not pushed and with no pull request yet; D30 is in design fixes on 2026-12-25 and D31 follows it.
 - Rebuilt guides for stops 6 and 7 (D25 and D26): private previews, waiting for Dave one at a time. Local only.
 - New guides for stops 1, 4 and 8 (D13 to D15): waiting on revised drafts. Local only.
 
