@@ -60,6 +60,8 @@ The phone profile is iPhone 13 emulation, 4x CPU slow-down and Lighthouse's mobi
 | Longest main-thread task during a finger scroll | 50 ms |
 | Script before the first tap | 60 kB compressed |
 
+The text paint is timed with the browser's element timing, so a cover or other picture larger than the text does not hide it. `--path "/scene-demo/?cover"` puts such a picture above the headline of any page, and the default run checks that case once.
+
 The CPU slow-down does not slow the graphics chip, so the profile does not prove the full level is smooth on a phone. That is the hand check in step 4.
 
 The motion measure takes two frames three seconds apart, averages them in 8-pixel blocks and wants a mean change of at least 4 of 255 over the blocks that changed.
