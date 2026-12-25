@@ -130,7 +130,7 @@ Agent fleets don’t replace that background; they inherit it. Shipping work acr
 
 If you only click one thing after this post, open the [agent production system map](/about/) and select **Eval gates** and **Human approval**. That’s the product thesis: agents move work; controls keep it real.
 
-{{< in-your-tool claude="Claude Code can hand a side task to a subagent, which works in its own context and returns a summary." codex="Codex can run subagents in parallel and collect their results, when you or your `AGENTS.md` ask it to." cursor="Cursor's agent can hand a task to a subagent, which works in its own context and returns the result." >}}
+{{< in-your-tool claude="Claude Code can hand a side task to a subagent, which works in its own context and returns a summary." codex="Codex can run subagents in parallel and collect their results, when you or your `AGENTS.md` ask it to." cursor="Grok Build's agent can hand a task to a subagent, which works in its own context and returns the result." >}}
 
 {{< try-it >}}
 Pick one small job and hand it to your agent. Say what it must not do without your yes, then check the work yourself before you count it.

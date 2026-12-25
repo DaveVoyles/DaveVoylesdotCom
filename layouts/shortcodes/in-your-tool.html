@@ -8,7 +8,7 @@
 <aside class="in-your-tool">
 <h2>In your tool</h2>
 <dl>
-{{- range slice (slice "Claude Code" $claude) (slice "Codex" $codex) (slice "Cursor" $cursor) }}
+{{- range slice (slice "Claude Code" $claude) (slice "Codex" $codex) (slice "Grok Build (formerly Cursor)" $cursor) }}
 {{- $said := index . 1 | $page.RenderString }}
 {{- if in (string $said) "raw HTML omitted" }}{{ errorf "in-your-tool: %s has a <...> that would be dropped (put it in backticks), at %s" (index . 0) $.Position }}{{ end }}
 <div><dt>{{ index . 0 }}</dt><dd>{{ $said }}</dd></div>

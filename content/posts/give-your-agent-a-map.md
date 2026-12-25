@@ -37,13 +37,13 @@ AGENTS.md is the tour. It's a plain Markdown file (a README written for
 agents instead of humans) that sits in the folder your agents work in. When
 an agent starts a task there, it reads the file first: what this place is,
 what's where, and what the rules are. Most AI coding tools read it natively,
-including Codex and Cursor. Claude Code runs the same play under its own
+including Codex and Grok Build (formerly Cursor). Claude Code runs the same play under its own
 name, CLAUDE.md, and a one-line import lets the two coexist. The format is
 stewarded as an open standard, so this isn't one vendor's trick.
 
 {{< toggle title="One file, every tool" >}}
 {{< step label="Most tools" >}}
-`AGENTS.md` → Codex, Cursor, Aider and a growing list
+`AGENTS.md` → Codex, Grok Build, Aider and a growing list
 
 > Most read it natively.
 {{< /step >}}
@@ -253,7 +253,7 @@ folder, a folder of family photos with rules about what never gets shared:
 the shape holds, because the agent's problem is the same in every folder.
 It does not know your rules until you write them down once.
 
-{{< in-your-tool claude="Claude Code uses its own name, `CLAUDE.md`. A one-line import inside `CLAUDE.md`, `@AGENTS.md`, lets the two coexist." codex="Codex reads `AGENTS.md` natively." cursor="Cursor reads `AGENTS.md` natively." >}}
+{{< in-your-tool claude="Claude Code uses its own name, `CLAUDE.md`. A one-line import inside `CLAUDE.md`, `@AGENTS.md`, lets the two coexist." codex="Codex reads `AGENTS.md` natively." cursor="Grok Build reads `AGENTS.md` natively." >}}
 
 ## The takeaway
 
