@@ -34,6 +34,11 @@ What the old pictures carried that the figures do not, or show another way:
 - Some role colours. The role words are there. The merge tool's boxes have their old
   colours, and its empty balance is an empty bar over a large `0` (the old picture had the
   `0` and no word such as "left").
+- Some warning colours. Gold or red bars, meters and card borders are drawn in the
+  review (gold) or blocked (red) token, among them "2 of 12", "Full weight" and "Used up".
+  Still plain or muted, and none teal: the gold and red boxes of steps 2 and 3 on the false
+  path of the self-approve and sticky-note pictures, the red "no" and gold "?" of the four
+  parsers, the gold line "A guess also waits." and the gold "passes" (its card is gold).
 - The empty chrome of two buttons cut off at the top of the token diagram.
 
 Role words the old pictures set as coloured capitals ("Verified", "Human", "Version A"
@@ -51,10 +56,13 @@ On a phone the two cards of "Self-approve is not a second reviewer" and of the p
 picture stack: both texts are too long to read in two columns at 390px. Their captions say
 "left" and "right" and are unchanged; each card carries its own label, the false path
 first. To shorten the two long chain pictures (this one and "A sticky note is not a
-lock"), their type is smaller on a phone and a step's sentences run on under its name.
+lock"), a step's sentences run on under its name on a phone. Their type is the body size.
 
 The token diagram names a config folder, a bot account and a script. Those were already
-published in the picture; they are now text.
+published in the picture; they are now text. The config folder's box follows "read key"
+under the script's box, as the old picture had it below, and the folder and the bot name
+each stay on one line; on a phone the box names in this diagram shrink with the screen,
+from 14px to 12px.
 
 Em dashes became colons or commas. A straight apostrophe in one title is now a curly one.
 
@@ -444,31 +452,28 @@ Post: `one-rule-eight-copies`. Old list from the frames of the moving picture.
 | Merge helper | Merge helper |
 | run by hand | run by hand |
 | Merge bot | Parser: yes |
-| lands on its own | Merge bot |
-| Audit | lands on its own |
-| checks after the fact | Parser: no |
-| Auto reviewer | Audit |
-| starts a review | checks after the fact |
+| lands on its own | counted=yes |
+| Audit | Merge bot |
+| checks after the fact | lands on its own |
+| Auto reviewer | Parser: no |
+| starts a review | counted=yes |
+| PARSER yes | Audit |
+| PARSER no | checks after the fact |
 | PARSER yes | Parser: yes |
-| PARSER no | Auto reviewer |
-| PARSER yes | starts a review |
-| PARSER ? | Parser: ? |
-| PULL REQUEST | Merge helper |
-| decide | counted=yes |
-| one rule | Merge bot |
+| PARSER ? | counted=yes |
+| PULL REQUEST | Auto reviewer |
+| decide | starts a review |
+| one rule | Parser: ? |
 | counted=yes | counted=yes |
-|  | Audit |
-|  | counted=yes |
-|  | Auto reviewer |
-|  | counted=yes |
 |  | ↓ |
 |  | decide |
 |  | one rule |
 |  | ↓ |
 |  | Pull request |
 
-The four parser answers are struck through: the one rule replaced them. As the old picture
-drew it, the four tools come to "decide" and then on to the pull request.
+Each tool has one card: its old parser answer, struck through because the one rule replaced
+it, over the answer it gets now. As the old picture drew it, the four tools come to "decide"
+and then on to the pull request.
 
 Missing: none. New: none.
 
@@ -505,21 +510,24 @@ Post: `one-rule-eight-copies`. Old list from the image.
 | Old picture | New figure |
 |---|---|
 | What the decider prints, and what the caller does | What the decider prints, and what the caller does |
-| SITUATION | Situation: SHIP at this commit |
-| DECIDE PRINTS | Decide prints: counted=yes |
-| MERGE TOOL DOES | Merge tool does: ✓ merge |
-| SHIP at this commit | Situation: BLOCK at this commit |
-| counted=yes | Decide prints: counted=no |
-| merge | Merge tool does: refuse |
-| BLOCK at this commit | Situation: API error |
-| counted=no | Decide prints: counted=unsure |
-| refuse | Merge tool does: refuse, wait for a person |
-| API error | Situation: Commit moved while judging |
+| SITUATION | Situation |
+| DECIDE PRINTS | Decide prints |
+| MERGE TOOL DOES | Merge tool does |
+| SHIP at this commit | Situation: SHIP at this commit |
+| counted=yes | Decide prints: counted=yes |
+| merge | Merge tool does: ✓ merge |
+| BLOCK at this commit | Situation: BLOCK at this commit |
+| counted=no | Decide prints: counted=no |
+| refuse | Merge tool does: refuse |
+| API error | Situation: API error |
 | counted=unsure | Decide prints: counted=unsure |
 | refuse, wait for a person | Merge tool does: refuse, wait for a person |
-| Commit moved while judging |  |
-| counted=unsure |  |
-| refuse, wait for a person |  |
+| Commit moved while judging | Situation: Commit moved while judging |
+| counted=unsure | Decide prints: counted=unsure |
+| refuse, wait for a person | Merge tool does: refuse, wait for a person |
+
+A table again, with the row that merges marked. Each cell's column name shows only below
+640px, where the rows stack and the headings are hidden.
 
 Missing: none. New: none.
 

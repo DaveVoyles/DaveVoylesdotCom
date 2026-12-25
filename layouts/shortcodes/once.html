@@ -14,7 +14,8 @@
   cards, split 13, 4 and 6; "meter" draws a meter under each nested row, full,
   or low for an italic row, or empty for a bold italic one; "poster" gives two
   cards big headlines and pills; "parser", "desk", "wallets", "lanes", "burst",
-  "drain" and "timeline" each draw one story picture.
+  "drain" and "timeline" each draw one story picture; "table" sets a Markdown
+  table that stacks on a phone.
   sides="bad-good" or "good-bad" colours the first list's two cards, and a
   card's italic first line is its label.
   across="true" puts the cards side by side when there is room.
@@ -24,10 +25,10 @@
   along its list's track. A paragraph that is only ↓ is a centred arrow.
   A card's first line ending {verified}, {human}, {agent}, {review}, {blocked}
   or {infra} borders the card in that colour, and a plain line there is its
-  label. A home path in code may break before its last folder.
+  label.
 */ -}}
 {{- $tint := .Get "tint" -}}
-{{- if and $tint (not (in (slice "rows" "fix" "roles" "bars" "arrows" "fork" "chain" "score" "meter" "poster" "parser" "desk" "wallets" "lanes" "burst" "drain" "timeline") $tint)) -}}{{- errorf "once: tint can only be \"rows\", \"fix\", \"roles\", \"bars\", \"arrows\", \"fork\", \"chain\", \"score\", \"meter\", \"poster\", \"parser\", \"desk\", \"wallets\", \"lanes\", \"burst\", \"drain\" or \"timeline\", at %s" .Position -}}{{- end -}}
+{{- if and $tint (not (in (slice "rows" "fix" "roles" "bars" "arrows" "fork" "chain" "score" "meter" "poster" "parser" "desk" "wallets" "lanes" "burst" "drain" "timeline" "table") $tint)) -}}{{- errorf "once: tint can only be \"rows\", \"fix\", \"roles\", \"bars\", \"arrows\", \"fork\", \"chain\", \"score\", \"meter\", \"poster\", \"parser\", \"desk\", \"wallets\", \"lanes\", \"burst\", \"drain\", \"timeline\" or \"table\", at %s" .Position -}}{{- end -}}
 {{- $sides := .Get "sides" -}}
 {{- if and $sides (not (in (slice "bad-good" "good-bad") $sides)) -}}{{- errorf "once: sides can only be \"bad-good\" or \"good-bad\", at %s" .Position -}}{{- end -}}
 {{- $body := .Inner | .Page.RenderString (dict "display" "block") -}}
@@ -40,7 +41,6 @@
 {{- $html = replaceRE `<p>↓</p>` `<p class="fig-arrow" aria-hidden="true">↓</p>` $html -}}
 {{- $html = replaceRE `<li>(\s*<p>)?(<strong>[^<]*</strong>)\s*\{(verified|human|agent|review|blocked|infra)\}` `<li class="fig-role" style="--ds-role:var(--ds-${3})">${1}${2}` $html -}}
 {{- $html = replaceRE `<li>(\s*<p>)?([^<>{}]+?)\s*\{(verified|human|agent|review|blocked|infra)\}(?:<br\s*/?>)?` `<li class="fig-role" style="--ds-role:var(--ds-${3})">${1}<span class="fig-tag">${2}</span>` $html -}}
-{{- $html = replaceRE `(<code>~/[^<]*?)(/[^/<]*</code>)` `${1}<wbr>${2}` $html -}}
 <figure class="fig fig--once{{ with $tint }} fig--{{ . }}{{ end }}{{ with $sides }} fig--sides fig--{{ . }}{{ end }}{{ if eq (.Get "across") "true" }} fig--across{{ end }}" data-once>
 {{- with .Get "title" }}
 <figcaption>{{ . }}</figcaption>

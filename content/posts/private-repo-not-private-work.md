@@ -43,7 +43,7 @@ The unattended version had decided that almost all of my work was too private to
 - **Hand-built**\
   16 of 17 public {94%}\
   ✓ check passed
-- **Unattended run**\
+- **Unattended run** {review}\
   2 of 12 public {17%}\
   ✓ check passed
 {{< /once >}}

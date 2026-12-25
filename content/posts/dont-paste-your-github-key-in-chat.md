@@ -79,9 +79,9 @@ Chat-Agents · one App install · hourly installation tokens · personal vs bot 
       - *grant path*
       - **gh-app-token**\
         mint + 1h cache
-          - *read key*
-          - `~/.config/gh-app`\
-            config.env + .pem
+      - *read key*
+      - `~/.config/gh-app`\
+        config.env + .pem
   - *JWT + POST*
   - Automation identity (time-limited tokens)
       - **GitHub App API**\

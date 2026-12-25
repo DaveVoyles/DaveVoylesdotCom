@@ -517,6 +517,16 @@ class StoryFigureTest(unittest.TestCase):
             with self.subTest(tint):
                 self.assertIn(f'class="fig fig--once fig--{tint}"', html)
 
+    def test_a_table_keeps_its_headings_once_as_a_real_table(self):
+        body = ('{{< once title="T" tint="table" >}}\n| Situation | Prints |\n| --- | --- |\n'
+                '| *Situation:* API error | *Prints:* `unsure` |\n{{< /once >}}\n')
+        result, html = story(body)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('class="fig fig--once fig--table"', html)
+        self.assertEqual(html.count("<th>Situation</th>"), 1)
+        # Each cell's own label, for the stacked phone view.
+        self.assertIn("<td><em>Situation:</em> API error</td>", html)
+
     def test_sides_marks_which_card_is_the_bad_one(self):
         body = '{{< once sides="SIDES" >}}\n- *Old*\\\n  One\n- *New*\\\n  Two\n{{< /once >}}\n'
         for sides in ("bad-good", "good-bad"):
@@ -558,12 +568,6 @@ class StoryFigureTest(unittest.TestCase):
         self.assertIn(card.format("blocked") + '<strong>Too much</strong><br>', html)
         self.assertRegex(html, re.escape(card.format("review")) + r'\s*<p><span class="fig-tag">Later</span>')
         self.assertNotRegex(html, r"\{(verified|blocked|review)\}")
-
-    def test_a_home_path_in_code_may_break_before_its_last_folder(self):
-        result, html = story('{{< once >}}\n- `~/.config/gh-app`\n- `a/b`\n{{< /once >}}\n')
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("<code>~/.config<wbr>/gh-app</code>", html)
-        self.assertIn("<code>a/b</code>", html)
 
     def test_a_lone_arrow_is_marked_so_it_can_be_centred(self):
         result, html = story('{{< once >}}\n- One\n\n↓\n\n- Two ↓\n{{< /once >}}\n')

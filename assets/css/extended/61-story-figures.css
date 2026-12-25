@@ -66,8 +66,9 @@
 }
 .post-content:not(.guide-body) .fig--fix .fig-once-body li li:has(> em) strong { color: inherit; }
 
-/* A title that runs to two or three lines, over the guide figures' 1.12. */
-.post-content:not(.guide-body) .fig.fig--once > figcaption { line-height: 1.3; }
+/* A title that runs to two or three lines, over the guide figures' 1.12, its
+   lines evened out so none is left with a lone word. */
+.post-content:not(.guide-body) .fig.fig--once > figcaption { line-height: 1.3; text-wrap: balance; }
 
 /* With no title, the body is first and needs no gap above it. */
 .post-content:not(.guide-body) .fig--once > .fig-once-body:first-child { margin-top: 0; }
@@ -161,10 +162,12 @@
 .post-content:not(.guide-body) .fig--meter .fig-once-body li li:has(> em) { --ds-fill: 6%; }
 .post-content:not(.guide-body) .fig--meter .fig-once-body li li:has(> em > strong) { --ds-fill: 0%; }
 .post-content:not(.guide-body) .fig--meter .fig-once-body li li em { font-style: normal; }
-/* A card's second meter is teal. In a pair of cards with roles every meter is
-   teal: both measure the same units, mostly cached ones. */
+/* A card's second meter is teal. In a pair of cards with roles each meter takes
+   its card's colour. One card with a role on its own says what ran out: its
+   meter and words are in the blocked colour. */
 .post-content:not(.guide-body) .fig--meter .fig-once-body li li:nth-child(2) { --ds-meter: var(--ds-verified); }
-.post-content:not(.guide-body) .fig--meter .fig-once-body > ul > li.fig-role:not(:only-child) li { --ds-meter: var(--ds-verified); }
+.post-content:not(.guide-body) .fig--meter .fig-once-body > ul > li.fig-role li { --ds-meter: var(--ds-role); }
+.post-content:not(.guide-body) .fig--meter .fig-once-body > ul > li.fig-role:only-child li { --ds-meter: var(--ds-blocked); font-weight: 700; color: var(--ds-blocked); }
 .post-content:not(.guide-body) .fig--meter .fig-once-body li li::after {
   content: "";
   display: block;
@@ -220,10 +223,11 @@
 }
 /* The label is its own line already. */
 .post-content:not(.guide-body) .fig--sides .fig-once-body li em:first-child + br { display: none; }
-/* {verified} and the like end a card's first line: its border takes the role. */
-.post-content:not(.guide-body) .fig-once-body li.fig-role { border: 2px solid var(--ds-role); }
-/* A sentence-long label is not set in capitals. */
-.post-content:not(.guide-body) .fig.fig--arrows.fig--sides .fig-once-body > ul:first-of-type > li em:first-child { letter-spacing: 0; text-transform: none; }
+/* {verified} and the like end a card's first line: its border, and a bar in
+   it, take the role. */
+.post-content:not(.guide-body) .fig-once-body li.fig-role { border: 2px solid var(--ds-role); --ds-level: var(--ds-role); }
+/* A sentence-long label is not set in capitals, and is body size. */
+.post-content:not(.guide-body) .fig.fig--arrows.fig--sides .fig-once-body > ul:first-of-type > li em:first-child { font-size: var(--ds-fs-3); letter-spacing: 0; text-transform: none; }
 /* A pair whose second card lists what it holds gets the wider column. */
 @media (min-width: 640px) {
   .post-content:not(.guide-body) .fig:not(.fig--meter) .fig-once-body > ul:has(> li.fig-role:nth-child(2):last-child > ul) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
@@ -333,16 +337,16 @@
   color: var(--ds-ink-muted);
 }
 
-/* tint="parser": four tools two to a row with their old answers, struck, then a
-   rule, the answer each tool now gets, the one rule, and the pull request. */
+/* tint="parser": four tools two to a row, each with its old answer, struck,
+   over the one it gets now; then the one rule and the pull request. */
 .post-content:not(.guide-body) .fig--parser .fig-once-body > ul:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .post-content:not(.guide-body) .fig--parser .fig-once-body del { color: var(--ds-ink-muted); text-decoration-thickness: 2px; }
 .post-content:not(.guide-body) .fig--parser .fig-once-body del > strong { font-size: var(--ds-fs-5); color: inherit; }
 .post-content:not(.guide-body) .fig--parser .fig-once-body > ul > li:only-child { justify-self: center; min-width: 11rem; border: 2px solid var(--ds-verified); text-align: center; }
 .post-content:not(.guide-body) .fig--parser .fig-once-body > ul > li:only-child > strong:last-child { font-size: var(--ds-fs-5); color: var(--ds-verified); }
 .post-content:not(.guide-body) .fig--parser .fig-once-body > ul > li:has(> code) { padding-inline: var(--ds-space-1); border: 2px solid var(--ds-verified); text-align: center; }
-.post-content:not(.guide-body) .fig--parser .fig-once-body li > code { padding: 0; border: 0; background: none; font-size: var(--ds-fs-2); white-space: nowrap; color: var(--ds-verified); font-weight: 700; }
-/* On a phone the two boxes get some of the card's own margin. */
+.post-content:not(.guide-body) .fig--parser .fig-once-body li > code { padding: 0; border: 0; background: none; font-size: var(--ds-fs-3); white-space: nowrap; color: var(--ds-verified); font-weight: 700; }
+/* On a phone the four cards get some of the figure's own margin. */
 @media not all and (min-width: 640px) {
   .post-content:not(.guide-body) .fig.fig--parser { padding-inline: var(--ds-space-3); }
 }
@@ -446,19 +450,6 @@
 .post-content:not(.guide-body) .fig--wallets .fig-once-body > ul > li:first-child li { border-color: var(--ds-human); }
 .post-content:not(.guide-body) .fig--wallets .fig-once-body > ul > li:first-child li:has(> em) { border: 2px dashed var(--ds-line-strong); background: none; color: var(--ds-ink-muted); }
 .post-content:not(.guide-body) .fig--wallets .fig-once-body li li em { font-style: normal; }
-/* The first box that stayed points up at its floor. */
-.post-content:not(.guide-body) .fig--wallets .fig-once-body > ul > li:first-child li:first-child { position: relative; margin-top: var(--ds-space-5); }
-.post-content:not(.guide-body) .fig--wallets .fig-once-body > ul > li:first-child li:first-child::before {
-  content: "↑";
-  content: "↑" / "";
-  position: absolute;
-  inset-inline: 0;
-  bottom: 100%;
-  margin-bottom: 2px; /* clears the box's own border */
-  line-height: var(--ds-space-5);
-  text-align: center;
-  color: var(--ds-ink-muted);
-}
 .post-content:not(.guide-body) .fig--wallets .fig-once-body li > ul + p {
   margin-bottom: 0;
   padding: var(--ds-space-2) var(--ds-space-3);
@@ -488,9 +479,8 @@
 }
 .post-content:not(.guide-body) .fig--lanes .fig-once-body > ul > li > ul > li:nth-child(4):has(> ul) { border-color: var(--ds-review); }
 .post-content:not(.guide-body) .fig--lanes .fig-once-body > ul > li + li > ul > li:has(> ul) { border-color: var(--ds-human); }
-.post-content:not(.guide-body) .fig--lanes .fig-once-body > ul > li > ul > li > ul,
-.post-content:not(.guide-body) .fig--lanes .fig-once-body li li li > ul { margin-top: var(--ds-space-1); }
-/* A box in a group, and the box inside a box. */
+.post-content:not(.guide-body) .fig--lanes .fig-once-body > ul > li > ul > li > ul { margin-top: var(--ds-space-1); }
+/* A box in a group; the one holding a path is dashed. */
 .post-content:not(.guide-body) .fig--lanes .fig-once-body li li li {
   padding: var(--ds-space-2);
   border: 1px solid var(--ds-line-strong);
@@ -499,8 +489,8 @@
   font-size: var(--ds-fs-3);
   font-weight: 400;
 }
-.post-content:not(.guide-body) .fig--lanes .fig-once-body li li li li { border-style: dashed; border-color: var(--ds-agent); }
-/* nowrap: a path breaks only at its <wbr>, never at the hyphen in a folder name. */
+.post-content:not(.guide-body) .fig--lanes .fig-once-body li li li:has(> code) { border-style: dashed; border-color: var(--ds-agent); }
+/* nowrap: a path never breaks at the hyphen in a folder name. */
 .post-content:not(.guide-body) .fig--lanes .fig-once-body li code { padding: 0; border: 0; background: none; font-size: var(--ds-fs-2); white-space: nowrap; }
 /* The word on an arrow. */
 .post-content:not(.guide-body) .fig--lanes .fig-once-body li li:has(> em:only-child) {
@@ -516,9 +506,15 @@
 .post-content:not(.guide-body) .fig--lanes .fig-once-body > ul > li > ul > li:last-child { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; }
 .post-content:not(.guide-body) .fig--lanes .fig-once-body > ul > li + li > ul > li:last-child::before { content: ""; flex: 1; align-self: center; border-left: 1.5px solid var(--ds-ink-muted); }
 .post-content:not(.guide-body) .fig--lanes .fig-once-body > ul + ul + ul > li:only-child { justify-self: stretch; border-color: var(--ds-review); }
+/* On a phone: little padding, a wider left lane and node type that shrinks with
+   the screen, so the config path and the bot name each stay on one line. */
 @media not all and (min-width: 640px) {
-  .post-content:not(.guide-body) .fig.fig--lanes { padding-inline: var(--ds-space-2); }
-  .post-content:not(.guide-body) .fig--lanes .fig-once-body li li li { font-size: var(--ds-fs-2); }
+  .post-content:not(.guide-body) .fig.fig--lanes { padding-inline: var(--ds-space-1); }
+  .post-content:not(.guide-body) .fig--lanes .fig-once-body > ul:has(> li:nth-child(2):last-child) { grid-template-columns: 1.5fr 1fr; gap: var(--ds-space-1); }
+  .post-content:not(.guide-body) .fig--lanes .fig-once-body > ul > li > ul > li:has(> ul) { padding-inline: var(--ds-space-1); }
+  .post-content:not(.guide-body) .fig--lanes .fig-once-body li li li { padding-inline: var(--ds-space-1); }
+  .post-content:not(.guide-body) .fig--lanes .fig-once-body li li li,
+  .post-content:not(.guide-body) .fig--lanes .fig-once-body li li li code { font-size: clamp(var(--ds-fs-1), 3.75vw, var(--ds-fs-2)); }
 }
 
 /* tint="burst": the night on a track, the cap as one bar with its ticks and
@@ -728,6 +724,29 @@
 }
 .post-content:not(.guide-body) .fig--timeline .fig-once-body li + li > strong { border-color: var(--ds-blocked); color: var(--ds-blocked); }
 
+/* tint="table": a Markdown table with its headings once, each cell a box. Each
+   cell also starts with its column's name in italics: below 640px the rows
+   stack as cards and the cells say it, above that the headings do. The first
+   row, the one that passes, is marked. */
+.post-content:not(.guide-body) .fig.fig--table .fig-once-body table { display: table; width: 100%; margin: 0; overflow: visible; border: 0; border-radius: 0; background: none; border-spacing: var(--ds-space-1) var(--ds-space-2); }
+.post-content:not(.guide-body) .fig.fig--table .fig-once-body th { padding: 0 var(--ds-space-3); border: 0; background: none; font-size: var(--ds-fs-2); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ds-ink-muted); }
+.post-content:not(.guide-body) .fig.fig--table .fig-once-body td { padding: var(--ds-space-3); border: 1px solid var(--ds-line-strong); border-radius: var(--ds-radius-md); background: var(--ds-canvas); vertical-align: middle; }
+.post-content:not(.guide-body) .fig.fig--table .fig-once-body tbody tr:first-child td { border: 2px solid var(--ds-verified); background: color-mix(in srgb, var(--ds-verified) 8%, var(--ds-canvas)); }
+.post-content:not(.guide-body) .fig.fig--table .fig-once-body td code { padding: 0; border: 0; background: none; font-weight: 700; white-space: nowrap; }
+.post-content:not(.guide-body) .fig.fig--table .fig-once-body td > em { font-style: normal; color: var(--ds-ink-muted); }
+@media (min-width: 640px) {
+  .post-content:not(.guide-body) .fig.fig--table .fig-once-body td > em { display: none; }
+}
+@media not all and (min-width: 640px) {
+  .post-content:not(.guide-body) .fig.fig--table .fig-once-body :is(table, tbody, tr, td) { display: block; }
+  .post-content:not(.guide-body) .fig.fig--table .fig-once-body thead { display: none; }
+  .post-content:not(.guide-body) .fig.fig--table .fig-once-body tbody tr { padding: var(--ds-space-3) var(--ds-space-4); border: 1px solid var(--ds-line-strong); border-radius: 12px; background: var(--ds-canvas); }
+  .post-content:not(.guide-body) .fig.fig--table .fig-once-body tbody tr + tr { margin-top: var(--ds-space-3); }
+  .post-content:not(.guide-body) .fig.fig--table .fig-once-body tbody tr:first-child { border: 2px solid var(--ds-verified); background: color-mix(in srgb, var(--ds-verified) 8%, var(--ds-canvas)); }
+  .post-content:not(.guide-body) .fig.fig--table .fig-once-body tbody td,
+  .post-content:not(.guide-body) .fig.fig--table .fig-once-body tbody tr:first-child td { min-width: 0; padding: 0; border: 0; background: none; }
+}
+
 /* On a phone one of a sides pair that holds its own chain of boxes loses its
    box: no boxes inside boxes. A line in its colour still starts it, and the
    chain's gaps close up. */
@@ -747,17 +766,21 @@
   .post-content:not(.guide-body) .fig.fig--arrows.fig--sides .fig-once-body li li { padding-inline: var(--ds-space-2); }
   .post-content:not(.guide-body) .fig.fig--arrows.fig--sides .fig-once-body li > ol > li + li { margin-top: var(--ds-space-4); }
   .post-content:not(.guide-body) .fig.fig--arrows.fig--sides .fig-once-body li > ol > li + li::before { line-height: var(--ds-space-4); }
-  /* Smaller type, and a step's sentences run on under its name. */
-  .post-content:not(.guide-body) .fig.fig--arrows.fig--sides .fig-once-body > p,
-  .post-content:not(.guide-body) .fig.fig--arrows.fig--sides .fig-once-body li { font-size: var(--ds-fs-2); line-height: 1.35; }
+  /* A step's sentences run on under its name. */
+  .post-content:not(.guide-body) .fig.fig--arrows.fig--sides .fig-once-body > p { line-height: 1.35; }
   .post-content:not(.guide-body) .fig.fig--arrows.fig--sides .fig-once-body blockquote { font-size: var(--ds-fs-3); line-height: 1.35; }
   .post-content:not(.guide-body) .fig.fig--arrows.fig--sides .fig-once-body li > ol > li br ~ br { display: none; }
 }
 
-/* The result bar arrives with the rows. */
+/* The result bar and a table's rows arrive with the list rows. */
 @media screen {
-  .post-content .fig--once.is-waiting .fig-once-body > blockquote { opacity: 0; }
+  .post-content .fig--once.is-waiting .fig-once-body > blockquote,
+  .post-content .fig--once.is-waiting .fig-once-body tbody tr { opacity: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .post-content .fig--once.is-playing .fig-once-body > blockquote { animation: fig-arrive var(--ds-dur-slow) var(--ds-ease) 600ms backwards; }
+  .post-content .fig--once.is-playing .fig-once-body tbody tr { animation: fig-arrive var(--ds-dur-slow) var(--ds-ease) backwards; }
+  .post-content .fig--once.is-playing .fig-once-body tbody tr:nth-child(2) { animation-delay: 200ms; }
+  .post-content .fig--once.is-playing .fig-once-body tbody tr:nth-child(3) { animation-delay: 400ms; }
+  .post-content .fig--once.is-playing .fig-once-body tbody tr:nth-child(n+4) { animation-delay: 600ms; }
 }

@@ -293,7 +293,11 @@ numbered ones; a bulleted run after them gets none. `tint="score"` puts one
 bar, split 13, 4 and 6 of 23, above three cards. `tint="meter"` draws a
 meter under each nested row: full, low for a row written in italics, empty
 for one in bold italics. The first meter in a card is amber and the second
-teal; in a pair of cards with role colours, every meter is teal.
+teal; in a pair of cards with role colours each meter takes its card's colour,
+and on one card with a role on its own the meter and its words are red.
+`tint="table"` sets a Markdown table with its headings once. Start each cell
+with its column's name in italics: below 640px the rows stack and the cells
+show those names, above it the headings do. The first row is marked.
 `across="true"` puts short cards side by side when there is room.
 Number a list only when the old picture had an order. Each option has a
 test in `scripts/tests/test_layouts.py`; a new one needs its own.
@@ -310,14 +314,14 @@ the first list's two cards the blocked and verified borders. Write each
 card's first line in italics; it becomes the card's label. Below 640px
 the cards stack and each keeps its own label. `sides` works with any
 `tint`. With `arrows` the labels are sentences, so they are not set in
-capitals, and on a phone the type is smaller and a step's sentences run on
-under its name.
+capitals, and on a phone a step's sentences run on under its name.
 
 **A card with a role.** End a card's first line with `{verified}`,
 `{human}`, `{agent}`, `{review}`, `{blocked}` or `{infra}` to border the
 card in that colour. A plain first line also becomes its label, in
 capitals; a bold one stays a heading. The words must say the role or the
-state, so colour is never the only signal. Of two such cards side by side,
+state, so colour is never the only signal. A `{94%}` bar inside takes the
+card's colour. Of two such cards side by side,
 a second one that holds a list gets the wider column (not with `meter`).
 
 **Numbers you can see.** In the body, `{94%}` draws a bar that full,
@@ -325,7 +329,6 @@ a second one that holds a list gets the wider column (not with `meter`).
 parts. A list item ending `{at 50%}` sits that far along its list's
 track (only the `burst` and `meter` tints draw one). The words beside a
 bar must say its number. A paragraph that is only `↓` is a centred arrow.
-A home path in code (`~/…`) may break before its last folder.
 
 **One picture each.** These draw one story picture, and read the list
 shapes written in that post; copy the post before using one again:

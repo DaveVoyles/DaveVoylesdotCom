@@ -28,26 +28,19 @@ Here's how it got there. My agents open pull requests all day (a pull request is
 {{< once title="Four tools, one question" tint="parser" >}}
 - **Merge helper**\
   run by hand\
-  Parser: ~~**yes**~~
+  Parser: ~~**yes**~~\
+  `counted=yes`
 - **Merge bot**\
   lands on its own\
-  Parser: ~~**no**~~
+  Parser: ~~**no**~~\
+  `counted=yes`
 - **Audit**\
   checks after the fact\
-  Parser: ~~**yes**~~
+  Parser: ~~**yes**~~\
+  `counted=yes`
 - **Auto reviewer**\
   starts a review\
-  Parser: ~~**?**~~
-
----
-
-- **Merge helper**\
-  `counted=yes`
-- **Merge bot**\
-  `counted=yes`
-- **Audit**\
-  `counted=yes`
-- **Auto reviewer**\
+  Parser: ~~**?**~~\
   `counted=yes`
 
 ↓
@@ -107,19 +100,13 @@ Every tool that merges, audits or starts a review now asks the decider. Only a c
 
 The part I care about most is what happens when the decider can't tell. It answers "unsure" with a reason, and it never says yes in that state. A failed lookup, an answer it can't read, a missing setting or an incomplete version number all land on unsure, and every caller treats unsure as no. That is what engineers call failing closed: when something breaks, the cost is a change that waits for a person, not one that merges without a review.
 
-{{< once title="What the decider prints, and what the caller does" >}}
-- Situation: **SHIP at this commit**\
-  Decide prints: `counted=yes`\
-  Merge tool does: ✓ **merge**
-- Situation: **BLOCK at this commit**\
-  Decide prints: `counted=no`\
-  Merge tool does: refuse
-- Situation: **API error**\
-  Decide prints: `counted=unsure`\
-  Merge tool does: refuse, wait for a person
-- Situation: **Commit moved while judging**\
-  Decide prints: `counted=unsure`\
-  Merge tool does: refuse, wait for a person
+{{< once title="What the decider prints, and what the caller does" tint="table" >}}
+| Situation | Decide prints | Merge tool does |
+| --- | --- | --- |
+| *Situation:* **SHIP at this commit** | *Decide prints:* `counted=yes` | *Merge tool does:* ✓ **merge** |
+| *Situation:* **BLOCK at this commit** | *Decide prints:* `counted=no` | *Merge tool does:* refuse |
+| *Situation:* **API error** | *Decide prints:* `counted=unsure` | *Merge tool does:* refuse, wait for a person |
+| *Situation:* **Commit moved while judging** | *Decide prints:* `counted=unsure` | *Merge tool does:* refuse, wait for a person |
 {{< /once >}}
 
 *Only the first row ends in a merge.*
