@@ -27,11 +27,7 @@
 {{- /* Every label under the control, the current one marked; a tap jumps to it. */ -}}
 {{- if ne $kind "toggle" }}
 <span class="fig-rail">
-{{- range $i, $s := $steps }}
-{{- /* A two-word label ("In src/legacy") stays on one line. */ -}}
-{{- $text := $s.label -}}
-{{- if eq (len (split $s.label " ")) 2 -}}{{- $text = replace $s.label " " "\u00a0" -}}{{- end -}}
-<button type="button" data-show="{{ $i }}" aria-pressed="{{ if $i }}false{{ else }}true{{ end }}">{{ $text }}</button>{{ end -}}
+{{- range $i, $s := $steps }}<button type="button" data-show="{{ $i }}" aria-pressed="{{ if $i }}false{{ else }}true{{ end }}">{{ $s.label }}</button>{{ end -}}
 </span>
 {{- end -}}
 </div>

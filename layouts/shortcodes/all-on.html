@@ -3,4 +3,5 @@
   Only directly inside switches, once.
 */ -}}
 {{- if not (and .Parent (eq .Parent.Name "switches")) -}}{{- errorf "all-on: only switches can hold it, at %s" .Position -}}{{- end -}}
+{{- if .Params -}}{{- errorf "all-on: takes no arguments; they would be dropped, at %s" .Position -}}{{- end -}}
 {{- .Parent.Store.Add "allOn" (slice (dict "body" (partial "figure-body.html" (dict "sc" . "inner" .Inner)))) -}}

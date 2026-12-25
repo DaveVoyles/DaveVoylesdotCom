@@ -193,7 +193,7 @@
   min-width: 72px;
   min-height: 48px;
   padding: var(--ds-space-2) var(--ds-space-4);
-  border: 1px solid var(--ds-line-strong);
+  border: 2px solid var(--ds-line-strong);
   border-radius: var(--ds-radius-full);
   background: var(--ds-surface);
   color: var(--ds-ink);
@@ -201,8 +201,8 @@
   cursor: pointer;
   transition: background-color var(--ds-dur-base) var(--ds-ease), color var(--ds-dur-base) var(--ds-ease);
 }
-/* The active control takes the stop's tint; the ring is its text-safe shade. */
-.fig-controls button[aria-pressed="true"] { border-color: var(--ds-stop-text, var(--ds-ink)); background: var(--ds-stop-tint, var(--ds-canvas)); color: var(--ds-stop-text, var(--ds-ink)); box-shadow: inset 0 0 0 1px var(--ds-stop-text, var(--ds-ink)); }
+/* The active control takes the stop's tint; its edge is the text-safe shade. */
+.fig-controls button[aria-pressed="true"] { border-color: var(--ds-stop-text, var(--ds-ink)); background: var(--ds-stop-tint, var(--ds-canvas)); color: var(--ds-stop-text, var(--ds-ink)); }
 .fig-controls button[aria-disabled="true"] { border-style: dashed; color: var(--ds-ink-muted); cursor: default; }
 .fig-count { min-width: 4rem; text-align: center; font-size: var(--ds-fs-3); }
 .fig-controls input[type="range"] {
@@ -246,15 +246,14 @@
   background: var(--ds-stop-text);
   box-shadow: var(--ds-shadow-1);
 }
-/* Stepper and scrubber: every label under the control, the current one marked.
-   Three fit a phone side by side; more wrap. */
-.fig-rail { display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: var(--ds-space-2); }
+/* Stepper and scrubber: every label under the control, the current one marked,
+   in equal columns. Three fit a phone side by side; more wrap. */
+.fig-rail { display: grid; flex: 1 1 100%; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: var(--ds-space-1); }
 .fig-controls .fig-rail button {
-  flex: 1 1 5rem;
-  min-width: min-content; /* never narrower than its longest word, */
-  word-break: normal; /* which the theme would otherwise split */
+  min-width: 0;
+  word-break: normal; /* the theme would otherwise split a word */
   overflow-wrap: normal;
-  padding-inline: 2px;
+  padding-inline: 3px;
   border: 2px solid transparent;
   border-radius: 12px;
   background: transparent;
@@ -265,7 +264,6 @@
   border-color: var(--ds-stop);
   background: var(--ds-stop-tint);
   color: var(--ds-stop-text); /* same weight as the rest, or a tap would rewrap */
-  box-shadow: none;
 }
 
 /* The result panel, the part that changes, sits on the stop's tint. */
@@ -281,20 +279,22 @@
 .fig.is-live .fig-panel > :first-child:not(.fig-label),
 .fig.is-live .fig-panel > .fig-label + * { margin-top: 0; }
 
-/* A quote inside a figure is the result bar. */
+/* A quote inside a figure is the result: plain bold ink, no box of its own. */
 .post-content .fig blockquote {
   margin: var(--ds-space-4) 0 0;
-  padding: var(--ds-space-4);
+  padding: 0;
   border: 0;
-  border-left: 4px solid var(--ds-stop, var(--ds-ink));
-  border-radius: 12px;
   background: var(--ds-surface);
   color: var(--ds-ink);
-  box-shadow: var(--ds-shadow-1);
   font-size: var(--ds-fs-4);
   font-weight: 600;
   line-height: 1.45;
 }
+.post-content .fig.is-live .fig-panels blockquote,
+.post-content .fig .fig-results blockquote { background: var(--ds-stop-tint, var(--ds-canvas)); }
+/* On the tinted panel the winning row is white, so it stands above the rest. */
+.post-content .fig.is-live .fig-panels li.state--win,
+.post-content .fig .fig-results li.state--win { background: var(--ds-surface); }
 .post-content .fig blockquote > p { margin: 0; }
 /* Prose colours links, bold and code its own way: in the bar they match it. */
 .post-content .fig blockquote :is(a, strong, em, code, del, li, h2, h3, h4),
@@ -421,7 +421,14 @@
 }
 .fig-switch input:checked { border-color: var(--ds-stop-text, var(--ds-ink)); background: var(--ds-stop-text, var(--ds-ink)); }
 .fig-switch input:checked::before { background: var(--ds-surface); transform: translateX(18px); }
+/* Keyboard focus rings the whole row, which is the target. */
+.post-content .is-live .fig-switch:has(input:focus-visible) { outline: 3px solid var(--ds-primary); outline-offset: 3px; }
+.fig-switch:has(input:focus-visible) input { outline: none; }
 .fig-mode .fig-switch { width: fit-content; }
+/* The switch already says the name; with no script the labels tell the two apart. */
+.fig-mode.is-live .fig-line > .fig-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* With no switches there is nothing to ask the reader to turn. */
+.fig--switches:not(.is-live) .fig-ask { display: none; }
 .fig-mode { margin-top: var(--ds-space-4); }
 .fig-mode .fig-results { margin-top: var(--ds-space-3); }
 .guide-body .fig-line > .fig-label { margin: 0 0 var(--ds-space-1); }
@@ -489,6 +496,16 @@
 .post-content details.sort-job--not-yet[open] summary::after {
   border: 2px dashed var(--ds-ink-muted);
   background: linear-gradient(var(--ds-ink-muted), var(--ds-ink-muted)) center / 10px 2px no-repeat;
+}
+
+/* Forced colours drop fills and shadows, so each custom state is redrawn in
+   system colours, and the switch goes back to the browser's own checkbox. */
+@media (forced-colors: active) {
+  .post-content .fig-switch input { appearance: auto; width: 24px; height: 24px; }
+  .post-content .fig-switch input::before { content: none; }
+  .post-content .fig-controls button[aria-pressed="true"] { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
+  .post-content details.sort-job--safe[open] summary::after { forced-color-adjust: none; background: CanvasText; }
+  .post-content details.sort-job--not-yet[open] summary::after { forced-color-adjust: none; border-color: CanvasText; background-image: linear-gradient(CanvasText, CanvasText); }
 }
 
 /* ---- Animate once (stories) ---- */

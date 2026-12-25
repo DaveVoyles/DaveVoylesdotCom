@@ -223,7 +223,7 @@ What is true with every one on.
 ```
 
 It takes a `title`, two or more switches and exactly one `all-on`. With no
-script the switches are hidden and every line shows, each off line under its
+script the switches and the `ask` are hidden and every line shows, each off line under its
 switch's name and the `all-on` words last, so write each to stand on its
 own: nothing adds the word "off" for you.
 
@@ -231,7 +231,8 @@ own: nothing adds the word "off" for you.
 
 A `stepper` may hold one `mode`: an on/off switch under its steps, with
 exactly two `step`s. The first shows while the switch is on, and its label
-names the switch; the second shows while it is off.
+names the switch; the second shows while it is off. While the switch works,
+neither label is printed over the words, so write each to stand on its own.
 
 ```
 {{< stepper title="..." >}}
