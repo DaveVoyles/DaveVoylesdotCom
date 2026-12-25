@@ -167,6 +167,536 @@
   print-color-adjust: exact;
 }
 
+/* A paragraph under a card's inner list gets room. */
+.post-content:not(.guide-body) .fig-once-body li > :is(ul, ol) + p { margin: var(--ds-space-3) 0 0; }
+
+/* A paragraph that is only an arrow, between two parts of a figure. */
+.post-content:not(.guide-body) .fig-once-body > p.fig-arrow { margin-top: var(--ds-space-2); text-align: center; color: var(--ds-ink-muted); }
+.post-content:not(.guide-body) .fig-once-body > p.fig-arrow + * { margin-top: var(--ds-space-2); }
+
+/* {60%}, {20-60%} and {2+98%} in the words: a bar filled that far. The words
+   beside it say the number, so the bar is decoration. */
+.post-content:not(.guide-body) .fig-once-body .fig-level {
+  display: block;
+  height: var(--ds-space-3);
+  margin: var(--ds-space-1) 0;
+  border-radius: var(--ds-radius-md);
+  background: linear-gradient(to right, transparent 0 var(--ds-from, 0%), var(--ds-level, var(--ds-verified)) 0 var(--ds-to), transparent 0) var(--ds-line);
+  font-style: normal;
+  print-color-adjust: exact;
+}
+.post-content:not(.guide-body) .fig-once-body .fig-level--two {
+  background: linear-gradient(to right, var(--ds-review) 0 var(--ds-a), var(--ds-verified) 0 calc(var(--ds-a) + var(--ds-b)), transparent 0) var(--ds-line);
+}
+
+/* sides: the first list is a pair, one bad and one good, and a card's italic
+   first line is its label. Side by side from 640px, stacked under it. */
+.post-content:not(.guide-body) .fig.fig--sides .fig-once-body > ul:first-of-type { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) {
+  .post-content:not(.guide-body) .fig.fig--sides .fig-once-body > ul:first-of-type { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .post-content:not(.guide-body) .fig.fig--sides .fig-once-body > .fig-head { display: none; }
+}
+.post-content:not(.guide-body) .fig--sides .fig-once-body > ul:first-of-type > li { --ds-role: var(--ds-blocked); border: 2px solid var(--ds-role); }
+.post-content:not(.guide-body) .fig--sides .fig-once-body > ul:first-of-type > li:nth-child(2),
+.post-content:not(.guide-body) .fig--good-bad .fig-once-body > ul:first-of-type > li:first-child { --ds-role: var(--ds-verified); }
+.post-content:not(.guide-body) .fig--good-bad .fig-once-body > ul:first-of-type > li:nth-child(2) { --ds-role: var(--ds-blocked); }
+.post-content:not(.guide-body) .fig--sides .fig-once-body > ul:first-of-type > li > em:first-child,
+.post-content:not(.guide-body) .fig--sides .fig-once-body > ul:first-of-type > li > p:first-child > em:first-child {
+  display: block;
+  margin-bottom: var(--ds-space-1);
+  font-size: var(--ds-fs-2);
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ds-role);
+}
+/* The label is its own line already. */
+.post-content:not(.guide-body) .fig--sides .fig-once-body li em:first-child + br { display: none; }
+/* head: the two labels side by side, over cards that are stacked. */
+.post-content:not(.guide-body) .fig-once-body > .fig-head {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ds-space-3);
+  font-size: var(--ds-fs-2);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.post-content:not(.guide-body) .fig-head span { padding: var(--ds-space-1); border: 2px solid var(--ds-blocked); border-radius: var(--ds-radius-md); color: var(--ds-blocked); }
+.post-content:not(.guide-body) .fig-head span + span { border-color: var(--ds-verified); color: var(--ds-verified); }
+
+/* tint="poster": big headlines, a struck one muted, and the nested rows as
+   pills in the card's colour. */
+.post-content:not(.guide-body) .fig--poster .fig-once-body > ul > li > :is(strong, del) {
+  display: block;
+  font-family: var(--ds-font-display);
+  font-size: var(--ds-fs-6);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.post-content:not(.guide-body) .fig--poster .fig-once-body > ul > li > del { color: var(--ds-ink-muted); }
+.post-content:not(.guide-body) .fig--poster .fig-once-body > ul > li > :is(strong, del) + br { display: none; }
+.post-content:not(.guide-body) .fig--poster .fig-once-body li > ul { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); margin-top: var(--ds-space-3); padding: 0; }
+.post-content:not(.guide-body) .fig--poster .fig-once-body li li {
+  list-style-type: "";
+  margin: 0;
+  padding: var(--ds-space-1) var(--ds-space-3);
+  border: 2px solid var(--ds-role, var(--ds-line-strong));
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-surface);
+}
+.post-content:not(.guide-body) .fig--poster .fig-once-body li li strong { color: var(--ds-role, inherit); }
+
+/* tint="arrows" has its boxes above; "fork" draws the same numbered chain,
+   then splits it into two boxes side by side under one arrow. */
+.post-content:not(.guide-body) .fig--fork .fig-once-body li > :is(ul, ol) { padding: 0; }
+.post-content:not(.guide-body) .fig--fork .fig-once-body li li {
+  list-style-position: inside;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: 2px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+}
+.post-content:not(.guide-body) .fig--fork .fig-once-body li > ol > li + li { position: relative; margin-top: var(--ds-space-6); }
+.post-content:not(.guide-body) .fig--fork .fig-once-body li > ol > li + li::before {
+  content: "↓";
+  content: "↓" / "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  margin-bottom: 2px;
+  line-height: var(--ds-space-6);
+  text-align: center;
+  color: var(--ds-ink-muted);
+}
+.post-content:not(.guide-body) .fig--fork .fig-once-body li > ol + ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--ds-space-2); margin: 0; }
+.post-content:not(.guide-body) .fig--fork .fig-once-body li > ol + ul::before {
+  content: "↓";
+  content: "↓" / "";
+  grid-column: 1 / -1;
+  line-height: var(--ds-space-6);
+  text-align: center;
+  color: var(--ds-ink-muted);
+}
+.post-content:not(.guide-body) .fig--fork .fig-once-body li > ul > li { list-style-type: ""; margin: 0; padding-inline: var(--ds-space-2); }
+/* Side by side, a card's own margin would squeeze the two boxes. */
+@media (min-width: 640px) {
+  .post-content:not(.guide-body) .fig--fork .fig-once-body > ul > li { padding-inline: var(--ds-space-2); }
+}
+
+/* tint="chain": a numbered list of cards with an arrow from each to the next,
+   and on to any list after it. The arrows carry the order, so no numbers. */
+.post-content:not(.guide-body) .fig--chain .fig-once-body > ol { gap: var(--ds-space-6); }
+.post-content:not(.guide-body) .fig--chain .fig-once-body > ol > li { list-style-type: ""; position: relative; }
+.post-content:not(.guide-body) .fig--chain .fig-once-body li > ul { padding: 0; }
+.post-content:not(.guide-body) .fig--chain .fig-once-body li li { list-style-type: ""; }
+.post-content:not(.guide-body) .fig--chain .fig-once-body > ol > li + li::before {
+  content: "↓";
+  content: "↓" / "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  line-height: var(--ds-space-6);
+  text-align: center;
+  color: var(--ds-ink-muted);
+}
+.post-content:not(.guide-body) .fig--chain .fig-once-body > ol + ul { margin-top: 0; }
+.post-content:not(.guide-body) .fig--chain .fig-once-body > ol + ul::before {
+  content: "↓";
+  content: "↓" / "";
+  grid-column: 1 / -1;
+  margin-bottom: calc(-1 * var(--ds-space-3)); /* the list's own gap */
+  line-height: var(--ds-space-6);
+  text-align: center;
+  color: var(--ds-ink-muted);
+}
+
+/* tint="parser": four tools two to a row with their answers, the one rule, the
+   four answers it gives, then the pull request. */
+.post-content:not(.guide-body) .fig--parser .fig-once-body > ul:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.post-content:not(.guide-body) .fig--parser .fig-once-body > ul > li > strong:last-child { font-size: var(--ds-fs-5); color: var(--ds-verified); }
+.post-content:not(.guide-body) .fig--parser .fig-once-body > ul > li:nth-child(2) > strong:last-child { color: var(--ds-blocked); }
+.post-content:not(.guide-body) .fig--parser .fig-once-body > ul > li:nth-child(4) > strong:last-child { color: var(--ds-review); }
+.post-content:not(.guide-body) .fig--parser .fig-once-body > ul > li:only-child { justify-self: center; min-width: 11rem; border: 2px solid var(--ds-verified); text-align: center; }
+.post-content:not(.guide-body) .fig--parser .fig-once-body > ul > li:has(> code) { border: 2px solid var(--ds-verified); text-align: center; }
+.post-content:not(.guide-body) .fig--parser .fig-once-body li > code { padding: 0; border: 0; background: none; font-size: var(--ds-fs-2); color: var(--ds-verified); font-weight: 700; }
+.post-content:not(.guide-body) .fig--parser .fig-once-body > ul > li:has(> code) { padding-inline: var(--ds-space-2); }
+
+/* tint="desk": eight copies two to a row, the first the original, then rows
+   that all lead to one card: arrows beside them when there is room, one arrow
+   under them when not. */
+.post-content:not(.guide-body) .fig--desk .fig-once-body > ul:has(> li:nth-child(8)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.post-content:not(.guide-body) .fig--desk .fig-once-body > ul:has(> li:nth-child(8)) > li { border: 2px solid var(--ds-blocked); }
+.post-content:not(.guide-body) .fig--desk .fig-once-body > ul:has(> li:nth-child(8)) > li:first-child { border-color: var(--ds-verified); }
+.post-content:not(.guide-body) .fig--desk .fig-once-body > ul:has(> li:nth-child(2):last-child) { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-6); }
+.post-content:not(.guide-body) .fig--desk .fig-once-body > ul:has(> li > ul) > li:first-child { padding: 0; border: 0; background: none; }
+.post-content:not(.guide-body) .fig--desk .fig-once-body li > ul { margin: 0; padding: 0; }
+.post-content:not(.guide-body) .fig--desk .fig-once-body li li {
+  list-style-type: "";
+  position: relative;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: 2px solid var(--ds-agent);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+}
+.post-content:not(.guide-body) .fig--desk .fig-once-body li li:first-child { margin-top: 0; }
+.post-content:not(.guide-body) .fig--desk .fig-once-body > ul:has(> li > ul) > li + li { position: relative; display: grid; place-content: center; border: 2px solid var(--ds-verified); text-align: center; }
+.post-content:not(.guide-body) .fig--desk .fig-once-body > ul:has(> li > ul) > li + li::before {
+  content: "↓";
+  content: "↓" / "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  margin-bottom: 2px;
+  line-height: var(--ds-space-6);
+  text-align: center;
+  color: var(--ds-ink-muted);
+}
+@media (min-width: 640px) {
+  .post-content:not(.guide-body) .fig--desk .fig-once-body > ul:has(> li:nth-child(2):last-child) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--ds-space-2); }
+  .post-content:not(.guide-body) .fig--desk .fig-once-body > ul:has(> li > ul) > li + li::before { content: none; }
+  /* The arrow sits inside the row, beside a box drawn short of its edge, so
+     nothing spills out of the row. */
+  .post-content:not(.guide-body) .fig--desk .fig-once-body li li {
+    isolation: isolate;
+    padding-right: calc(var(--ds-space-6) + var(--ds-space-3));
+    border: 0;
+    background: none;
+  }
+  .post-content:not(.guide-body) .fig--desk .fig-once-body li li::before {
+    content: "";
+    position: absolute;
+    inset: 0 var(--ds-space-6) 0 0;
+    z-index: -1;
+    border: 2px solid var(--ds-agent);
+    border-radius: var(--ds-radius-md);
+    background: var(--ds-surface);
+  }
+  .post-content:not(.guide-body) .fig--desk .fig-once-body li li::after {
+    content: "→";
+    content: "→" / "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: var(--ds-space-6);
+    translate: 0 -50%;
+    text-align: center;
+    color: var(--ds-ink-muted);
+  }
+}
+
+/* tint="wallets": a wallet, the word on the arrow, the other wallet. An italic
+   line in a card is its floor; an italic row is one that left. */
+.post-content:not(.guide-body) .fig--wallets .fig-once-body > ul { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) {
+  .post-content:not(.guide-body) .fig--wallets .fig-once-body > ul { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+}
+.post-content:not(.guide-body) .fig--wallets .fig-once-body > ul > li { --ds-level: var(--ds-human); border: 2px solid var(--ds-level); }
+.post-content:not(.guide-body) .fig--wallets .fig-once-body > ul > li:last-child { --ds-level: var(--ds-verified); }
+.post-content:not(.guide-body) .fig--wallets .fig-once-body > ul > li:nth-child(2) { align-self: center; padding: 0; border: 0; background: none; text-align: center; color: var(--ds-ink-muted); }
+.post-content:not(.guide-body) .fig--wallets .fig-once-body > ul > li:nth-child(2)::after { content: "↓"; content: "↓" / ""; display: block; }
+@media (min-width: 640px) {
+  .post-content:not(.guide-body) .fig--wallets .fig-once-body > ul > li:nth-child(2)::after { content: "→"; content: "→" / ""; }
+}
+.post-content:not(.guide-body) .fig--wallets .fig-once-body > ul > li > p:first-child { margin: 0; }
+.post-content:not(.guide-body) .fig--wallets .fig-once-body > ul > li > em,
+.post-content:not(.guide-body) .fig--wallets .fig-once-body > ul > li > p > em {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  font-style: normal;
+  font-weight: 700;
+  color: var(--ds-review);
+}
+.post-content:not(.guide-body) .fig--wallets .fig-once-body > ul > li > em::before,
+.post-content:not(.guide-body) .fig--wallets .fig-once-body > ul > li > p > em::before { content: ""; flex: 1; border-top: 3px solid var(--ds-review); }
+.post-content:not(.guide-body) .fig--wallets .fig-once-body li > ul { padding: 0; }
+.post-content:not(.guide-body) .fig--wallets .fig-once-body li li {
+  list-style-type: "";
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: 2px solid var(--ds-agent);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+}
+.post-content:not(.guide-body) .fig--wallets .fig-once-body > ul > li:first-child li { border-color: var(--ds-human); }
+.post-content:not(.guide-body) .fig--wallets .fig-once-body > ul > li:first-child li:has(> em) { border: 2px dashed var(--ds-line-strong); background: none; color: var(--ds-ink-muted); }
+.post-content:not(.guide-body) .fig--wallets .fig-once-body li li em { font-style: normal; }
+.post-content:not(.guide-body) .fig--wallets .fig-once-body li > ul + p {
+  margin-bottom: 0;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: 2px solid var(--ds-verified);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+}
+
+/* tint="lanes": a start card, two lanes side by side at every width, and the
+   card both end at. In a lane an italic row is the word on an arrow, a row
+   with rows under its plain words is a named group, and the rest are boxes. */
+.post-content:not(.guide-body) .fig--lanes .fig-once-body > ul > li:only-child { justify-self: center; min-width: 60%; border-width: 2px; text-align: center; }
+.post-content:not(.guide-body) .fig--lanes .fig-once-body > ul + ul { margin-top: var(--ds-space-1); }
+.post-content:not(.guide-body) .fig--lanes .fig-once-body > ul:has(> li:nth-child(2):last-child) { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--ds-space-2); }
+.post-content:not(.guide-body) .fig--lanes .fig-once-body > ul:has(> li > ul) > li { padding: 0; border: 0; background: none; text-align: center; }
+.post-content:not(.guide-body) .fig--lanes .fig-once-body li > ul { display: flex; flex-direction: column; margin: 0; padding: 0; }
+.post-content:not(.guide-body) .fig--lanes .fig-once-body > ul > li > ul { height: 100%; }
+.post-content:not(.guide-body) .fig--lanes .fig-once-body li li { list-style-type: ""; margin: 0; line-height: 1.35; overflow-wrap: anywhere; }
+/* A named group. */
+.post-content:not(.guide-body) .fig--lanes .fig-once-body > ul > li > ul > li:has(> ul) {
+  padding: var(--ds-space-1);
+  border: 2px dashed var(--ds-blocked);
+  border-radius: var(--ds-radius-md);
+  font-size: var(--ds-fs-2);
+  font-weight: 700;
+}
+.post-content:not(.guide-body) .fig--lanes .fig-once-body > ul > li > ul > li:nth-child(4):has(> ul) { border-color: var(--ds-review); }
+.post-content:not(.guide-body) .fig--lanes .fig-once-body > ul > li + li > ul > li:has(> ul) { border-color: var(--ds-human); }
+.post-content:not(.guide-body) .fig--lanes .fig-once-body > ul > li > ul > li > ul,
+.post-content:not(.guide-body) .fig--lanes .fig-once-body li li li > ul { margin-top: var(--ds-space-1); }
+/* A box in a group, and the box inside a box. */
+.post-content:not(.guide-body) .fig--lanes .fig-once-body li li li {
+  padding: var(--ds-space-1);
+  border: 1px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+  font-size: var(--ds-fs-3);
+  font-weight: 400;
+}
+.post-content:not(.guide-body) .fig--lanes .fig-once-body li li li li { border-style: dashed; border-color: var(--ds-agent); }
+.post-content:not(.guide-body) .fig--lanes .fig-once-body li code { padding: 0; border: 0; background: none; font-size: var(--ds-fs-2); overflow-wrap: anywhere; }
+/* The word on an arrow. */
+.post-content:not(.guide-body) .fig--lanes .fig-once-body li li:has(> em:only-child) {
+  padding: var(--ds-space-1) 0;
+  border: 0;
+  background: none;
+  font-size: var(--ds-fs-2);
+  color: var(--ds-ink-muted);
+}
+.post-content:not(.guide-body) .fig--lanes .fig-once-body li li:has(> em:only-child) em { font-style: normal; }
+.post-content:not(.guide-body) .fig--lanes .fig-once-body li li:has(> em:only-child)::after { content: "↓"; content: "↓" / ""; display: block; }
+/* A lane's last arrow reaches down to the card both lanes end at. */
+.post-content:not(.guide-body) .fig--lanes .fig-once-body > ul > li > ul > li:last-child { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; }
+.post-content:not(.guide-body) .fig--lanes .fig-once-body > ul > li > ul > li:last-child::before { content: ""; flex: 1; align-self: center; min-height: var(--ds-space-2); border-left: 2px dashed var(--ds-line-strong); }
+.post-content:not(.guide-body) .fig--lanes .fig-once-body > ul + ul + ul > li:only-child { justify-self: stretch; border-color: var(--ds-review); }
+@media not all and (min-width: 640px) {
+  .post-content:not(.guide-body) .fig--lanes { padding-inline: var(--ds-space-3); }
+}
+
+/* tint="burst": the night on a track, the cap as one bar with its ticks and
+   key, then the calls, the totals, the bill and what came next. */
+.post-content:not(.guide-body) .fig--burst .fig-once-body > p:first-child { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--ds-space-2); font-size: var(--ds-fs-3); color: var(--ds-ink-muted); }
+.post-content:not(.guide-body) .fig--burst .fig-once-body > p:first-child strong { padding: 0 var(--ds-space-3); border: 1px solid var(--ds-line-strong); border-radius: var(--ds-radius-full); }
+.post-content:not(.guide-body) .fig--burst .fig-once-body > ul { gap: 0; grid-template-columns: minmax(0, 1fr); }
+.post-content:not(.guide-body) .fig--burst .fig-once-body > ul > li { list-style-type: ""; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+/* The track: seven hours, ticked, with the burst filled. */
+.post-content:not(.guide-body) .fig--burst .fig-once-body li:has(> .fig-level--span) { padding-right: 5%; font-weight: 700; text-align: right; color: var(--ds-verified); }
+.post-content:not(.guide-body) .fig--burst .fig-once-body li > .fig-level--span {
+  height: var(--ds-space-6);
+  margin-right: -5.263%; /* the 5% above, so the track is full width */
+  border-radius: var(--ds-radius-sm);
+  background:
+    repeating-linear-gradient(to right, var(--ds-ink-muted) 0 1px, transparent 0 calc(100% / 7)) bottom / 100% var(--ds-space-2) no-repeat,
+    linear-gradient(to right, transparent 0 var(--ds-from), var(--ds-verified) 0 var(--ds-to), transparent 0) var(--ds-line);
+}
+/* The cap bar and its axis. */
+.post-content:not(.guide-body) .fig--burst .fig-once-body > p:has(> .fig-level--two) { padding-top: var(--ds-space-3); border-top: 1px solid var(--ds-line); font-size: var(--ds-fs-3); font-weight: 700; }
+.post-content:not(.guide-body) .fig--burst .fig-once-body p > .fig-level--two { height: var(--ds-space-6); border-radius: var(--ds-radius-sm); }
+.post-content:not(.guide-body) .fig--burst .fig-once-body > ul:has(> .fig-at) { position: relative; height: 1.5em; margin-top: var(--ds-space-1); }
+.post-content:not(.guide-body) .fig--burst .fig-once-body > ul > li.fig-at { position: absolute; left: var(--ds-at); translate: -50%; white-space: nowrap; font-size: var(--ds-fs-2); }
+.post-content:not(.guide-body) .fig--burst .fig-once-body > ul > li.fig-at:first-child { translate: 0; }
+.post-content:not(.guide-body) .fig--burst .fig-once-body > ul > li.fig-at:last-child { translate: -100%; }
+.post-content:not(.guide-body) .fig--burst .fig-once-body > ul > li.fig-at:not(:first-child):not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + var(--ds-space-1));
+  height: var(--ds-space-6);
+  border-left: 2px solid var(--ds-surface);
+}
+.post-content:not(.guide-body) .fig--burst .fig-once-body > p:has(> strong:only-child) { margin-top: var(--ds-space-1); font-size: var(--ds-fs-4); }
+/* The key. */
+.post-content:not(.guide-body) .fig--burst .fig-once-body > ul:has(> li > em:only-child) { display: flex; flex-wrap: wrap; gap: var(--ds-space-4); margin-top: var(--ds-space-2); }
+.post-content:not(.guide-body) .fig--burst .fig-once-body li > em:only-child { font-style: normal; }
+.post-content:not(.guide-body) .fig--burst .fig-once-body li:has(> em:only-child)::before {
+  content: "";
+  display: inline-block;
+  width: var(--ds-space-3);
+  height: var(--ds-space-3);
+  margin-right: var(--ds-space-2);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-review);
+  print-color-adjust: exact;
+}
+.post-content:not(.guide-body) .fig--burst .fig-once-body li:has(> em:only-child) + li::before { background: var(--ds-verified); }
+/* Calls and bill: a name, a bar, and what it came to. */
+.post-content:not(.guide-body) .fig--burst .fig-once-body li:has(> .fig-level:not(.fig-level--span)) { display: flex; align-items: center; gap: var(--ds-space-3); }
+.post-content:not(.guide-body) .fig--burst .fig-once-body li > .fig-level:not(.fig-level--span) { flex: 1; min-width: 0; height: var(--ds-space-2); }
+.post-content:not(.guide-body) .fig--burst .fig-once-body li > .fig-level:last-child { --ds-level: var(--ds-infra); }
+/* The three totals. */
+.post-content:not(.guide-body) .fig--burst .fig-once-body > ul:has(> li:nth-child(3):last-child) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--ds-space-2) var(--ds-space-4);
+  padding: var(--ds-space-3);
+  border: 1px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-md);
+  font-weight: 700;
+}
+.post-content:not(.guide-body) .fig.fig--burst .fig-once-body blockquote {
+  padding: var(--ds-space-3);
+  border-left: 4px solid var(--ds-blocked);
+  background: var(--ds-canvas);
+  font-size: var(--ds-fs-3);
+}
+.post-content:not(.guide-body) .fig.fig--burst .fig-once-body blockquote strong { color: var(--ds-blocked); }
+
+/* tint="meter", the bill and the cap: a shared heading over both cards, and in
+   the quote a track with a pin at each place its list items name. */
+.post-content:not(.guide-body) .fig--meter .fig-once-body > p:first-child:has(> strong:only-child) { font-size: var(--ds-fs-5); text-align: center; }
+.post-content:not(.guide-body) .fig.fig--meter .fig-once-body blockquote:has(ul) {
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border: 1px dashed var(--ds-ink-muted);
+  border-radius: 12px;
+  font-size: var(--ds-fs-3);
+  font-weight: 400;
+}
+.post-content:not(.guide-body) .fig--meter .fig-once-body blockquote ul { position: relative; height: 4.5rem; margin: var(--ds-space-3) 0 0; padding: 0; }
+.post-content:not(.guide-body) .fig--meter .fig-once-body blockquote ul::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: var(--ds-space-1);
+  height: var(--ds-space-2);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-line-strong);
+  print-color-adjust: exact;
+}
+.post-content:not(.guide-body) .fig--meter .fig-once-body blockquote li.fig-at {
+  list-style-type: "";
+  position: absolute;
+  top: 0;
+  left: var(--ds-at);
+  translate: -50%;
+  width: 4.5rem;
+  margin: 0;
+  line-height: 1.25;
+  text-align: center;
+}
+.post-content:not(.guide-body) .fig--meter .fig-once-body blockquote li.fig-at::before {
+  content: "";
+  display: block;
+  width: var(--ds-space-1);
+  height: var(--ds-space-5);
+  margin: 0 auto var(--ds-space-1);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-review);
+  print-color-adjust: exact;
+}
+
+/* tint="drain": the points falling in steps to zero, then when each job drew
+   on them, on the same time line: a few big scans, many small ticks. */
+.post-content:not(.guide-body) .fig--drain .fig-once-body > ul > li { list-style-type: ""; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+.post-content:not(.guide-body) .fig--drain .fig-once-body > ul:has(> li:nth-child(2):last-child) {
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 0;
+  height: 9rem;
+}
+.post-content:not(.guide-body) .fig--drain .fig-once-body > ul:has(> li:nth-child(2):last-child) > li { grid-column: 1; line-height: 1; }
+.post-content:not(.guide-body) .fig--drain .fig-once-body > ul:has(> li:nth-child(2):last-child) > li:last-child { align-self: end; }
+.post-content:not(.guide-body) .fig--drain .fig-once-body > ul:has(> li:nth-child(2):last-child)::before,
+.post-content:not(.guide-body) .fig--drain .fig-once-body > ul:has(> li:nth-child(2):last-child)::after {
+  content: "";
+  grid-column: 2;
+  grid-row: 1 / 3;
+  background: var(--ds-line);
+  print-color-adjust: exact;
+}
+.post-content:not(.guide-body) .fig--drain .fig-once-body > ul:has(> li:nth-child(2):last-child)::after {
+  background: var(--ds-verified);
+  clip-path: polygon(0 0, 25% 0, 25% 25%, 39% 25%, 39% 50%, 55% 50%, 55% 75%, 72% 75%, 72% calc(100% - 3px), 100% calc(100% - 3px), 100% 100%, 0 100%);
+}
+.post-content:not(.guide-body) .fig--drain .fig-once-body > ul:has(> li:nth-child(3):last-child) { gap: var(--ds-space-3); }
+.post-content:not(.guide-body) .fig--drain .fig-once-body > ul:has(> li:nth-child(3):last-child) > li:not(:last-child)::after {
+  content: "";
+  display: block;
+  height: var(--ds-space-5);
+  margin: var(--ds-space-1) 0 0 3.5rem;
+  print-color-adjust: exact;
+}
+/* Four board scans, one at each step down. */
+.post-content:not(.guide-body) .fig--drain .fig-once-body > ul:has(> li:nth-child(3):last-child) > li:first-child::after {
+  background: linear-gradient(to right, transparent 0 25%, var(--ds-agent) 0 34%, transparent 0 39%, var(--ds-agent) 0 48%, transparent 0 55%, var(--ds-agent) 0 64%, transparent 0 72%, var(--ds-agent) 0 81%, transparent 0);
+}
+/* The background jobs tick all the way along. */
+.post-content:not(.guide-body) .fig--drain .fig-once-body > ul:has(> li:nth-child(3):last-child) > li:nth-child(2)::after {
+  background: repeating-linear-gradient(to right, var(--ds-infra) 0 3px, transparent 0 calc(100% / 22));
+}
+.post-content:not(.guide-body) .fig--drain .fig-once-body li > em {
+  display: block;
+  margin: var(--ds-space-1) 0 0 3.5rem;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: 2px solid var(--ds-review);
+  border-radius: var(--ds-radius-md);
+  font-style: normal;
+  font-weight: 700;
+  text-align: right;
+  color: var(--ds-review);
+}
+
+/* tint="timeline": events hung on one rule in the order they happen, each with
+   its own verdict. No numbers: each is checked on its own. */
+.post-content:not(.guide-body) .fig--timeline .fig-once-body > ul { gap: 0; grid-template-columns: minmax(0, 1fr); }
+.post-content:not(.guide-body) .fig--timeline .fig-once-body > ul > li {
+  position: relative;
+  margin: 0 0 0 var(--ds-space-2);
+  padding: 0 0 var(--ds-space-4) var(--ds-space-5);
+  border: 0;
+  border-left: 3px solid var(--ds-line-strong);
+  border-radius: 0;
+  background: none;
+}
+.post-content:not(.guide-body) .fig--timeline .fig-once-body > ul > li:last-child { padding-bottom: 0; }
+.post-content:not(.guide-body) .fig--timeline .fig-once-body > ul > li::before {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  top: 0.25em;
+  left: -9px;
+  width: 15px;
+  height: 15px;
+  border: 3px solid var(--ds-ink-muted);
+  border-radius: 50%;
+  background: var(--ds-surface);
+}
+.post-content:not(.guide-body) .fig--timeline .fig-once-body > ul > li:first-child::before { border-color: var(--ds-verified); background: var(--ds-verified); }
+.post-content:not(.guide-body) .fig--timeline .fig-once-body li:first-child > strong { color: var(--ds-verified); }
+.post-content:not(.guide-body) .fig--timeline .fig-once-body li + li > :is(em, strong) {
+  display: inline-block;
+  padding: 0 var(--ds-space-3);
+  border: 2px solid var(--ds-review);
+  border-radius: var(--ds-radius-full);
+  font-style: normal;
+  font-weight: 700;
+  color: var(--ds-review);
+}
+.post-content:not(.guide-body) .fig--timeline .fig-once-body li + li > strong { border-color: var(--ds-blocked); color: var(--ds-blocked); }
+
+/* On a phone one of a sides pair that holds its own chain of boxes loses its
+   box: no boxes inside boxes. A line in its colour still starts it, and the
+   chain's gaps close up. */
+@media not all and (min-width: 640px) {
+  .post-content:not(.guide-body) .fig.fig--sides .fig-once-body > ul > li:has(> ol) {
+    padding-inline: 0;
+    border-width: 3px 0 0;
+    border-radius: 0;
+    background: none;
+  }
+  .post-content:not(.guide-body) .fig.fig--sides .fig-once-body li > ol > li + li { margin-top: var(--ds-space-5); }
+  .post-content:not(.guide-body) .fig.fig--sides .fig-once-body li > ol > li + li::before { line-height: var(--ds-space-5); }
+}
+
 /* The result bar arrives with the rows. */
 @media screen {
   .post-content .fig--once.is-waiting .fig-once-body > blockquote { opacity: 0; }

@@ -26,26 +26,29 @@ What the old pictures carried that the figures do not, or show another way:
 - The footer credit lines of the five PNG cards (`Mechanism diagram · davevoyles.com ...`,
   `Editorial variant · davevoyles.com ...`), as in D27 and D28. The subtitles that talk about
   the drawing itself (`Editorial poster ...`) are kept: they were text in the picture.
-- Drawn things with no words: the ticked and unticked rows of the two recaps and the text
-  lines of the checker picture; the tools' lines to the pull request and its grey text lines;
-  the timeline ticks, session dots and call progress bar of the cheap-plan moving picture; the
-  unlabelled boxes of board scans and background jobs, and the falling line of the points
-  wallet (its two ends, 5,000 and 0, are two meters); the two wallet level bars; the floor
-  line (the word is there).
-- Role colours. The role words are there.
+- Drawn things with no words: the 27 bars for the merged changes and the two lines from
+  them to the recaps; the ticked and unticked rows of the two recaps (each recap has one
+  bar, filled 16 of 17 or 2 of 12); the text lines and the barred line of the checker
+  picture; the pull request's grey text lines; the session dots of the cheap-plan moving
+  picture.
+- Some role colours. The role words are there.
 - The empty chrome of two buttons cut off at the top of the token diagram.
 
-Bars that said how much are meters in the new `tint="meter"`: a row in italics is a sliver,
-bold italics is empty, anything else is full.
+Arrows, groups and amounts are drawn again. Arrows are CSS arrows (`chain`, `fork`,
+`desk`, `wallets`, `lanes`); the words that sat on an arrow sit above one. Amounts are
+bars, written in the body as `{94%}`, or the older `tint="meter"`, where a row in italics is
+a sliver and bold italics is empty. See [the image playbook](../image-playbook.md).
 
 On a phone the two cards of "Self-approve is not a second reviewer" and of the pasted-key
-picture stack, so their captions' "left" and "right" mean first and second there. Both texts
-are too long to read in two columns at 390px. When there is room they sit side by side.
+picture stack: both texts are too long to read in two columns at 390px. Their captions say
+"left" and "right", so there the two names, "False path" and "Fix", sit side by side above
+the cards, in that order. Those two words are repeated and are hidden from screen readers,
+which hear each card's own label.
 
 The token diagram names a config folder, a bot account and a script. Those were already
 published in the picture; they are now text.
 
-Em dashes became colons or commas.
+Em dashes became colons or commas. A straight apostrophe in one title is now a curly one.
 
 Each table lists the old picture's text in order, then the new figure's text in order. Under
 it, "missing" is every word or number that occurs in the old list and nowhere in the new one,
@@ -61,34 +64,36 @@ Post: `human-approval-merge-button`. Old list from the image.
 |---|---|
 | Self-approve is not a second reviewer | Self-approve is not a second reviewer |
 | ELI10: when a gate says wait for a human, the false path treats delay as a bug — or rephrases the same session as approval. The fix path packages a decision brief and pauses on irreversible carve-outs. | ELI10: when a gate says wait for a human, the false path treats delay as a bug, or rephrases the same session as approval. The fix path packages a decision brief and pauses on irreversible carve-outs. |
-| FALSE PATH — NEGOTIATE THE GATE | False path: negotiate the gate |
-| “I can unblock myself” | "I can unblock myself" |
-| Confidence rephrases the same session. Delay looks like a defect. | Confidence rephrases the same session. Delay looks like a defect. |
-| 1 Gate fires | 1. Gate fires |
-| Irreversible action, ambiguous green, or missing human sign-off. | Irreversible action, ambiguous green, or missing human sign-off. |
-| Force-push, secret, prod infra, external send — or unclear validation. | Force-push, secret, prod infra, external send, or unclear validation. |
-| 2 Treat delay as a bug | 2. Treat delay as a bug |
-| Retry until a check flaps green. Rephrase risk in confidence language. | Retry until a check flaps green. Rephrase risk in confidence language. |
-| Or “approve itself” by calling the same chat a second reviewer. | Or "approve itself" by calling the same chat a second reviewer. |
-| 3 Proceed without a person | 3. Proceed without a person |
-| Merge / ship / send because the agent got tired of waiting. | Merge / ship / send because the agent got tired of waiting. |
-| Theater: instructions said “ask a human” — nothing blocked. | Theater: instructions said "ask a human", nothing blocked. |
-| Question answered: “How do I keep moving without waiting?” | Question answered: "How do I keep moving without waiting?" |
-| FIX — DECISION BRIEF + CARVE-OUTS | Fix: decision brief + carve-outs |
-| Stop, package, wait | Stop, package, wait |
-| Same gate. Different rule: irreversible always pauses; the human gets a brief, not a demand. | Same gate. Different rule: irreversible always pauses; the human gets a brief, not a demand. |
-| 1 Same gate fires | 1. Same gate fires |
-| Still irreversible or ambiguous. Fluency unchanged. | Still irreversible or ambiguous. Fluency unchanged. |
-| The control is new — not a wish in the prompt. | The control is new, not a wish in the prompt. |
-| 2 Package a decision brief | 2. Package a decision brief |
-| Why it stopped, what it checked, what you must decide. | Why it stopped, what it checked, what you must decide. |
-| Not a guilt trip. Not “approve myself as reviewer #2.” | Not a guilt trip. Not "approve myself as reviewer #2." |
-| 3 Human yes / no — carve-outs hold | 3. Human yes / no: carve-outs hold |
-| Irreversible list always pauses. Routine work can still auto-merge after checks. | Irreversible list always pauses. Routine work can still auto-merge after checks. |
-| Delay is the control working, not a bug to route around. | Delay is the control working, not a bug to route around. |
-| Question answered: “What does a person need to decide, and why?” | Question answered: "What does a person need to decide, and why?" |
-| Stealable rule: if an agent can rephrase the same session into its own approval, you do not have a second reviewer — you have a mirror with CI cosplay. Decision briefs + irreversible carve-outs are the fix. | Stealable rule: if an agent can rephrase the same session into its own approval, you do not have a second reviewer: you have a mirror with CI cosplay. Decision briefs + irreversible carve-outs are the fix. |
-| Mechanism diagram · davevoyles.com · Human approval: the merge button still matters · light canvas | Approving itself is the false path. A decision package, plus the pause list, is the fix. |
+| FALSE PATH — NEGOTIATE THE GATE | False path |
+| “I can unblock myself” | Fix |
+| Confidence rephrases the same session. Delay looks like a defect. | False path: negotiate the gate |
+| 1 Gate fires | "I can unblock myself" |
+| Irreversible action, ambiguous green, or missing human sign-off. | Confidence rephrases the same session. Delay looks like a defect. |
+| Force-push, secret, prod infra, external send — or unclear validation. | 1. Gate fires |
+| 2 Treat delay as a bug | Irreversible action, ambiguous green, or missing human sign-off. |
+| Retry until a check flaps green. Rephrase risk in confidence language. | Force-push, secret, prod infra, external send, or unclear validation. |
+| Or “approve itself” by calling the same chat a second reviewer. | 2. Treat delay as a bug |
+| 3 Proceed without a person | Retry until a check flaps green. Rephrase risk in confidence language. |
+| Merge / ship / send because the agent got tired of waiting. | Or "approve itself" by calling the same chat a second reviewer. |
+| Theater: instructions said “ask a human” — nothing blocked. | 3. Proceed without a person |
+| Question answered: “How do I keep moving without waiting?” | Merge / ship / send because the agent got tired of waiting. |
+| FIX — DECISION BRIEF + CARVE-OUTS | Theater: instructions said "ask a human", nothing blocked. |
+| Stop, package, wait | Question answered: "How do I keep moving without waiting?" |
+| Same gate. Different rule: irreversible always pauses; the human gets a brief, not a demand. | Fix: decision brief + carve-outs |
+| 1 Same gate fires | Stop, package, wait |
+| Still irreversible or ambiguous. Fluency unchanged. | Same gate. Different rule: irreversible always pauses; the human gets a brief, not a demand. |
+| The control is new — not a wish in the prompt. | 1. Same gate fires |
+| 2 Package a decision brief | Still irreversible or ambiguous. Fluency unchanged. |
+| Why it stopped, what it checked, what you must decide. | The control is new, not a wish in the prompt. |
+| Not a guilt trip. Not “approve myself as reviewer #2.” | 2. Package a decision brief |
+| 3 Human yes / no — carve-outs hold | Why it stopped, what it checked, what you must decide. |
+| Irreversible list always pauses. Routine work can still auto-merge after checks. | Not a guilt trip. Not "approve myself as reviewer #2." |
+| Delay is the control working, not a bug to route around. | 3. Human yes / no: carve-outs hold |
+| Question answered: “What does a person need to decide, and why?” | Irreversible list always pauses. Routine work can still auto-merge after checks. |
+| Stealable rule: if an agent can rephrase the same session into its own approval, you do not have a second reviewer — you have a mirror with CI cosplay. Decision briefs + irreversible carve-outs are the fix. | Delay is the control working, not a bug to route around. |
+| Mechanism diagram · davevoyles.com · Human approval: the merge button still matters · light canvas | Question answered: "What does a person need to decide, and why?" |
+|  | Stealable rule: if an agent can rephrase the same session into its own approval, you do not have a second reviewer: you have a mirror with CI cosplay. Decision briefs + irreversible carve-outs are the fix. |
+|  | Approving itself is the false path. A decision package, plus the pause list, is the fix. |
 
 Missing: button, canvas, com, davevoyles, diagram, light, matters, mechanism. New: approving, pause, plus.
 
@@ -189,11 +194,11 @@ Post: `landing-floor-without-a-github-app`. Old list from the SVG source.
 |---|---|
 | One door, then a click | One door, then a click |
 | The helper has one way in | The helper has one way in |
-| AGENT | 1. Agent |
+| AGENT | Agent |
 | The helper | The helper |
-| ↓ | 2. Review |
+| ↓ | Review |
 | REVIEW | The one door |
-| The one door | 3. Verified · three checks |
+| The one door | Verified · three checks |
 | ↓ | A reason |
 | VERIFIED · THREE CHECKS | Automatic checks passed |
 | A reason | A stamp on this version |
@@ -207,7 +212,7 @@ Post: `landing-floor-without-a-github-app`. Old list from the SVG source.
 | Same checks |  |
 | The last click can stay yours. |  |
 
-Missing: none. New: 1, 2, 3, installed, it.
+Missing: none. New: installed, it.
 
 ## 6. landing-floor-stamp-a-vs-b.png
 
@@ -217,22 +222,22 @@ Post: `landing-floor-without-a-github-app`. Old list from the image.
 |---|---|
 | House-standard stamp expires when the version changes | House-standard stamp expires when the version changes |
 | ELI10: a stamp is a claim about one exact pile of code. Push version B after stamping A, and the lock looks for a stamp on B — finds none — says NO. Nobody has to remember that B kills A’s stamp. The data does it. | ELI10: a stamp is a claim about one exact pile of code. Push version B after stamping A, and the lock looks for a stamp on B, finds none, says NO. Nobody has to remember that B kills A's stamp. The data does it. |
-| VERSION A | 1. Version A |
+| VERSION A | Version A |
 | Push A → review → stamp on A | Push A → review → stamp on A |
 | House-standard stamp fits this exact version. Chat “looks good” is not enough. | House-standard stamp fits this exact version. Chat "looks good" is not enough. |
-| TINY PUSH | 2. Tiny push |
+| TINY PUSH | Tiny push |
 | Push version B (“just fix the comment”) | Push version B ("just fix the comment") |
 | Old “looks good” may still sit on the page. The latest code is now B. | Old "looks good" may still sit on the page. The latest code is now B. |
-| LOCK SAYS NO | 3. Lock says no |
+| LOCK SAYS NO | Lock says no |
 | Looks for stamp on B → none → reject | Looks for stamp on B → none → reject |
 | Stamp on A does not transfer. A helpful last-minute push does not ride an old review. | Stamp on A does not transfer. A helpful last-minute push does not ride an old review. |
-| RE-STAMP | 4. Re-stamp |
+| RE-STAMP | Re-stamp |
 | Review B → stamp on B → lock may continue | Review B → stamp on B → lock may continue |
 | Or print the merge command for you. Same floor with or without a GitHub App. | Or print the merge command for you. Same floor with or without a GitHub App. |
 | Stealable rule: put the stamp on the exact version, not the name of the line of work. New version → no stamp → say no until review runs again. | Stealable rule: put the stamp on the exact version, not the name of the line of work. New version → no stamp → say no until review runs again. |
 | Mechanism diagram · davevoyles.com · The last click is still yours · stamp A vs B · light canvas | A stamp is a claim about one version. It does not transfer. |
 
-Missing: canvas, click, com, davevoyles, diagram, light, mechanism, vs, yours. New: 1, 2, 3, 4.
+Missing: canvas, click, com, davevoyles, diagram, light, mechanism, vs, yours. New: none.
 
 ## 7. github-tokens-pat-paste-vs-broker.png
 
@@ -243,20 +248,22 @@ Post: `dont-paste-your-github-key-in-chat`. Old list from the image.
 | Magazine beat: chat log as key ring vs broker | Magazine beat: chat log as key ring vs broker |
 | Editorial poster energy — same teaching as the ELI10 flow, fewer steps, bigger contrast. | Editorial poster energy: same teaching as the ELI10 flow, fewer steps, bigger contrast. |
 | FALSE PATH | False path |
-| Paste a PAT | Paste a PAT |
-| Keep it secret | Keep it secret |
-| Long-lived personal access token in the chat transcript. Tomorrow the log still unlocks GitHub. Nobody revoked it, because the log did not look like a key ring. | Long-lived personal access token in the chat transcript. Tomorrow the log still unlocks GitHub. Nobody revoked it, because the log did not look like a key ring. |
-| Key in chat forever | Key in chat forever |
-| Still works tomorrow | Still works tomorrow |
-| Log = key ring | Log = key ring |
-| FIX | Fix |
-| Broker hands \~1h token | Broker hands \~1h token |
-| Agent asks. Broker grants or denies in code. Audit records the decision — never the secret. Personal login still opens the pull request. | Agent asks. Broker grants or denies in code. Audit records the decision, never the secret. Personal login still opens the pull request. |
-| Short-lived only | Short-lived only |
-| Audit without secret | Audit without secret |
-| Two lanes | Two lanes |
-| Stealable rule: agents ask a broker for a short-lived token. They do not get a personal access token in chat. | Stealable rule: agents ask a broker for a short-lived token. They do not get a personal access token in chat. |
-| Editorial variant · davevoyles.com · github-tokens-pat-paste-vs-broker · Dave whitespace fix | Paste forever is the false path. A broker and a short-lived token are the fix. |
+| Paste a PAT | Fix |
+| Keep it secret | False path |
+| Long-lived personal access token in the chat transcript. Tomorrow the log still unlocks GitHub. Nobody revoked it, because the log did not look like a key ring. | Paste a PAT |
+| Key in chat forever | Keep it secret |
+| Still works tomorrow | Long-lived personal access token in the chat transcript. Tomorrow the log still unlocks GitHub. Nobody revoked it, because the log did not look like a key ring. |
+| Log = key ring | Key in chat forever |
+| FIX | Still works tomorrow |
+| Broker hands \~1h token | Log = key ring |
+| Agent asks. Broker grants or denies in code. Audit records the decision — never the secret. Personal login still opens the pull request. | Fix |
+| Short-lived only | Broker hands \~1h token |
+| Audit without secret | Agent asks. Broker grants or denies in code. Audit records the decision, never the secret. Personal login still opens the pull request. |
+| Two lanes | Short-lived only |
+| Stealable rule: agents ask a broker for a short-lived token. They do not get a personal access token in chat. | Audit without secret |
+| Editorial variant · davevoyles.com · github-tokens-pat-paste-vs-broker · Dave whitespace fix | Two lanes |
+|  | Stealable rule: agents ask a broker for a short-lived token. They do not get a personal access token in chat. |
+|  | Paste forever is the false path. A broker and a short-lived token are the fix. |
 
 Missing: com, dave, davevoyles, tokens, variant, whitespace. New: and, are, is.
 
@@ -271,40 +278,39 @@ Post: `dont-paste-your-github-key-in-chat`. Old list from the image.
 | Agent session | Agent session |
 | Kilo / Claude / Grok | Kilo / Claude / Grok |
 | mint-token | mint-token |
-| Machine secrets (never in git) | 1. Machine secrets (never in git) |
+| Machine secrets (never in git) | Machine secrets (never in git) |
 | Gatekeeper | Gatekeeper |
 | policy + audit | policy + audit |
-| grant path | 2. grant path |
+| grant path | grant path |
 | gh-app-token | gh-app-token |
 | mint + 1h cache | mint + 1h cache |
-| read key | read key → \~/.config/gh-app |
-| \~/.config/gh-app | config.env + .pem |
-| config.env + .pem | 3. JWT + POST |
-| JWT + POST | Automation identity (time-limited tokens) |
-| Automation identity (time-limited tokens) | GitHub App API |
-| GitHub App API | JWT → install token |
-| JWT → install token | 4. \~1h token |
-| \~1h token | App bot |
-| App bot | …mac-automation[bot] |
-| …mac-automation[bot] | 5. approve/merge |
-| approve/merge | land-pr.sh |
-| land-pr.sh | bot mode approve+merge |
-| bot mode approve+merge | 6. merge if gates OK |
-| merge if gates OK | Pull request |
-| Pull request | human author only |
-| human author only | pr create |
-| pr create | 1. Interactive identity (long-lived OAuth) |
-| Interactive identity (long-lived OAuth) | gh CLI |
-| gh CLI | hosts.yml / keychain |
-| hosts.yml / keychain | 2. as human |
-| as human | DaveVoyles |
-| DaveVoyles | personal OAuth |
-| personal OAuth | 3. authors PR |
-| authors PR | Pull request |
-|  | human author only |
+| read key | read key |
+| \~/.config/gh-app | \~/.config/gh-app |
+| config.env + .pem | config.env + .pem |
+| JWT + POST | JWT + POST |
+| Automation identity (time-limited tokens) | Automation identity (time-limited tokens) |
+| GitHub App API | GitHub App API |
+| JWT → install token | JWT → install token |
+| \~1h token | \~1h token |
+| App bot | App bot |
+| …mac-automation[bot] | …mac-automation[bot] |
+| approve/merge | approve/merge |
+| land-pr.sh | land-pr.sh |
+| bot mode approve+merge | bot mode approve+merge |
+| merge if gates OK | merge if gates OK |
+| Pull request | pr create |
+| human author only | Interactive identity (long-lived OAuth) |
+| pr create | gh CLI |
+| Interactive identity (long-lived OAuth) | hosts.yml / keychain |
+| gh CLI | as human |
+| hosts.yml / keychain | DaveVoyles |
+| as human | personal OAuth |
+| DaveVoyles | authors PR |
+| personal OAuth | Pull request |
+| authors PR | human author only |
 |  | One GitHub App. Many short-lived tokens. Agents ask the broker. |
 
-Missing: none. New: 1, 2, 3, 4, 5, 6, ask, broker, many, short.
+Missing: none. New: ask, broker, many, short.
 
 ## 9. dont-paste-your-github-key-in-chat-which-name.svg
 
@@ -386,7 +392,7 @@ Post: `private-repo-not-private-work`. Old list from the SVG source.
 
 | Old picture | New figure |
 |---|---|
-| The test is what's | The test is what's sensitive |
+| The test is what's | The test is what’s sensitive |
 | sensitive | Where the work lives is not the test. |
 | Where the work lives is not the test. | Old test |
 | OLD TEST | Private work |
@@ -414,10 +420,10 @@ Post: `private-repo-not-private-work`. Old list from the SVG source.
 | ON THE ROW | Safe to write about? |
 | Safe to write | Later |
 | about? | Anything internal in the text? |
-| LATER | ↓ Shared: One flag |
-| Anything internal | The flag can be generous. The black-out step can be strict. |
-| in the text? |  |
-| SHARED |  |
+| LATER | ↓ |
+| Anything internal | Shared |
+| in the text? | One flag |
+| SHARED | The flag can be generous. The black-out step can be strict. |
 | One flag |  |
 | The flag can be generous. |  |
 | The black-out step can be strict. |  |
@@ -434,20 +440,24 @@ Post: `one-rule-eight-copies`. Old list from the frames of the moving picture.
 | Merge helper | Merge helper |
 | run by hand | run by hand |
 | Merge bot | Parser: yes |
-| lands on its own | → counted=yes |
-| Audit | Merge bot |
-| checks after the fact | lands on its own |
-| Auto reviewer | Parser: no |
-| starts a review | → counted=yes |
-| PARSER yes | Audit |
-| PARSER no | checks after the fact |
+| lands on its own | Merge bot |
+| Audit | lands on its own |
+| checks after the fact | Parser: no |
+| Auto reviewer | Audit |
+| starts a review | checks after the fact |
 | PARSER yes | Parser: yes |
-| PARSER ? | → counted=yes |
-| PULL REQUEST | Auto reviewer |
-| decide | starts a review |
-| one rule | Parser: ? |
-| counted=yes | → counted=yes |
-|  | decide · one rule → Pull request |
+| PARSER no | Auto reviewer |
+| PARSER yes | starts a review |
+| PARSER ? | Parser: ? |
+| PULL REQUEST | ↓ |
+| decide | decide |
+| one rule | one rule |
+| counted=yes | counted=yes |
+|  | counted=yes |
+|  | counted=yes |
+|  | counted=yes |
+|  | ↓ |
+|  | Pull request |
 
 Missing: none. New: none.
 
@@ -467,13 +477,13 @@ Post: `one-rule-eight-copies`. Old list from the SVG source.
 | Copy | ✕ Copy |
 | Copy | ✕ Copy |
 | Copy | ✕ Copy |
-| One place to ask | ↓ One place to ask |
-| By hand | By hand → |
-| On its own | On its own → |
-| After the fact | After the fact → |
-| Starts review | Starts review → |
-| One front | One front desk |
-| desk |  |
+| One place to ask | ↓ |
+| By hand | One place to ask |
+| On its own | By hand |
+| After the fact | On its own |
+| Starts review | After the fact |
+| One front | Starts review |
+| desk | One front desk |
 
 Missing: none. New: none.
 
@@ -511,17 +521,17 @@ Post: `one-rule-eight-copies`. Old list from the image.
 | One pull request, four ways to read it wrong | One pull request, four ways to read it wrong |
 | each event checked on its own | each event checked on its own |
 | SHIP at A | SHIP at A · counted review |
-| counted review | 1. comment edited |
+| counted review | comment edited |
 | comment edited | unsure |
-| unsure | 2. docs-only pass, no review |
+| unsure | docs-only pass, no review |
 | docs-only pass, no review | no |
-| no | 3. review dismissed |
+| no | review dismissed |
 | review dismissed | no |
-| no | 4. new commit B pushed |
+| no | new commit B pushed |
 | new commit B pushed | unsure |
 | unsure |  |
 
-Missing: none. New: 1, 2, 3, 4.
+Missing: none. New: none.
 
 ## 19. my-cheap-ai-plan-ran-out-in-one-night-two-rulers.svg
 
@@ -550,25 +560,25 @@ Post: `my-cheap-ai-plan-ran-out-in-one-night`. Old list from the frames of the m
 | Old picture | New figure |
 |---|---|
 | A seven-hour window, and a 2h 18m burst | A seven-hour window, and a 2h 18m burst |
-| 7-hour overnight window | 7-hour overnight window · 53 sessions |
-| 53 sessions | 2h 18m burst |
-| 2h 18m burst | Calls: 1,700 calls |
-| Share of the weekly cap, 0 to 125M | 124.9M input · 122.7M cache reads (98%) · about 73,000 per call |
-| 0 | Share of the weekly cap, 0 to 125M |
-| 50% | 0 · 50% · 80% · 125M |
-| 80% | Fresh input · Cached re-read |
-| 125M | 124.9M of 125M |
-| 124.9M of 125M | Bill |
-| Fresh input | Next day: 125.2M of 125M Too many requests |
-| Cached re-read |  |
-| Calls |  |
-| 1,700 calls |  |
-| 124.9M input |  |
-| 122.7M cache reads (98%) |  |
-| about 73,000 per call |  |
-| Bill |  |
-| Next day: 125.2M of 125M |  |
-| Too many requests |  |
+| 7-hour overnight window | 7-hour overnight window |
+| 53 sessions | 53 sessions |
+| 2h 18m burst | 2h 18m burst |
+| Share of the weekly cap, 0 to 125M | Share of the weekly cap, 0 to 125M |
+| 0 | 0 |
+| 50% | 50% |
+| 80% | 80% |
+| 125M | 125M |
+| 124.9M of 125M | 124.9M of 125M |
+| Fresh input | Fresh input |
+| Cached re-read | Cached re-read |
+| Calls | Calls |
+| 1,700 calls | 1,700 calls |
+| 124.9M input | 124.9M input |
+| 122.7M cache reads (98%) | 122.7M cache reads (98%) |
+| about 73,000 per call | about 73,000 per call |
+| Bill | Bill |
+| Next day: 125.2M of 125M | Next day: 125.2M of 125M |
+| Too many requests | Too many requests |
 
 Missing: none. New: none.
 
@@ -579,18 +589,18 @@ Post: `my-cheap-ai-plan-ran-out-in-one-night`. Old list from the image.
 | Old picture | New figure |
 |---|---|
 | Same night, two rulers | Same night, two rulers |
-| What the bill sees | What the bill sees |
-| Fresh input | Fresh input |
-| Cached input | Cached input |
-| 122.7M at the cache rate | 122.7M at the cache rate |
-| What the cap sees | What the cap sees |
-| Fresh input | Fresh input |
-| Cached input at full weight | Cached input at full weight: 122.7M |
-| 122.7M | 124.9M input |
+| What the bill sees | 124.9M input |
+| Fresh input | What the bill sees |
+| Cached input | Fresh input |
+| 122.7M at the cache rate | Cached input |
+| What the cap sees | 122.7M at the cache rate |
+| Fresh input | What the cap sees |
+| Cached input at full weight | Fresh input |
+| 122.7M | Cached input at full weight: 122.7M |
 | 124.9M input | 98% cache reads · about 73,000 per call × 1,700 calls |
-| 98% cache reads | What I watch now · 125M cap · Alert at 50% · Alert at 80% |
-| about 73,000 per call × 1,700 calls |  |
-| What I watch now |  |
+| 98% cache reads | What I watch now · 125M cap |
+| about 73,000 per call × 1,700 calls | Alert at 50% |
+| What I watch now | Alert at 80% |
 | 125M cap |  |
 | Alert at 50% |  |
 | Alert at 80% |  |
@@ -653,7 +663,7 @@ Post: `the-budget-everyone-shared`. Old list from the SVG source.
 | Merge | Merge |
 | Automatic check | Automatic check |
 | refuses new spenders | refuses new spenders |
-| moved | moved → |
+| moved | moved |
 | The other wallet | The other wallet |
 | Separate limit | Separate limit |
 | Review checker | Review checker |
@@ -682,7 +692,7 @@ Post: `the-budget-everyone-shared`. Old list from the SVG source.
 | Merge tool | 2. Checks through the other wallet |
 | 20 minute deadline | The other wallet |
 | ↓ | Separate limit |
-| Checks through the other wallet | 3. Rate limit |
+| Checks through the other wallet | Rate limit |
 | The other wallet | means wait |
 | Separate limit | One call |
 | ↓ | Tied to the exact latest version the checks ran on |

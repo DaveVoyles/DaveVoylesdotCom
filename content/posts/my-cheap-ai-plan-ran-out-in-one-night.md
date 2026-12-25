@@ -43,19 +43,33 @@ The answer is that the allowance and the bill were counting different things. Th
 
 > In short: my agents re-send their whole conversation on every call, the provider caches most of it, and the cache made the bill tiny. The weekly cap counted each cached unit in full, so one night of normal work used the week. I now track the cap's unit, alert at 50 and 80 percent, and keep a tested fallback for when it runs dry.
 
-{{< once title="A seven-hour window, and a 2h 18m burst" tint="meter" >}}
-7-hour overnight window · 53 sessions
+{{< once title="A seven-hour window, and a 2h 18m burst" tint="burst" >}}
+7-hour overnight window **53 sessions**
 
-- **2h 18m burst**\
-  Calls: **1,700 calls**\
-  **124.9M input** · **122.7M cache reads** (98%) · **about 73,000 per call**
-- **Share of the weekly cap, 0 to 125M**\
-  0 · 50% · 80% · 125M\
-  Fresh input · Cached re-read
-    - 124.9M of 125M
-    - *Bill*
+- 2h 18m burst {62-95%}
 
-> Next day: 125.2M of 125M **Too many requests**
+Share of the weekly cap, 0 to 125M {1.8+98.1%}
+
+- 0 {at 0%}
+- 50% {at 50%}
+- 80% {at 80%}
+- 125M {at 100%}
+
+**124.9M of 125M**
+
+- *Fresh input*
+- *Cached re-read*
+
+* Calls {100%} **1,700 calls**
+
+- 124.9M input
+- 122.7M cache reads (98%)
+- about 73,000 per call
+
+* Bill {3%}
+
+> Next day: 125.2M of 125M\
+> **Too many requests**
 {{< /once >}}
 
 ## How the night went
@@ -83,6 +97,8 @@ Providers know this, so they keep a copy of text they have already seen. The mod
 On price, that works in your favor. A helper that has already read about 73,000 units of a project pays the cheap rate to re-read them on its next turn. My mistake was assuming the allowance would follow the price. The discount plan counts cached input against the cap at full weight, and I hadn't done the multiplication: 73,000 units a call, times 1,700 calls.
 
 {{< once title="Same night, two rulers" tint="meter" >}}
+**124.9M input**
+
 - **What the bill sees**
     - *Fresh input*
     - *Cached input*
@@ -92,11 +108,12 @@ On price, that works in your favor. A helper that has already read about 73,000 
     - *Fresh input*
     - Cached input at full weight: **122.7M**
 
-**124.9M input**
-
 **98%** cache reads · about 73,000 per call × 1,700 calls
 
-> **What I watch now** · 125M cap · Alert at 50% · Alert at 80%
+> **What I watch now** · 125M cap
+>
+> - Alert at 50% {at 50%}
+> - Alert at 80% {at 80%}
 {{< /once >}}
 
 ## What I changed

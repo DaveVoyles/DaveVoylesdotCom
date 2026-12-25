@@ -40,10 +40,10 @@ A force-push overwrites the saved history of a shared project. It helps in clean
 
 Human approval sounds like a philosophy until you see what enforces it.
 
-{{< once title="Self-approve is not a second reviewer" tint="arrows" >}}
+{{< once title="Self-approve is not a second reviewer" tint="arrows" sides="bad-good" head="False path|Fix" >}}
 ELI10: when a gate says wait for a human, the false path treats delay as a bug, or rephrases the same session as approval. The fix path packages a decision brief and pauses on irreversible carve-outs.
 
-- False path: negotiate the gate\
+- *False path: negotiate the gate*\
   **"I can unblock myself"**\
   Confidence rephrases the same session. Delay looks like a defect.
     1. **Gate fires**\
@@ -57,7 +57,7 @@ ELI10: when a gate says wait for a human, the false path treats delay as a bug, 
        Theater: instructions said "ask a human", nothing blocked.
 
   **Question answered:** "How do I keep moving without waiting?"
-- Fix: decision brief + carve-outs\
+- *Fix: decision brief + carve-outs*\
   **Stop, package, wait**\
   Same gate. Different rule: irreversible always pauses; the human gets a brief, not a demand.
     1. **Same gate fires**\
@@ -144,16 +144,16 @@ On the [About page](/about/?node=human), human approval sits **below** eval gate
 
 ## How an agent should treat the person
 
-{{< once title="When a check fails" >}}
+{{< once title="When a check fails" sides="good-bad" >}}
 A decision, not a negotiation.
 
-- Agent · good
+- *Agent · good*
     - **Say why it stopped**
     - **Package the decision**
     - **Never approve itself**
 
   Then it waits.
-- Blocked · bad
+- *Blocked · bad*
     - **Bury the risk**
     - **Keep retrying** until a pass appears
     - **A delay is a bug**

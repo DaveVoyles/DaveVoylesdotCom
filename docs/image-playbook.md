@@ -294,7 +294,33 @@ bar, split 13, 4 and 6 of 23, above three cards. `tint="meter"` draws a
 meter under each nested row: full, low for a row written in italics, empty
 for one in bold italics.
 `across="true"` puts short cards side by side when there is room.
-Number a list only when the old picture had an order.
+Number a list only when the old picture had an order. Each option has a
+test in `scripts/tests/test_layouts.py`; a new one needs its own.
+
+**Direction.** `tint="chain"` draws arrows from each card of a numbered
+list to the next, and on to a list after it, with no numbers.
+`tint="fork"` is `arrows` whose chain ends in two boxes side by side: a
+bulleted list right after the numbered one.
+
+**A bad one and a good one.** `sides="bad-good"` (or `"good-bad"`) gives
+the first list's two cards the blocked and verified borders. Write each
+card's first line in italics; it becomes the card's label. Add
+`head="False path|Fix"` when words around the figure say "left" and
+"right": below 640px, where the cards stack, the two names sit side by
+side above them. `sides` works with any `tint`.
+
+**Numbers you can see.** In the body, `{94%}` draws a bar that full,
+`{62-95%}` a bar filled from 62 to 95, and `{1.8+98.1%}` a bar in two
+parts. A list item ending `{at 50%}` sits that far along its list's
+track (only the `burst` and `meter` tints draw one). The words beside a
+bar must say its number. A paragraph that is only `↓` is a centred arrow.
+
+**One picture each.** These draw one story picture, and read the list
+shapes written in that post; copy the post before using one again:
+`poster` (two cards, big headlines and pills, `dont-paste-your-github-key-in-chat`),
+`lanes` (its token diagram), `parser` and `desk` and `timeline`
+(`one-rule-eight-copies`), `wallets` and `drain` (`the-budget-everyone-shared`),
+`burst` (`my-cheap-ai-plan-ran-out-in-one-night`).
 
 ## One real artifact per post
 

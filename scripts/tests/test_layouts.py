@@ -498,6 +498,72 @@ class GuideTest(unittest.TestCase):
                 self.assertIn(said, result.stdout + result.stderr)
 
 
+def story(body):
+    """Build one story page holding these figures; return the result and its HTML."""
+    with tempfile.TemporaryDirectory() as tmp:
+        result, out = build(tmp, {"posts/story.md": page('title = "Story"', body)})
+        html = (out / "posts/story/index.html")
+        return result, html.read_text(encoding="utf-8") if result.returncode == 0 else ""
+
+
+class StoryFigureTest(unittest.TestCase):
+    """The story figure's pictures (plan 0009 D30, docs/image-playbook.md)."""
+
+    def test_every_picture_tint_is_taken(self):
+        tints = ("chain", "fork", "parser", "desk", "wallets", "lanes", "burst", "drain", "timeline", "poster")
+        result, html = story("".join(f'{{{{< once tint="{t}" >}}}}\n- One\n{{{{< /once >}}}}\n\n' for t in tints))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        for tint in tints:
+            with self.subTest(tint):
+                self.assertIn(f'class="fig fig--once fig--{tint}"', html)
+
+    def test_sides_marks_which_card_is_the_bad_one(self):
+        body = '{{< once sides="SIDES" >}}\n- *Old*\\\n  One\n- *New*\\\n  Two\n{{< /once >}}\n'
+        for sides in ("bad-good", "good-bad"):
+            with self.subTest(sides):
+                result, html = story(body.replace("SIDES", sides))
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn(f'class="fig fig--once fig--sides fig--{sides}"', html)
+                # The stylesheet reads each card's label off this markup.
+                self.assertRegex(html, r"<li><em>Old</em><br>")
+        result, _ = story(body.replace("SIDES", "left"))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("sides can only be", result.stdout + result.stderr)
+
+    def test_head_repeats_the_two_labels_just_above_the_cards(self):
+        body = '{{< once sides="bad-good" head="False path|Fix" >}}\nIntro.\n\n- One\n- Two\n{{< /once >}}\n'
+        result, html = story(body)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertRegex(html, r'<p>Intro.</p>\s*<div class="fig-head" aria-hidden="true">'
+                               r'<span>False path</span><span>Fix</span></div><ul>')
+        result, _ = story(body.replace("False path|Fix", "Only one"))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("head takes two names", result.stdout + result.stderr)
+
+    def test_a_percentage_in_braces_draws_a_bar_and_leaves_no_braces(self):
+        body = ('{{< once >}}\n- **Card**\\\n  16 of 17 {94%}\\\n  passed\n- Track {62-95%}\n'
+                '- Cap {1.8+98.1%}\n{{< /once >}}\n')
+        result, html = story(body)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('16 of 17<i class="fig-level" style="--ds-to:94%"></i>', html)
+        self.assertIn('Track<i class="fig-level fig-level--span" style="--ds-from:62%;--ds-to:95%"></i>', html)
+        self.assertIn('Cap<i class="fig-level fig-level--two" style="--ds-a:1.8%;--ds-b:98.1%"></i>', html)
+        self.assertNotIn("%}", html)
+
+    def test_at_places_a_list_item_along_its_track(self):
+        body = '{{< once >}}\n> Watch\n>\n> - Alert at 50% {at 50%}\n> - Alert at 80% {at 80%}\n{{< /once >}}\n'
+        result, html = story(body)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('<li class="fig-at" style="--ds-at:50%">Alert at 50%</li>', html)
+        self.assertIn('<li class="fig-at" style="--ds-at:80%">Alert at 80%</li>', html)
+
+    def test_a_lone_arrow_is_marked_so_it_can_be_centred(self):
+        result, html = story('{{< once >}}\n- One\n\n↓\n\n- Two ↓\n{{< /once >}}\n')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('<p class="fig-arrow" aria-hidden="true">↓</p>', html)
+        self.assertIn("<li>Two ↓</li>", html)
+
+
 class DrawnCoverTest(unittest.TestCase):
     """A drawn cover has no dark plate, however its picture is addressed."""
 

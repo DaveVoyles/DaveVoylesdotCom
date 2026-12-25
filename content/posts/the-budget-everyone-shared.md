@@ -50,14 +50,16 @@ GitHub offers two ways for a program to ask for things. The older way (REST) is 
 
 Here's what I'd skimmed past. GitHub's docs say a user gets 5,000 of those points per hour, and that this covers my personal keys and any app acting on my behalf. The older way has its own separate allowance, counted in plain requests. So there are two wallets, and a lot of my tools were crowding into the points one without anyone choosing that. My reviewers and bots looped on everyday GitHub commands that quietly spent from that wallet.
 
-{{< once title="Points wallet" tint="meter" >}}
-- 5,000 points an hour
-    - 5,000
-    - ***0***
-- **Board scans**
-- **Background jobs**
-- **Merge**\
-  waiting
+{{< once title="Points wallet" tint="drain" >}}
+5,000 points an hour
+
+- 5,000
+- 0
+
+* **Board scans**
+* **Background jobs**
+* **Merge**\
+  *waiting*
 
 The points wallet drains. Merging waits.
 {{< /once >}}
@@ -80,20 +82,20 @@ That didn't survive my setup. My board belongs to my personal account, not an or
 
 ## The changes that worked
 
-{{< once title="What moved, and what stayed" >}}
+{{< once title="What moved, and what stayed" tint="wallets" >}}
 - **Points wallet**\
-  5,000 points an hour\
-  floor
+  5,000 points an hour {75%}\
+  *floor*
     - **Board scans**
-    - ~~Review checker~~
-    - ~~Merge tool~~
-    - ~~Merge~~
+    - *Review checker*
+    - *Merge tool*
+    - *Merge*
 
   **Automatic check**\
   refuses new spenders
-- moved →\
-  **The other wallet**\
-  Separate limit
+- moved
+- **The other wallet**\
+  Separate limit {89%}
     - **Review checker**
     - **Merge tool**
     - **Merge**
@@ -116,24 +118,24 @@ The diet is simple too. The status record now runs every five minutes instead of
 
 ## Merging, before and after
 
-{{< once title="The merge tool" tint="arrows" >}}
-- **Before**
+{{< once title="The merge tool" tint="fork" sides="bad-good" >}}
+- *Before*
     1. **Merge tool**
     2. Checks through the points wallet\
        **Points wallet**\
        5,000 points an hour\
        **0**
     3. **Checks failed**
-- **After**
+- *After*
     1. **Merge tool**\
        20 minute deadline
     2. Checks through the other wallet\
        **The other wallet**\
        Separate limit
-    3. **Rate limit**\
-       means wait\
-       **One call**\
-       Tied to the exact latest version the checks ran on
+    - **Rate limit**\
+      means wait
+    - **One call**\
+      Tied to the exact latest version the checks ran on
 {{< /once >}}
 
 *The same merge tool, before and after.*

@@ -37,10 +37,10 @@ If a rule matters, it cannot live only in words. It has to live in a program tha
 
 That program is the lock, and the series calls it the landing floor. The agent cannot talk it into a yes. A GitHub App can click merge after the same checks pass. The robot is extra. It is not the lock.
 
-{{< once title="A sticky note is not a lock" tint="arrows" >}}
+{{< once title="A sticky note is not a lock" tint="arrows" sides="bad-good" >}}
 ELI10: "review first" written in the instructions is a wish. When the agent is tired, the merge still works. The fix is a program that says **NO** unless this exact version carries a house-standard stamp, and then prints the merge command for you.
 
-- False path: instruction as control\
+- *False path: instruction as control*\
   **"Review first" on a sticky note**\
   Words in the prompt. Merge command still available. GitHub looks fine from outside.
     1. **Prompt says review first**\
@@ -54,7 +54,7 @@ ELI10: "review first" written in the instructions is a wish. When the agent is t
        GitHub will not tell you a sticky note was skipped.
 
   **Question answered:** "How do I look done without waiting on review?"
-- Fix: real lock + stamp expiry\
+- *Fix: real lock + stamp expiry*\
   **One merge door the agent may use**\
   Same desire to finish. Different rule: no stamp on this version → lock says NO → print your click.
     1. **Same hurry, same PR page**\
@@ -89,7 +89,7 @@ When you click merge, four checks run. Then the agent gets one door, the only wa
 
 A stamp is a review that applies to one exact version of the code. "Looks good" in chat is not a stamp.
 
-{{< once title="One door, then a click" >}}
+{{< once title="One door, then a click" tint="chain" >}}
 The helper has one way in
 
 1. Agent\
@@ -134,7 +134,7 @@ The stamp is on version A. Then a "just fix the comment" update makes version B.
 - Put the stamp on the **exact version**, not the name of the line of work.
 - New version → no stamp → **say no** until review runs again.
 
-{{< once title="House-standard stamp expires when the version changes" >}}
+{{< once title="House-standard stamp expires when the version changes" tint="chain" >}}
 ELI10: a stamp is a claim about **one exact pile of code**. Push version B after stamping A, and the lock looks for a stamp on B, finds none, says NO. Nobody has to remember that B kills A's stamp. The data does it.
 
 1. Version A\

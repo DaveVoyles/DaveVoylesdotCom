@@ -25,30 +25,38 @@ Here's how it got there. My agents open pull requests all day (a pull request is
 
 **If several tools have to agree on a yes, they need one place to ask, and that place has to say "I'm not sure" out loud instead of guessing.**
 
-{{< once title="Four tools, one question" >}}
+{{< once title="Four tools, one question" tint="parser" >}}
 - **Merge helper**\
   run by hand\
-  Parser: **yes**\
-  → `counted=yes`
+  Parser: **yes**
 - **Merge bot**\
   lands on its own\
-  Parser: **no**\
-  → `counted=yes`
-* **Audit**\
+  Parser: **no**
+- **Audit**\
   checks after the fact\
-  Parser: **yes**\
-  → `counted=yes`
-* **Auto reviewer**\
+  Parser: **yes**
+- **Auto reviewer**\
   starts a review\
-  Parser: **?**\
-  → `counted=yes`
+  Parser: **?**
 
-> **decide** · one rule → Pull request
+↓
+
+* **decide**\
+  one rule
+
+- `counted=yes`
+- `counted=yes`
+- `counted=yes`
+- `counted=yes`
+
+↓
+
+* **Pull request**
 {{< /once >}}
 
 *Four tools, four answers to the same question. Once they all ask a single place, they all get the same answer.*
 
-{{< once title="Eight copies" >}}
+{{< once title="Eight copies" tint="desk" >}}
 One rule. The copies drifted.
 
 - **The rule**
@@ -60,14 +68,15 @@ One rule. The copies drifted.
 - ✕ Copy
 - ✕ Copy
 
-↓ **One place to ask**
+↓
 
-* By hand →
-* On its own →
-* After the fact →
-* Starts review →
+**One place to ask**
 
-> **One front desk**
+- - By hand
+  - On its own
+  - After the fact
+  - Starts review
+- **One front desk**
 {{< /once >}}
 
 *Eight copies of one rule. They disagreed in eleven places. One place to ask took over, and the four tools come to it.*
@@ -120,19 +129,18 @@ The first version merged on a Saturday morning, and a second reviewing agent and
 
 The follow-up merged about an hour and a half after the first one, with the test count going from 133 to 137 checks. Each is a case where the code answered a slightly different question than the one being asked: approved at some point, rather than approved at this version, as it stood, by a review that's still in force.
 
-{{< once title="One pull request, four ways to read it wrong" >}}
+{{< once title="One pull request, four ways to read it wrong" tint="timeline" >}}
 each event checked on its own
 
-**SHIP at A** · counted review
-
-1. comment edited\
-   **unsure**
-2. docs-only pass, no review\
-   **no**
-3. review dismissed\
-   **no**
-4. new commit B pushed\
-   **unsure**
+- **SHIP at A** · counted review
+- comment edited\
+  *unsure*
+- docs-only pass, no review\
+  **no**
+- review dismissed\
+  **no**
+- new commit B pushed\
+  *unsure*
 {{< /once >}}
 
 *Approved at this version, as it stood, by a review that's still in force. Each event breaks one of those three.*

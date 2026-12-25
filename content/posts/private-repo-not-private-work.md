@@ -41,10 +41,10 @@ The unattended version had decided that almost all of my work was too private to
 27 merged changes
 
 - **Hand-built**\
-  16 of 17 public\
+  16 of 17 public {94%}\
   ✓ check passed
 - **Unattended run**\
-  2 of 12 public\
+  2 of 12 public {17%}\
   ✓ check passed
 {{< /once >}}
 
@@ -69,7 +69,7 @@ shape, fields, links
   broken link\
   ✕ **blocked**
 - **Too little**\
-  2 of 12 usable\
+  2 of 12 usable {17%}\
   ✓ **passes**
 {{< /once >}}
 
@@ -83,14 +83,14 @@ The change had two small parts.
 
 The first was the wording. The rule now starts from the opposite default: my own engineering work is public, whether the folder it lives in is private or public, and where it lives is never the test. A row gets marked private only when writing about it would expose something from a short list: hostnames, addresses or internal links; passwords or keys; family, child or personal data; client or employer confidential material; or unpublished drafts.
 
-{{< once title="The test is what's sensitive" >}}
+{{< once title="The test is what’s sensitive" sides="bad-good" >}}
 Where the work lives is not the test.
 
-- Old test\
+- *Old test*\
   **Private work**\
   ↓\
   **Anything in a private folder**
-- New test\
+- *New test*\
   **A short list of what's sensitive**
 
 > A row is private only when the writing would expose that list.
@@ -114,7 +114,10 @@ They looked like one decision. They are two jobs.
 - Later\
   **Anything internal in the text?**
 
-> ↓ Shared: **One flag**
+↓
+
+- Shared\
+  **One flag**
 
 The flag can be generous. The black-out step can be strict.
 {{< /once >}}
