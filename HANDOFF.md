@@ -2,14 +2,14 @@
 
 **State (2026-12-25, Claude MBP-2):** [Plan 0009](docs/design/0009-agent-field-guide.md) is approved under the standing rule and its cards are the repository's issues labelled `plan:0009`. It turns the site into a field guide to AI agents: one line of eight stops, one look that Dave picks from three live mock-ups, covers drawn in code, and showpiece motion. Read the plan's "What a visitor sees at each stage" table before touching the menu, the home page or the map.
 
-**Cards:** D1 to D12, D16, D17, D22 to D25, D27, D28, D29 and D32 are done (D22 and D23 are the rebuilt stop 2 and stop 3 guides, live on Dave's go; D24 is the rebuilt stop 5 guide, live since pull request 365; D25 is the rebuilt stop 6 guide, published on Dave's go by the change that records it here). The Grok Build rename in the stop 2 and stop 5 guides is live (pull request 366). The map, stop pages and reading progress are built and sit behind `params.guideMap`, off until the new guides for stops 1, 4 and 8 are published and Dave says so.
+**Cards:** D1 to D13, D16, D17, D22 to D25, D27, D28, D29 and D32 are done (D22 and D23 are the rebuilt stop 2 and stop 3 guides, live on Dave's go; D24 is the rebuilt stop 5 guide, live since pull request 365; D25 is the rebuilt stop 6 guide, live since pull request 367; D13 is the new stop 1 guide, published on Dave's go by the change that records it here). The Grok Build rename in the stop 2 and stop 5 guides is live (pull request 366). The map, stop pages and reading progress are built and sit behind `params.guideMap`, off until the new guides for stops 1, 4 and 8 are published and Dave says so.
 
 **Where the rest stands:**
 
-- Scenes (D18 to D21): merged, one for each of the eight stops. D18 to D20 stay open until both their scenes are visible to the public; with this change the stop 2, stop 3, stop 5 and stop 6 guides show one.
+- Scenes (D18 to D21): merged, one for each of the eight stops. D18 to D20 stay open until both their scenes are visible to the public; with this change the stop 1, stop 2, stop 3, stop 5 and stop 6 guides show one.
 - Story pictures: D29 is merged (pull request 358). D30 and D31 are built on local branches `0009-d30-pictures` and `0009-d31-pictures` on MBP-2, not pushed and with no pull request yet; D30 is held just under the design bar on 2026-12-25 (35 of 40, needs 36) and D31 follows it.
 - Rebuilt guide for stop 7 (D26): still held as a private preview, waiting for Dave. Local only.
-- New guides for stops 1, 4 and 8 (D13 to D15): approved by Dave on 2026-12-25 and not yet published. Local only until their pull requests are opened.
+- New guides for stops 4 and 8 (D14 and D15): approved by Dave on 2026-12-25 and not yet published. Local only until their pull requests are opened.
 
 **The look:** direction B, "Daylight Ribbon", light theme. Build to [`docs/design/0009-brief.md`](docs/design/0009-brief.md): tokens, approved wording, four changes to try, and the checks every page card runs before review.
 

@@ -46,6 +46,14 @@
   transform: rotate(45deg);
 }
 .guide-header h1 { text-wrap: balance; }
+/* The headline is smaller on a phone, and from 640 it runs past the reading
+   column, from the same left edge and never past the window. */
+@media not all and (min-width: 640px) {
+  .guide-header h1 { font-size: var(--ds-fs-title-long); line-height: 1.14; }
+}
+@media (min-width: 640px) {
+  .guide-header h1 { width: min(var(--ds-column-list), calc(50% + 50vw - var(--ds-space-5))); }
+}
 /* A guide's first paragraph reads like the rest, not as a lead. */
 .post-content.guide-body > p:first-child { font-size: inherit; line-height: inherit; color: inherit; }
 
@@ -56,6 +64,12 @@
   width: auto;
   margin-inline: calc(-1 * var(--ds-space-5));
   padding-inline: var(--ds-space-5);
+  /* A hanging indent the width of the triangle, so a second line starts under
+     the words. */
+  padding-inline-start: calc(var(--ds-space-5) + 1.05em);
+  text-indent: -1.05em;
+  /* No word is left alone on the second line. */
+  text-wrap: balance;
   border-radius: 12px;
   font-size: var(--ds-fs-4);
   cursor: pointer;
@@ -156,6 +170,8 @@
   background: var(--ds-surface);
   color: var(--ds-ink);
 }
+/* An italic caption paragraph belongs to the figure above it. */
+.post-content .fig:has(+ p > em:only-child) { margin-bottom: var(--ds-space-3); }
 .guide-body .fig h3 { margin: 0; font-size: var(--ds-fs-5); }
 .post-content .fig > figcaption { margin: 0; line-height: 1.12; font-family: var(--ds-font-display); font-size: var(--ds-fs-5); font-weight: 700; color: var(--ds-ink); text-align: start; }
 .fig-ask { color: var(--ds-ink-muted); font-size: var(--ds-fs-3); }
@@ -267,6 +283,13 @@
   background: var(--ds-stop-tint);
   color: var(--ds-stop-text); /* same weight as the rest, or a tap would rewrap */
 }
+/* Five names stay on one row on a phone: the row reaches into the figure's
+   padding, with no gaps or side padding and no column narrower than its word or
+   a thumb. */
+@media not all and (min-width: 640px) {
+  .fig-rail:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(min-content, 1fr)); gap: 0; margin-inline: calc(-1 * var(--ds-space-3)); }
+  .fig-controls .fig-rail:has(> :nth-child(5):last-child) button { min-width: 44px; padding-inline: 0; overflow-wrap: break-word; }
+}
 
 /* The result panel, the part that changes, sits on the stop's tint. */
 .fig.is-live .fig-panels,
@@ -277,10 +300,11 @@
   border-radius: 12px;
   background: var(--ds-stop-tint, var(--ds-canvas));
 }
-/* A phone has no width to spare: the rows inside keep their lines. */
+/* A phone has no width to spare: the rows inside keep their lines, so they sit
+   closer to the panel's edge than its words do. */
 @media not all and (min-width: 640px) {
-  .fig.is-live .fig-panels,
-  .fig-results { padding: var(--ds-space-2); }
+  .post-content .fig .fig-panels ul:has(> .state),
+  .post-content .fig .fig-results ul:has(> .state) { margin-inline: calc(-1 * var(--ds-space-2)); }
   .post-content .fig .fig-panels li.state,
   .post-content .fig .fig-results li.state { padding-inline: var(--ds-space-2); }
 }
@@ -486,7 +510,7 @@
   cursor: pointer;
 }
 .post-content details.sort-job[open] summary { padding-bottom: var(--ds-space-2); }
-.post-content details.sort-job summary:focus-visible { outline-offset: -3px; }
+.post-content details.sort-job summary:focus-visible { outline-offset: -6px; }
 .post-content details.sort-job::details-content { height: auto; opacity: 1; transition: none; }
 .post-content details.sort-job--safe[open] { border-color: var(--ds-stop, var(--ds-ink)); background: var(--ds-stop-tint, var(--ds-surface)); }
 .post-content details.sort-job--not-yet[open] { border-style: dashed; border-color: var(--ds-ink-muted); background: var(--ds-surface); }

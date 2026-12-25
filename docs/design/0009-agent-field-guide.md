@@ -236,7 +236,7 @@ These steps make words public under Dave's name, or need something only he can d
 
 | ID | Step | Why it is held | When it is raised |
 |---|---|---|---|
-| H1 | Push and publish each of the three new guides (from D13, D14 and D15). | A post published as Dave, and a push to this public repository is already public. | As each private preview is ready, no more than two at a time. |
+| H1 | Push and publish each of the three new guides (from D13, D14 and D15). | A post published as Dave, and a push to this public repository is already public. | As each private preview is ready, no more than two at a time. Stop 1 (D13): approved by Dave 2026-12-25, his words: "Publish stop 1, dated today." |
 | H2 | Push and publish each of the five rebuilt guides (from D22 to D26). | Changed words on live posts published as Dave. | As each private preview is ready, no more than two at a time. Stop 2 (D22): approved by Dave 2026-12-24, his words: "Publish stop 2". Stop 3 (D23): approved by Dave 2026-12-24, his words: "Publish stop 3". Stop 5 (D24): approved by Dave 2026-12-25, his words: "Publish stop 5". Stop 6 (D25): approved by Dave 2026-12-25, his words: "Publish stop 6". |
 | H3 | Switch the map live (the setting built in D16 and D17). | It depends on H1, and it changes the public front door. | With the go for the last of the three new guides. |
 | H4 | Withdrawn 2026-12-24. Visitor counting is not being added, on Dave's word, so there is nothing to sign up for. | n/a | n/a |
