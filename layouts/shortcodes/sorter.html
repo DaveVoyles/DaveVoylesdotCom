@@ -1,0 +1,28 @@
+{{- /*
+  {{< sorter title="..." ask="..." >}} two or more {{< job >}} {{< /sorter >}}
+  "Safe or not yet". Each job is a native fold-out: the reader taps it to see the
+  verdict and why. No script, so there is nothing to fail without one.
+*/ -}}
+{{- /* Reading .Inner runs the jobs; anything else left in it would be lost. */ -}}
+{{- if trim .Inner " \r\n\t" -}}{{- errorf "sorter: only jobs go inside; other words would be dropped, at %s" .Position -}}{{- end -}}
+{{- $jobs := .Store.Get "jobs" -}}
+{{- $title := .Get "title" -}}
+{{- if not $title -}}{{- errorf "sorter: needs a title, at %s" .Position -}}{{- end -}}
+{{- if lt (len $jobs) 2 -}}{{- errorf "sorter: needs at least two jobs, at %s" .Position -}}{{- end -}}
+{{- $id := printf "sorter-%d" .Ordinal -}}
+<section class="fig fig--sorter" aria-labelledby="{{ $id }}">
+<div class="fig-top">
+<h3 id="{{ $id }}">{{ $title }}</h3>
+{{- with .Get "ask" }}<p class="fig-ask">{{ . }}</p>{{ end }}
+</div>
+<div class="sort-jobs">
+{{- range $jobs }}
+<details class="sort-job sort-job--{{ .verdict }}">
+<summary>{{ .label }}</summary>
+<div class="sort-answer">
+<p class="state-chip">{{ cond (eq .verdict "safe") "Safe" "Not yet" }}</p>
+{{ .body }}</div>
+</details>
+{{- end }}
+</div>
+</section>

@@ -1,0 +1,11 @@
+{{- /*
+  One job in a sorter: {{< job label="..." verdict="safe" >}} markdown why {{< /job >}}
+  verdict is "safe" or "not-yet". Only directly inside sorter, which writes the HTML.
+*/ -}}
+{{- if not (and .Parent (eq .Parent.Name "sorter")) -}}{{- errorf "job: only a sorter can hold it, at %s" .Position -}}{{- end -}}
+{{- $verdict := .Get "verdict" -}}
+{{- if not (in (slice "safe" "not-yet") $verdict) -}}{{- errorf "job: verdict is safe or not-yet, not %q, at %s" $verdict .Position -}}{{- end -}}
+{{- if not (and (.Get "label") (trim .Inner " \r\n\t")) -}}{{- errorf "job: needs a label and a reason, at %s" .Position -}}{{- end -}}
+{{- $body := .Inner | .Page.RenderString (dict "display" "block") -}}
+{{- if in (string $body) "raw HTML omitted" -}}{{- errorf "job: a shortcode or raw HTML inside would be dropped, at %s" .Position -}}{{- end -}}
+{{- .Parent.Store.Add "jobs" (slice (dict "label" (.Get "label") "verdict" $verdict "body" $body)) -}}

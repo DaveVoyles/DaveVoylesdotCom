@@ -196,6 +196,26 @@ Write every step so it reads on its own. With no script the page shows
 all of them, one under the other, and that is also what search reads.
 The reader test reads figure text as main line.
 
+### Sorter
+
+"Safe or not yet": the reader taps a job and sees the verdict and why.
+
+```
+{{< sorter title="..." ask="..." >}}
+{{< job label="The job" verdict="safe" >}}
+Why, in markdown.
+{{< /job >}}
+{{< job label="Another job" verdict="not-yet" >}}
+Why not yet.
+{{< /job >}}
+{{< /sorter >}}
+```
+
+It takes two or more jobs, and `verdict` is `safe` or `not-yet`. Each job is
+a native closed fold-out, so it works by keyboard, by tap and with no script.
+The reader test reads only the words inside a `job`, not its `label`, so
+write each reason to stand on its own.
+
 ## One real artifact per post
 
 Every post carries at least one real artifact: a code snippet, a log
