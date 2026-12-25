@@ -161,10 +161,10 @@
 .post-content:not(.guide-body) .fig--meter .fig-once-body li li:has(> em) { --ds-fill: 6%; }
 .post-content:not(.guide-body) .fig--meter .fig-once-body li li:has(> em > strong) { --ds-fill: 0%; }
 .post-content:not(.guide-body) .fig--meter .fig-once-body li li em { font-style: normal; }
-/* A card's second meter is teal. In a pair of cards with roles, each card's
-   meters take its own colour. */
+/* A card's second meter is teal. In a pair of cards with roles every meter is
+   teal: both measure the same units, mostly cached ones. */
 .post-content:not(.guide-body) .fig--meter .fig-once-body li li:nth-child(2) { --ds-meter: var(--ds-verified); }
-.post-content:not(.guide-body) .fig--meter .fig-once-body > ul > li.fig-role:not(:only-child) li { --ds-meter: var(--ds-role); }
+.post-content:not(.guide-body) .fig--meter .fig-once-body > ul > li.fig-role:not(:only-child) li { --ds-meter: var(--ds-verified); }
 .post-content:not(.guide-body) .fig--meter .fig-once-body li li::after {
   content: "";
   display: block;
@@ -201,7 +201,6 @@
 .post-content:not(.guide-body) .fig.fig--sides .fig-once-body > ul:first-of-type { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 640px) {
   .post-content:not(.guide-body) .fig.fig--sides .fig-once-body > ul:first-of-type { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .post-content:not(.guide-body) .fig.fig--sides .fig-once-body > .fig-head { display: none; }
 }
 .post-content:not(.guide-body) .fig--sides .fig-once-body > ul:first-of-type > li { --ds-role: var(--ds-blocked); border: 2px solid var(--ds-role); }
 .post-content:not(.guide-body) .fig--sides .fig-once-body > ul:first-of-type > li:nth-child(2),
@@ -223,24 +222,11 @@
 .post-content:not(.guide-body) .fig--sides .fig-once-body li em:first-child + br { display: none; }
 /* {verified} and the like end a card's first line: its border takes the role. */
 .post-content:not(.guide-body) .fig-once-body li.fig-role { border: 2px solid var(--ds-role); }
-/* head: a legend of the two labels, over cards that are stacked. */
-.post-content:not(.guide-body) .fig-once-body > .fig-head {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--ds-space-3);
-  font-size: var(--ds-fs-1);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.post-content:not(.guide-body) .fig-head span { padding-top: var(--ds-space-1); border-top: 3px solid var(--ds-blocked); color: var(--ds-blocked); }
-.post-content:not(.guide-body) .fig-head span + span { border-color: var(--ds-verified); color: var(--ds-verified); }
 /* A sentence-long label is not set in capitals. */
 .post-content:not(.guide-body) .fig.fig--arrows.fig--sides .fig-once-body > ul:first-of-type > li em:first-child { letter-spacing: 0; text-transform: none; }
-/* Under the legend a poster card's own label says the same two words again:
-   hidden from sight, still read out. */
-@media not all and (min-width: 640px) {
-  .post-content:not(.guide-body) .fig--poster .fig-once-body > .fig-head + ul > li > em:first-child { position: absolute; clip-path: inset(50%); }
+/* A pair whose second card lists what it holds gets the wider column. */
+@media (min-width: 640px) {
+  .post-content:not(.guide-body) .fig:not(.fig--meter) .fig-once-body > ul:has(> li.fig-role:nth-child(2):last-child > ul) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
 }
 
 /* tint="poster": big headlines, a struck one muted, and the nested rows as
@@ -297,9 +283,27 @@
   color: var(--ds-ink-muted);
 }
 .post-content:not(.guide-body) .fig--fork .fig-once-body li > ul > li { list-style-type: ""; margin: 0; padding-inline: var(--ds-space-2); }
-/* Side by side, a card's own margin would squeeze the two boxes. */
+/* Side by side, a card's own margin would squeeze the two boxes. The second
+   card holds the long one, so it and that box get the wider column. */
 @media (min-width: 640px) {
   .post-content:not(.guide-body) .fig--fork .fig-once-body > ul > li { padding-inline: var(--ds-space-2); }
+  .post-content:not(.guide-body) .fig.fig--fork .fig-once-body > ul:first-of-type { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+  .post-content:not(.guide-body) .fig--fork .fig-once-body li > ol + ul { grid-template-columns: auto minmax(0, 1fr); }
+}
+/* Box colours: the tool (agent), what went wrong (blocked), the way through
+   (verified) and the wait (review). The empty balance is an empty bar and a 0. */
+.post-content:not(.guide-body) .fig--fork .fig-once-body li > ol > li:first-child { border-color: var(--ds-agent); }
+.post-content:not(.guide-body) .fig--fork .fig-once-body > ul > li:first-child > ol > li:nth-child(n + 2) { border-color: var(--ds-blocked); }
+.post-content:not(.guide-body) .fig--fork .fig-once-body > ul > li:nth-child(2) > ol > li:nth-child(2),
+.post-content:not(.guide-body) .fig--fork .fig-once-body li > ol + ul > li { border-color: var(--ds-verified); }
+.post-content:not(.guide-body) .fig--fork .fig-once-body li > ol + ul > li:first-child { border-color: var(--ds-review); }
+.post-content:not(.guide-body) .fig--fork .fig-once-body li li .fig-level { border: 1px solid var(--ds-blocked); }
+.post-content:not(.guide-body) .fig--fork .fig-once-body li li .fig-level + strong {
+  display: block;
+  font-size: var(--ds-fs-5);
+  line-height: 1.2;
+  text-align: right;
+  color: var(--ds-blocked);
 }
 
 /* tint="chain": a numbered list of cards with an arrow from each to the next,
@@ -330,7 +334,7 @@
 }
 
 /* tint="parser": four tools two to a row with their old answers, struck, then a
-   rule, the one rule, the answer each tool now gets, and the pull request. */
+   rule, the answer each tool now gets, the one rule, and the pull request. */
 .post-content:not(.guide-body) .fig--parser .fig-once-body > ul:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .post-content:not(.guide-body) .fig--parser .fig-once-body del { color: var(--ds-ink-muted); text-decoration-thickness: 2px; }
 .post-content:not(.guide-body) .fig--parser .fig-once-body del > strong { font-size: var(--ds-fs-5); color: inherit; }
@@ -338,6 +342,10 @@
 .post-content:not(.guide-body) .fig--parser .fig-once-body > ul > li:only-child > strong:last-child { font-size: var(--ds-fs-5); color: var(--ds-verified); }
 .post-content:not(.guide-body) .fig--parser .fig-once-body > ul > li:has(> code) { padding-inline: var(--ds-space-1); border: 2px solid var(--ds-verified); text-align: center; }
 .post-content:not(.guide-body) .fig--parser .fig-once-body li > code { padding: 0; border: 0; background: none; font-size: var(--ds-fs-2); white-space: nowrap; color: var(--ds-verified); font-weight: 700; }
+/* On a phone the two boxes get some of the card's own margin. */
+@media not all and (min-width: 640px) {
+  .post-content:not(.guide-body) .fig.fig--parser { padding-inline: var(--ds-space-3); }
+}
 
 /* tint="desk": eight copies two to a row, the first the original, then rows
    that all lead to one card: arrows beside them when there is room, one arrow
@@ -438,6 +446,19 @@
 .post-content:not(.guide-body) .fig--wallets .fig-once-body > ul > li:first-child li { border-color: var(--ds-human); }
 .post-content:not(.guide-body) .fig--wallets .fig-once-body > ul > li:first-child li:has(> em) { border: 2px dashed var(--ds-line-strong); background: none; color: var(--ds-ink-muted); }
 .post-content:not(.guide-body) .fig--wallets .fig-once-body li li em { font-style: normal; }
+/* The first box that stayed points up at its floor. */
+.post-content:not(.guide-body) .fig--wallets .fig-once-body > ul > li:first-child li:first-child { position: relative; margin-top: var(--ds-space-5); }
+.post-content:not(.guide-body) .fig--wallets .fig-once-body > ul > li:first-child li:first-child::before {
+  content: "↑";
+  content: "↑" / "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  margin-bottom: 2px; /* clears the box's own border */
+  line-height: var(--ds-space-5);
+  text-align: center;
+  color: var(--ds-ink-muted);
+}
 .post-content:not(.guide-body) .fig--wallets .fig-once-body li > ul + p {
   margin-bottom: 0;
   padding: var(--ds-space-2) var(--ds-space-3);
@@ -533,8 +554,8 @@
 }
 /* On a phone 80% would touch 125M: the label moves left, its tick stays. */
 @media not all and (min-width: 640px) {
-  .post-content:not(.guide-body) .fig--burst .fig-once-body > ul > li.fig-at:nth-child(3) { translate: -75%; }
-  .post-content:not(.guide-body) .fig--burst .fig-once-body > ul > li.fig-at:nth-child(3)::before { left: 75%; }
+  .post-content:not(.guide-body) .fig--burst .fig-once-body > ul > li.fig-at:nth-child(3) { translate: -90%; }
+  .post-content:not(.guide-body) .fig--burst .fig-once-body > ul > li.fig-at:nth-child(3)::before { left: 90%; }
 }
 .post-content:not(.guide-body) .fig--burst .fig-once-body > p:has(> strong:only-child) { margin-top: var(--ds-space-2); font-size: var(--ds-fs-4); }
 /* The key. */
@@ -726,6 +747,11 @@
   .post-content:not(.guide-body) .fig.fig--arrows.fig--sides .fig-once-body li li { padding-inline: var(--ds-space-2); }
   .post-content:not(.guide-body) .fig.fig--arrows.fig--sides .fig-once-body li > ol > li + li { margin-top: var(--ds-space-4); }
   .post-content:not(.guide-body) .fig.fig--arrows.fig--sides .fig-once-body li > ol > li + li::before { line-height: var(--ds-space-4); }
+  /* Smaller type, and a step's sentences run on under its name. */
+  .post-content:not(.guide-body) .fig.fig--arrows.fig--sides .fig-once-body > p,
+  .post-content:not(.guide-body) .fig.fig--arrows.fig--sides .fig-once-body li { font-size: var(--ds-fs-2); line-height: 1.35; }
+  .post-content:not(.guide-body) .fig.fig--arrows.fig--sides .fig-once-body blockquote { font-size: var(--ds-fs-3); line-height: 1.35; }
+  .post-content:not(.guide-body) .fig.fig--arrows.fig--sides .fig-once-body li > ol > li br ~ br { display: none; }
 }
 
 /* The result bar arrives with the rows. */

@@ -41,9 +41,6 @@ Here's how it got there. My agents open pull requests all day (a pull request is
 
 ---
 
-* **decide**\
-  one rule
-
 - **Merge helper**\
   `counted=yes`
 - **Merge bot**\
@@ -52,6 +49,11 @@ Here's how it got there. My agents open pull requests all day (a pull request is
   `counted=yes`
 - **Auto reviewer**\
   `counted=yes`
+
+↓
+
+* **decide**\
+  one rule
 
 ↓
 

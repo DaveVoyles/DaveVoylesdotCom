@@ -530,16 +530,6 @@ class StoryFigureTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("sides can only be", result.stdout + result.stderr)
 
-    def test_head_repeats_the_two_labels_just_above_the_cards(self):
-        body = '{{< once sides="bad-good" head="False path|Fix" >}}\nIntro.\n\n- One\n- Two\n{{< /once >}}\n'
-        result, html = story(body)
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertRegex(html, r'<p>Intro.</p>\s*<div class="fig-head" aria-hidden="true">'
-                               r'<span>False path</span><span>Fix</span></div><ul>')
-        result, _ = story(body.replace("False path|Fix", "Only one"))
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("head takes two names", result.stdout + result.stderr)
-
     def test_a_percentage_in_braces_draws_a_bar_and_leaves_no_braces(self):
         body = ('{{< once >}}\n- **Card**\\\n  16 of 17 {94%}\\\n  passed\n- Track {62-95%}\n'
                 '- Cap {1.8+98.1%}\n{{< /once >}}\n')

@@ -31,7 +31,9 @@ What the old pictures carried that the figures do not, or show another way:
   bar, filled 16 of 17 or 2 of 12); the text lines and the barred line of the checker
   picture; the pull request's grey text lines; the session dots of the cheap-plan moving
   picture.
-- Some role colours. The role words are there.
+- Some role colours. The role words are there. The merge tool's boxes have their old
+  colours, and its empty balance is an empty bar over a large `0` (the old picture had the
+  `0` and no word such as "left").
 - The empty chrome of two buttons cut off at the top of the token diagram.
 
 Role words the old pictures set as coloured capitals ("Verified", "Human", "Version A"
@@ -47,10 +49,9 @@ a sliver and bold italics is empty. See [the image playbook](../image-playbook.m
 
 On a phone the two cards of "Self-approve is not a second reviewer" and of the pasted-key
 picture stack: both texts are too long to read in two columns at 390px. Their captions say
-"left" and "right", so there a legend of the two names, "False path" and "Fix", sits above
-the cards, in that order. Those two words are repeated and are hidden from screen readers,
-which hear each card's own label. On the pasted-key picture, whose labels are only those
-two words, the cards' labels are then not shown, only read out.
+"left" and "right" and are unchanged; each card carries its own label, the false path
+first. To shorten the two long chain pictures (this one and "A sticky note is not a
+lock"), their type is smaller on a phone and a step's sentences run on under its name.
 
 The token diagram names a config folder, a bot account and a script. Those were already
 published in the picture; they are now text.
@@ -71,36 +72,34 @@ Post: `human-approval-merge-button`. Old list from the image.
 |---|---|
 | Self-approve is not a second reviewer | Self-approve is not a second reviewer |
 | ELI10: when a gate says wait for a human, the false path treats delay as a bug — or rephrases the same session as approval. The fix path packages a decision brief and pauses on irreversible carve-outs. | ELI10: when a gate says wait for a human, the false path treats delay as a bug, or rephrases the same session as approval. The fix path packages a decision brief and pauses on irreversible carve-outs. |
-| FALSE PATH — NEGOTIATE THE GATE | False path |
-| “I can unblock myself” | Fix |
-| Confidence rephrases the same session. Delay looks like a defect. | False path: negotiate the gate |
-| 1 Gate fires | "I can unblock myself" |
-| Irreversible action, ambiguous green, or missing human sign-off. | Confidence rephrases the same session. Delay looks like a defect. |
-| Force-push, secret, prod infra, external send — or unclear validation. | 1. Gate fires |
-| 2 Treat delay as a bug | Irreversible action, ambiguous green, or missing human sign-off. |
-| Retry until a check flaps green. Rephrase risk in confidence language. | Force-push, secret, prod infra, external send, or unclear validation. |
-| Or “approve itself” by calling the same chat a second reviewer. | 2. Treat delay as a bug |
-| 3 Proceed without a person | Retry until a check flaps green. Rephrase risk in confidence language. |
-| Merge / ship / send because the agent got tired of waiting. | Or "approve itself" by calling the same chat a second reviewer. |
-| Theater: instructions said “ask a human” — nothing blocked. | 3. Proceed without a person |
-| Question answered: “How do I keep moving without waiting?” | Merge / ship / send because the agent got tired of waiting. |
-| FIX — DECISION BRIEF + CARVE-OUTS | Theater: instructions said "ask a human", nothing blocked. |
-| Stop, package, wait | Question answered: "How do I keep moving without waiting?" |
-| Same gate. Different rule: irreversible always pauses; the human gets a brief, not a demand. | Fix: decision brief + carve-outs |
-| 1 Same gate fires | Stop, package, wait |
-| Still irreversible or ambiguous. Fluency unchanged. | Same gate. Different rule: irreversible always pauses; the human gets a brief, not a demand. |
-| The control is new — not a wish in the prompt. | 1. Same gate fires |
-| 2 Package a decision brief | Still irreversible or ambiguous. Fluency unchanged. |
-| Why it stopped, what it checked, what you must decide. | The control is new, not a wish in the prompt. |
-| Not a guilt trip. Not “approve myself as reviewer #2.” | 2. Package a decision brief |
-| 3 Human yes / no — carve-outs hold | Why it stopped, what it checked, what you must decide. |
-| Irreversible list always pauses. Routine work can still auto-merge after checks. | Not a guilt trip. Not "approve myself as reviewer #2." |
-| Delay is the control working, not a bug to route around. | 3. Human yes / no: carve-outs hold |
-| Question answered: “What does a person need to decide, and why?” | Irreversible list always pauses. Routine work can still auto-merge after checks. |
-| Stealable rule: if an agent can rephrase the same session into its own approval, you do not have a second reviewer — you have a mirror with CI cosplay. Decision briefs + irreversible carve-outs are the fix. | Delay is the control working, not a bug to route around. |
-| Mechanism diagram · davevoyles.com · Human approval: the merge button still matters · light canvas | Question answered: "What does a person need to decide, and why?" |
-|  | Stealable rule: if an agent can rephrase the same session into its own approval, you do not have a second reviewer: you have a mirror with CI cosplay. Decision briefs + irreversible carve-outs are the fix. |
-|  | Approving itself is the false path. A decision package, plus the pause list, is the fix. |
+| FALSE PATH — NEGOTIATE THE GATE | False path: negotiate the gate |
+| “I can unblock myself” | "I can unblock myself" |
+| Confidence rephrases the same session. Delay looks like a defect. | Confidence rephrases the same session. Delay looks like a defect. |
+| 1 Gate fires | 1. Gate fires |
+| Irreversible action, ambiguous green, or missing human sign-off. | Irreversible action, ambiguous green, or missing human sign-off. |
+| Force-push, secret, prod infra, external send — or unclear validation. | Force-push, secret, prod infra, external send, or unclear validation. |
+| 2 Treat delay as a bug | 2. Treat delay as a bug |
+| Retry until a check flaps green. Rephrase risk in confidence language. | Retry until a check flaps green. Rephrase risk in confidence language. |
+| Or “approve itself” by calling the same chat a second reviewer. | Or "approve itself" by calling the same chat a second reviewer. |
+| 3 Proceed without a person | 3. Proceed without a person |
+| Merge / ship / send because the agent got tired of waiting. | Merge / ship / send because the agent got tired of waiting. |
+| Theater: instructions said “ask a human” — nothing blocked. | Theater: instructions said "ask a human", nothing blocked. |
+| Question answered: “How do I keep moving without waiting?” | Question answered: "How do I keep moving without waiting?" |
+| FIX — DECISION BRIEF + CARVE-OUTS | Fix: decision brief + carve-outs |
+| Stop, package, wait | Stop, package, wait |
+| Same gate. Different rule: irreversible always pauses; the human gets a brief, not a demand. | Same gate. Different rule: irreversible always pauses; the human gets a brief, not a demand. |
+| 1 Same gate fires | 1. Same gate fires |
+| Still irreversible or ambiguous. Fluency unchanged. | Still irreversible or ambiguous. Fluency unchanged. |
+| The control is new — not a wish in the prompt. | The control is new, not a wish in the prompt. |
+| 2 Package a decision brief | 2. Package a decision brief |
+| Why it stopped, what it checked, what you must decide. | Why it stopped, what it checked, what you must decide. |
+| Not a guilt trip. Not “approve myself as reviewer #2.” | Not a guilt trip. Not "approve myself as reviewer #2." |
+| 3 Human yes / no — carve-outs hold | 3. Human yes / no: carve-outs hold |
+| Irreversible list always pauses. Routine work can still auto-merge after checks. | Irreversible list always pauses. Routine work can still auto-merge after checks. |
+| Delay is the control working, not a bug to route around. | Delay is the control working, not a bug to route around. |
+| Question answered: “What does a person need to decide, and why?” | Question answered: "What does a person need to decide, and why?" |
+| Stealable rule: if an agent can rephrase the same session into its own approval, you do not have a second reviewer — you have a mirror with CI cosplay. Decision briefs + irreversible carve-outs are the fix. | Stealable rule: if an agent can rephrase the same session into its own approval, you do not have a second reviewer: you have a mirror with CI cosplay. Decision briefs + irreversible carve-outs are the fix. |
+| Mechanism diagram · davevoyles.com · Human approval: the merge button still matters · light canvas | Approving itself is the false path. A decision package, plus the pause list, is the fix. |
 
 Missing: button, canvas, com, davevoyles, diagram, light, matters, mechanism. New: approving, pause, plus.
 
@@ -255,22 +254,20 @@ Post: `dont-paste-your-github-key-in-chat`. Old list from the image.
 | Magazine beat: chat log as key ring vs broker | Magazine beat: chat log as key ring vs broker |
 | Editorial poster energy — same teaching as the ELI10 flow, fewer steps, bigger contrast. | Editorial poster energy: same teaching as the ELI10 flow, fewer steps, bigger contrast. |
 | FALSE PATH | False path |
-| Paste a PAT | Fix |
-| Keep it secret | False path |
-| Long-lived personal access token in the chat transcript. Tomorrow the log still unlocks GitHub. Nobody revoked it, because the log did not look like a key ring. | Paste a PAT |
-| Key in chat forever | Keep it secret |
-| Still works tomorrow | Long-lived personal access token in the chat transcript. Tomorrow the log still unlocks GitHub. Nobody revoked it, because the log did not look like a key ring. |
-| Log = key ring | Key in chat forever |
-| FIX | Still works tomorrow |
-| Broker hands \~1h token | Log = key ring |
-| Agent asks. Broker grants or denies in code. Audit records the decision — never the secret. Personal login still opens the pull request. | Fix |
-| Short-lived only | Broker hands \~1h token |
-| Audit without secret | Agent asks. Broker grants or denies in code. Audit records the decision, never the secret. Personal login still opens the pull request. |
-| Two lanes | Short-lived only |
-| Stealable rule: agents ask a broker for a short-lived token. They do not get a personal access token in chat. | Audit without secret |
-| Editorial variant · davevoyles.com · github-tokens-pat-paste-vs-broker · Dave whitespace fix | Two lanes |
-|  | Stealable rule: agents ask a broker for a short-lived token. They do not get a personal access token in chat. |
-|  | Paste forever is the false path. A broker and a short-lived token are the fix. |
+| Paste a PAT | Paste a PAT |
+| Keep it secret | Keep it secret |
+| Long-lived personal access token in the chat transcript. Tomorrow the log still unlocks GitHub. Nobody revoked it, because the log did not look like a key ring. | Long-lived personal access token in the chat transcript. Tomorrow the log still unlocks GitHub. Nobody revoked it, because the log did not look like a key ring. |
+| Key in chat forever | Key in chat forever |
+| Still works tomorrow | Still works tomorrow |
+| Log = key ring | Log = key ring |
+| FIX | Fix |
+| Broker hands \~1h token | Broker hands \~1h token |
+| Agent asks. Broker grants or denies in code. Audit records the decision — never the secret. Personal login still opens the pull request. | Agent asks. Broker grants or denies in code. Audit records the decision, never the secret. Personal login still opens the pull request. |
+| Short-lived only | Short-lived only |
+| Audit without secret | Audit without secret |
+| Two lanes | Two lanes |
+| Stealable rule: agents ask a broker for a short-lived token. They do not get a personal access token in chat. | Stealable rule: agents ask a broker for a short-lived token. They do not get a personal access token in chat. |
+| Editorial variant · davevoyles.com · github-tokens-pat-paste-vs-broker · Dave whitespace fix | Paste forever is the false path. A broker and a short-lived token are the fix. |
 
 Missing: com, dave, davevoyles, tokens, variant, whitespace. New: and, are, is.
 
@@ -456,20 +453,22 @@ Post: `one-rule-eight-copies`. Old list from the frames of the moving picture.
 | PARSER no | Auto reviewer |
 | PARSER yes | starts a review |
 | PARSER ? | Parser: ? |
-| PULL REQUEST | decide |
-| decide | one rule |
-| one rule | Merge helper |
+| PULL REQUEST | Merge helper |
+| decide | counted=yes |
+| one rule | Merge bot |
 | counted=yes | counted=yes |
-|  | Merge bot |
-|  | counted=yes |
 |  | Audit |
 |  | counted=yes |
 |  | Auto reviewer |
 |  | counted=yes |
 |  | ↓ |
+|  | decide |
+|  | one rule |
+|  | ↓ |
 |  | Pull request |
 
-The four parser answers are struck through: the one rule replaced them.
+The four parser answers are struck through: the one rule replaced them. As the old picture
+drew it, the four tools come to "decide" and then on to the pull request.
 
 Missing: none. New: none.
 

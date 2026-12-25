@@ -293,7 +293,7 @@ numbered ones; a bulleted run after them gets none. `tint="score"` puts one
 bar, split 13, 4 and 6 of 23, above three cards. `tint="meter"` draws a
 meter under each nested row: full, low for a row written in italics, empty
 for one in bold italics. The first meter in a card is amber and the second
-teal; in a pair of cards with role colours, each card's meters take its own.
+teal; in a pair of cards with role colours, every meter is teal.
 `across="true"` puts short cards side by side when there is room.
 Number a list only when the old picture had an order. Each option has a
 test in `scripts/tests/test_layouts.py`; a new one needs its own.
@@ -301,22 +301,24 @@ test in `scripts/tests/test_layouts.py`; a new one needs its own.
 **Direction.** `tint="chain"` draws arrows from each card of a numbered
 list to the next, and on to a list after it, with no numbers.
 `tint="fork"` is `arrows` whose chain ends in two boxes side by side: a
-bulleted list right after the numbered one.
+bulleted list right after the numbered one. Its box colours are those of
+`the-budget-everyone-shared`'s merge tool, by position, and a `{0%}` bar
+there is an empty balance with a large bold figure under it.
 
 **A bad one and a good one.** `sides="bad-good"` (or `"good-bad"`) gives
 the first list's two cards the blocked and verified borders. Write each
-card's first line in italics; it becomes the card's label. Add
-`head="False path|Fix"` when words around the figure say "left" and
-"right": below 640px, where the cards stack, a legend of the two names
-sits above them, and a `poster` card's own label is then read out but not
-shown. `sides` works with any `tint`. With `arrows` the labels are
-sentences, so they are not set in capitals.
+card's first line in italics; it becomes the card's label. Below 640px
+the cards stack and each keeps its own label. `sides` works with any
+`tint`. With `arrows` the labels are sentences, so they are not set in
+capitals, and on a phone the type is smaller and a step's sentences run on
+under its name.
 
 **A card with a role.** End a card's first line with `{verified}`,
 `{human}`, `{agent}`, `{review}`, `{blocked}` or `{infra}` to border the
 card in that colour. A plain first line also becomes its label, in
 capitals; a bold one stays a heading. The words must say the role or the
-state, so colour is never the only signal.
+state, so colour is never the only signal. Of two such cards side by side,
+a second one that holds a list gets the wider column (not with `meter`).
 
 **Numbers you can see.** In the body, `{94%}` draws a bar that full,
 `{62-95%}` a bar filled from 62 to 95, and `{1.8+98.1%}` a bar in two

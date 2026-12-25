@@ -30,7 +30,7 @@ Picture the last minutes of a session. The robot’s short-lived token died. Git
 
 If a key matters, the agent does not get to see the long one.
 
-{{< once title="Magazine beat: chat log as key ring vs broker" tint="poster" sides="bad-good" head="False path|Fix" >}}
+{{< once title="Magazine beat: chat log as key ring vs broker" tint="poster" sides="bad-good" >}}
 Editorial poster energy: same teaching as the ELI10 flow, fewer steps, bigger contrast.
 
 - *False path*\

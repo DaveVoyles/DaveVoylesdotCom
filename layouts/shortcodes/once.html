@@ -16,8 +16,7 @@
   cards big headlines and pills; "parser", "desk", "wallets", "lanes", "burst",
   "drain" and "timeline" each draw one story picture.
   sides="bad-good" or "good-bad" colours the first list's two cards, and a
-  card's italic first line is its label. head="Left|Right" repeats the two
-  labels above the cards while they are stacked.
+  card's italic first line is its label.
   across="true" puts the cards side by side when there is room.
 
   In the body, {60%} draws a bar that full, {20-60%} a bar filled from 20 to 60,
@@ -42,12 +41,6 @@
 {{- $html = replaceRE `<li>(\s*<p>)?(<strong>[^<]*</strong>)\s*\{(verified|human|agent|review|blocked|infra)\}` `<li class="fig-role" style="--ds-role:var(--ds-${3})">${1}${2}` $html -}}
 {{- $html = replaceRE `<li>(\s*<p>)?([^<>{}]+?)\s*\{(verified|human|agent|review|blocked|infra)\}(?:<br\s*/?>)?` `<li class="fig-role" style="--ds-role:var(--ds-${3})">${1}<span class="fig-tag">${2}</span>` $html -}}
 {{- $html = replaceRE `(<code>~/[^<]*?)(/[^/<]*</code>)` `${1}<wbr>${2}` $html -}}
-{{- with .Get "head" -}}
-  {{- $names := split . "|" -}}
-  {{- if ne (len $names) 2 -}}{{- errorf "once: head takes two names, \"Left|Right\", at %s" $.Position -}}{{- end -}}
-  {{- $row := printf `<div class="fig-head" aria-hidden="true"><span>%s</span><span>%s</span></div>` (htmlEscape (index $names 0)) (htmlEscape (index $names 1)) -}}
-  {{- $html = replaceRE `<ul>` (printf "%s<ul>" $row) $html 1 -}}
-{{- end -}}
 <figure class="fig fig--once{{ with $tint }} fig--{{ . }}{{ end }}{{ with $sides }} fig--sides fig--{{ . }}{{ end }}{{ if eq (.Get "across") "true" }} fig--across{{ end }}" data-once>
 {{- with .Get "title" }}
 <figcaption>{{ . }}</figcaption>
