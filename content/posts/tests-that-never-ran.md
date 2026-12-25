@@ -25,7 +25,25 @@ Picture a building inspector who walks the halls with a clipboard, ticks every r
 
 <!-- figure: primary (D1), scheduled green path vs unscheduled failing case trapped off the board; comparison fork; Field Notes lane -->
 
-![A green CI board labeled All green beside a sealed Unscheduled folder with a failing, unseen test ticket inside, marked Not on the list](/images/posts/tests-that-never-ran-scheduled-vs-not.png "The board showed every scheduled check passing. The failing case sat in a file that was not on the list. (CI is the automatic check that runs when you propose a change.)")
+{{< once title="The board can be quiet while a case fails off it." >}}
+Listed checks pass. The unscheduled ticket never joins them.
+
+- **CI board**\
+  **All green**
+    - lint: pass
+    - types: pass
+    - unit: pass
+    - build: pass
+- **Unscheduled**\
+  **Red inside**
+    - **test**\
+      failing, unseen
+    - sealed
+
+**Not on the list**
+
+> The board showed every scheduled check passing. The failing case sat in a file that was not on the list. (CI is the automatic check that runs when you propose a change.)
+{{< /once >}}
 
 ## The file nobody had put on the clipboard
 
@@ -52,7 +70,20 @@ That same afternoon, the groups of tests that had never been on the list were co
 
 <!-- figure: cadence (D2), break shape: mixed file → whole file omitted → stale aspect red unseen; fix spine: pure case alone on schedule → expectation reads fixture → CI sees red then green; Field Notes lane -->
 
-![Broken path: Mixed file, Omit whole, Stale aspect. Fix path: Pure alone, Read fixture, CI sees it](/images/posts/tests-that-never-ran-fix-spine.png "The fix pulled the light test out of the mixed file, pointed it at the real sample project, and put it on the list where the checks can see it. (A fixture is the small stand-in project the tests use.)")
+{{< once title="The omit hid a stale aspect. A pure case made CI see it." >}}
+Skip the mixed file. Schedule the case that can read its fixture.
+
+- **Broken path**
+    1. Mixed file
+    2. Omit whole
+    3. Stale aspect
+- **Fix path**
+    1. Pure alone
+    2. Read fixture
+    3. CI sees it
+
+> The fix pulled the light test out of the mixed file, pointed it at the real sample project, and put it on the list where the checks can see it. (A fixture is the small stand-in project the tests use.)
+{{< /once >}}
 
 ## Put the cheap test on the list by itself
 
@@ -71,7 +102,18 @@ None of that touched the mixed file. As far as the checks were concerned, that f
 
 ## How to find the next basement
 
-![Rooms on a clipboard each have a tick. One dark room, the mixed file, was never written down, so a light test inside it had no tick.](/images/posts/tests-that-never-ran-clipboard.svg)
+{{< once title="The clipboard" >}}
+Ticked rooms were written down.
+
+- **On the list**
+    - Tick: Room
+    - Tick: Room
+    - Tick: Room
+    - Written down.
+- **Off the list**
+    - Mixed file
+    - Unlisted
+{{< /once >}}
 
 *Rooms on the clipboard get a tick. The mixed file was never written down.*
 

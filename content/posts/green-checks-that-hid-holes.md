@@ -28,7 +28,26 @@ The pattern worth keeping is not "write more tests." It is honest gates. Plant a
 
 If you get this wrong, you buy false confidence. Teams stop looking. Executives read green CI as readiness and schedule the next feature. Implementers learn not to trust the dashboard. The hole stays open while the system looks operated.
 
-![A green badge beside a hole on the home network that the checks never looked at.](/images/posts/green-suites-that-hid-holes-green-vs-hole.png)
+{{< once title="Green badge vs unchecked LAN hole (ELI10)" >}}
+Left: teal PASS on a gray box while a coral hatch stays open. Right: planted failure names the phase.
+
+- **False path**\
+  **Comforting green**\
+  Suite tests the happy spelling. Badge stays teal.
+    - Teal PASS sticker on the closed gray box\
+      ↓ suite never asked the hard bind form
+    - Gray infra: listener on the LAN\
+      ↓ OS still accepts bind-all
+    - Coral LAN hatch open behind the box
+- **Fix**\
+  **Planted failure**\
+  A deliberate bad case must go red and name the phase.
+    - Amber gate: plant a bind-all / swallowed return\
+      ↓ must go coral and name the phase
+    - Coral: phase named (bind helper / smoke phase)\
+      ↓ only then may the real suite go teal
+    - Teal only after the planted case failed honestly
+{{< /once >}}
 
 *Green can mean "we never asked." Plant a failure that must go red and name the step. If it stays green, the check is decoration.*
 
@@ -52,7 +71,24 @@ The same theme, in other corners. Jobs that waited forever for a machine that wa
 
 No private repo URLs, runner ids, or invented uptime hours here — just the failure mode and the design rule.
 
-![Each false green, and the fix that makes the next green mean something.](/images/posts/green-suites-that-hid-holes-failure-modes.png)
+{{< once title="Failure modes: coral false path, teal fix" tint="fix" >}}
+Seven named lies. Night-console only on the fail-closed missing-as-pass row.
+
+1. - **Coral false path:** Green while bind-all: self-test only tries localhost
+   - **Teal fix:** Shared helper + dangerous-spelling fixtures
+2. - **Coral false path:** Phase split that cannot go red: helpers swallow return 1
+   - **Teal fix:** Raise + planted-failure gate that names the phase
+3. - **Coral false path:** Queued forever: labels match no online runner
+   - **Teal fix:** Allowlist; loud skip when unverifiable
+4. - **Coral false path:** *Missing-as-pass closeout: no preflight, still push*
+   - **Teal fix:** Missing = blocked; explicit WIP flag only
+5. - **Coral false path:** LaunchAgent ghost path: plist aims at a deleted checkout
+   - **Teal fix:** Enumerate plist paths; fail on missing targets
+6. - **Coral false path:** Sweeper blind to worktrees: assumes .git is a directory
+   - **Teal fix:** Lock on the shared git dir
+7. - **Coral false path:** PASS that checked nothing: PASS (0/2)
+   - **Teal fix:** PASS requires verification; else SKIP or red
+{{< /once >}}
 
 *Each of those is a false green. Each fix is the pairing that makes the next green mean something.*
 
@@ -74,7 +110,24 @@ Closeouts that run themselves, machines you host yourself, and scheduled jobs th
 | A missing pre-check means continue | A closeout that looks finished | Unfinished work on the shared copy |
 | A planted failure, and missing means stop | A red and a green you can trust | A little more ceremony, and it is worth it |
 
-![A planted failure you can trust, set against a green that only feels comforting.](/images/posts/green-suites-that-hid-holes-decision.png)
+{{< once title="Decision: planted failure and fail-closed (ELI10)" >}}
+Teal only if the planted case went coral and named the phase. Missing script is coral, never teal by default.
+
+**Amber review: did we plant failure, and did that case go red with a named phase?**
+
+- **Planted and named**\
+  **Honest gate**\
+  Planted bind-all / swallowed return went coral. Report names the phase.\
+  **Teal: suite may PASS**
+- **Planted but still green**\
+  **Theater**\
+  PASS still prints. Assertion counts match. Helpers swallowed return 1.\
+  **Coral: gate is a costume**
+- **Missing script / preflight**\
+  **Fail-closed**\
+  Gray empty cubby. No file is not a passed gate. WIP only with an explicit flag.\
+  **Coral: never teal by default**
+{{< /once >}}
 
 *A comforting green optimizes for a quiet dashboard. A planted failure, where missing means stop, optimizes for a red you can trust.*
 
@@ -84,13 +137,47 @@ The gates ask narrow questions. Did the helper reject a form that listens on eve
 
 The operating system notices a dead process. It does not notice a stale path written inside a scheduled job. GitHub leaves the job waiting when no machine claims it. A group of tests stays green if it never tries the dangerous form of the listen address. The gates exist to check the pairings the machines will not check for you.
 
-![People, automation, the machines, and the checks that ask the hard questions.](/images/posts/green-suites-that-hid-holes-system-model.png)
+{{< once title="System model: humans, agents, infra, honesty gates" >}}
+OS notices a dead process. It does not notice stale pairings. Gates check what infra will not.
+
+- **Human**\
+  **Merges and installs**\
+  Workflows, LaunchAgent plists, dashboards. Blue reads green as readiness.
+- **Agent**\
+  **Smokes and closeouts**\
+  Purple automation runs suites, sweepers, planted-failure gates.
+- **Infra**\
+  **Interfaces, launchd, runners, LAN**\
+  Gray and indifferent to badge color. Bind-all still binds. Unmatched jobs stay queued.
+
+* **Amber: bind helper**\
+  Coral if bind-all accepted\
+  Teal if dangerous spellings rejected
+* **Amber: planted phase**\
+  Coral until the report names it\
+  Teal after named red
+* **Amber: runner labels**\
+  Coral / skip if none online\
+  Teal if every label maps
+* **Amber: plist + preflight**\
+  Coral on missing / worktree path\
+  Teal when path real and present
+{{< /once >}}
 
 *People and automation both depend on the same checks: where the service listens, whether a machine is online, whether the scheduled-job path is real, and whether the pre-ship list passed. The operating system will not check those pairings for you.*
 
 ## Three questions for a green dashboard
 
-![Three questions for a green dashboard: did a planted failure turn it red, does a missing check count as a pass, and does every job have a machine that is online?](/images/posts/green-checks-three-questions.svg)
+{{< once title="Three questions" >}}
+A green dashboard still has to answer.
+
+- **Ask · 1**\
+  Did a planted failure turn it red?
+- **Ask · 2**\
+  Does a missing check count as a pass?
+- **Ask · 3**\
+  Does every job have a machine that is online?
+{{< /once >}}
 
 *In plain words: if a planted failure does not turn the board red, if a missing check counts as a pass, or if a job has no machine that is on, the green is not news.*
 
