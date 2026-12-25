@@ -143,5 +143,3 @@ build time from each post’s `date` — Live once that day has passed,
 Scheduled until then. No hand-maintained labels.
 
 {{< series-schedule >}}
-
-Parts ship on their scheduled `date` (auto-publish: `draft = false` + daily rebuild). Operator schedule (slugs + dates): [`docs/series/agent-production-system.md`](https://github.com/DaveVoyles/DaveVoylesdotCom/blob/main/docs/series/agent-production-system.md).
