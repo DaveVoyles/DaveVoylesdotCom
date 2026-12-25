@@ -1,0 +1,87 @@
+/*
+ * The stops' signature scenes (plan 0009 D18, docs/scenes.md): the stage, the
+ * drawing's colours and the lite motion. A stop's page or guide sets --ds-stop,
+ * --ds-stop-text and --ds-stop-tint.
+ */
+
+/* The pause button lies over the bottom right of the picture, which each drawing
+   leaves clear (its viewBox), so the box takes no extra room. */
+.stop-scene {
+  position: relative;
+  overflow: hidden; /* the canvas is square-cornered */
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-stop-tint);
+}
+.stop-scene > .scene-art { position: relative; inset: auto; aspect-ratio: 16 / 9; }
+.stop-scene > .motion-btn { bottom: var(--ds-space-2); right: var(--ds-space-2); }
+.guide > .stop-scene { margin-bottom: var(--ds-space-5); }
+
+.stop-scene > .scene-art > span,
+.stop-scene > .scene-art > span > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+
+/* the drawing only: the pause button's icon is an svg in the same box */
+.stop-scene .scene-art svg { stroke: var(--ds-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.stop-scene .sc-w { fill: var(--ds-surface); }
+.stop-scene .sc-a { fill: var(--ds-stop); }
+.stop-scene .sc-s { fill: var(--ds-stop-text); }
+.stop-scene .sc-k { fill: var(--ds-ink); }
+.stop-scene .sc-fold { fill: var(--ds-stop); fill-opacity: 0.3; stroke: none; }
+.stop-scene .sc-line { fill: none; }
+.stop-scene .sc-light { fill: none; stroke: var(--ds-surface); }
+.stop-scene .sc-road { fill: none; stroke-opacity: 0.16; }
+.stop-scene .sc-route { fill: none; stroke: var(--ds-stop-text); stroke-width: 4; stroke-dasharray: 1 9; }
+.stop-scene .sc-ring { fill: none; stroke: var(--ds-stop-text); }
+.stop-scene .sc-tick { fill: none; stroke: var(--ds-stop-text); stroke-width: 4; }
+.stop-scene .sc-band { fill: var(--ds-stop); fill-opacity: 0.16; stroke: none; }
+.stop-scene .sc-shade { fill: var(--ds-stop-text); fill-opacity: 0.16; stroke: none; }
+.scene-art--brief .sc-route { stroke-width: 6; stroke-dasharray: 10 9; }
+/* at rest the ring reads as a stray oval, so only the motion shows it */
+.scene-art--brief > .l-ring { opacity: 0; }
+
+/* lite: only the layers' transforms and opacity move. The percentages are shares
+   of each drawing's viewBox. */
+.scene-art--meet[data-scene-level="lite"] .l-sparks { animation: scene-float 4s ease-in-out infinite alternate; }
+.scene-art--meet[data-scene-level="lite"] .l-board-1 { transform-origin: 50% 17.8%; animation: scene-sway 3s ease-in-out infinite alternate; }
+.scene-art--meet[data-scene-level="lite"] .l-board-2 { transform-origin: 50% 36.5%; animation: scene-sway 3.6s ease-in-out -1.8s infinite alternate-reverse; }
+.scene-art--meet[data-scene-level="lite"] .l-board-3 { transform-origin: 50% 53.3%; animation: scene-sway 2.6s ease-in-out -0.9s infinite alternate; }
+
+/* the map itself holds still, so the walker stays on its route; the delay starts
+   the walker half way, where the picture at rest has it */
+.scene-art--brief[data-scene-level="lite"] .l-walker { animation: scene-walk 5s linear -2.5s infinite; }
+.scene-art--brief[data-scene-level="lite"] .l-pin { animation: scene-hop 1.6s ease-in-out infinite alternate; }
+.scene-art--brief[data-scene-level="lite"] .l-ring { transform-origin: 64.9% 32.2%; animation: scene-ring 1.6s ease-out infinite; }
+
+/* after the shorthands above and more specific than them, or they reset it */
+.stop-scene > .scene-art[data-scene-level="lite"][data-scene-state] > span { animation-play-state: paused; }
+.stop-scene > .scene-art[data-scene-level="lite"][data-scene-state="playing"] > span { animation-play-state: running; }
+
+@keyframes scene-float {
+  from { transform: translate(-2%, -3%); }
+  to { transform: translate(2%, 4%); }
+}
+
+@keyframes scene-sway {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
+}
+
+/* the dot follows the route from end to end, counted from half way */
+@keyframes scene-walk {
+  0% { transform: translate(-16.5%, 8.5%); opacity: 0; }
+  8% { opacity: 1; }
+  25% { transform: translate(-8%, 3.2%); }
+  50% { transform: translate(0, 0); }
+  75% { transform: translate(6%, -13.5%); }
+  92% { opacity: 1; }
+  100% { transform: translate(16%, -17%); opacity: 0; }
+}
+
+@keyframes scene-hop {
+  from { transform: translateY(0); }
+  to { transform: translateY(-4%); }
+}
+
+@keyframes scene-ring {
+  from { transform: scale(0.4); opacity: 1; }
+  to { transform: scale(1.5); opacity: 0; }
+}
