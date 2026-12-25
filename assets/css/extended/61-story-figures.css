@@ -49,6 +49,23 @@
 .post-content:not(.guide-body) .fig--rows .fig-once-body li li:nth-child(2) { border-color: var(--ds-infra); }
 .post-content:not(.guide-body) .fig--rows .fig-once-body li li:nth-child(3) { border-color: var(--ds-verified); }
 
+/* tint="fix": a fault and its fix to a card, in the blocked and verified role
+   colours. A fault written in italics is the one row drawn on ink. */
+.post-content:not(.guide-body) .fig--fix .fig-once-body li > ul { padding: 0; }
+.post-content:not(.guide-body) .fig--fix .fig-once-body li li {
+  list-style-type: "";
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: 2px solid var(--ds-blocked);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+}
+.post-content:not(.guide-body) .fig--fix .fig-once-body li li:nth-child(2) { border-color: var(--ds-verified); }
+.post-content:not(.guide-body) .fig--fix .fig-once-body li li:has(> em) {
+  background: var(--ds-ink);
+  color: var(--ds-canvas);
+}
+.post-content:not(.guide-body) .fig--fix .fig-once-body li li:has(> em) strong { color: inherit; }
+
 /* The result bar arrives with the rows. */
 @media screen {
   .post-content .fig--once.is-waiting .fig-once-body > blockquote { opacity: 0; }

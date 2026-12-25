@@ -51,7 +51,27 @@ Back to that install. A session could pull the latest guards and drop them onto 
 
 The fix is the one you'd want in a factory. Before anything becomes the new standard, the install stages it and runs a short self-test that the guard can't fake. If the test fails or times out, the whole install is refused and the previous good copy stays put. The install script doesn't get to wave the test through by sounding sure, which is the same shape as the check that must pass.
 
-![A new guard faces a short self-test it cannot fake. Passed, the new copy becomes the floor. Failed or timed out, the old copy stays.](/images/posts/prove-hook-before-floor-prove-then-promote.svg "Passed, the new copy becomes the floor. Failed or timed out, the old copy stays.")
+{{< once title="Prove the guard, then promote it" >}}
+A failed test keeps the old copy.
+
+1. **Agent**\
+   New guard
+2. **Review**\
+   Short self-test\
+   The guard cannot fake it
+
+**Two ways out**
+
+- **Verified · passed**\
+  New copy becomes the floor\
+  This is the copy that runs
+- **Blocked**\
+  Failed or timed out\
+  Old copy stays\
+  The install is refused
+
+> Passed, the new copy becomes the floor. Failed or timed out, the old copy stays.
+{{< /once >}}
 
 Don't replace a working control with an unproven one.
 
