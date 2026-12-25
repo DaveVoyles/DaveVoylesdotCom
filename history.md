@@ -1,5 +1,6 @@
 # History
 
+- 2026-12-25: [Claude MBP-2] Issue 369: 18 figures on the stop 6 and 7 story posts now show the colours, sides and shapes their words name, no sentence or caption changed (docs/design/0009-369-figures.md).
 - 2026-12-25: [Claude MBP-2] Published the stop 4 guide, "Equip Your Agent" (plan 0009 card D14), dated today, on Dave's go ("Publish stop 4 and stop 8."): guide layout with a toggle and two steppers, one with a switch, three fold-outs, in-your-tool and try-it boxes, and a drawn toolbox cover; docs/claim-safe-facts.md gains the skills-library count. On his word the guide keeps "Your move" as its closing heading and is exempt from the voice check's final-heading rule, that rule only, with the reason in its front matter.
 - 2026-12-25: [Claude MBP-2] Plan 0009 D31 (issue 323): stop 8 story pictures redrawn as figures, with the colours, sides and shapes their words name drawn.
 - 2026-12-25: [Claude MBP-2] Removed the "part N" and "Previous" sentences from four posts (human approval, where my agents live, what Xbox taught me, claim safety) on Dave's word ("Change nothing else in them"); logged in docs/design/0009-removed-captions.md.

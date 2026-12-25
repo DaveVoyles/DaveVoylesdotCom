@@ -28,25 +28,32 @@ The pattern worth keeping is not "write more tests." It is honest gates. Plant a
 
 If you get this wrong, you buy false confidence. Teams stop looking. Executives read green CI as readiness and schedule the next feature. Implementers learn not to trust the dashboard. The hole stays open while the system looks operated.
 
-{{< once title="Green badge vs unchecked LAN hole (ELI10)" >}}
+{{< once title="Green badge vs unchecked LAN hole (ELI10)" sides="bad-good" pair="true" >}}
 Left: teal PASS on a gray box while a coral hatch stays open. Right: planted failure names the phase.
 
 - **False path**\
   **Comforting green**\
-  Suite tests the happy spelling. Badge stays teal.
-    - Teal PASS sticker on the closed gray box\
+  Suite tests the happy spelling. Badge stays teal.\
+  {art lan-hatch}
+    - {verified}\
+      Teal PASS sticker on the closed gray box\
       ↓ suite never asked the hard bind form
-    - Gray infra: listener on the LAN\
+    - {infra}\
+      Gray infra: listener on the LAN\
       ↓ OS still accepts bind-all
-    - Coral LAN hatch open behind the box
+    - {blocked}\
+      Coral LAN hatch open behind the box
 - **Fix**\
   **Planted failure**\
   A deliberate bad case must go red and name the phase.
-    - Amber gate: plant a bind-all / swallowed return\
+    - {review}\
+      Amber gate: plant a bind-all / swallowed return\
       ↓ must go coral and name the phase
-    - Coral: phase named (bind helper / smoke phase)\
+    - {blocked}\
+      Coral: phase named (bind helper / smoke phase)\
       ↓ only then may the real suite go teal
-    - Teal only after the planted case failed honestly
+    - {verified}\
+      Teal only after the planted case failed honestly
 {{< /once >}}
 
 *Green can mean "we never asked." Plant a failure that must go red and name the step. If it stays green, the check is decoration.*
@@ -113,20 +120,21 @@ Closeouts that run themselves, machines you host yourself, and scheduled jobs th
 {{< once title="Decision: planted failure and fail-closed (ELI10)" >}}
 Teal only if the planted case went coral and named the phase. Missing script is coral, never teal by default.
 
+{review}\
 **Amber review: did we plant failure, and did that case go red with a named phase?**
 
-- **Planted and named**\
+- **Planted and named** {verified}\
   **Honest gate**\
   Planted bind-all / swallowed return went coral. Report names the phase.\
-  **Teal: suite may PASS**
-- **Planted but still green**\
+  **Teal: suite may PASS** {verified}
+- **Planted but still green** {blocked}\
   **Theater**\
   PASS still prints. Assertion counts match. Helpers swallowed return 1.\
-  **Coral: gate is a costume**
-- **Missing script / preflight**\
+  **Coral: gate is a costume** {blocked}
+- **Missing script / preflight** {infra}\
   **Fail-closed**\
-  Gray empty cubby. No file is not a passed gate. WIP only with an explicit flag.\
-  **Coral: never teal by default**
+  {art cubby} Gray empty cubby. No file is not a passed gate. WIP only with an explicit flag.\
+  **Coral: never teal by default** {blocked}
 {{< /once >}}
 
 *A comforting green optimizes for a quiet dashboard. A planted failure, where missing means stop, optimizes for a red you can trust.*
@@ -150,18 +158,26 @@ OS notices a dead process. It does not notice stale pairings. Gates check what i
   **Interfaces, launchd, runners, LAN**\
   Gray and indifferent to badge color. Bind-all still binds. Unmatched jobs stay queued.
 
-* **Amber: bind helper**\
-  Coral if bind-all accepted\
-  Teal if dangerous spellings rejected
-* **Amber: planted phase**\
-  Coral until the report names it\
-  Teal after named red
-* **Amber: runner labels**\
-  Coral / skip if none online\
-  Teal if every label maps
-* **Amber: plist + preflight**\
-  Coral on missing / worktree path\
-  Teal when path real and present
+* **Amber: bind helper** {review}
+    - {blocked}\
+      Coral if bind-all accepted
+    - {verified}\
+      Teal if dangerous spellings rejected
+* **Amber: planted phase** {review}
+    - {blocked}\
+      Coral until the report names it
+    - {verified}\
+      Teal after named red
+* **Amber: runner labels** {review}
+    - {blocked}\
+      Coral / skip if none online
+    - {verified}\
+      Teal if every label maps
+* **Amber: plist + preflight** {review}
+    - {blocked}\
+      Coral on missing / worktree path
+    - {verified}\
+      Teal when path real and present
 {{< /once >}}
 
 *People and automation both depend on the same checks: where the service listens, whether a machine is online, whether the scheduled-job path is real, and whether the pre-ship list passed. The operating system will not check those pairings for you.*
@@ -169,10 +185,10 @@ OS notices a dead process. It does not notice stale pairings. Gates check what i
 ## Three questions for a green dashboard
 
 {{< once title="Three questions" >}}
-A green dashboard still has to answer.
+A *green* {verified} dashboard still has to answer.
 
 - **Ask · 1**\
-  Did a planted failure turn it red?
+  Did a planted failure turn it *red* {blocked}?
 - **Ask · 2**\
   Does a missing check count as a pass?
 - **Ask · 3**\

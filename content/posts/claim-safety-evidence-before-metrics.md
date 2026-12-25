@@ -41,7 +41,7 @@ The collision usually looks like this:
 
 None of that needs a bad person. It needs a system that wants to sound done. If your agents can publish, this has to be a gate, not a preference you can skip on a Friday.
 
-{{< once title="Sounds finished is not a ship decision" >}}
+{{< once title="Sounds finished is not a ship decision" pair="true" >}}
 ELI10: a fluent draft can invent a round win. The false path ships on confidence. The fix path runs the same draft through an allowlist gate: evidence before metrics.
 
 - **False path: ship the shine**\

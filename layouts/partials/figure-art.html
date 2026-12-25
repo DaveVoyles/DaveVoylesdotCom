@@ -6,7 +6,12 @@
 */ -}}
 {{- $branches := `<path class="main" d="M60 230H340"/><path class="branch" d="M100 230C108 340 130 390 180 390H340M190 390C200 490 215 550 240 550H340"/><path class="way" d="M270 390C290 335 305 285 310 230M301 244l9-14 4 16"/>` -}}
 {{- $commits := `<g class="dot"><circle cx="100" cy="230" r="9"/><circle cx="205" cy="230" r="9"/><circle cx="310" cy="230" r="9"/><circle cx="190" cy="390" r="9"/><circle cx="270" cy="390" r="9"/><circle cx="320" cy="390" r="9"/><circle cx="270" cy="550" r="9"/><circle cx="320" cy="550" r="9"/></g>` -}}
+{{- $mapRow := `<rect class="ink" x="2" y="2" width="266" height="40" rx="4"/><rect class="ink" x="12" y="10" width="24" height="24" rx="3"/><rect class="bar" x="48" y="14" width="36" height="16" rx="3"/><rect class="bar" x="90" y="14" width="36" height="16" rx="3"/><rect class="bar" x="132" y="14" width="36" height="16" rx="3"/>` -}}
 {{- return (dict
+  "lan-hatch" (slice "0 0 152 76" `<rect class="solid bad" x="86" y="12" width="40" height="44"/><path class="bad" d="M126 12l22-10v44l-22 10z"/><rect class="shut" x="6" y="30" width="96" height="42" rx="3"/><rect class="pass" x="26" y="41" width="56" height="20" rx="10"/><path class="tick" d="M46 51l6 5 11-10"/>`)
+  "cubby" (slice "0 0 64 48" `<path d="M4 4h56v40H4zM15 12h34v24H15zM4 4l11 8M60 4l-11 8M4 44l11-8M60 44l-11-8"/>`)
+  "map-before" (slice "0 0 270 58" (printf `%s<rect x="178" y="14" width="36" height="16" rx="3" stroke-dasharray="5 4"/><rect x="222" y="14" width="36" height="16" rx="3" stroke-dasharray="5 4"/>` $mapRow))
+  "map-after" (slice "0 0 270 58" (printf `%s<rect class="pass" x="178" y="14" width="36" height="16" rx="3"/><rect class="dark" x="222" y="14" width="36" height="16" rx="3"/><path class="ink" d="M178 48v7h80v-7"/>` $mapRow))
   "folder" (slice "26 18 84 48" `<path class="ink" d="M28 28h70l10 8v28H28z M28 28v-8h36v8"/>`)
   "sign" (slice "148 20 96 40" `<path class="ink" d="M150 22h92v36h-92z M168 40h56"/>`)
   "lock-tag" (slice "22 14 144 56" `<path class="ink" d="M36 40V30C36 16 78 16 78 30V40M78 22c26 0 34 18 50 26"/><rect class="ink" x="24" y="36" width="66" height="28" rx="6"/><rect class="ink" x="126" y="40" width="36" height="26" rx="3" transform="rotate(-8 144 53)"/>`)
