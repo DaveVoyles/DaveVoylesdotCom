@@ -25,7 +25,34 @@ The script worked fine when I ran it myself. Under launchd it failed three diffe
 
 **A background job that can't take a measurement has to say so, not report zero.**
 
-{{< motion-figure gif="/images/posts/the-watcher-that-read-zero-fig1.webp" still="/images/posts/the-watcher-that-read-zero-fig1-final.png" width="1440" height="700" alt="Three attempts on one timeline. Attempt 1 stops on a wrong Python, attempt 2 stops on a missing library, and attempt 3 finishes with a clean exit while its log reads idle_seconds=0.0 and a clock shows the real idle time passing 49 seconds." >}}
+{{< once title="Launchd · one afternoon" pair="true" >}}
+- ⊘ Attempt 1 {infra}\
+  **wrong Python**\
+  3.9 from the CLT shim\
+  runs `/usr/bin/python3`\
+  shared code wants 3.10+
+- ⊘ Attempt 2 {infra}\
+  **library not found**\
+  pinned library off `sys.path`\
+  `ModuleNotFoundError`\
+  library not on `sys.path`
+- ✓ Attempt 3 {verified}\
+  **clean exit**\
+  exit code 0, no error\
+  `idle_seconds=0.0`\
+  logged as an idle machine
+
+* What it logged\
+  **0.0 s**\
+  exit 0 · `idle_seconds`
+* The gap → What was true\
+  **49 s**\
+  real idle, same moment\
+  {art clock}\
+  Wall clock
+
+Three attempts in one afternoon. The third one didn't look like a failure.
+{{< /once >}}
 
 *The third attempt didn't crash. It reported zero idle time while the laptop had really been idle for 49 seconds.*
 
@@ -52,7 +79,19 @@ The cause was the environment. launchd doesn't give a job your terminal's setup.
 
 So the tool call failed, the "unknown" handling from the earlier fix did exactly what I'd told it to, and the safe defaults filled the gap: no idle time, lid open. With those numbers the watcher will never start a runner. That is the safe direction to fail in, since the test machinery never grabs the laptop while I'm typing. It also meant the watcher never did the one thing it exists to do, and nothing complained. The log had a normal-looking number in it, which I would have read right past.
 
-![Two readings of the same moment. The log showed idle zero seconds, the lid open, and no runner started. What was true was idle 49 seconds, the lid open, and the idle tool could not be found. An arrow between them says the safe default filled the gap.](/images/posts/the-watcher-that-read-zero-two-readings.svg)
+{{< once title="Two readings" >}}
+- What the log showed {blocked}\
+  Idle 0 seconds\
+  Lid open\
+  No runner started
+
+**The safe default filled the gap ↓** {review}
+
+- What was true {verified}\
+  Idle 49 seconds\
+  Lid open\
+  Tool not found
+{{< /once >}}
 
 *The log looked calm because the safe default filled in the reading the tool could not take.*
 
@@ -76,7 +115,24 @@ env -i HOME="$HOME" PATH="$JOB_PATH" /usr/bin/env python3 my-job.py
 
 The trick is the empty environment. Starting the command with nothing from your shell means anything that only worked because of your own setup breaks right there in front of you, not at 2 AM. When I ran the fixed watcher that way on the laptop, it reported 91.1 seconds of idle instead of zero.
 
-![Read the folders the job searches, run it with nothing borrowed from your terminal, check every tool is findable, and see a real reading.](/images/posts/the-watcher-that-read-zero-fig3.png)
+{{< once title="The fix, step by step" >}}
+1. **Read the plist PATH**\
+   `~/.local/bin` · `/opt/homebrew/bin` · `/usr/bin` · `/bin`
+2. **Run it with `env -i`**\
+   no shell, no inherited PATH
+3. **Resolve each tool**\
+   pmset · ioreg · pgrep, by full path
+4. **Take the real reading** {verified}\
+   the same script, the plist's PATH only
+
+> {verified}\
+> **Real reading: 91.1 s**\
+> `idle_seconds` under `env -i`\
+> before the fix: a fail-&#8288;safe&nbsp;0\
+> after the fix: 91.1 s, pmset and ioreg
+
+ioreg lives in `/usr/sbin`: a directory the plist PATH never listed.
+{{< /once >}}
 
 *Four checks in order. The last one is a real reading: 91.1 seconds of idle instead of zero.*
 

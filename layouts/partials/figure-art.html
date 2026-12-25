@@ -1,0 +1,22 @@
+{{- /*
+  The wordless drawings a story figure can hold, by name: {art name} in a
+  `once` figure. Each is a viewBox and the shapes in it, taken from the picture
+  it replaces. Lines take the card's role colour; the classes say otherwise
+  (61-story-figures.css). They are decoration: the words beside them say it.
+*/ -}}
+{{- $branches := `<path class="main" d="M60 230H340"/><path class="branch" d="M100 230C108 340 130 390 180 390H340M190 390C200 490 215 550 240 550H340"/><path class="way" d="M270 390C290 335 305 285 310 230M301 244l9-14 4 16"/>` -}}
+{{- $commits := `<g class="dot"><circle cx="100" cy="230" r="9"/><circle cx="205" cy="230" r="9"/><circle cx="310" cy="230" r="9"/><circle cx="190" cy="390" r="9"/><circle cx="270" cy="390" r="9"/><circle cx="320" cy="390" r="9"/><circle cx="270" cy="550" r="9"/><circle cx="320" cy="550" r="9"/></g>` -}}
+{{- return (dict
+  "folder" (slice "26 18 84 48" `<path class="ink" d="M28 28h70l10 8v28H28z M28 28v-8h36v8"/>`)
+  "sign" (slice "148 20 96 40" `<path class="ink" d="M150 22h92v36h-92z M168 40h56"/>`)
+  "lock-tag" (slice "22 14 144 56" `<path class="ink" d="M36 40V30C36 16 78 16 78 30V40M78 22c26 0 34 18 50 26"/><rect class="ink" x="24" y="36" width="66" height="28" rx="6"/><rect class="ink" x="126" y="40" width="36" height="26" rx="3" transform="rotate(-8 144 53)"/>`)
+  "sign-named" (slice "184 16 76 48" `<rect class="ink" x="186" y="18" width="72" height="44" rx="6"/><path class="ink" d="M200 36h44M200 48h28"/>`)
+  "phone" (slice "42 118 40 68" `<rect x="44" y="120" width="36" height="64" rx="10"/><circle class="fill" cx="62" cy="136" r="4"/><circle class="fill" cx="62" cy="168" r="4"/>`)
+  "clock" (slice "0 0 64 64" `<circle class="line" cx="32" cy="32" r="30"/><circle class="good" cx="32" cy="32" r="23"/><path class="ink" d="M32 32L15 25M32 31v2"/>`)
+  "clock-item" (slice "28 98 100 100" `<circle class="ink" cx="78" cy="148" r="48"/><path class="ink" d="M78 148v-34"/><path class="bad" d="M78 148l30 12"/>`)
+  "clock-info" (slice "28 308 100 100" `<circle class="ink" cx="78" cy="358" r="48"/><path class="ink" d="M78 358v-30"/><path class="good" d="M78 358l18 12"/>`)
+  "flag" (slice "146 156 52 36" `<path class="bad solid" d="M146 156h16v36h-16zM162 156l36 12-36 12z"/>`)
+  "row" (slice "0 0 96 8" `<rect class="bar" width="96" height="8" rx="4"/>`)
+  "graph-observed" (slice "50 215 325 350" (printf `%s<path class="dash" d="M340 550h24V390h-22"/><path class="way" d="M356 383l-12 7 12 7"/>%s` $branches $commits))
+  "graph-revised" (slice "50 215 325 350" (printf `%s<path class="dash" d="M340 550h24V230h-20"/><path class="way" d="M356 223l-12 7 12 7"/>%s` $branches $commits))
+) -}}

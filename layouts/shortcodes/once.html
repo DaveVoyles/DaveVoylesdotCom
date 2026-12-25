@@ -25,10 +25,17 @@
   along its list's track. A paragraph that is only ↓ is a centred arrow.
   A card's first line ending {verified}, {human}, {agent}, {review}, {blocked}
   or {infra} borders the card in that colour, and a plain line there is its
-  label.
+  label. A card or paragraph that opens with that marker alone is bordered with
+  no label, and the marker after **bold** or *italic* words colours them.
+  {art name} is a wordless drawing (partials/figure-art.html) and {12 tokens}
+  draws that many dots.
+  "tree" boxes a card's nested rows, joins the first card's and strikes out
+  what is gone. pair="true" keeps two cards equal side by side and, stacked,
+  marks which is first and which second. abreast="true" keeps two short cards
+  side by side at every width, each under its own arrow.
 */ -}}
 {{- $tint := .Get "tint" -}}
-{{- if and $tint (not (in (slice "rows" "fix" "roles" "bars" "arrows" "fork" "chain" "score" "meter" "poster" "parser" "desk" "wallets" "lanes" "burst" "drain" "timeline" "split" "table") $tint)) -}}{{- errorf "once: tint can only be \"rows\", \"fix\", \"roles\", \"bars\", \"arrows\", \"fork\", \"chain\", \"score\", \"meter\", \"poster\", \"parser\", \"desk\", \"wallets\", \"lanes\", \"burst\", \"drain\", \"timeline\", \"split\" or \"table\", at %s" .Position -}}{{- end -}}
+{{- if and $tint (not (in (slice "rows" "fix" "roles" "bars" "arrows" "fork" "chain" "score" "meter" "poster" "parser" "desk" "wallets" "lanes" "burst" "drain" "timeline" "split" "table" "tree") $tint)) -}}{{- errorf "once: tint can only be \"rows\", \"fix\", \"roles\", \"bars\", \"arrows\", \"fork\", \"chain\", \"score\", \"meter\", \"poster\", \"parser\", \"desk\", \"wallets\", \"lanes\", \"burst\", \"drain\", \"timeline\", \"split\", \"table\" or \"tree\", at %s" .Position -}}{{- end -}}
 {{- $sides := .Get "sides" -}}
 {{- if and $sides (not (in (slice "bad-good" "good-bad") $sides)) -}}{{- errorf "once: sides can only be \"bad-good\" or \"good-bad\", at %s" .Position -}}{{- end -}}
 {{- $body := .Inner | .Page.RenderString (dict "display" "block") -}}
@@ -41,7 +48,23 @@
 {{- $html = replaceRE `<p>↓</p>` `<p class="fig-arrow" aria-hidden="true">↓</p>` $html -}}
 {{- $html = replaceRE `<li>(\s*<p>)?(<strong>[^<]*</strong>)\s*\{(verified|human|agent|review|blocked|infra)\}` `<li class="fig-role" style="--ds-role:var(--ds-${3})">${1}${2}` $html -}}
 {{- $html = replaceRE `<li>(\s*<p>)?([^<>{}]+?)\s*\{(verified|human|agent|review|blocked|infra)\}(?:<br\s*/?>)?` `<li class="fig-role" style="--ds-role:var(--ds-${3})">${1}<span class="fig-tag">${2}</span>` $html -}}
-<figure class="fig fig--once{{ with $tint }} fig--{{ . }}{{ end }}{{ with $sides }} fig--sides fig--{{ . }}{{ end }}{{ if eq (.Get "across") "true" }} fig--across{{ end }}" data-once>
+{{- $html = replaceRE `<(li|p)>(\s*<p>)?\{(verified|human|agent|review|blocked|infra)\}(?:<br\s*/?>|(\s*<[ou]l>))` `<${1} class="fig-role" style="--ds-role:var(--ds-${3})">${2}${4}` $html -}}
+{{- $html = replaceRE `<p>([^<>{}]+?)\s*\{(verified|human|agent|review|blocked|infra)\}<br\s*/?>` `<p class="fig-role" style="--ds-role:var(--ds-${2})"><span class="fig-tag">${1}</span>` $html -}}
+{{- $html = replaceRE `<(strong|em)>([^<]*)</(?:strong|em)>\s*\{(verified|human|agent|review|blocked|infra)\}` `<${1} class="fig-say" style="--ds-role:var(--ds-${3})">${2}</${1}>` $html -}}
+{{- $art := partial "figure-art.html" . -}}
+{{- range findRE `\{art [a-z-]+\}` $html -}}
+  {{- $name := . | strings.TrimPrefix "{art " | strings.TrimSuffix "}" -}}
+  {{- $drawing := index $art $name -}}
+  {{- if not $drawing }}{{ errorf "once: no drawing called %q, at %s" $name $.Position }}{{ end -}}
+  {{- with $drawing -}}
+    {{- $html = replace $html (printf "{art %s}" $name) (printf `<svg class="fig-art fig-art--%s" viewBox="%s" aria-hidden="true" focusable="false">%s</svg>` $name (index . 0) (index . 1)) -}}
+  {{- end -}}
+{{- end -}}
+{{- range findRE `\s*\{\d+ tokens\}(?:<br\s*/?>)?` $html -}}
+  {{- $dots := strings.Repeat (int (index (findRE `\d+` . 1) 0)) "<i></i>" -}}
+  {{- $html = replace $html . (printf `<span class="fig-tokens" aria-hidden="true">%s</span>` $dots) 1 -}}
+{{- end -}}
+<figure class="fig fig--once{{ with $tint }} fig--{{ . }}{{ end }}{{ with $sides }} fig--sides fig--{{ . }}{{ end }}{{ if eq (.Get "across") "true" }} fig--across{{ end }}{{ if eq (.Get "pair") "true" }} fig--pair{{ end }}{{ if eq (.Get "abreast") "true" }} fig--abreast{{ end }}" data-once>
 {{- with .Get "title" }}
 <figcaption>{{ . }}</figcaption>
 {{- end }}

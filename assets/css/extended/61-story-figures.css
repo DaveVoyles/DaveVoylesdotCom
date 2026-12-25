@@ -525,7 +525,9 @@
 @media not all and (min-width: 640px) {
   .post-content:not(.guide-body) .fig.fig--lanes,
   .post-content:not(.guide-body) .fig.fig--parser,
-  .post-content:not(.guide-body) .fig.fig--fork { margin-inline: clamp(calc(-1 * var(--ds-space-3)), calc(100vw - 360px), 0px); }
+  .post-content:not(.guide-body) .fig.fig--fork,
+  .post-content:not(.guide-body) .fig:is(.fig--pair, .fig--abreast, .fig--tree) { margin-inline: clamp(calc(-1 * var(--ds-space-3)), calc(100vw - 360px), 0px); }
+  .post-content:not(.guide-body) .fig:is(.fig--pair, .fig--abreast, .fig--tree) { padding-inline: clamp(var(--ds-space-2), calc(var(--ds-space-5) + 100vw - 360px), var(--ds-space-5)); }
   .post-content:not(.guide-body) .fig.fig--poster .fig-once-body > ul > li { padding-inline: clamp(var(--ds-space-3), calc(var(--ds-space-4) + 100vw - 360px), var(--ds-space-4)); }
 }
 
@@ -872,6 +874,144 @@
   .post-content:not(.guide-body) .fig.fig--arrows.fig--sides .fig-once-body blockquote { font-size: var(--ds-fs-3); line-height: 1.35; }
   .post-content:not(.guide-body) .fig.fig--arrows.fig--sides .fig-once-body li > ol > li br ~ br { display: none; }
 }
+
+/* A role on a nested row makes it a box in that colour, over any tint's own
+   box. A role on a paragraph boxes it, and on marked words colours them. */
+.post-content:not(.guide-body) .fig-once-body li li.fig-role {
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: 2px solid var(--ds-role);
+  border-radius: var(--ds-radius-md);
+  background: color-mix(in srgb, var(--ds-role) 6%, var(--ds-surface));
+}
+.post-content:not(.guide-body) .fig-once-body p.fig-role {
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: 2px solid var(--ds-role);
+  border-radius: var(--ds-radius-md);
+}
+.post-content:not(.guide-body) .fig-once-body .fig-say { font-style: normal; color: var(--ds-role); }
+
+/* {art name}: a wordless drawing, lines in the card's role colour unless a
+   class says ink, good, bad or a plain line. */
+.post-content:not(.guide-body) .fig-once-body .fig-art {
+  display: inline-block;
+  height: 2.5rem;
+  max-width: 100%;
+  margin-inline-end: var(--ds-space-3);
+  vertical-align: middle;
+  fill: none;
+  stroke: var(--ds-role, var(--ds-ink-muted));
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  print-color-adjust: exact;
+}
+.post-content:not(.guide-body) .fig-once-body .fig-art .ink { stroke: var(--ds-ink); }
+.post-content:not(.guide-body) .fig-once-body .fig-art .good { stroke: var(--ds-verified); }
+.post-content:not(.guide-body) .fig-once-body .fig-art .bad { stroke: var(--ds-blocked); }
+.post-content:not(.guide-body) .fig-once-body .fig-art .line { stroke: var(--ds-line-strong); }
+.post-content:not(.guide-body) .fig-once-body .fig-art .fill { fill: var(--ds-role, var(--ds-ink-muted)); stroke: none; }
+.post-content:not(.guide-body) .fig-once-body .fig-art .solid { fill: var(--ds-blocked); }
+.post-content:not(.guide-body) .fig-once-body .fig-art .bar { fill: var(--ds-line-strong); stroke: none; }
+.post-content:not(.guide-body) .fig-once-body .fig-art--row { display: block; height: 0.5rem; margin-bottom: var(--ds-space-2); }
+.post-content:not(.guide-body) .fig-once-body .fig-art--row + br { display: none; }
+.post-content:not(.guide-body) .fig-once-body :is(.fig-art--clock-item, .fig-art--clock-info) { height: 3.5rem; stroke-width: 6; }
+.post-content:not(.guide-body) .fig-once-body .fig-art--flag { height: 1.5rem; }
+/* A branch drawing: the main line, the two branches, the merge and the move. */
+.post-content:not(.guide-body) .fig-once-body :is(.fig-art--graph-observed, .fig-art--graph-revised) {
+  display: block;
+  width: 100%;
+  max-width: 13rem;
+  height: auto;
+  margin: var(--ds-space-2) auto;
+}
+.post-content:not(.guide-body) .fig-once-body :is(.fig-art--graph-observed, .fig-art--graph-revised) + br { display: none; }
+.post-content:not(.guide-body) .fig-once-body .fig-art .main { stroke: var(--ds-ink); stroke-width: 6; }
+.post-content:not(.guide-body) .fig-once-body .fig-art .branch { stroke: var(--ds-ink-muted); stroke-width: 4; }
+.post-content:not(.guide-body) .fig-once-body .fig-art .way { stroke-width: 6; }
+.post-content:not(.guide-body) .fig-once-body .fig-art .dash { stroke-width: 5; stroke-dasharray: 12 9; }
+.post-content:not(.guide-body) .fig-once-body .fig-art .dot { fill: var(--ds-surface); stroke: var(--ds-ink); stroke-width: 5; }
+
+/* {12 tokens}: that many dots, wrapping. The words say what one is. */
+.post-content:not(.guide-body) .fig-once-body .fig-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin: var(--ds-space-1) 0;
+}
+.post-content:not(.guide-body) .fig-once-body .fig-tokens i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ds-review);
+  print-color-adjust: exact;
+}
+
+/* pair="true": two cards, equal, side by side from 640px. Stacked, two small
+   squares on each say which it is: the left one filled, then the right one. */
+.post-content:not(.guide-body) .fig.fig--once.fig--pair[data-once] .fig-once-body > ul:has(> li:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media not all and (min-width: 640px) {
+  .post-content:not(.guide-body) .fig.fig--once.fig--pair[data-once] .fig-once-body > ul:has(> li:nth-child(2):last-child) { grid-template-columns: minmax(0, 1fr); }
+  .post-content:not(.guide-body) .fig--pair .fig-once-body > ul:has(> li:nth-child(2):last-child) > li::before {
+    content: "";
+    display: block;
+    width: var(--ds-space-3);
+    height: var(--ds-space-3);
+    margin-bottom: var(--ds-space-2);
+    background: var(--ds-role, var(--ds-ink-muted));
+    box-shadow: var(--ds-space-4) 0 0 var(--ds-line-strong);
+    print-color-adjust: exact;
+  }
+  .post-content:not(.guide-body) .fig--pair .fig-once-body > ul:has(> li:nth-child(2):last-child) > li + li::before {
+    margin-inline-start: var(--ds-space-4);
+    box-shadow: calc(-1 * var(--ds-space-4)) 0 0 var(--ds-line-strong);
+  }
+}
+
+/* abreast="true": two short cards side by side at every width, a fork drawn as
+   an arrow in each card's colour. It stands in for a chain's one arrow. */
+.post-content:not(.guide-body) .fig--abreast .fig-once-body > ul:has(> li:nth-child(2):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ds-space-2);
+  margin-top: var(--ds-space-6);
+}
+.post-content:not(.guide-body) .fig--abreast .fig-once-body > ul:has(> li:nth-child(2):last-child) > li { position: relative; padding-inline: var(--ds-space-2); }
+.post-content:not(.guide-body) .fig--abreast .fig-once-body > ul:has(> li:nth-child(2):last-child) > li::before {
+  content: "↓";
+  content: "↓" / "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  margin-bottom: 2px;
+  line-height: var(--ds-space-6);
+  text-align: center;
+  font-weight: 700;
+  color: var(--ds-role, var(--ds-ink-muted));
+}
+.post-content:not(.guide-body) .fig--abreast.fig--chain .fig-once-body > ol + ul::before { content: none; }
+/* A group of numbered questions in one card, its numbers in the card's colour. */
+.post-content:not(.guide-body) .fig--abreast .fig-once-body li.fig-role > ol > li::marker { font-weight: 700; color: var(--ds-role); }
+
+/* tint="tree": a card's nested rows are boxes (by their roles). A line joins
+   each to the next in the first card; a struck row is a muted box, struck in
+   the blocked colour. */
+.post-content:not(.guide-body) .fig--tree .fig-once-body li > ul { padding: 0; }
+.post-content:not(.guide-body) .fig--tree .fig-once-body li li { list-style-type: ""; }
+.post-content:not(.guide-body) .fig--tree .fig-once-body > ul > li:first-child li + li { position: relative; margin-top: var(--ds-space-4); }
+.post-content:not(.guide-body) .fig--tree .fig-once-body > ul > li:first-child li + li::before {
+  content: "";
+  position: absolute;
+  left: var(--ds-space-5);
+  bottom: calc(100% + 2px);
+  height: var(--ds-space-4);
+  border-left: 2px solid var(--ds-line-strong);
+}
+.post-content:not(.guide-body) .fig--tree .fig-once-body li li:has(> del) {
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: 2px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-md);
+  color: var(--ds-ink-muted);
+}
+.post-content:not(.guide-body) .fig--tree .fig-once-body del { text-decoration-color: var(--ds-blocked); text-decoration-thickness: 2px; }
 
 /* The result bar and a table's rows arrive with the list rows. */
 @media screen {
