@@ -66,6 +66,91 @@
 }
 .post-content:not(.guide-body) .fig--fix .fig-once-body li li:has(> em) strong { color: inherit; }
 
+/* With no title, the body is first and needs no gap above it. */
+.post-content:not(.guide-body) .fig--once > .fig-once-body:first-child { margin-top: 0; }
+
+/* across="true": three or so short cards side by side when there is room, so
+   a caption that says left, middle and right is true on a wide screen. */
+@media (min-width: 640px) {
+  .post-content:not(.guide-body) .fig--across .fig-once-body > ul {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  }
+}
+.post-content:not(.guide-body) .fig--across .fig-once-body li > ul { padding: 0; }
+.post-content:not(.guide-body) .fig--across .fig-once-body li li { list-style-type: ""; }
+
+/* tint="roles": the first list's three cards in the human (blue), agent
+   (purple) and infra (gray) role colours, for a post whose words name them. */
+.post-content:not(.guide-body) .fig--roles .fig-once-body > ul:first-of-type > li {
+  --ds-role: var(--ds-human);
+  border: 2px solid var(--ds-role);
+  background: color-mix(in srgb, var(--ds-role) 8%, var(--ds-canvas));
+}
+.post-content:not(.guide-body) .fig--roles .fig-once-body > ul:first-of-type > li:nth-child(2) { --ds-role: var(--ds-agent); }
+.post-content:not(.guide-body) .fig--roles .fig-once-body > ul:first-of-type > li:nth-child(3) { --ds-role: var(--ds-infra); }
+
+/* tint="bars": two nested rows, each with a bar; the second is shorter. The
+   bars are decoration to a screen reader, the row's words name them. */
+.post-content:not(.guide-body) .fig--bars .fig-once-body li > ul { padding: 0; }
+.post-content:not(.guide-body) .fig--bars .fig-once-body li li { list-style-type: ""; }
+.post-content:not(.guide-body) .fig--bars .fig-once-body li li::after {
+  content: "";
+  display: block;
+  height: var(--ds-space-3);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-review);
+}
+.post-content:not(.guide-body) .fig--bars .fig-once-body li li:nth-child(2)::after {
+  width: 73%;
+  background: var(--ds-verified);
+}
+
+/* tint="arrows": each nested row is a box, and a numbered run has an arrow
+   between one box and the next. A bulleted run after it gets none, and its
+   first box is dashed: the gap the arrow does not cross. */
+.post-content:not(.guide-body) .fig--arrows .fig-once-body li > :is(ul, ol) { padding: 0; }
+.post-content:not(.guide-body) .fig--arrows .fig-once-body li li {
+  list-style-position: inside;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: 2px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+}
+.post-content:not(.guide-body) .fig--arrows .fig-once-body li > ul > li { list-style-type: ""; }
+.post-content:not(.guide-body) .fig--arrows .fig-once-body li > ul > li:first-child { border-style: dashed; }
+.post-content:not(.guide-body) .fig--arrows .fig-once-body li > ol > li + li {
+  position: relative;
+  margin-top: var(--ds-space-6);
+}
+.post-content:not(.guide-body) .fig--arrows .fig-once-body li > ol > li + li::before {
+  content: "↓";
+  content: "↓" / "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  margin-bottom: 2px; /* clears the box's own border */
+  line-height: var(--ds-space-6);
+  text-align: center;
+  color: var(--ds-text-muted);
+}
+
+/* tint="score": three cards that share one total, 13, 4 and 6 of 23. One bar
+   split in those shares sits above them, and each card's border is its colour.
+   The bar is decoration: the cards say the numbers. */
+.post-content:not(.guide-body) .fig--score .fig-once-body > ul::before {
+  content: "";
+  height: var(--ds-space-6);
+  border-radius: var(--ds-radius-md);
+  background: linear-gradient(to right,
+    var(--ds-verified) 0 56.52%, var(--ds-canvas) 0 calc(56.52% + 2px),
+    var(--ds-review) 0 73.91%, var(--ds-canvas) 0 calc(73.91% + 2px),
+    var(--ds-blocked) 0);
+  print-color-adjust: exact;
+}
+.post-content:not(.guide-body) .fig--score .fig-once-body > ul > li { border: 2px solid var(--ds-verified); }
+.post-content:not(.guide-body) .fig--score .fig-once-body > ul > li:nth-child(2) { border-color: var(--ds-review); }
+.post-content:not(.guide-body) .fig--score .fig-once-body > ul > li:nth-child(3) { border-color: var(--ds-blocked); }
+
 /* The result bar arrives with the rows. */
 @media screen {
   .post-content .fig--once.is-waiting .fig-once-body > blockquote { opacity: 0; }

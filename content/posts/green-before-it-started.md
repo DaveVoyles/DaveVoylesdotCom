@@ -25,17 +25,60 @@ AI agents ask it all day long and act on the answer, where a person would have g
 
 A required check is one your team has marked as the one that must pass before a change can merge. The rule I ended up with is this: **green means the newest run of every check you require has finished and passed, and nothing is still waiting to start.** Zero checks isn't green, skipped isn't a pass, cancelled is a failure, and a check you don't require is only a suggestion.
 
-![Four questions about a pull request. If any required check failed or was cancelled, the answer is red. If any check is still queued or running, the answer is wait. If every required check has passed, the answer is green. If there are zero checks, or only skipped ones, the answer is wait.](/images/posts/green-before-it-started-green-means.svg)
+{{< once title="What green means" >}}
+Only one answer is a pass.
+
+- Blocked\
+  Any required check failed or was cancelled?\
+  **Red**
+- Review\
+  Any still queued or running?\
+  **Wait**
+- Verified\
+  Every required check passed?\
+  **Green**
+- Review\
+  Zero checks, or only skipped ones?\
+  **Wait**
+{{< /once >}}
 
 *Only one of these is green.*
 
 > In short: green should mean every required check has run and passed on its newest try, with nothing still waiting to start.
 
-![Three check lists. In the first, an older failed gates run sits above a newer passed gates run, and the answer is no. In the second, only a passed triage row is listed, gates is queued with no row yet, and the wait tool answers green. In the third, a failed content tests row is tagged not required, and merge stays open.](/images/posts/green-before-it-started-fig1-three-mistakes.png)
+{{< once across="true" >}}
+- **Rerun**
+    - ✕ gates · failed · older · required
+    - ✓ gates · passed · newer · required
+    - **merge tool: no**
+- **Not started**
+    - ✓ triage · passed
+    - ◌ gates · queued, no row yet · required
+    - **wait tool: green**
+- **Not required**
+    - ✕ content tests · failed · not required
+    - **merge still open**
+{{< /once >}}
 
 *Three ways the answer can be wrong. In each list, "gates" is the required check that runs the real tests, and "triage" is a quick early one. Left: an old failure still on the sheet. Middle: a required check that hasn't shown up yet. Right: a red check nobody had to respect.*
 
-![Three mistakes. An old failure still on the sheet: the tool said no, and the newest try had passed, so it should have said green. A required check that had not started: the tool said green, and it should have said wait. A red check nobody had to respect: the required checks stayed green because that failure was not required, and it should have been able to say red and stop the merge.](/images/posts/green-before-it-started-three-mistakes.svg)
+{{< once title="Three wrong answers" >}}
+What the tool answered.
+
+- **Old failure still on the sheet**\
+  The newest try had passed.\
+  Answered **No**\
+  Should have said **Green**\
+  Blocked, friendlier kind
+- **Required check not started**\
+  It had no line on the sheet yet.\
+  Answered **Green**\
+  Should have said **Wait**\
+  Review, not a pass
+- **Red check nobody had to respect**\
+  Answered **Green**\
+  The failure was not required, so it could not stop the merge.
+{{< /once >}}
 
 *What the tool answered, and what it should have answered.*
 
@@ -67,7 +110,15 @@ The second mistake was the dangerous kind. A different wait tool said a pull req
 
 When you send a change to GitHub, it lines up the jobs that should run on it. A job still in line usually has no line on the sheet yet. It isn't listed as waiting, it just isn't listed. For a little while the only line was a quick triage check that had already passed, so the wait tool reported green. The tool that does the merge for us knows which checks are required, so it refused, and refused again when the agent tried a second time. If it had been as trusting, the change would have merged before its real tests ran.
 
-{{< motion-figure gif="/images/posts/green-before-it-started-fig2-queued-then-green.webp" still="/images/posts/green-before-it-started-fig2-queued-then-green-final.png" width="1600" height="840" alt="A check list with a passed triage row and an empty gates slot, which the old wait tool reads as green. Then a fixed wait tool answers wait until a gates row appears, runs, and passes, and only then answers green." >}}
+{{< once title="Green before anything ran" >}}
+1. ✓ triage · passed\
+   ◌ gates · queued, no row yet · required\
+   **old wait tool: green**
+2. **fixed wait tool: wait**
+3. gates · in progress · required
+4. ✓ gates · passed · required\
+   **fixed wait tool: green**
+{{< /once >}}
 
 *A queued job has no line yet. The old wait tool read one passing check as green. The fixed tool waits until the required check has run and passed.*
 
