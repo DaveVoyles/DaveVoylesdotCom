@@ -79,9 +79,9 @@ Post shortcodes: `{{< summary >}}…{{< /summary >}}` (callout of three lines at
 
 Config: `[params.home]` in `hugo.toml`.
 
-### The guide's map (switched off on the live site)
+### The guide's map (on since 2026-12-25)
 
-`params.guideMap` in `hugo.toml` (plan 0009 D16 and D17). Look at it with `HUGO_PARAMS_GUIDEMAP=true hugo server`. With it on:
+`params.guideMap` in `hugo.toml` (plan 0009 D16 and D17) is `true`. Setting it to `false` turns the map, the stop pages, the strip and the next-stop button off again; `HUGO_PARAMS_GUIDEMAP=false hugo server` shows the site that way. With it on:
 
 - The hero is the map: "Start at stop 1", "See the whole map", and eight stops that are links (`layouts/partials/home-ribbon.html`; on a phone `map-line.html`).
 - "Start at stop 1" goes to the published guide at stop 1, or to the stop 1 page while there is none (`layouts/partials/guide-start-url.html`).
@@ -91,7 +91,7 @@ Config: `[params.home]` in `hugo.toml`.
 - A stop counts as read when the reader reaches the end of its guide. The map and the home page mark it, and the map page has the count, "Clear my progress" and an undo (`assets/js/guide-progress.js`). The marks stay in the browser's local storage; where that is refused there are no marks and no panel.
 - Its styles are `assets/css/guide-map.css`, outside the site bundle, so the setting off changes no page.
 
-`make check` refuses the setting while any stop lacks a published guide (`scripts/check-guide-map.py`), refuses a `config/` folder, which it does not read, and, with the setting on, fails an agent post or stop page with no next-stop link (`scripts/check-next-stop.py`). The pull-request build also builds once with it on and runs that last check.
+`make check` refuses the setting while any stop lacks a published guide (`scripts/check-guide-map.py`), refuses a `config/` folder, which it does not read, and, with the setting on, fails an agent post or stop page with no next-stop link (`scripts/check-next-stop.py`). The pull-request build also has a step that forces the setting on and runs that last check; it dates from when the map was off, and its comment in `.github/workflows/site-build.yml` still says so (issue 363).
 
 ### Common edits
 
