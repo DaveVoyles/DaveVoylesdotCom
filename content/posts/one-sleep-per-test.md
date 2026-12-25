@@ -23,21 +23,21 @@ At 3:32 on a Sunday afternoon in December, on the Mac mini that runs my home ser
 
 **On a machine that also does other work, the automatic checks need a time limit, a process limit and a cleanup they own, and a guard you add for one of them can quietly spend another.**
 
-{{< once title="From a six-hour hang to a full process table" >}}
+{{< once title="From a six-hour hang to a full process table" tint="chain" >}}
 One spine: the November hang, the November 29 limits, and December 6
 
-1. **Late November: the hang**\
+1. Late November: the hang {blocked}\
    waiting for Docker\
-   job limit 360 min\
+   *job limit 360 min* {blocked} {100%}\
    The guard asked Docker if it was alive. Docker never answered, so the job waited out the full six hours, twice.
-2. **Nov 29: three time limits**\
+2. Nov 29: three time limits {verified}\
    Docker check: **20 s**\
    per test: **600 s**\
    whole job: **45 min**\
    The hang now fails in minutes, with a reason.
-3. **Dec 6: a different limit**\
-   processes: 475 → about 2,270 after one run\
-   limit 2,666: hit 3:32 PM
+3. Dec 6: a different limit {review}\
+   processes: 475 → about 2,270 after one run {85%}\
+   *limit 2,666: hit 3:32 PM* {blocked}
 {{< /once >}}
 
 A **self-hosted runner** is a machine you own that runs those checks. A **per-test timeout** caps one test and marks it failed. A **process limit** is the most programs one user may have at once: 2,666 on that Mac, and past it every new program fails to start.
@@ -64,17 +64,17 @@ That closes the connections it inherited, then sleeps for the timeout in the bac
 
 On my Mac, the sleep survived. The test and its shell ended, and the ten-minute sleep kept going with nobody waiting on it. A missing parent is handed to a starter process numbered 1, so every leftover sleep showed a parent of 1. One test and a 30-second timeout reproduced it: after bats exits, that sleep is still there, and its parent is 1. I've only seen this on my own Macs.
 
-{{< once title="The sleep that outlived its test" across="true" >}}
-What bats starts for every test, and what was still there afterwards
+{{< once title="The sleep that outlived its test" tint="tree" pair="true" >}}
+What bats starts for every test, and what was still there&nbsp;afterwards
 
-- **Test running**
-    - **test**: running
-    - **watchdog shell**: started by bats
-    - **sleep 600**: inside the watchdog
-- **Test ended**
+- Test running {human}
+    - **test** {human}: running
+    - **watchdog shell** {agent}: started by bats
+    - **sleep 600** {review}: inside the&nbsp;watchdog
+- Test ended {blocked}
     - ~~test~~: gone
     - ~~watchdog shell~~: gone
-    - **sleep 600: still running**\
+    - **sleep 600: still&nbsp;running** {review}\
       parent: 1 (handed to the system)
 {{< /once >}}
 
@@ -87,15 +87,18 @@ A full run is about 1,809 tests, in four parallel jobs, and every test left a sl
 One run stayed roughly 400 short of 2,666, and the same jump showed up at 2:01, 2:38 and 3:11 without reaching the limit. A sleep lasts ten minutes and a run takes about five, so a second run soon after finds those sleeps still alive and only needs about 400 more.
 
 {{< once title="Two limits, one run" >}}
-- **Processes**\
-  Usual: 475\
-  After one run: about 2,270\
-  The limit: **2,666**\
+- Processes {verified}\
+  Usual: 475 {18%}\
+  After one run: about 2,270 {85%}\
+  The limit: **2,666** {blocked}\
   about 400 short of the limit
-- **Time**\
+- Time {review}\
   Sleeps last 10 minutes\
   A run takes about 5 minutes
 
+↓
+
+> {review}\
 > One run was fine. The second run met the first run's leftovers.
 {{< /once >}}
 
@@ -114,40 +117,39 @@ After the change was merged, two full runs went from 448 processes to 432 and fr
 {{< once title="Two runs, with and without the cleanup" tint="arrows" across="true" >}}
 illustrative, not measured
 
-- **No cleanup**\
+- No cleanup {blocked}\
   processes for runner user
-    1. 475
-    2. 1,600
-    3. 2,270
-    4. **2,666**\
-       limit 2,666\
-       **two jobs: could not start**
-- **With the cleanup**\
+    1. 475 {10 tokens}
+    2. 1,600 {38 tokens}
+    3. 2,270 {56 tokens}
+    4. **2,666** {72 tokens}\
+       *limit 2,666* {blocked}\
+       **two jobs: could not start** {blocked}
+- With the cleanup {verified}\
   processes for runner user
-    1. 475
-    2. 1,600
-    3. 610
-    4. **640**\
-       the cleanup stops about 1,800 leftover sleeps per run: the count stays near its start
+    1. 475 {10 tokens}
+    2. 1,600 {38 tokens}
+    3. 610 {14 tokens}
+    4. **640** {16 tokens}\
+       *the cleanup stops about 1,800 leftover sleeps per run: the count stays near its start* {verified}
 
-● Each token is a leftover sleep 600. A run leaves about 1,800 of them; each lives up to ten minutes.
+Each token is a leftover sleep 600. A run leaves about 1,800 of them; each lives up to ten minutes.
 {{< /once >}}
 
 *Illustrative, not measured: the real after-fix readings are the start-and-end counts in the text above. Final frame:*
 
-{{< once title="Both lanes side by side" across="true" >}}
-Two runs, with and without the cleanup\
+{{< once title="Two runs, with and without the cleanup" across="true" >}}
 illustrative, not measured
 
-- **No cleanup**\
-  processes for runner user: **2,666**\
-  limit 2,666\
-  **two jobs: could not start**
-- **With the cleanup**\
-  processes for runner user: **640**\
-  the cleanup stops about 1,800 leftover sleeps per run: the count stays near its start
+- No cleanup {blocked}\
+  processes for runner user: **2,666** {72 tokens}\
+  *limit 2,666* {blocked}\
+  **two jobs: could not start** {blocked}
+- With the cleanup {verified}\
+  processes for runner user: **640** {16 tokens}\
+  *the cleanup stops about 1,800 leftover sleeps per run: the count stays near its start* {verified}
 
-● Each token is a leftover sleep 600. A run leaves about 1,800 of them; each lives up to ten minutes.
+Each token is a leftover sleep 600. A run leaves about 1,800 of them; each lives up to ten minutes.
 {{< /once >}}
 
 ## What I'd check on a shared machine

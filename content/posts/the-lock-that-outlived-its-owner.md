@@ -29,23 +29,28 @@ That works until the program dies before it can clean up. If the computer restar
 
 **A lock should say who is holding it, so the next one in line can check whether that someone is still there.**
 
-{{< once title="Plain lock vs a lock with a name tag" tint="arrows" across="true" >}}
-Review: **Holder dies**
+{{< once title="Plain lock vs a lock with a name tag" tint="arrows" across="true" pair="true" >}}
+Review {review}\
+**Holder dies**
 
-- **Plain lock**
-    1. Infra\
+↓
+
+- Plain lock {blocked}\
+  {art folder} {art sign}
+    1. Infra {infra}\
        **Directory stays**
-    2. Blocked\
+    2. Blocked {blocked}\
        **Later run refused**
-- **Lock with a name tag**
-    1. Agent\
+- Lock with a name tag {verified}\
+  {art lock-tag} {art sign-named}
+    1. Agent {agent}\
        **Next run reads the pid**\
        `pid 1421`
-    2. Review\
+    2. Review {review}\
        **`kill -0`**
-    3. Infra\
+    3. Infra {infra}\
        **Nobody home**
-    4. Verified\
+    4. Verified {verified}\
        **Clears the lock and carries on**
 {{< /once >}}
 
@@ -59,16 +64,16 @@ Now when another copy finds the sign up, it has something to check. It reads the
 
 That note matters more than it sounds. On the day something odd happens, I can see that a sign was cleared and why, instead of guessing.
 
-{{< once title="Name on the sign" across="true" >}}
+{{< once title="Name on the sign" tint="chain" abreast="true" >}}
 1. In use\
    **held by its ID**
-2. **Still there?**
+2. **Still there?** {verified}
 
-- **Yes**\
+- Yes {verified}\
   Waits
-- **No**\
+- No {blocked}\
   Rips the tag off\
-  Logs cleared\
+  Logs&nbsp;cleared\
   Carries on
 {{< /once >}}
 
@@ -105,31 +110,36 @@ When the program runs in the background, the copy that puts up the sign isn't th
 
 If the sign carried the starter's name, the very next check would look for the starter, find it gone, and decide the sign was abandoned, all while the real worker was still in the middle of a merge. So right after the worker starts, the program crosses out the starter's name and writes in the worker's.
 
-{{< once title="Hand the lock to the worker" tint="arrows" across="true" >}}
-1. Agent\
-   **Launcher takes the lock**
-2. Agent\
-   **Spawns worker**
+{{< once title="Hand the lock to the worker" tint="arrows" across="true" pair="true" >}}
+- Agent {agent}\
+  **Launcher takes the lock**
 
-- **Without the hand-off**\
+↓
+
+- Agent {agent}\
+  **Spawns worker**
+
+↓
+
+- Without the hand-off {blocked}\
   Launcher pid 1421
-    1. Infra\
+    1. Infra {infra}\
        **Launcher exits**
-    2. Blocked\
+    2. Blocked {blocked}\
        **Dead pid**
-    3. Review\
+    3. Review {review}\
        **Second run**
-    4. Blocked\
+    4. Blocked {blocked}\
        **Barges in**
-    5. Agent\
+    5. Agent {agent}\
        **Worker still busy**
-- **With the hand-off**\
+- With the hand-off {verified}\
   ~~Launcher pid 1421~~ → Worker's pid 1488
-    1. Verified\
+    1. Verified {verified}\
        **Pid file points at the worker**
-    2. Infra\
+    2. Infra {infra}\
        **Launcher exits**
-    3. Verified\
+    3. Verified {verified}\
        **Second run backs off**
 {{< /once >}}
 

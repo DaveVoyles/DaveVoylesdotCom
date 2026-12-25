@@ -587,6 +587,48 @@ class StoryFigureTest(unittest.TestCase):
         self.assertIn('<p class="fig-arrow" aria-hidden="true">↓</p>', html)
         self.assertIn("<li>Two ↓</li>", html)
 
+    def test_a_bare_role_marker_borders_a_group_a_card_or_a_paragraph(self):
+        body = ('{{< once >}}\n* {review}\n    1. First?\n    2. Second?\n\n'
+                '- {blocked}\\\n  Words\n\n'
+                '> {verified}\\\n> Reading\n\n'
+                'Review {review}\\\n**Holder dies**\n{{< /once >}}\n')
+        result, html = story(body)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        style = 'class="fig-role" style="--ds-role:var(--ds-{})"'
+        self.assertRegex(html, "<li " + re.escape(style.format("review")) + r">\s*<ol>")
+        self.assertRegex(html, "<li " + re.escape(style.format("blocked")) + r">\s*Words</li>")
+        self.assertRegex(html, "<p " + re.escape(style.format("verified")) + r">\s*Reading</p>")
+        self.assertRegex(html, "<p " + re.escape(style.format("review"))
+                         + r'><span class="fig-tag">Review</span>\s*<strong>Holder dies</strong></p>')
+        self.assertNotRegex(html, r"\{(verified|blocked|review)\}")
+
+    def test_a_role_after_marked_words_colours_only_those_words(self):
+        body = ('{{< once >}}\n- Card\\\n  One\\\n  **Stopped** {blocked}\\\n'
+                '  B is *here* {verified}: now\n{{< /once >}}\n')
+        result, html = story(body)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertRegex(html, r'<strong class="fig-say" style="--ds-role:var\(--ds-blocked\)">Stopped</strong><br')
+        self.assertIn('<em class="fig-say" style="--ds-role:var(--ds-verified)">here</em>: now', html)
+
+    def test_a_named_drawing_and_a_row_of_tokens_are_drawn_and_hidden_from_readers(self):
+        body = '{{< once >}}\n- {art sign} Words {3 tokens}\\\n  Under\n{{< /once >}}\n'
+        result, html = story(body)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertRegex(html, r'<svg class="fig-art fig-art--sign" viewBox="[^"]+" aria-hidden="true" focusable="false"><')
+        self.assertIn('<span class="fig-tokens" aria-hidden="true"><i></i><i></i><i></i></span>', html)
+        self.assertNotIn("tokens}", html)
+        result, _ = story('{{< once >}}\n- {art unicorn}\n{{< /once >}}\n')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("no drawing called", result.stdout + result.stderr)
+
+    def test_the_tree_tint_and_the_two_card_layouts_are_taken(self):
+        body = ('{{< once tint="tree" pair="true" >}}\n- One\n- Two\n{{< /once >}}\n\n'
+                '{{< once abreast="true" >}}\n- One\n- Two\n{{< /once >}}\n')
+        result, html = story(body)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('class="fig fig--once fig--tree fig--pair"', html)
+        self.assertIn('class="fig fig--once fig--abreast"', html)
+
 
 class DrawnCoverTest(unittest.TestCase):
     """A drawn cover has no dark plate, however its picture is addressed."""

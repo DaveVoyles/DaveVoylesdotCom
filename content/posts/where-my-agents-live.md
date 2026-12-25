@@ -30,10 +30,10 @@ I run **20+** boxed programs, split across two machines. A container is the box:
 
 The small computer is a Mac Mini M4. It does the thinking, the heavier programs and the helpers. Those boxes run under OrbStack, a lighter way to run them on Apple silicon than the usual desktop app. The storage box is a Synology. It holds the files, keeps download traffic inside a private tunnel, and owns the front door.
 
-{{< once title="Two machines, two jobs" >}}
+{{< once title="Two machines, two jobs" pair="true" >}}
 One house. The helpers need both.
 
-- Small computer\
+- Small computer {agent}\
   **Does the thinking**\
   Mac Mini
     - Movie night
@@ -41,7 +41,7 @@ One house. The helpers need both.
     - The heavier programs
 
   Boxed apps, run the same way
-- Storage box\
+- Storage box {verified}\
   **Holds the files and the front door**\
   Synology
     - The household files
@@ -99,42 +99,45 @@ A helper may propose and run routine work under the same checks as any other cha
 3. Pass the automatic checks, the same idea as a test that has to pass before a proposed change goes in.
 4. Stop and ask a person if it cannot be undone, or if it is unclear. A restored config or a simple restart can undo a mistake. Anything else waits.
 
-{{< once title=`"Restart because stuck" is not ops excellence` tint="arrows" >}}
+{{< once title=`"Restart because stuck" is not ops excellence` tint="arrows" pair="true" >}}
 ELI10: the false path restarts a healthy stack on vibes. The fix path plans, applies in isolation, passes policy checks, and escalates anything irreversible.
 
-- False path: vibes ops\
+- False path: vibes ops {blocked}\
   **Felt stuck → restart**\
   No plan, no isolation, no gate. Confidence dressed as urgency.
-    1. **Something looks slow**\
+    1. **Something looks&nbsp;slow** {infra}\
        Dashboard lag, odd log line, or a chat that wants to "fix it."\
-       Household services still healthy: Plex mid-episode.
-    2. **Restart on vibes**\
+       Household services still healthy: Plex mid-&#8288;episode.
+    2. **Restart on vibes** {review}\
        Agent restarts the stack "because it felt stuck."\
        No dry run. No scoped change. No human on irreversible bits.
-    3. **Blast radius hits movie night**\
+    3. **Blast radius hits movie night** {blocked}\
        Healthy services bounce. Trust in agent-ops drops.\
-       Theater: "agent-operated" without the same gates as code.
+       Theater: "agent-&#8288;operated" without the same gates as code.
 
+  {blocked}\
   **Question answered:** "How do I look busy right now?"
-- Fix: agent-ops ladder\
+- Fix: agent-ops ladder {verified}\
   **Plan → isolate → check → escalate**\
   Same tools. Different rule: routine ops under the gate stack; irreversible always pauses.
-    1. **Plan the change**\
+    1. **Plan the change** {human}\
        Concrete, diffable description, not a vague summary of intent.\
        What will change, on which host, and how you roll back.
-    2. **Apply in isolation**\
+    2. **Apply in isolation** {verified}\
        Dry run or scoped/staged pass before anything touches a live service.\
        Smaller blast radius than "restart the whole stack."
-    3. **Pass eval / policy checks**\
+    3. **Pass eval / policy checks** {verified}\
        Automated gates the same way a test suite gates a pull request.\
-       Green means checked, not "the agent felt better."
-    4. **Escalate if irreversible**\
+       *Green means checked* {verified}, not "the agent felt better."
+    4. **Escalate if&nbsp;irreversible** {verified}\
        Anything you cannot undo with a config restore or a simple restart waits for a human.\
        Bar: would I have approved this if I'd seen it before it ran?
 
+  {verified}\
   **Question answered:** "Would I approve this before it ran?"
 
-> **Stealable rule:** agent-operated means propose and execute routine ops under the same gate stack as code, not root plus good intentions.
+> {human}\
+> **Stealable rule:** agent-&#8288;operated means propose and execute routine ops under the same gate stack as code, not root plus good intentions.
 
 Restarting a healthy stack is not the job. The ladder is.
 {{< /once >}}

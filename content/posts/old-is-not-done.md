@@ -26,16 +26,20 @@ The three items were two alarms and one pull request. An **alarm**, in my setup,
 My agents fixed the mistake within a couple of hours, but I think it's one of the most common ones in any alert system, so here's the rule I'd write on the counter: **how old something is tells you when you last looked at it, not whether it's finished. Hide a row because you couldn't check it, never because it's old.**
 
 {{< once >}}
-- older than 72h
-- older than 72h
+- {art row}\
+  older than 72h
+- {art row}\
+  older than 72h
+
+↓
 
 **re-checked just now?** ↓
 
-* yes\
-  **still counts**
-* no\
-  **muted**\
-  re-check before acting
+* yes {verified}\
+  **still counts** {verified}
+* no {infra}\
+  **muted** {infra}\
+  *re-check before acting* {review}
 {{< /once >}}
 
 *Where the fix ended up: old and verified still counts, old and unverified goes quiet with a note.*
@@ -56,18 +60,18 @@ My reviewer agent's review arrived after the automation had already merged the c
 
 That's close to the worst case for a strip whose whole job is to say "this needs you." A blocked change that has sat for days needs action *because* it has sat, and the rule hid it for exactly that reason.
 
-{{< once across="true" >}}
-- **Before**\
-  blocked for review\
+{{< once across="true" pair="true" >}}
+- Before {infra}\
+  *blocked for review* {infra}\
+  *last updated 80 hours ago* {infra}\
+  *older than 72h* {infra}\
+  *muted* {infra}\
+  *dropped out of the count* {infra}
+- After {blocked}\
+  **blocked for review** {blocked}\
   last updated 80 hours ago\
-  older than 72h\
-  muted\
-  dropped out of the count
-- **After**\
-  blocked for review\
-  last updated 80 hours ago\
-  re-checked within the last minute\
-  **counts**
+  *re-checked within the last minute* {verified}\
+  **counts** {blocked}
 {{< /once >}}
 
 *Same row, same age. Whether it counts should depend only on whether the data is fresh.*
@@ -94,10 +98,13 @@ The reviewer also caught a problem in the job that closes alarms. The first vers
 Whether yours is an agent dashboard or an on-call page, these are the questions I'd ask whoever owns it:
 
 {{< once title="Two clocks" >}}
-- **How old the item is**\
-  Flag still raised
-- **How old your information is**\
-  A page read a minute ago
+- {art clock-item}\
+  **How old the item is**\
+  {art flag}\
+  *Flag still raised* {blocked}
+- {art clock-info}\
+  **How old your information is**\
+  *A page read a minute ago* {verified}
 {{< /once >}}
 
 - Do you separate how old an item is from how old your information about it is? The first is often the reason it matters. The second is the only good reason to doubt it.

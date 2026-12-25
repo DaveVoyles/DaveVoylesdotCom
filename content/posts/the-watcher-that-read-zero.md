@@ -25,18 +25,18 @@ The script worked fine when I ran it myself. Under launchd it failed three diffe
 
 **A background job that can't take a measurement has to say so, not report zero.**
 
-{{< once title="Launchd · one afternoon" >}}
-- ⊘ Attempt 1\
+{{< once title="Launchd · one afternoon" pair="true" >}}
+- ⊘ Attempt 1 {infra}\
   **wrong Python**\
   3.9 from the CLT shim\
   runs `/usr/bin/python3`\
   shared code wants 3.10+
-- ⊘ Attempt 2\
+- ⊘ Attempt 2 {infra}\
   **library not found**\
   pinned library off `sys.path`\
   `ModuleNotFoundError`\
   library not on `sys.path`
-- ✓ Attempt 3\
+- ✓ Attempt 3 {verified}\
   **clean exit**\
   exit code 0, no error\
   `idle_seconds=0.0`\
@@ -48,6 +48,7 @@ The script worked fine when I ran it myself. Under launchd it failed three diffe
 * The gap → What was true\
   **49 s**\
   real idle, same moment\
+  {art clock}\
   Wall clock
 
 Three attempts in one afternoon. The third one didn't look like a failure.
@@ -79,16 +80,17 @@ The cause was the environment. launchd doesn't give a job your terminal's setup.
 So the tool call failed, the "unknown" handling from the earlier fix did exactly what I'd told it to, and the safe defaults filled the gap: no idle time, lid open. With those numbers the watcher will never start a runner. That is the safe direction to fail in, since the test machinery never grabs the laptop while I'm typing. It also meant the watcher never did the one thing it exists to do, and nothing complained. The log had a normal-looking number in it, which I would have read right past.
 
 {{< once title="Two readings" >}}
-- **What the log showed**\
+- What the log showed {blocked}\
   Idle 0 seconds\
   Lid open\
   No runner started
-- **What was true**\
+
+**The safe default filled the gap ↓** {review}
+
+- What was true {verified}\
   Idle 49 seconds\
   Lid open\
   Tool not found
-
-> The safe default filled the gap
 {{< /once >}}
 
 *The log looked calm because the safe default filled in the reading the tool could not take.*
@@ -120,12 +122,13 @@ The trick is the empty environment. Starting the command with nothing from your 
    no shell, no inherited PATH
 3. **Resolve each tool**\
    pmset · ioreg · pgrep, by full path
-4. **Take the real reading**\
+4. **Take the real reading** {verified}\
    the same script, the plist's PATH only
 
+> {verified}\
 > **Real reading: 91.1 s**\
 > `idle_seconds` under `env -i`\
-> before the fix: a fail-safe 0\
+> before the fix: a fail-&#8288;safe&nbsp;0\
 > after the fix: 91.1 s, pmset and ioreg
 
 ioreg lives in `/usr/sbin`: a directory the plist PATH never listed.

@@ -24,12 +24,14 @@ It felt like a phone call where the other end goes silent. You say "hello?" and 
 {{< once title="Silence or a finish line" >}}
 A call that nobody answers.
 
-- hello? hello?\
+- {blocked}\
+  {art phone} hello? hello?\
   The clock keeps running.\
-  **No finish line**
-- No answer.\
+  **No finish line** {blocked}
+- {verified}\
+  {art phone} No answer.\
   Hang up and say why.\
-  **The clock stops**
+  **The clock stops** {verified}
 {{< /once >}}
 
 *A silent call can run on. A call with a finish line hangs up and says why.*
@@ -39,9 +41,9 @@ That was my situation. I use a small film and design toolchain to make short pro
 {{< once title="How a render ends" >}}
 **Render starts** ↓
 
-- **Finished**
-- **Stopped: deadline hit, tool + wait time named**
-- ✕ **Old way: hangs forever, no message**
+- **Finished** {verified}
+- **Stopped: deadline hit, tool + wait time named** {review}
+- **✕ Old way: hangs forever, no message** {blocked}
 {{< /once >}}
 
 *A render should end one of two ways: it finishes, or it stops and says why. The old third way was hanging forever with nothing said.*
@@ -54,19 +56,19 @@ The catch is in the tool's own instructions. If you don't say how long the padde
 
 Swapping in padding that asks for a total length equal to the video's gave the same audio and 0 stalls in 150 runs. That's what I actually know: the trigger and the fix. What I can't tell you is what the tool was doing inside that chain of steps when it froze. Nobody traced it, so I'm not going to make up a story. I don't know.
 
-{{< once title="One change to the audio step" tint="arrows" across="true" >}}
-- **Before**
-    1. Pad with no length
+{{< once title="One change to the audio step" tint="arrows" across="true" pair="true" >}}
+- Before {blocked}
+    1. **Pad with no length** {blocked}
     2. Trim later
     3. Mix
 
-  **stalled \~3–4 in 100**\
+  **stalled \~3–4 in 100** {blocked}\
   cause unknown
-- **After**
-    1. Pad to video length
+- After {verified}
+    1. **Pad to video length** {verified}
     2. Mix
 
-  **0 stalls in 150 · same audio**
+  **0 stalls in 150 · same audio** {verified}
 {{< /once >}}
 
 *One change to the audio step. Padding with no length stalled about 3 or 4 times in 100. Padding to the video's length gave 0 stalls in 150, with the same audio.*
