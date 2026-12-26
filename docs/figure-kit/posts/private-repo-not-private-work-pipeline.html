@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/css/extended/00-tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  :root {
+    --ds-text-muted: var(--ds-ink-muted);
+    --ds-content: var(--ds-ink-secondary);
+    --ds-border: var(--ds-line-strong);
+    --ds-accent: var(--ds-primary);
+  }
+  .fig {
+    width: 800px;
+    padding: 32px;
+    background: var(--ds-canvas);
+    color: var(--ds-ink);
+    font-family: var(--ds-font-body);
+  }
+  .fig h1 {
+    font-size: 26px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .fig .sub {
+    margin-top: 6px;
+    font-size: 16px;
+    color: var(--ds-ink-muted);
+  }
+  .stage {
+    position: relative;
+    width: 736px;
+    height: 404px;
+    margin-top: 20px;
+  }
+  .node {
+    position: absolute;
+    border: 2px solid var(--c, var(--ds-line-strong));
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--c, var(--ds-line-strong)) 10%, var(--ds-surface));
+    padding: 10px 13px;
+    z-index: 2;
+  }
+  .node.dashed {
+    border-style: dashed;
+    background: color-mix(in srgb, var(--c, var(--ds-blocked)) 7%, var(--ds-surface));
+  }
+  .node .tag {
+    display: block;
+    font-size: 13px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--c, var(--ds-ink-muted));
+    margin-bottom: 3px;
+  }
+  .node .t {
+    font-size: 17px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .node .d {
+    font-size: 13.5px;
+    line-height: 1.28;
+    color: var(--ds-ink-secondary);
+    margin-top: 3px;
+  }
+  .wires {
+    position: absolute;
+    inset: 0;
+    width: 736px;
+    height: 404px;
+    z-index: 3;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .edge {
+    fill: none;
+    stroke: var(--ds-ink-secondary);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .edge-blocked {
+    stroke: var(--ds-blocked);
+    stroke-dasharray: 6 5;
+  }
+  .edge-verified {
+    stroke: var(--ds-verified);
+  }
+  .edge-label-bg {
+    fill: var(--ds-canvas);
+  }
+  .edge-label {
+    font-family: var(--ds-font-body);
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--ds-ink-secondary);
+    text-anchor: middle;
+  }
+  .edge-label-blocked {
+    fill: var(--ds-blocked);
+  }
+  .edge-label-verified {
+    fill: var(--ds-verified);
+  }
+  .fig .note {
+    margin-top: 16px;
+    font-size: 15.5px;
+    color: var(--ds-ink-secondary);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="fig">
+  <h1>Two gates on one path</h1>
+  <p class="sub">The row flag decides what can be written about; the name sweep redacts internal names later.</p>
+
+  <div class="stage">
+    <!-- Row 1: Nightly recap -> Row flag -> Weekly blog-bot -->
+    <div class="node infra" style="left: 0px; top: 12px; width: 208px; height: 92px;">
+      <span class="tag">Nightly job</span>
+      <div class="t">Nightly recap JSON</div>
+      <div class="d">One row per piece of work, each with a public flag</div>
+    </div>
+
+    <div class="node review" style="left: 264px; top: 12px; width: 208px; height: 92px;">
+      <span class="tag">Gate 1 · Content</span>
+      <div class="t">Row public flag</div>
+      <div class="d">Public by default; private only for sensitive list</div>
+    </div>
+
+    <div class="node agent" style="left: 528px; top: 12px; width: 208px; height: 92px;">
+      <span class="tag">Weekly pass</span>
+      <div class="t">Weekly blog-bot</div>
+      <div class="d">Reads JSON, drops rows with public: false</div>
+    </div>
+
+    <!-- Middle callout: Old rule dropped private-repo rows here -->
+    <div class="node blocked dashed" style="left: 192px; top: 156px; width: 352px; height: 84px;">
+      <span class="tag">Old rule · Dropped early</span>
+      <div class="t">public:false for private work</div>
+      <div class="d">Private-repo rows were dropped at Gate 1 before the name sweep ever ran</div>
+    </div>
+
+    <!-- Row 2: Private-name sweep <- Draft post <- Post idea -->
+    <div class="node verified" style="left: 0px; top: 300px; width: 208px; height: 92px;">
+      <span class="tag">Gate 2 · Redaction</span>
+      <div class="t">Private-name sweep</div>
+      <div class="d">Runs before every handoff and before any PR</div>
+    </div>
+
+    <div class="node agent" style="left: 264px; top: 300px; width: 208px; height: 92px;">
+      <span class="tag">Writing</span>
+      <div class="t">Draft post</div>
+      <div class="d">Full engineering post ready for review</div>
+    </div>
+
+    <div class="node human" style="left: 528px; top: 300px; width: 208px; height: 92px;">
+      <span class="tag">Shortlist</span>
+      <div class="t">Post idea</div>
+      <div class="d">Surviving public rows become candidate topics</div>
+    </div>
+
+    <svg class="wires" viewBox="0 0 736 404" aria-hidden="true">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-ink-secondary)"/>
+        </marker>
+        <marker id="arr-blocked" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-blocked)"/>
+        </marker>
+        <marker id="arr-verified" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-verified)"/>
+        </marker>
+      </defs>
+
+      <!-- Nightly recap JSON -> Row public flag -->
+      <path class="edge" d="M 208 58 L 260 58" marker-end="url(#arr)"/>
+      <rect class="edge-label-bg" x="215" y="34" width="38" height="18" rx="3"/>
+      <text class="edge-label" x="234" y="47">writes</text>
+
+      <!-- Row public flag -> Weekly blog-bot -->
+      <path class="edge" d="M 472 58 L 524 58" marker-end="url(#arr)"/>
+      <rect class="edge-label-bg" x="480" y="34" width="36" height="18" rx="3"/>
+      <text class="edge-label" x="498" y="47">reads</text>
+
+      <!-- Row public flag -> Old rule (dashed red) -->
+      <path class="edge edge-blocked" d="M 368 104 L 368 152" marker-end="url(#arr-blocked)"/>
+      <rect class="edge-label-bg" x="304" y="118" width="128" height="18" rx="3"/>
+      <text class="edge-label edge-label-blocked" x="368" y="131">old rule hid 9 of 12</text>
+
+      <!-- Weekly blog-bot -> Post idea -->
+      <path class="edge" d="M 632 104 L 632 296" marker-end="url(#arr)"/>
+      <rect class="edge-label-bg" x="580" y="189" width="104" height="22" rx="4"/>
+      <text class="edge-label" x="632" y="204">surviving rows</text>
+
+      <!-- Post idea -> Draft post -->
+      <path class="edge" d="M 528 346 L 476 346" marker-end="url(#arr)"/>
+      <rect class="edge-label-bg" x="478" y="322" width="44" height="18" rx="3"/>
+      <text class="edge-label" x="500" y="335">drafts</text>
+
+      <!-- Draft post -> Private-name sweep -->
+      <path class="edge edge-verified" d="M 264 346 L 212 346" marker-end="url(#arr-verified)"/>
+      <rect class="edge-label-bg" x="213" y="322" width="46" height="18" rx="3"/>
+      <text class="edge-label edge-label-verified" x="236" y="335">sweeps</text>
+    </svg>
+  </div>
+
+  <p class="note">With the two jobs split, the flag can be generous and the redaction step can be strict.</p>
+</div>
+</body>
+</html>
