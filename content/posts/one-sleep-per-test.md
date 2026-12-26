@@ -1,9 +1,9 @@
 +++
 date = '2026-12-21T17:05:00-05:00'
 draft = false
-title = 'The timeout that left a sleep behind: how a timed-out test left 1,800 sleeping programs running on my server'
+title = 'The timeout that left a sleep behind: how a per-test timeout left 1,800 sleeping processes on my server'
 author = 'Dave Voyles'
-description = "A per-test timeout fixed an automatic-check job on my home server that kept hanging for up to six hours. A week later the same timeout left one sleeping process behind for every test, about 1,800 per run, and two runs started six minutes apart used up the machine's process limit. Here's what happened and what I'd check on any machine I own that runs those checks."
+description = "A per-test timeout, BATS_TEST_TIMEOUT, fixed a CI job on my home server that kept hanging for up to six hours. A week later the same timeout left one sleep 600 behind for every test, about 1,800 per run, and two runs started six minutes apart used up the Mac's per-user process limit of 2,666. What happened, and what I'd check on any self-hosted runner."
 categories = ['Programming']
 tags = ['Build-log', 'CI', 'testing', 'homelab', 'macOS', 'ops']
 topics = ['Tech']
@@ -17,148 +17,202 @@ alt = "Alarm clock on a pale amber background."
 caption = 'Every test went home. Its timer stayed behind and took a nap.'
 +++
 
-A timeout went into my automatic checks so a test run would stop hanging for up to six hours, and it did stop hanging. A week later the same timeout used up a different limit, the number of programs my user could run at once.
+A timeout went into my CI so a test run would stop hanging for up to six
+hours, and it did stop hanging. A week later the same timeout used up a
+different limit, the number of processes my user could run at once.
 
-At 3:32 on a Sunday afternoon in December, on the Mac mini that runs my home services, a job that copies settings and a health check for a container couldn't start, and one of my jobs died saying it had run out of processes. For about three minutes the machine couldn't start a single new process for my user, and then things went back to normal as if nothing had happened. The timeout had left a sleeping program behind after every test, about 1,800 per run, and two runs started six minutes apart used up the limit.
+At 3:32 on a Sunday afternoon in December, on the Mac mini that runs my
+home services, a config-copy job and a container health check couldn't
+start, and one of my CI jobs died with `parallel: Error: No more
+processes`. For about three minutes the machine couldn't start a single
+new process for my user, and then things went back to normal as if
+nothing had happened. The cause was that timeout: it left a sleeping
+process behind after every test, about 1,800 per run, and two runs
+started six minutes apart used up the limit.
 
-**On a machine that also does other work, the automatic checks need a time limit, a process limit and a cleanup they own, and a guard you add for one of them can quietly spend another.**
-
-{{< once title="From a six-hour hang to a full process table" tint="chain" >}}
-One spine: the November hang, the November 29 limits, and December 6
-
-1. Late November: the hang {blocked}\
-   waiting for Docker\
-   *job limit 360 min* {blocked} {100%}\
-   The guard asked Docker if it was alive. Docker never answered, so the job waited out the full six hours, twice.
-2. Nov 29: three time limits {verified}\
-   Docker check: **20 s**\
-   per test: **600 s**\
-   whole job: **45 min**\
-   The hang now fails in minutes, with a reason.
-3. Dec 6: a different limit {review}\
-   processes: 475 → about 2,270 after one run {85%}\
-   *limit 2,666: hit 3:32 PM* {blocked}
-{{< /once >}}
-
-A **self-hosted runner** is a machine you own that runs those checks. A **per-test timeout** caps one test and marks it failed. A **process limit** is the most programs one user may have at once: 2,666 on that Mac, and past it every new program fails to start.
+**On a machine that also does other work, CI needs a time limit, a
+process limit and a cleanup it owns, and a guard you add for one of them
+can quietly spend another.**
 
 ## The hang in November
 
-Some tests ask Docker, the program that runs small containers, if it is alive, and skip when it isn't. On one of my runners it sometimes never answered, so the guard waited, the test waited, and the job waited until GitHub's default limit, 360 minutes, stopped the hang on November 21 and again on November 28. Other runners finished the same suite in under five minutes.
+The first problem was a hang. Some tests in my shell suite talk to
+Docker, and they used a guard that asks Docker if it's alive with
+`docker info` and skips the test if it isn't. The guard assumes Docker
+answers, yes or no, but on one of my self-hosted runners it sometimes did
+neither: the daemon never replied, so the guard waited, the test waited,
+and the job waited.
 
-On November 29 I added three limits. The suite asks Docker once, with a 20-second budget, and if Docker doesn't answer, any test that needs it fails fast. A test that hangs anyway fails after 600 seconds, and the job gives up after 45 minutes instead of six hours. That 600 is the per-test timeout.
+GitHub's default limit for a job is 360 minutes, which is six hours, and
+that limit is what stopped it, on November 21 and again on November 28.
+Other runners finished the same suite in under five minutes.
 
-## A passing run that had not tested
+The fix on November 29 added a time limit at three levels. The suite now
+asks Docker once, with a 20-second budget. If Docker doesn't answer, the
+tests behind that guard skip with a warning, and only the unguarded
+Docker calls fail fast. A test that hangs anyway fails on its
+own after 600 seconds, which is the per-test timeout, `BATS_TEST_TIMEOUT`
+in bats, and the whole job gives up after 45 minutes instead of six
+hours. Keep that 600 in mind, because it comes back.
 
-That first fix had a small hole, [the kind I've written about before](/posts/prove-hook-before-floor/). When Docker didn't answer, the tests were skipped with a warning, and a warning doesn't fail the check, so on another Mac the main line showed a passing run while those tests hadn't run at all. A second change the same day makes that case fail in the automatic checks. The suite can tell it is running there, while a laptop with no Docker still skips. Why Docker stops answering is still an open question. This fixed how the failure shows up, not what causes it.
+## Fast, and then quietly green
+
+That first fix had a small hole, [the kind I've written about
+before](/posts/prove-hook-before-floor/). When Docker didn't answer, the
+tests were skipped with a warning, and a warning doesn't turn a check
+red, so on another Mac main stayed green while those tests hadn't run at
+all. A second change the same day makes that case fail in CI, which the
+suite detects because GitHub Actions always sets `GITHUB_ACTIONS=true`,
+while a laptop with no Docker still skips. Why Docker stops answering is
+still an open question. This fixed how the failure shows up, not what
+causes it.
 
 ## The sleep that outlived its test
 
-In bats, each test is a shell function and several run at once. A per-test timeout starts a watchdog: it sleeps, then stops a test that is still running. This is the bats 1.14 line. Engineers can read the box.
+Now back to that 600. When you set `BATS_TEST_TIMEOUT`, bats starts a
+watchdog for each test before the test runs. This is the line in bats
+1.14 that does it, inside a background subshell:
 
 ```bash
-(eval exec {0..255}>&-; sleep "$timeout") &
+(eval exec {0..255}">&-"; sleep "$timeout") &
 ```
 
-That closes the connections it inherited, then sleeps for the timeout in the background. If the test finishes first, as almost every test does, bats is supposed to stop the watchdog and the sleep with it.
+That closes the inherited file handles, then sleeps for the timeout in
+the background. If the test is still running when the sleep ends, the
+watchdog stops it. If the test finishes first, as almost every test does,
+bats is supposed to stop the watchdog and the sleep with it.
 
-On my Mac, the sleep survived. The test and its shell ended, and the ten-minute sleep kept going with nobody waiting on it. A missing parent is handed to a starter process numbered 1, so every leftover sleep showed a parent of 1. One test and a 30-second timeout reproduced it: after bats exits, that sleep is still there, and its parent is 1. I've only seen this on my own Macs.
+On my Mac, the sleep survived. The test ended, the shell around the sleep
+went away, and the `sleep 600` kept going with nobody waiting on it. When
+a process's parent disappears, Unix-like systems hand it to a system
+process, which here is process 1, so every leftover sleep showed up with
+a parent of 1. A one-test file with a 30-second timeout was enough to
+reproduce it: after bats exits, a `sleep 30` is still there, and its
+parent is 1. I've only seen this on my own Macs.
 
-{{< once title="The sleep that outlived its test" tint="tree" pair="true" >}}
-What bats starts for every test, and what was still there&nbsp;afterwards
+![Every normal test left a 10-minute sleep behind: after the test and its watchdog subshell exit, sleep 600 survives with parent 1, lifting one run from 475 to about 2,270 processes and hitting the 2,666 limit when a second run starts six minutes later](/images/posts/one-sleep-per-test-sleeps-v2.png)
 
-- Test running {human}
-    - **test** {human}: running
-    - **watchdog shell** {agent}: started by bats
-    - **sleep 600** {review}: inside the&nbsp;watchdog
-- Test ended {blocked}
-    - ~~test~~: gone
-    - ~~watchdog shell~~: gone
-    - **sleep 600: still&nbsp;running** {review}\
-      parent: 1 (handed to the system)
-{{< /once >}}
+*The test and its watchdog both ended. The sleep inside the watchdog
+didn't.*
 
-An open proposed change on the bats project, from July, says the step meant to stop the watchdog was stopping a process without an id, with the error hidden. I haven't tested whether that explains what I hit, and it may not fit what I saw, so I'll stick to what the machine showed, which was one leftover sleep per test.
+An open pull request on the bats project, from July, says the step that
+is meant to stop the watchdog was calling `kill` with an empty process
+id, with the error hidden. I haven't tested whether that explains what I
+hit, and it may not fit what I saw, so I'll stick to what the machine
+showed, which was one leftover sleep per test.
 
-A full run is about 1,809 tests, in four parallel jobs, and every test left a sleep for up to ten minutes. One run lifted the runner's user from about 475 processes to about 2,270.
+That "per test" is what made it big. A full run is about 1,809 tests, run
+four at a time through GNU parallel, and every test left a sleep that
+lived for up to ten minutes. One run lifted the runner's user from about
+475 processes to about 2,270.
 
 ## Why one run became two
 
-One run stayed roughly 400 short of 2,666, and the same jump showed up at 2:01, 2:38 and 3:11 without reaching the limit. A sleep lasts ten minutes and a run takes about five, so a second run soon after finds those sleeps still alive and only needs about 400 more.
+On its own, one run stayed under the limit. One run adds about 1,800
+processes on top of my usual 475, so about 2,270, roughly 400 short of
+2,666, and that jump showed up at 2:01, 2:38 and 3:11 that afternoon
+without reaching it. Each sleep lasts ten minutes and a run takes about
+five, so when a second run starts soon after the first, all of the first
+run's sleeps are still alive and the second only needs about 400 more.
 
-{{< once title="Two limits, one run" >}}
-- Processes {verified}\
-  Usual: 475 {18%}\
-  After one run: about 2,270 {85%}\
-  The limit: **2,666** {blocked}\
-  about 400 short of the limit
-- Time {review}\
-  Sleeps last 10 minutes\
-  A run takes about 5 minutes
+My workflow already had a concurrency group, but it was keyed on the
+branch, the way GitHub's own examples write it. That stops two runs of
+one branch from piling up and does nothing about a run on main and a run
+on a pull request branch, because those are different groups. A run on
+main started at 3:24 and a pull request run at 3:30. The main run's test
+job finished less than a minute before the pull request run's began, so
+the two never ran side by side, but every one of the first run's sleeps
+was still alive. The user hit 2,666 processes at 3:32:30.
 
-↓
-
-> {review}\
-> One run was fine. The second run met the first run's leftovers.
-{{< /once >}}
-
-*One run was fine. The second run met the first run's leftovers.*
-
-The turn-taking group was keyed on one line of work, the way GitHub's own examples write it, so a run on the main line and a run on a proposed change did not share a group. They started at 3:24 and 3:30. The main line's test job finished less than a minute before the proposed-change run began, so the two never ran side by side, but the first run's sleeps were still alive, about 2,270 and rising. The user hit 2,666 processes at 3:32:30.
+| Moment (December 6, ET) | What was running | About how many processes |
+|---|---|---|
+| Before a test run | home services, no tests | 475 |
+| 2:01, 2:38, 3:11 | one test run | up to 2,270 |
+| 3:30 | a pull request run starts; the main run's sleeps are all still alive | about 2,270, and rising |
+| 3:32:30 | both runs' leftovers | 2,666, the limit |
 
 ## A queue, and a cleanup it owns
 
-One shared group now covers every line of work: one copy at a time, and a newer run does not cancel the one already going. By default only one job can wait in a group, and a newer waiting job replaces the older one, so the next change sent can cancel a run that is waiting. If every run has to finish, GitHub's docs describe a queue setting.
+The fix has two parts, and the second does most of the work. First, the
+test job now uses one concurrency group shared by every branch, so only
+one copy of the suite runs on that Mac at a time. Mine looks roughly like
+this:
 
-The group alone would not be enough. Ten-minute sleeps outlast a five-minute run, and on December 6 the two runs were already nearly back to back. Cleanup runs during the suite and again at the end, even when the job fails. It stops only programs inside this job's own working folder, refuses the system folder, the scratch folder and the copy that runs my home services, and it re-reads each process just before stopping it, in case the id now belongs to something else.
+```yaml
+jobs:
+  bats:
+    concurrency:
+      group: shell-tests-on-this-mac
+      cancel-in-progress: false
+```
 
-After the change was merged, two full runs went from 448 processes to 432 and from 435 to 432, and the log stopped about 1,800 leftover sleeps in each. Those are start and end readings, not a peak, and I haven't done the two-minutes-after check below. The parallel setting stayed at four. A run with no parallelism still finishes in 9 minutes 46 seconds, inside the ten-minute sleep, so the peak would not have moved, and it would only have been slower than the 4 minutes 29 seconds at four jobs. The leak is the same about 1,800 sleeps either way.
+One caveat from GitHub's docs: by default only one job can wait in a
+group, and a newer waiting job replaces the older one, so a run waiting
+its turn can be cancelled by the next push. If every run has to finish,
+the docs describe a queue setting.
 
-{{< once title="Two runs, with and without the cleanup" tint="arrows" across="true" >}}
-illustrative, not measured
+The group alone would not be enough. Ten-minute sleeps outlast a
+five-minute run, so back-to-back runs would still stack, and on December
+6 the two runs were already nearly back to back. The cleanup is what
+keeps the count down.
 
-- No cleanup {blocked}\
-  processes for runner user
-    1. 475 {10 tokens}
-    2. 1,600 {38 tokens}
-    3. 2,270 {56 tokens}
-    4. **2,666** {72 tokens}\
-       *limit 2,666* {blocked}\
-       **two jobs: could not start** {blocked}
-- With the cleanup {verified}\
-  processes for runner user
-    1. 475 {10 tokens}
-    2. 1,600 {38 tokens}
-    3. 610 {14 tokens}
-    4. **640** {16 tokens}\
-       *the cleanup stops about 1,800 leftover sleeps per run: the count stays near its start* {verified}
+Second, a cleanup step now runs during the suite and again at the end of
+the job, even when the job fails. It stops only processes whose current
+folder is inside this job's own workspace, which works because each
+leftover sleep still sits in the folder bats started from. It refuses to
+touch the root folder, the temp folder and the live checkout that runs my
+home services, and it re-reads each process just before stopping it, in
+case the id now belongs to something else.
 
-Each token is a leftover sleep 600. A run leaves about 1,800 of them; each lives up to ten minutes.
-{{< /once >}}
+![One shared concurrency queue across branches, plus a reaper scoped to the job workspace that stops about 1,800 leftover sleeps per run while refusing system folders and the live checkout](/images/posts/one-sleep-per-test-reaper-v2.png)
 
-*Illustrative, not measured: the real after-fix readings are the start-and-end counts in the text above. Final frame:*
+*One shared queue keeps runs from overlapping, and a workspace-scoped reaper clears the leftover sleeps.*
 
-{{< once title="Two runs, with and without the cleanup" across="true" >}}
-illustrative, not measured
+I checked the result on that runner. In two full runs after the change
+landed, the runner user went from 448 processes to 432 in one and from
+435 to 432 in the other, and the cleanup's log shows it stopping about
+1,800 leftover sleeps in each. Those are start and end readings, not a
+peak, and I haven't done the two-minutes-after check below.
 
-- No cleanup {blocked}\
-  processes for runner user: **2,666** {72 tokens}\
-  *limit 2,666* {blocked}\
-  **two jobs: could not start** {blocked}
-- With the cleanup {verified}\
-  processes for runner user: **640** {16 tokens}\
-  *the cleanup stops about 1,800 leftover sleeps per run: the count stays near its start* {verified}
+The parallel setting stayed at four. The leak is the same about 1,800
+sleeps at any parallel setting, and even a run with no parallelism
+finishes in 9 minutes 46 seconds, inside the ten-minute sleep, so the
+peak would not have moved and every run would only be slower than the 4
+minutes 29 seconds at four jobs.
 
-Each token is a leftover sleep 600. A run leaves about 1,800 of them; each lives up to ten minutes.
-{{< /once >}}
+## What I'd check on your runner
 
-## What I'd check on a shared machine
+Here's what I'd look at, cheapest first.
 
-1. If the count is still high two minutes later, something leaked.
-2. One short test should leave no sleep parented by the starter process.
-3. Compare two close runs with the limit, not one. On a Mac, where you ask can change the number.
-4. One turn-taking group for the whole machine, and a cleanup after each job.
-5. Clean up by the job's folder, not the program's name.
-6. An unanswered service fails the automatic checks, and a laptop skip must not look like a pass.
+1. Count processes for the runner's user during a run, and again two
+   minutes after it ends. If the second number isn't back near your
+   baseline, something is leaking.
+2. If you use a per-test timeout in bats, run one short test with a short
+   timeout and look for a leftover `sleep` with a parent of 1 after bats
+   exits.
+3. Find the runner user's process limit (on a Mac, the kernel setting
+   `kern.maxprocperuid`; `ulimit -u` in bash reports a per-user limit that
+   may differ) and compare it with your peak for two runs close together,
+   not one.
+4. Put every job that shares the machine into one concurrency group, not
+   one per branch, and clean up per job, because a queue alone doesn't
+   help if each run leaves ten minutes of sleeps behind.
+5. Clean up by something your job owns, like its working folder, and
+   never by name alone.
+6. Make "the service didn't answer" a failure in CI and a skip on a
+   laptop, so a skip can't hide in a green check.
 
-The November fix was a good fix. It took a job that could burn six hours and made it fail in minutes with a reason, and it spent a limit nobody was watching. Whenever I add a guard, I ask what it costs in a budget I am not measuring.
+## The part I keep coming back to
+
+The November fix was a good fix. It took a job that could burn six hours
+and made it fail in minutes with a reason. It also added a watchdog per
+test, and on this machine each one left a sleeping process behind, so the
+change that bounded time quietly spent a limit nobody was watching. The
+queue keeps runs from stacking up, and only the cleanup keeps their
+leftovers from stacking up.
+
+The decision I'd carry into any self-hosted runner is to ask, whenever
+you add a guard, what it costs in a budget you aren't measuring. On a
+shared machine, CI gets a time limit, a process limit and a cleanup it
+owns. Each of them deserves a number you check, because the machine's
+other jobs are the ones that pay when you don't.

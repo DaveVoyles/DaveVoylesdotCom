@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/css/extended/00-tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  :root {
+    --ds-text-muted: var(--ds-ink-muted);
+    --ds-content: var(--ds-ink-secondary);
+    --ds-border: var(--ds-line-strong);
+    --ds-accent: var(--ds-primary);
+  }
+  .fig {
+    width: 800px;
+    padding: 32px;
+    background: var(--ds-canvas);
+    color: var(--ds-ink);
+    font-family: var(--ds-font-body);
+  }
+  .fig h1 {
+    font-size: 25px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .fig .sub {
+    margin-top: 6px;
+    font-size: 16px;
+    color: var(--ds-ink-muted);
+  }
+  .stage {
+    position: relative;
+    width: 736px;
+    height: 368px;
+    margin-top: 18px;
+  }
+  .zone {
+    position: absolute;
+    border: 2px solid var(--ds-line-strong);
+    border-radius: 10px;
+    background: var(--ds-surface);
+  }
+  .zone-main {
+    left: 0;
+    top: 0;
+    width: 736px;
+    height: 242px;
+  }
+  .zone-today {
+    left: 0;
+    top: 258px;
+    width: 736px;
+    height: 110px;
+    border-color: var(--ds-verified);
+    background: color-mix(in srgb, var(--ds-verified) 6%, var(--ds-surface));
+  }
+  .zone-head {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ds-ink-muted);
+  }
+  .zone-today .zone-head { color: var(--ds-verified); }
+  .node {
+    position: absolute;
+    border: 2px solid var(--c, var(--ds-line-strong));
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--c, var(--ds-line-strong)) 10%, var(--ds-surface));
+    padding: 9px 12px;
+    z-index: 2;
+  }
+  .node .tag {
+    display: block;
+    font-size: 14px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--c, var(--ds-ink-muted));
+    margin-bottom: 3px;
+  }
+  .node .t {
+    font-size: 16px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .node .d {
+    font-size: 14px;
+    line-height: 1.25;
+    color: var(--ds-ink-secondary);
+    margin-top: 3px;
+  }
+  .today-copy {
+    position: absolute;
+    left: 14px;
+    top: 292px;
+    width: 708px;
+    font-size: 15px;
+    line-height: 1.38;
+    color: var(--ds-ink-secondary);
+    z-index: 2;
+  }
+  .today-copy strong { color: var(--ds-ink); }
+  .wires {
+    position: absolute;
+    inset: 0;
+    width: 736px;
+    height: 368px;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .edge {
+    fill: none;
+    stroke: var(--ds-ink-secondary);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .edge-verified { stroke: var(--ds-verified); }
+  .fig .note {
+    margin-top: 14px;
+    font-size: 15px;
+    color: var(--ds-ink-secondary);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="fig">
+  <h1>From eight rule copies to one decider, then a simpler gate</h1>
+  <p class="sub">Centralizing the rule found eight real holes; six days later the decider retired in favor of one landing page and bin/land.</p>
+
+  <div class="stage">
+    <div class="zone zone-main"><span class="zone-head">Evolution of the merge approval rule</span></div>
+    <div class="zone zone-today"><span class="zone-head">Today's rule in profile/docs/landing.md</span></div>
+
+    <div class="node blocked" style="left: 14px; top: 44px; width: 214px; height: 178px;">
+      <span class="tag">Blocked · Before</span>
+      <div class="t">8 copies, 11 drifts</div>
+      <div class="d">4 tools parsed reviews in 8 files across 3 repos; 1 rule change took 7 PRs</div>
+    </div>
+
+    <div class="node review" style="left: 262px; top: 44px; width: 214px; height: 178px;">
+      <span class="tag">Review · Nov 18 to 24</span>
+      <div class="t">Single decider</div>
+      <div class="d">One fail-closed command (unsure = no); retired Nov 24 along with review-rule.md</div>
+    </div>
+
+    <div class="node verified" style="left: 510px; top: 44px; width: 212px; height: 178px;">
+      <span class="tag">Verified · Today</span>
+      <div class="t">bin/land + land_gate</div>
+      <div class="d">profile/docs/landing.md + lib/land_gate.py; bin/land is the sole decider</div>
+    </div>
+
+    <div class="today-copy">
+      <strong>Three conditions to merge:</strong> (1) required checks green on the head SHA, (2) no standing BLOCK verdict, and (3) a fresh non-author read on code changes. The parser allowlist check still ensures no tool adds a ninth copy.
+    </div>
+
+    <svg class="wires" viewBox="0 0 736 368" aria-hidden="true">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-ink-secondary)"/>
+        </marker>
+        <marker id="arr-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-verified)"/>
+        </marker>
+      </defs>
+      <path class="edge" d="M 228 133 L 258 133" marker-end="url(#arr)"/>
+      <path class="edge edge-verified" d="M 476 133 L 506 133" marker-end="url(#arr-v)"/>
+    </svg>
+  </div>
+
+  <p class="note">Allowlist check outlived the decider: bin/land is the only file permitted to decide whether a pull request may merge.</p>
+</div>
+</body>
+</html>

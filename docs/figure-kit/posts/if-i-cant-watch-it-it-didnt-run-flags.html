@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/css/extended/00-tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  :root {
+    --ds-text-muted: var(--ds-ink-muted);
+    --ds-content: var(--ds-ink-secondary);
+    --ds-border: var(--ds-line-strong);
+    --ds-accent: var(--ds-primary);
+  }
+  .fig {
+    width: 800px;
+    padding: 32px;
+    background: var(--ds-canvas);
+    color: var(--ds-ink);
+    font-family: var(--ds-font-body);
+  }
+  .fig h1 {
+    font-size: 25px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .fig .sub {
+    margin-top: 6px;
+    font-size: 16px;
+    color: var(--ds-ink-muted);
+  }
+  .stage {
+    position: relative;
+    width: 736px;
+    height: 368px;
+    margin-top: 18px;
+  }
+  .zone {
+    position: absolute;
+    border: 2px solid var(--ds-line-strong);
+    border-radius: 10px;
+    background: var(--ds-surface);
+  }
+  .zone-hidden {
+    left: 0;
+    top: 0;
+    width: 736px;
+    height: 168px;
+    border-color: var(--ds-blocked);
+    background: color-mix(in srgb, var(--ds-blocked) 5%, var(--ds-surface));
+  }
+  .zone-listed {
+    left: 0;
+    top: 188px;
+    width: 736px;
+    height: 180px;
+    border-color: var(--ds-verified);
+    background: color-mix(in srgb, var(--ds-verified) 5%, var(--ds-surface));
+  }
+  .zone-head {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ds-ink-muted);
+  }
+  .zone-hidden .zone-head { color: var(--ds-blocked); }
+  .zone-listed .zone-head { color: var(--ds-verified); }
+  .node {
+    position: absolute;
+    border: 2px solid var(--c, var(--ds-line-strong));
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--c, var(--ds-line-strong)) 10%, var(--ds-surface));
+    padding: 9px 12px;
+    z-index: 2;
+  }
+  .node .tag {
+    display: block;
+    font-size: 14px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--c, var(--ds-ink-muted));
+    margin-bottom: 3px;
+  }
+  .node .t {
+    font-size: 16px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .node .d {
+    font-size: 14px;
+    line-height: 1.25;
+    color: var(--ds-ink-secondary);
+    margin-top: 3px;
+  }
+  .wires {
+    position: absolute;
+    inset: 0;
+    width: 736px;
+    height: 368px;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .edge {
+    fill: none;
+    stroke: var(--ds-ink-secondary);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .edge-blocked { stroke: var(--ds-blocked); stroke-dasharray: 6 4; }
+  .edge-verified { stroke: var(--ds-verified); }
+  .fig .note {
+    margin-top: 16px;
+    font-size: 15px;
+    color: var(--ds-ink-secondary);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="fig">
+  <h1>One flag keeps a run visible, the other gives it a name</h1>
+  <p class="sub">Same job and same pull request either way; the launch flags decide what Hermex shows.</p>
+
+  <div class="stage">
+    <div class="zone zone-hidden"><span class="zone-head">Without --source: hidden in Hermex</span></div>
+    <div class="zone zone-listed"><span class="zone-head">With --source and -c: listed and searchable</span></div>
+
+    <!-- Top row -->
+    <div class="node agent" style="left: 14px; top: 42px; width: 214px; height: 110px;">
+      <span class="tag">Agent</span>
+      <div class="t">hermes chat -q</div>
+      <div class="d">No --source flag passed on launch</div>
+    </div>
+
+    <div class="node infra" style="left: 262px; top: 42px; width: 214px; height: 110px;">
+      <span class="tag">Infra</span>
+      <div class="t">Tagged oneshot</div>
+      <div class="d">Non-TTY stdio, --oneshot, or -Q</div>
+    </div>
+
+    <div class="node blocked" style="left: 510px; top: 42px; width: 212px; height: 110px;">
+      <span class="tag">Blocked</span>
+      <div class="t">Hidden in Hermex</div>
+      <div class="d">PR still lands, but no live window</div>
+    </div>
+
+    <!-- Bottom row -->
+    <div class="node agent" style="left: 14px; top: 230px; width: 162px; height: 122px;">
+      <span class="tag">Agent</span>
+      <div class="t">hermes chat -q</div>
+      <div class="d">Starts the same coding job</div>
+    </div>
+
+    <div class="node verified" style="left: 202px; top: 230px; width: 156px; height: 122px;">
+      <span class="tag">Verified</span>
+      <div class="t">--source cli</div>
+      <div class="d">Keeps run out of oneshot tag</div>
+    </div>
+
+    <div class="node review" style="left: 384px; top: 230px; width: 168px; height: 122px;">
+      <span class="tag">Review</span>
+      <div class="t">-c + create flag</div>
+      <div class="d">Sets title with --create-if-missing</div>
+    </div>
+
+    <div class="node human" style="left: 578px; top: 230px; width: 144px; height: 122px;">
+      <span class="tag">Human</span>
+      <div class="t">Hermex list</div>
+      <div class="d">Named session I can open live</div>
+    </div>
+
+    <svg class="wires" viewBox="0 0 736 368" aria-hidden="true">
+      <defs>
+        <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-blocked)"/>
+        </marker>
+        <marker id="arr-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-verified)"/>
+        </marker>
+      </defs>
+      <path class="edge edge-blocked" d="M 228 97 L 258 97" marker-end="url(#arr-b)"/>
+      <path class="edge edge-blocked" d="M 476 97 L 506 97" marker-end="url(#arr-b)"/>
+
+      <path class="edge edge-verified" d="M 176 291 L 198 291" marker-end="url(#arr-v)"/>
+      <path class="edge edge-verified" d="M 358 291 L 380 291" marker-end="url(#arr-v)"/>
+      <path class="edge edge-verified" d="M 552 291 L 574 291" marker-end="url(#arr-v)"/>
+    </svg>
+  </div>
+
+  <p class="note">Bender's launcher sets --source cli, -c, and --create-if-missing on every run so no session disappears into oneshot.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/css/extended/00-tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  :root {
+    --ds-text-muted: var(--ds-ink-muted);
+    --ds-content: var(--ds-ink-secondary);
+    --ds-border: var(--ds-line-strong);
+    --ds-accent: var(--ds-primary);
+  }
+  .fig {
+    width: 800px;
+    padding: 32px;
+    background: var(--ds-canvas);
+    color: var(--ds-ink);
+    font-family: var(--ds-font-body);
+  }
+  .fig h1 {
+    font-size: 25px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .fig .sub {
+    margin-top: 6px;
+    font-size: 16px;
+    color: var(--ds-ink-muted);
+  }
+  .stage {
+    position: relative;
+    width: 736px;
+    height: 392px;
+    margin-top: 18px;
+  }
+  .zone {
+    position: absolute;
+    border: 2px solid var(--ds-line-strong);
+    border-radius: 10px;
+    background: var(--ds-surface);
+  }
+  .zone-top {
+    left: 0;
+    top: 0;
+    width: 736px;
+    height: 178px;
+  }
+  .zone-bot {
+    left: 0;
+    top: 196px;
+    width: 736px;
+    height: 196px;
+    border-color: var(--ds-blocked);
+    background: color-mix(in srgb, var(--ds-blocked) 5%, var(--ds-surface));
+  }
+  .zone-head {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ds-ink-muted);
+  }
+  .zone-bot .zone-head { color: var(--ds-blocked); }
+  .node {
+    position: absolute;
+    border: 2px solid var(--c, var(--ds-line-strong));
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--c, var(--ds-line-strong)) 10%, var(--ds-surface));
+    padding: 9px 12px;
+    z-index: 2;
+  }
+  .node .tag {
+    display: block;
+    font-size: 14px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--c, var(--ds-ink-muted));
+    margin-bottom: 3px;
+  }
+  .node .t {
+    font-size: 16px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .node .d {
+    font-size: 14px;
+    line-height: 1.25;
+    color: var(--ds-ink-secondary);
+    margin-top: 3px;
+  }
+  .wires {
+    position: absolute;
+    inset: 0;
+    width: 736px;
+    height: 392px;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .edge {
+    fill: none;
+    stroke: var(--ds-ink-secondary);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .edge-blocked { stroke: var(--ds-blocked); }
+  .fig .note {
+    margin-top: 14px;
+    font-size: 15px;
+    color: var(--ds-ink-secondary);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="fig">
+  <h1>Every normal test left a 10-minute sleep behind</h1>
+  <p class="sub">bats 1.14.0 with BATS_TEST_TIMEOUT=600 and --jobs 4 orphaned one sleep 600 per test; two runs stacked to 2,666.</p>
+
+  <div class="stage">
+    <div class="zone zone-top"><span class="zone-head">Per-test leak in bats 1.14.0 (one run = about 1,809 tests)</span></div>
+    <div class="zone zone-bot"><span class="zone-head">December 6 stack: two runs six minutes apart hit the Mac limit</span></div>
+
+    <!-- Top row -->
+    <div class="node infra" style="left: 14px; top: 42px; width: 214px; height: 118px;">
+      <span class="tag">Infra</span>
+      <div class="t">Test starts</div>
+      <div class="d">Watchdog subshell spawns sleep 600 in background</div>
+    </div>
+
+    <div class="node verified" style="left: 262px; top: 42px; width: 214px; height: 118px;">
+      <span class="tag">Verified</span>
+      <div class="t">Test finishes normally</div>
+      <div class="d">Test and watchdog shell exit; sleep 600 survives</div>
+    </div>
+
+    <div class="node review" style="left: 510px; top: 42px; width: 212px; height: 118px;">
+      <span class="tag">Review</span>
+      <div class="t">Orphaned to PID 1</div>
+      <div class="d">About 1,800 sleeps live for 10 min after a 5-min run</div>
+    </div>
+
+    <!-- Bottom row -->
+    <div class="node infra" style="left: 14px; top: 240px; width: 158px; height: 134px;">
+      <span class="tag">Infra</span>
+      <div class="t">Baseline</div>
+      <div class="d">475 processes for home services</div>
+    </div>
+
+    <div class="node review" style="left: 198px; top: 240px; width: 162px; height: 134px;">
+      <span class="tag">Review</span>
+      <div class="t">3:24 PM main</div>
+      <div class="d">Adds ~1,800 sleeps; total reaches ~2,270</div>
+    </div>
+
+    <div class="node review" style="left: 386px; top: 240px; width: 158px; height: 134px;">
+      <span class="tag">Review</span>
+      <div class="t">3:30 PM PR</div>
+      <div class="d">Different branch group starts 6 min later</div>
+    </div>
+
+    <div class="node blocked" style="left: 570px; top: 240px; width: 152px; height: 134px;">
+      <span class="tag">Blocked</span>
+      <div class="t">3:32:30 PM cap</div>
+      <div class="d">2,666 maxprocperuid hit; no more processes</div>
+    </div>
+
+    <svg class="wires" viewBox="0 0 736 392" aria-hidden="true">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-ink-secondary)"/>
+        </marker>
+        <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-blocked)"/>
+        </marker>
+      </defs>
+      <path class="edge" d="M 228 101 L 258 101" marker-end="url(#arr)"/>
+      <path class="edge" d="M 476 101 L 506 101" marker-end="url(#arr)"/>
+
+      <path class="edge" d="M 172 307 L 194 307" marker-end="url(#arr)"/>
+      <path class="edge" d="M 360 307 L 382 307" marker-end="url(#arr)"/>
+      <path class="edge edge-blocked" d="M 544 307 L 566 307" marker-end="url(#arr-b)"/>
+    </svg>
+  </div>
+
+  <p class="note">One run stayed about 400 processes below 2,666. Two runs in different concurrency groups crossed it in under three minutes.</p>
+</div>
+</body>
+</html>
