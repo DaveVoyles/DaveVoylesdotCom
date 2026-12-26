@@ -13,9 +13,9 @@ post_kind: "story"
 cover_object: "welcome-mat"
 ---
 
-It's been about six years since the last post here — heads-down at Xbox/Microsoft will do that to a blog.
+It has been a long stretch since the last real post here: heads-down years at Xbox and Microsoft will do that to a blog.
 
-I'm picking this back up. Expect more content soon, mostly about AI agents (software that does work for you, not just chatbots), the models behind them, building software well, and video games: the same mix of tech and games this site has always been about, just with a few years of new things to say.
+I am picking this back up. Expect more writing soon, mostly around AI and agentic workflows, the models behind them, engineering best practices, and video games: the same mix of tech and games this site has always been about, just with a few years of new things to say.
 
 Thanks for sticking around. More soon.
 

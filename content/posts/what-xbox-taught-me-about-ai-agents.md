@@ -3,7 +3,7 @@ title = "From Xbox SLAs to agent fleets: what shipping games under deadline taug
 date = "2026-08-07T09:00:00-04:00"
 draft = false
 author = "Dave Voyles"
-description = "What shipping games under a deadline taught me about running AI helpers: know the path to done, keep the deadline promise, and put a human on anything you cannot undo."
+description = "Former Xbox platform TPM craft transfers directly to running agent fleets: critical path ownership, multi-team contracts, Service Level Agreement discipline, fail-closed CI gates, and human approval on irreversible actions."
 aliases = ["/posts/xbox-slas-to-agent-fleets/"]
 categories = ["Career", "AI"]
 tags = ["Xbox", "TPM", "AI agents", "SLA", "platform"]
@@ -20,13 +20,13 @@ alt = "Game controller on a pale orchid background."
 caption = "Same pressure, different nouns: a fixed deadline promise versus gated, right-sized work."
 +++
 
-I used to run platform programs at Xbox, including the pipeline that publishes a game package. The title was senior technical program manager. People hear that and picture a calendar full of status meetings. At its best the job was the opposite: know what is actually on the path to done, what can kill the ship window, which teams are blocked on which contract, and when a green dashboard is lying.
+I am a **former** Senior Technical Program Manager (TPM) at Xbox and Microsoft. That sentence is past-tense on purpose, and it still explains how I design and operate agent fleets. People hear "TPM" and picture a calendar full of status meetings. At its best, platform TPM work is the opposite of that caricature: critical path ownership, risk management, multi-team alignment, and Service Level Agreement (SLA) performance under real blast radius. Someone has to know what is actually on the path to done, what can kill a ship window, which teams are blocked on which contract, and when a green dashboard is lying.
 
-The publishing pipeline had a deadline promise. A **service-level agreement** is the deadline or uptime promise. I am a **former** Senior Technical Program Manager at Xbox and Microsoft. The past tense is on purpose. It still explains how I design systems of AI helpers.
+Agent fleets inherit that muscle; they do not replace it. A frontier model can write a patch in thirty seconds, but it cannot own the program that decides whether that patch is allowed to touch production, and it should not be asked to. In my own setup today, multi-agent engineering runs through Hermes on a Mac mini (M4 Pro) driving Claude Code sessions over SSH, backed by a 20+ container Docker homelab and governed by fail-closed CI gates, a required non-author fresh read on code pull requests, and five hard stops that wait for human approval. The tools are new. The operating discipline is the same craft I used to ship platform systems at Xbox.
 
-A clever model can write a change in thirty seconds. It cannot, by itself, own the decision of whether that change is allowed to touch production, and it should not be asked to. The helpers inherit that muscle. They do not replace it.
+On the [agent production map](/about/?cluster=agents), this piece sits across [Orchestrator](/about/?node=orchestrator), [Eval gates](/about/?node=eval), and [Human approval](/about/?node=human).
 
-{{< once title="Anatomy of a governance-first agent fleet architecture" >}}
+{{< once title="Anatomy of a governance-first agent fleet architecture (generic enterprise reference architecture, not Dave's home stack)" >}}
 **Governance layer:** Microsoft Entra Agent ID, Accountable Sponsor
 
 Agent lifecycle flow
@@ -49,95 +49,97 @@ Agent lifecycle flow
     - Human-in-the-Loop Approval
     - Audit Logs
 
-> Governance sits above the conveyor: intake, coordinate, run, audit
 {{< /once >}}
 
-## The numbers I will stand behind
+The diagram above is a generic enterprise reference architecture (Entra Agent ID, ADO/Jira, Outlook, Teams); it is not the stack described in the paragraph above, which is Hermes, Claude Code, GitHub, Infisical, and Tailscale.
 
-These are from programs I led, and they are on [About](/about/). They are not helper metrics. They are why my defaults look like a program, not a playground.
+## Platform stakes that shaped these defaults
 
-- Retiring an old commerce path that still carried roughly $50M a year, with zero downtime
-- A publishing pipeline rebuilt from 12 hours to a 30-minute target
-- 10+ years across Xbox, CSE, DX/DPE, and Reactor, the other groups listed with Xbox on the About page
-- Delivery across 12+ engineering groups on high-stakes platform work
+From programs I led and stand behind on [About](/about/):
 
-The commerce program is the clearest example. Retiring a path that still carried real revenue is not a "migrate when convenient" story. Every cutover step either had a hard pass-or-fail check, or it stopped and waited for a human with the authority to say go. Nobody shipped on "looks fine to me." The deadline promise was the scoreboard. The gates were the product.
+- Legacy Xbox 360 commerce retirement protecting roughly **$50M** in annual revenue, with **zero downtime**
+- Xbox game package publishing pipeline re-architecture that cut publish time from **12 hours to 30 minutes** (the 30-minute mark was reached, not left as a target)
+- **10+ years** across Xbox, CSE (Commercial Software Engineering), DX/DPE (Developer Experience / Developer & Platform Evangelism), and Microsoft Reactor
+- Cross-team delivery across **12+ engineering groups** on high-stakes platform work
 
-Publishing had the same shape at a different speed. Getting a game package from "ready" to "live" was a 12 hours to a 30-minute target problem: long tails, handoffs across teams, and a window that did not care how confident the person felt. The work was not "make people type faster." It was "remove every step that is not a real check, and make every real check automatic or explicitly owned."
+Those are not agent metrics. They are why my agent defaults look like a delivery program rather than a playground.
 
-{{< once title="Ready to live" >}}
-- **Before**
-    1. Ready
-    2. Long handoffs: **12 hours**
-    3. Live
-- **After**
-    1. Ready
-    2. Only real checks: **30-minute target**
-    3. Live
-{{< /once >}}
+The commerce retirement is the clearest example. Turning down a legacy transaction path that still carried roughly $50M in annual revenue is not a "migrate when convenient" exercise. Every cutover step either had a hard, automatable pass/fail check, or it stopped and waited for a human with the authority to say go. Nobody shipped on "looks fine to me." The SLA was the scoreboard; the gates were the product.
 
-*Same package. The long tail was the handoffs that were not real checks.*
+Publishing had the same shape at a different tempo. Getting a game package from "ready" to "live" meant collapsing a 12-hour pipeline down to 30 minutes across long tails, multi-team handoffs, and a release window that did not care how confident the submitter felt. The work was never "make engineers type faster." It was removing every step that was not a real check, and making every real check either automatic or explicitly owned.
 
-![Xbox Partner Center game setup: which devices a game supports, Xbox Live options, and the sandbox for a store product](/images/posts/xbox-partner-center-game-setup.jpg "Publishing is a real surface: product setup, device families, sandboxes")
+![Xbox Partner Center game setup: device family availability, Xbox Live options, and sandbox configuration for a store product](/images/posts/xbox-partner-center-game-setup.jpg "Publishing is a real surface: product setup, device families, sandboxes, not a vibes checklist")
 
-Helpers make the typing cheap. They do not make the judgment free.
-
-The map is the [agent production cluster](/about/?cluster=agents), especially the [coordinator](/about/?node=orchestrator), the [checks](/about/?node=eval), and [human approval](/about/?node=human).
+That is the transfer. Models make the *typing* cheap. They do not make the *judgment* free.
 
 ## Same day, two systems
 
-On an Xbox-scale day the shape was:
+On an Xbox platform program day, the operating shape looked like this:
 
-1. One outcome everyone could point at ("package live in the window," or "commerce path cut over with zero downtime").
-2. One person who owned the path to done, not twelve status threads pretending ownership was shared.
-3. Dependencies written as contracts, not vibes ("team B cannot start until this interface is frozen").
-4. Risk that changed behavior: force-rank what kills the window, and put a human on anything you cannot undo.
-5. After an incident, the fix went into the playbook, not onto a sticky note.
+1. A single outcome everyone could point at ("package live in the window," "commerce path cut over with zero downtime").
+2. A critical path someone actually owned, rather than twelve status threads pretending ownership was shared.
+3. Dependencies mapped as contracts, not vibes ("team B cannot start until API X is frozen").
+4. Risk that changed behavior: force-rank what kills the window, and put a human on anything irreversible.
+5. Post-incident process change: the fix went into the runbook or gate, not onto a sticky note.
 
-On a day with AI helpers, the nouns change and the shape does not:
+On an agent production day, the nouns change and the shape holds:
 
-1. One work order: a board card, a plan deliverable, or one proposed change (engineers call that a pull request, then just "the change").
-2. A coordinator that holds the path until the checks pass.
-3. A planner and specialists with clear contracts, instead of one giant prompt that does everything badly.
-4. Automatic checks for what a machine can judge, and a human for anything you cannot undo.
-5. When something burns (a rate limit, a collision, a bad change that almost shipped), the fix goes into policy, not into memory.
+1. A single work order: a GitHub issue, a scoped plan deliverable, or a bounded pull request goal.
+2. An **orchestrator** that holds the critical path until the gates pass (see [Orchestrator](/about/?node=orchestrator)).
+3. Planner and specialist agents with explicit contracts and file-disjoint lanes instead of one giant prompt trying to do everything at once.
+4. **Eval gates** and required CI checks for everything a machine can verify, paired with **human approval** for irreversible action classes ([Eval](/about/?node=eval), [Human](/about/?node=human)).
+5. Incident-driven hardening into policy, skills, and automated checks whenever something burns: rate limits, branch collisions, or a bad merge that almost shipped.
 
-If you only copy the tools and not the governance, you get a demo that will not survive a bad Tuesday.
+Copy only the *tools* of an agent fleet without the *governance* of platform delivery, and you get novelty without reliability: impressive demos that fall apart the first time something goes wrong.
 
-## What transfers
+## The transfer table
 
-| Xbox / platform work | A system of AI helpers |
-|----------------------|------------------------|
-| Someone owns the path to done | A coordinator holds the path until the checks pass |
-| Maps of which team is waiting on which team | A planner and specialists with clear contracts |
-| The deadline promise and the publish window | Checks, including the automatic checks, that must finish |
-| Risk and a go or no-go | A human on anything you cannot undo |
-| One outcome, agreed | One work order for the crew, not twelve chat threads |
-| The incident fix goes into the playbook | The incident fix goes into policy |
+| Xbox / platform TPM | Agent production system |
+|---------------------|-------------------------|
+| Critical path ownership | Orchestrator holds the path until gates pass |
+| Multi-team dependency maps | Planner + specialist agents with clear contracts |
+| SLA and publish windows | Eval gates + required CI that must complete |
+| Risk and go/no-go | Human approval on irreversible action classes |
+| Exec alignment on one outcome | Single work order to a bounded crew, not twelve chat threads |
+| Post-incident process change | Incident-driven hardening into policy, skills, and hooks |
 
-Read the left column as habits from shipping platform software under pressure. Read the right column as where those habits land when the energetic juniors are models.
+Read the left column as habits from shipping platform software under SLA pressure. Read the right column as where those habits land when the high-throughput contributors are models.
 
-## Builder hands, or it goes abstract
+Three rows carry most of the weight:
 
-I still build: the 20+ container host, helpers, sports tech, coaching tools. Program craft without builder hands goes abstract, process for its own sake that engineers correctly ignore. Builder hands without program craft go fragile, clever systems that cannot survive a bad Tuesday.
+**Critical path.** In platform delivery, "everyone is busy" is not the same as "the path is green." Busy teams can still be off the critical path. The exact same failure mode shows up in agent fleets: three workers thrashing in parallel while the one pull request blocking `main` sits on an ambiguous check nobody escalated. Ownership means knowing what is actually on the path to done and stopping work that is not.
 
-The 20+ container host from [part 3](/posts/where-my-agents-live/) is not a side hobby bolted onto a résumé. It is where those defaults meet a real machine: isolation, repeatability, only the access each job needs, and a place for helpers to live that is not "my laptop and a prayer." Cloud pipelines are the same idea at a larger scale. Delivery has to finish under something that feels like a deadline promise, not a demo clock.
+**SLA and publish windows.** A publish window does not accept "the workflow started." It accepts "the workflow completed and the required checks passed." That is why [part 1](/posts/eval-gates-not-theater/) treats CI completion as a first-class gate: green means watched to completion on the current head commit, not kicked off and abandoned. Agents are especially prone to the second definition of green unless the tooling forbids it. In my current landing flow, a code pull request cannot merge until required CI is green on the head SHA and a non-author login posts a fresh read citing that head.
 
-> Helpers move work. Controls, and someone who owns the path to done, keep it real. Same as shipping platform systems at scale.
+**Go/no-go.** Leadership does not reward "we moved fast" when an outage was preventable. The merge button, along with its higher-blast-radius cousins (printing or committing a secret, rewriting published git history, making something public or sending external messages, spending money, or destroying data with no verified copy), is the same craft as a ship review. Autonomy is earned **per action class**, not flipped on as a global boolean. That is the core argument of [part 2](/posts/human-approval-merge-button/).
 
-## What does not transfer
+## Builder-first is the point
 
-Tighten the claim, do not inflate it:
+I still build: the homelab, agent tooling, sports analytics, and coaching apps. TPM craft without builder hands goes abstract, turning into process theater that engineers rightly ignore. Builder hands without program craft go fragile, producing clever systems that cannot survive a bad Tuesday.
 
-- Holding one path, instead of a fog of parallel chat, transfers.
-- When a check is ambiguous, the line **stops rather than guesses**. That transfers.
-- Escalation you have actually practiced transfers. So does writing the incident fix into policy so the same burn does not recur.
-- Treating public claims as a gated surface transfers. That is the next post.
-- Personal helper ops are not Xbox global traffic.
-- A homelab is not a substitute for multi-team design at Microsoft scale.
-- Extending and operating open-source helper stacks is not original authorship of those stacks.
-- Not every helper action is unattended.
+The **20+ container** host layer from [part 3](/posts/where-my-agents-live/) is not a side hobby bolted onto a résumé. It is where program defaults meet runtime reality: container isolation, repeatable compose definitions, least privilege, and a dedicated home for supporting services that is not "my laptop session and a prayer." On the delivery side, GitHub Actions, GitHub Pages, and my landing gate (`bin/land`) enforce the same rule at the repository boundary: a change has to clear real checks and finish cleanly before it ships, not run on a demo clock.
 
-If a sentence makes the system sound more impressive than the evidence, it does not ship. That is the same rule that kept the About metrics honest, and it is the subject of the next post.
+The series thesis in one line:
 
-**Bottom line:** the transfer is about discipline, not making a résumé sound bigger. The models will change. The need for a path to done, and for a line that stops rather than guesses, will not.
+> Agents move work; **controls and critical path** keep it real, the same as shipping platform systems at scale.
+
+## What transfers, and what does not
+
+**Transfers cleanly:**
+
+- Holding a single critical path instead of a fog of parallel chat
+- Fail-closed defaults when validation is ambiguous
+- Escalation paths that are practiced, not theoretical
+- Writing the post-incident fix into policy, skills, or CI so the same failure does not recur
+- Treating public claims as a gated surface (the subject of the next post in this series, [claim safety](/posts/claim-safety-evidence-before-metrics/))
+
+**Does not transfer, and should not be claimed as if it does:**
+
+- Personal agent operations are **not** Xbox global traffic
+- A homelab fleet is **not** a substitute for multi-team org design at Microsoft scale
+- Extending and operating open-source agent stacks such as Hermes is **not** original authorship of those stacks
+- Not every agent action is unattended
+
+Transfer is about **discipline**, not résumé inflation. If a sentence makes the agent system sound larger or more autonomous than the evidence supports, it does not ship. That is the same rule that keeps the metrics on [About](/about/) grounded, and it is where the next post in this series picks up.
+
+**Bottom line:** if you want agent systems that survive contact with production, hire (or become) people who have already shipped under SLA pressure. The models will change. The need for critical path ownership and fail-closed judgment will not.
