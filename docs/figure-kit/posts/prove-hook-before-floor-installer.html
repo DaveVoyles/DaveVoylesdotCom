@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/css/extended/00-tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  :root {
+    --ds-text-muted: var(--ds-ink-muted);
+    --ds-content: var(--ds-ink-secondary);
+    --ds-border: var(--ds-line-strong);
+    --ds-accent: var(--ds-primary);
+  }
+  .fig {
+    width: 800px;
+    padding: 32px;
+    background: var(--ds-canvas);
+    color: var(--ds-ink);
+    font-family: var(--ds-font-body);
+  }
+  .fig h1 { font-size: 25px; line-height: 1.22; font-weight: 700; color: var(--ds-ink); }
+  .fig .sub { margin-top: 6px; font-size: 16px; color: var(--ds-ink-muted); line-height: 1.35; }
+  .top-box {
+    margin-top: 20px;
+    border: 2px solid var(--ds-infra);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--ds-infra) 8%, var(--ds-surface));
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .top-box .t { font-size: 18px; font-weight: 700; color: var(--ds-ink); }
+  .top-box .d { font-size: 14px; color: var(--ds-ink-secondary); margin-top: 2px; }
+  .pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1.5px solid var(--ds-infra);
+    background: var(--ds-canvas);
+    color: var(--ds-infra);
+    white-space: nowrap;
+  }
+  .arrow-row {
+    display: grid;
+    grid-template-columns: 0.85fr 1.35fr 1fr;
+    gap: 14px;
+    text-align: center;
+    margin: 8px 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ds-ink-muted);
+  }
+  .branches {
+    display: grid;
+    grid-template-columns: 0.85fr 1.35fr 1fr;
+    gap: 14px;
+    align-items: stretch;
+  }
+  .branch {
+    border: 2px solid var(--c, var(--ds-line-strong));
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--c, var(--ds-line-strong)) 6%, var(--ds-surface));
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .branch .bhead {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--c, var(--ds-ink-muted));
+  }
+  .branch .bt { font-size: 17px; font-weight: 700; color: var(--ds-ink); line-height: 1.25; }
+  .branch .bd { font-size: 14px; color: var(--ds-ink-secondary); line-height: 1.35; }
+  .outcomes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .out {
+    border: 2px solid var(--c, var(--ds-line-strong));
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--c, var(--ds-line-strong)) 12%, var(--ds-canvas));
+    padding: 9px 11px;
+  }
+  .out .ot { font-size: 14px; font-weight: 700; color: var(--c, var(--ds-ink)); }
+  .out .od { font-size: 13px; color: var(--ds-ink-secondary); margin-top: 2px; line-height: 1.3; }
+  .fig .note { margin-top: 16px; font-size: 15px; color: var(--ds-ink-secondary); font-weight: 600; line-height: 1.35; }
+  code { font-family: var(--ds-font-mono, ui-monospace, monospace); font-size: 0.92em; }
+</style>
+</head>
+<body>
+<div class="fig">
+  <h1>How <code>install_hooks.py</code> gates a new guard</h1>
+  <p class="sub">46 script hooks in <code>hooks/manifest.json</code> are staged before touching the floor.</p>
+
+  <div class="top-box">
+    <div>
+      <div class="t">Stage candidate hook from manifest</div>
+      <div class="d">Compare against installed copy, then check for <code>--self-test</code>.</div>
+    </div>
+    <div class="pill">46 script hooks</div>
+  </div>
+
+  <div class="arrow-row">
+    <div>↓</div>
+    <div>↓</div>
+    <div>↓</div>
+  </div>
+
+  <div class="branches">
+    <div class="branch infra">
+      <div class="bhead">Unchanged</div>
+      <div class="bt">Identical on disk</div>
+      <div class="bd">Matches the currently installed copy byte-for-byte.</div>
+      <div class="out infra" style="margin-top: auto;">
+        <div class="ot">Skipped</div>
+        <div class="od">No rewrite, no test run.</div>
+      </div>
+    </div>
+
+    <div class="branch verified">
+      <div class="bhead">5 of 46 · Self-test defined</div>
+      <div class="bt">Run <code>--self-test</code></div>
+      <div class="bd">Bounded by <code>HOOK_SELFTEST_BUDGET_S</code>. Exit code decides:</div>
+      <div class="outcomes">
+        <div class="out verified">
+          <div class="ot">Passed (exit 0)</div>
+          <div class="od">New copy promoted to the floor.</div>
+        </div>
+        <div class="out blocked">
+          <div class="ot">Failed or timed out</div>
+          <div class="od">Install refused; previous good copy stays.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="branch review">
+      <div class="bhead">41 of 46 · No self-test</div>
+      <div class="bt">Installs with notice</div>
+      <div class="bd">No <code>--self-test</code> defined yet in manifest or script.</div>
+      <div class="out review" style="margin-top: auto;">
+        <div class="ot"><code>UNVERIFIED</code></div>
+        <div class="od">Not a failure today — gap to close next.</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="note">Where a self-test exists, a broken guard cannot overwrite the working copy on disk.</p>
+</div>
+</body>
+</html>

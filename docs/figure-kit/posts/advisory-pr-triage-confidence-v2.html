@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/css/extended/00-tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  :root {
+    --ds-text-muted: var(--ds-ink-muted);
+    --ds-content: var(--ds-ink-secondary);
+    --ds-border: var(--ds-line-strong);
+    --ds-accent: var(--ds-primary);
+  }
+  .fig {
+    width: 800px;
+    padding: 32px;
+    background: var(--ds-canvas);
+    color: var(--ds-ink);
+    font-family: var(--ds-font-body);
+  }
+  .fig h1 { font-size: 25px; line-height: 1.22; font-weight: 700; color: var(--ds-ink); }
+  .fig .sub { margin-top: 6px; font-size: 16px; color: var(--ds-ink-muted); line-height: 1.35; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; align-items: stretch; }
+  .panel {
+    border: 2px solid var(--c, var(--ds-line-strong));
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--c, var(--ds-line-strong)) 6%, var(--ds-surface));
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .panel .phead {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c, var(--ds-ink-muted));
+  }
+  .card {
+    border: 2px solid var(--c, var(--ds-line-strong));
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--c, var(--ds-line-strong)) 10%, var(--ds-canvas));
+    padding: 10px 12px;
+  }
+  .card.dashed { border-style: dashed; background: var(--ds-surface); }
+  .card .tag {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--c, var(--ds-ink-muted));
+    margin-bottom: 3px;
+  }
+  .card .t { font-size: 16px; font-weight: 700; color: var(--ds-ink); line-height: 1.25; }
+  .card .d { font-size: 14px; color: var(--ds-ink-secondary); margin-top: 3px; line-height: 1.32; }
+  .arrow { text-align: center; font-size: 16px; line-height: 1; color: var(--ds-ink-muted); font-weight: 700; }
+  .fig .note { margin-top: 16px; font-size: 15px; color: var(--ds-ink-secondary); font-weight: 600; line-height: 1.35; }
+  code { font-family: var(--ds-font-mono, ui-monospace, monospace); font-size: 0.9em; }
+</style>
+</head>
+<body>
+<div class="fig">
+  <h1>First live run vs. disabling the confidence floor</h1>
+  <p class="sub">A borrowed 0.9 cutoff silently dropped 12 of 13 classifier outputs; the fix prints every answer with raw confidence.</p>
+
+  <div class="cols">
+    <div class="panel blocked">
+      <div class="phead">Before · 0.9 confidence cutoff</div>
+      <div class="card dashed blocked">
+        <span class="tag">Dropped (10 booleans)</span>
+        <div class="t">No confidence field</div>
+        <div class="d">Every boolean failed <code>require_confidence</code> and vanished.</div>
+      </div>
+      <div class="card dashed blocked">
+        <span class="tag">Dropped (2 scores)</span>
+        <div class="t">Below 0.9 cutoff</div>
+        <div class="d">Both scored answers fell under the borrowed threshold.</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="card review">
+        <span class="tag">Only survivor</span>
+        <div class="t"><code>change_kind</code> → <code>nits</code> verdict</div>
+        <div class="d">Comment + label posted; triage looked alive while nearly empty.</div>
+      </div>
+    </div>
+
+    <div class="panel verified">
+      <div class="phead">After · floor disabled</div>
+      <div class="card verified">
+        <span class="tag">Config</span>
+        <div class="t"><code>min_confidence=0.0</code></div>
+        <div class="d"><code>require_confidence=False</code> — no typed answer is deleted.</div>
+      </div>
+      <div class="card verified">
+        <span class="tag">All 13 outputs kept</span>
+        <div class="t">Raw <code>confidence</code> column</div>
+        <div class="d">10 booleans (blank cell) + 2 scores + <code>change_kind</code> all printed.</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="card infra">
+        <span class="tag">Advisory-only contract</span>
+        <div class="t">Never reads into merge</div>
+        <div class="d"><code>bin/land</code> and <code>autoland</code> ignore the triage comment and label.</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="note">People can argue with a weak guess. They cannot argue with an empty result that arrived looking like a review.</p>
+</div>
+</body>
+</html>
