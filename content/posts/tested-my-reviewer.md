@@ -74,7 +74,7 @@ number matters to me almost as much as the score, because an exam this cheap
 is one you can afford to re-run every time something about the reviewing changes,
 instead of treating it as a once-a-year ceremony.
 
-![The scorecard: 23 real findings across 19 past bugs split three ways — 13 caught in at least 2 of 3 sittings, 4 single-sitting or minor (PRs 885, 910, 1310 important in 1 of 3; PR 881 minor-only in 2 of 3), and 6 never raised. Full run: 84 reviews, $60.14 at list prices, about 72 cents a review, 3.9 important comments per review on 9 healthy controls](/images/posts/tested-my-reviewer-scorecard-v2.png)
+![The scorecard: 23 real findings across 19 past bugs split three ways: 13 caught in at least 2 of 3 sittings, 4 single-sitting or minor (PRs 885, 910, 1310 important in 1 of 3; PR 881 minor-only in 2 of 3), and 6 never raised. Full run: 84 reviews, $60.14 at list prices, about 72 cents a review, 3.9 important comments per review on 9 healthy controls](/images/posts/tested-my-reviewer-scorecard-v2.png)
 
 *13 caught in at least 2 of 3 sittings, 4 single-sitting or minor, 6 never raised. At about 72 cents a review, the exam is cheap enough to re-run whenever the reviewing changes.*
 
