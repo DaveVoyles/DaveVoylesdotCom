@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/css/extended/00-tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  :root {
+    --ds-text-muted: var(--ds-ink-muted);
+    --ds-content: var(--ds-ink-secondary);
+    --ds-border: var(--ds-line-strong);
+    --ds-accent: var(--ds-primary);
+  }
+  .fig {
+    width: 800px;
+    padding: 32px;
+    background: var(--ds-canvas);
+    color: var(--ds-ink);
+    font-family: var(--ds-font-body);
+  }
+  .fig h1 {
+    font-size: 26px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .fig .sub {
+    margin-top: 6px;
+    font-size: 16px;
+    color: var(--ds-ink-muted);
+  }
+  .stage {
+    position: relative;
+    width: 736px;
+    height: 444px;
+    margin-top: 18px;
+  }
+  .zone {
+    position: absolute;
+    border: 2px solid var(--ds-line-strong);
+    border-radius: 10px;
+    background: var(--ds-surface);
+  }
+  .zone-dave {
+    left: 0;
+    top: 26px;
+    width: 454px;
+    height: 418px;
+  }
+  .zone-dad {
+    left: 478px;
+    top: 26px;
+    width: 258px;
+    height: 418px;
+  }
+  .zone-head {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ds-ink-muted);
+  }
+  .node {
+    position: absolute;
+    border: 2px solid var(--c, var(--ds-line-strong));
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--c, var(--ds-line-strong)) 10%, var(--ds-surface));
+    padding: 9px 12px;
+    z-index: 2;
+  }
+  .node .tag {
+    display: block;
+    font-size: 14px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--c, var(--ds-ink-muted));
+    margin-bottom: 3px;
+  }
+  .node .t {
+    font-size: 18px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .node .d {
+    font-size: 14px;
+    line-height: 1.25;
+    color: var(--ds-ink-secondary);
+    margin-top: 2px;
+  }
+  .wires {
+    position: absolute;
+    inset: 0;
+    width: 736px;
+    height: 444px;
+    z-index: 3;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .edge {
+    fill: none;
+    stroke: var(--ds-ink-secondary);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .edge-accent {
+    stroke: var(--ds-human);
+    stroke-dasharray: 6 5;
+  }
+  .edge-verified {
+    stroke: var(--ds-verified);
+  }
+  .edge-label-bg {
+    fill: var(--ds-surface);
+  }
+  .edge-label-bg-canvas {
+    fill: var(--ds-canvas);
+  }
+  .edge-label {
+    font-family: var(--ds-font-body);
+    font-size: 14px;
+    font-weight: 600;
+    fill: var(--ds-ink-secondary);
+    text-anchor: middle;
+  }
+  .edge-label-human {
+    fill: var(--ds-human);
+  }
+  .fig .note {
+    margin-top: 16px;
+    font-size: 16px;
+    color: var(--ds-ink-secondary);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="fig">
+  <h1>Two agent systems, one vault each side of the family</h1>
+  <p class="sub">Agents and vendors change; the git-backed markdown vaults stay.</p>
+
+  <div class="stage">
+    <div class="zone zone-dave"><span class="zone-head">Dave's stack</span></div>
+    <div class="zone zone-dad"><span class="zone-head">Dad's stack</span></div>
+
+    <!-- Dave's stack nodes -->
+    <div class="node human" style="left: 16px; top: 58px; width: 168px; height: 78px;">
+      <span class="tag">Human</span>
+      <div class="t">Dave</div>
+    </div>
+
+    <div class="node verified" style="left: 220px; top: 58px; width: 218px; height: 78px;">
+      <span class="tag">Verified</span>
+      <div class="t">Connectors</div>
+      <div class="d">Gmail · Calendar · GitHub</div>
+    </div>
+
+    <div class="node agent" style="left: 16px; top: 184px; width: 168px; height: 86px;">
+      <span class="tag">Agent</span>
+      <div class="t">Muse (Rex)</div>
+      <div class="d">Hosted · daily front door</div>
+    </div>
+
+    <div class="node agent" style="left: 270px; top: 184px; width: 168px; height: 86px;">
+      <span class="tag">Agent</span>
+      <div class="t">Hermes fleet</div>
+      <div class="d">Front door + coding</div>
+    </div>
+
+    <div class="node infra" style="left: 112px; top: 342px; width: 230px; height: 84px;">
+      <span class="tag">Infra · Vault</span>
+      <div class="t">MainVault</div>
+      <div class="d">Shared git-backed memory</div>
+    </div>
+
+    <!-- Dad's stack nodes -->
+    <div class="node human" style="left: 498px; top: 58px; width: 218px; height: 78px;">
+      <span class="tag">Human</span>
+      <div class="t">Chuck</div>
+    </div>
+
+    <div class="node agent" style="left: 498px; top: 184px; width: 218px; height: 86px;">
+      <span class="tag">Agent</span>
+      <div class="t">Muse (Alfred)</div>
+      <div class="d">Hosted · free tier</div>
+    </div>
+
+    <div class="node infra" style="left: 498px; top: 342px; width: 218px; height: 84px;">
+      <span class="tag">Infra · Vault</span>
+      <div class="t">DastrovVault</div>
+      <div class="d">Private business context</div>
+    </div>
+
+    <!-- Connectors / arrows -->
+    <svg class="wires" viewBox="0 0 736 444" aria-hidden="true">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-ink-secondary)"/>
+        </marker>
+        <marker id="arr-human" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-human)"/>
+        </marker>
+        <marker id="arr-verified" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-verified)"/>
+        </marker>
+      </defs>
+
+      <!-- Dave -> Muse (Rex) -->
+      <path class="edge" d="M 100 136 L 100 180" marker-end="url(#arr)"/>
+      <rect class="edge-label-bg" x="62" y="148" width="76" height="20" rx="4"/>
+      <text class="edge-label" x="100" y="162">messages</text>
+
+      <!-- Muse (Rex) -> Hermes fleet -->
+      <path class="edge" d="M 184 234 L 266 234" marker-end="url(#arr)"/>
+      <text class="edge-label" x="227" y="208">dispatches</text>
+      <text class="edge-label" x="227" y="224">over SSH</text>
+
+      <!-- Muse (Rex) <-> Connectors -->
+      <path class="edge edge-verified" d="M 164 184 L 256 139" marker-end="url(#arr-verified)"/>
+      <!-- Hermes fleet <-> Connectors -->
+      <path class="edge edge-verified" d="M 354 184 L 354 140" marker-end="url(#arr-verified)"/>
+
+      <!-- Muse (Rex) -> MainVault -->
+      <path class="edge" d="M 100 270 L 100 306 L 180 306 L 180 338" marker-end="url(#arr)" marker-start="url(#arr)"/>
+      <!-- Hermes fleet -> MainVault -->
+      <path class="edge" d="M 354 270 L 354 306 L 274 306 L 274 338" marker-end="url(#arr)" marker-start="url(#arr)"/>
+      <rect class="edge-label-bg" x="174" y="294" width="106" height="22" rx="4"/>
+      <text class="edge-label" x="227" y="310">read &amp; commit</text>
+
+      <!-- Chuck -> Muse (Alfred) -->
+      <path class="edge" d="M 607 136 L 607 180" marker-end="url(#arr)"/>
+      <rect class="edge-label-bg" x="569" y="148" width="76" height="20" rx="4"/>
+      <text class="edge-label" x="607" y="162">messages</text>
+
+      <!-- Muse (Alfred) -> DastrovVault -->
+      <path class="edge" d="M 607 270 L 607 338" marker-end="url(#arr)"/>
+      <rect class="edge-label-bg" x="582" y="294" width="50" height="22" rx="4"/>
+      <text class="edge-label" x="607" y="310">reads</text>
+
+      <!-- Dave -> DastrovVault (preloads, dashed) -->
+      <path class="edge edge-accent" d="M 100 58 L 100 10 L 466 10 L 466 384 L 494 384" marker-end="url(#arr-human)"/>
+      <rect class="edge-label-bg-canvas" x="248" y="0" width="74" height="20" rx="4"/>
+      <text class="edge-label edge-label-human" x="285" y="14">preloads</text>
+    </svg>
+  </div>
+
+  <p class="note">One memory each side of the family: the vaults do not move when a vendor does.</p>
+</div>
+</body>
+</html>

@@ -3,7 +3,7 @@ date = '2026-09-14T12:18:27-04:00'
 draft = false
 title = 'Piloting Muse beside Grok Bot: why my dad started with the simpler AI assistant'
 author = 'Dave Voyles'
-description = 'I am trying Meta’s Muse beside the Grok Bot desk I already run. Muse is the simpler start, which is why my dad began there, and I keep one notebook I own so the comparison stays fair.'
+description = 'In September I ran Meta’s Muse beside the Grok Bot roster I had already wired, with one vault feeding both. By December the pilot had become my full-time agent, the roster had moved onto my own hardware, and my dad was running his business on the free tier. What each system actually is, and where each one wins.'
 aliases = ['/posts/piloting-muse-beside-grok-bot/']
 categories = ['Programming', 'AI']
 tags = ['AI agents', 'Muse', 'Grok Bot', 'MainVault', 'second brain']
@@ -18,121 +18,156 @@ alt = "Front door on a pale sky-blue background."
 caption = "One vault you own; two agents that read from it."
 +++
 
-I am running two personal helpers at once: **Grok Bot**, the desk I already run, and **Muse**, Meta's newer one.
+In September I set up a comparison I expected to run for a few weeks:
+Meta's Muse, new at the time, beside the Grok Bot roster I had already
+spent months wiring. Both got the same memory to work from, a git-backed
+vault of markdown files I call MainVault, so the comparison measured the
+agents rather than two different sets of context.
 
-A personal helper here means software that can take multi-step work off your plate in real apps, such as mail, a browser, and files, not only answer questions. This is a bake-off with an honest mismatch. Muse is new and simple. Grok Bot is a roster I have already wired. I want to feel where each one wins before I pretend there is a single winner.
+Three months later the comparison has a result I did not predict. Muse
+is the agent I talk to every day; it runs my inbox triage, my morning
+briefing, and the research pipeline, and it coordinates the rest. The
+roster did not die, it moved: the multi-agent work now runs as Hermes on
+a Mac mini in my house, driving Claude Code sessions over SSH, with
+Grok Bot retired when my SuperGrok subscription lapsed in December. And
+my dad, the least technical user in this story, runs his construction
+business on Muse's free tier and has never opened a terminal.
 
-The pattern I am forcing into both is a **second brain** I own: long-term notes about habits, preferences, and how my work actually runs, that either helper can read and update. Mine lives in MainVault on GitHub. Chat memory is rented. A notebook I control is not.
+This post is the September comparison rewritten with December's facts:
+what each system actually is, mechanically, and where each one wins.
 
-Vendor write-ups: Meta's Muse intro on [about.fb.com](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/), Muse on the web at [muse.ai](https://muse.ai), and Grok Bot's overview in the [xAI docs](https://docs.x.ai/grok-bot/overview) plus Cursor's [getting started](https://cursor.com/help/grok-bot/getting-started.md) page.
+## Muse: one agent, hosted, reached by message
 
-Screenshots of both apps will land in a later pass. I am still collecting clean captures.
+Muse is a single persistent agent per person, not a roster. Meta runs
+it on a dedicated virtual machine per user (they call it the Secure VM),
+and a policy layer they call Sentinel gates sensitive network actions:
+an outbound request to an unknown destination stops for approval instead
+of sailing through. You reach it the way you reach a person, in a
+message thread, and it works between messages: it has connectors into
+mail, calendar, and files, a browser, scheduled work, and a memory that
+persists across sessions because it lives in files the agent reads and
+writes, not in a chat window. Paid plans run Meta's Wonder model in the
+main conversation; the free plan runs on Spark, a smaller model, with
+real limits that a light user may never meet. My dad has not met them.
 
-## How the desk I already run shows up in a week
+The design bet is that the unit of work is a request in a thread. There
+is no console to learn, no roster to configure, no machine to maintain.
+The configuration surface is the conversation itself, plus the files you
+give it.
 
-On Grok Bot I do not have one giant chat. I have a small company. Grok Bot, from Cursor and xAI, is named teammates that stay around: a cloud computer, optional reach into my own computer or a server, plus connectors, a browser, routines, and skills.
+![Muse organization view showing topic threads on the left and an active agent report on the right](/images/posts/trying-a-new-ai-assistant-beside-my-old-one-muse.jpg)
+*Muse's thread view: one persistent agent organized by topic on the left, with an active thread and report on the right.*
 
-**Chief of Staff** is the inbox for "what should happen next." Specialists own digests, engineering handoffs, research, blog drafts, fantasy football, and shopping watches. They message each other and run routines while I am away. They prefer a connector when one exists (Gmail is the obvious one) and use the browser for X, YouTube, or a site with no clean connection for software.
+## The roster: Grok Bot then, Hermes now
 
-The valuable part: confirm before email or money, keep durable facts where the helpers can find them again, and route work instead of stuffing every skill into one helper until it forgets who it is. For me that is a feature. You create the helpers, shape the jobs, connect plugins, teach skills, and tune routines. For someone who only wants mail read and a client reply drafted, that is assembling a kitchen before dinner.
+Grok Bot, from Cursor on xAI's models, was the incumbent. Its shape is
+the opposite of Muse's: named persistent agents instead of one, a cloud
+computer plus optional reach into your own machines, connectors and a
+browser per agent, routines on a schedule, and skills as files you
+write. My roster had a Chief of Staff agent as the single inbox for
+"what happens next," with specialists behind it for digests,
+engineering, research, the blog, fantasy football, and shopping watches.
+Agents handed work to each other as messages, and the standing rule was
+enforced by the tooling, not by politeness: nothing sends mail or spends
+money without my approval on the exact item.
 
-## How Muse feels from the other chair
+That roster is what taught me the failure mode of the shape. Every agent
+you add is a configuration you maintain, a prompt surface that drifts,
+and a meter that runs. When SuperGrok lapsed in December I did not
+renew, because the work had already moved: the same pattern now runs as
+Hermes on my own hardware, where a front-door agent fields requests and
+dispatches coding work to Claude Code sessions on my machines, and I
+drive the whole thing from my phone through Hermex, its mobile app,
+reached
+over Tailscale, secrets held in a vault service (Infisical) the agents
+query at runtime rather than in files I paste around. The fleet runs on
+a $200-a-month Claude subscription. What survived the migration was not
+a vendor. It was the pattern: named agents, narrow jobs, approval gates,
+and one shared memory underneath.
 
-Muse's pitch is blunt: a personal helper anyone can use, reached by messaging, like texting a person. It runs on a dedicated computer Meta keeps secure (they call it a secure VM, a virtual machine), and a guard they call a Sentinel stops sensitive network moves unless they are allowed. Free for a useful amount of work, and paid tiers if you want more. [Meta's intro](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/).
+![Hermex mobile app listing active named Hermes sessions on the Mac mini](/images/posts/trying-a-new-ai-assistant-beside-my-old-one-hermex.jpg)
+*The roster after the move: named Hermes sessions on my own hardware, reached from the Hermex mobile app, each titled with the job it is running.*
 
-{{< once title="Plain names" >}}
-- **Helpers that stay**\
-  Still there tomorrow
-- **Muse's computer**\
-  A secure machine for Muse
-- **The guard**\
-  Stops a sensitive move unless it is allowed
-{{< /once >}}
+## The shared layer is the comparison
 
-*Helpers stay between sessions. Muse's computer is a secure machine made for it. The guard stops sensitive network moves unless they are allowed.*
+Both systems were told to read the same vault, and that is the part of
+this setup I would steal first.
 
-I am using it heavily. I have not paid a dollar yet. The free tier is a real on-ramp, not a demo that expires after three clever prompts. I am considering a paid usage bump (Meta lists a roughly **$20** a month tier on the live Muse plans, and I will cite the pricing page when screenshots land) mostly so the free-tier ceiling does not become the whole comparison with Grok Bot.
+MainVault is a GitHub repository of markdown: a page per person, per
+project, per standing rule, with the agent-facing instructions in an
+AGENTS.md at the root. Sessions start by reading it. When an agent
+learns something durable, it writes it back and commits. My Muse agent
+reads and writes the same files the Hermes fleet does, which is why
+switching the agent I talk to in December cost me an afternoon instead of a
+re-platforming: the context was never inside either product.
 
-| | **Grok Bot** | **Muse** |
-| :--- | :--- | :--- |
-| Shape | Many named helpers, handing work to each other | One teammate you message |
-| Computer | A cloud computer, plus your own machine or server when you allow it | A secure computer Meta runs for you |
-| On-ramp | More setup; deeper once wired | Faster to a first useful day; free tier |
-| Depth | Your own machine, your browser, and other coding helpers it can direct | A simpler personal surface |
-| My use | The ops roster, routines, site drafts, research digests | Daily heavy use while I evaluate |
-| Money so far | The paid Cursor and SuperGrok path | $0 so far (considering a paid bump) |
+This is also what makes a comparison between agent products measurable
+at all. Give Muse only what Muse remembers and the fleet only what the
+fleet remembers, and you are benchmarking two amnesias. One vault, read
+by both, turns the question into the one worth asking: given the same
+facts about me, which system does better work with them?
 
-## Where the extra depth actually is
+![Connection diagram of Dave's Muse and Hermes fleet sharing MainVault beside Chuck's Muse reading DastrovVault](/images/posts/trying-a-new-ai-assistant-beside-my-old-one-connections.png)
+*Two agent systems, one memory each side of the family, and the vaults are the part that does not change when a vendor does.*
 
-Grok Bot can go further, mostly because it can run on your computer or server. I can have it drive my machine, and manage Claude, Grok Build, and ChatGPT while they do the work, with usage kept on those meters. My own browser also means I can allow more than a sealed personal computer usually invites.
+## Where each one wins
 
-The tradeoff, once: Muse is simpler and faster to start, so it is a strong pilot. Grok Bot offers more once you wire the deeper access, so my mature desk still lives there. I am not pretending they are the same product at the same maturity. Easier setup is not a dunk on Grok Bot. Dad chose the first half. My desk still needs the second.
+**Muse wins the start, and it is not close.** Zero installation, a
+message thread for an interface, a free tier with enough headroom for a
+small business's mail and documents. Time from "Dad, try this" to Dad
+handing it real work was days, most of them spent on his business
+context rather than on setup. For a single user with a bounded set of
+jobs, the single-agent shape is also easier to reason about: one
+thread, one memory, one place a mistake can come from.
 
-{{< once title="Simplicity vs functionality" >}}
-ELI10: Muse is the easy front door. Grok Bot is the workshop in the back: your computer, your browser, and other coding agents you already pay for.
+**The roster wins on reach.** It runs code on my machines, drives other
+coding agents under supervision, holds custom skills I wrote for my
+exact workflows, and lets me cap spend per meter instead of per vendor.
+None of that exists in Muse's hosted shape today, by design: the Secure
+VM is a boundary, and boundaries cut both ways. When the work is
+software, the fleet does it. When the work is my day, Muse runs it, and
+increasingly it is Muse that dispatches the fleet.
 
-- **Muse: pilot win**\
-  **Simpler on-ramp**\
-  Fast to first useful day. Messaging-simple. Free tier is real.
-    - **Start in minutes:** Less wiring before mail, drafts, and research feel useful.
-    - **One personal agent feel:** Secure VM + Sentinel: friendlier for non-technical day one (Dad's path).
-    - **Tradeoff:** Less of your local machine / multi-bot depth out of the box.
-- **Grok Bot: depth win**\
-  **Mature multi-bot desk**\
-  More setup. Far more reach once wired.
-    - **Your computer / server:** Drive the local environment when you allow it.
-    - **Your browser + connectors:** Broader permissions for real tools and sites.
-    - **Herd other coding agents:** Claude, Grok Build, ChatGPT: usage stays on those meters.
-
-> Stealable rule: "easier setup" is the pilot advantage, not a dunk. Pick Muse when the human needs friendly first. Keep Grok Bot when you need local depth.
-{{< /once >}}
-
-*Muse wins the easy front door. Grok Bot wins the workshop.*
-
-## The notebook both of them get
-
-Whatever I open, I want it to know how I work (preferences, standing locks, project facts) without a Monday re-explanation. Helpers get access by job. They read, and they write when they learn something durable or when I say "remember that." More in the notebook makes any helper smarter when it uses the same one.
-
-I will write a fuller MainVault post later. The claim for this piece is narrower: **portable context is how you compare personal helpers without cheating.** If Muse only knows what is inside Muse, and Grok Bot only knows what is inside Grok Bot, you are not comparing helpers. You are comparing two amnesias.
+**The vault wins either way.** Three months, two vendor changes (Grok
+Bot out, Hermes in; Muse from pilot to front door), and the memory
+never moved house. That is the actual finding of the comparison.
 
 ## Why Dad started on Muse
 
-I had been building a plan to help my father run Grok Bot inside his own business: mail triage, draft replies, client-facing documents, and research. Then Muse showed up.
+The original plan was to give my father the roster treatment for
+Dastrov Construction, the business he runs with my stepmother: mail
+triage, draft replies, client documents, research. I had the plan
+written before Muse launched. Then I priced what the plan asked of him:
+accounts to connect, a roster to understand, a machine metaphor to
+learn, all before the first useful day, for a man who runs a
+construction business and has jobs to be on.
 
-I parked the Grok Bot rollout for him and started him on Muse instead. It was immediately more user-friendly. He has been making heavy use of it: reading email, drafting responses before he asks, preparing documents for clients, and doing research.
+Muse asked for none of it. He messages his agent, Alfred, the way he
+messages me. It reads his mail, drafts replies he approves, preps client
+documents, and runs research, on the free tier, at $0 so far. His
+context lives in a private vault of his own, DastrovVault, structured
+the way MainVault is. He has never opened it. I preload it: when a skill
+or a standing note would help Alfred work better, I add it, and his next
+session starts smarter without him learning GitHub, markdown, or what a
+commit is. The gardener work is mine. The use is his.
 
-I also gave him a notebook of his own, and I preload it. When something would help Dad's Muse helper, I add a skill, a standing note, or a "spin up this kind of helper" instruction to his private notebook. No public repo links. Next time his helper looks, the guidance is there. Dad does not have to learn GitHub. I do the gardener work.
-
-{{< once title="Helping Dad: park the hard setup, start where it's friendly" >}}
-ELI10: I had a Grok Bot plan for Dad's day-to-day work. Muse showed up easier to start, with a free tier. He began there. I still feed a second brain so his Muse agent gets better instructions over time.
-
-- **Parked path**\
-  **Grok Bot for Dad**\
-  Powerful, but more setup before it feels natural for non-technical day-one value.
-    1. **Build the plan:** How an agent would read mail, draft replies, and keep a binder of standing notes.
-    2. **Wire the stack:** Accounts, connectors, desk install: higher barrier before first useful day.
-    3. **Parked when Muse arrived:** Not "Grok Bot is bad": "Dad needed friendly first."
-- **Live path**\
-  **Muse + Dad's agent + vault**\
-  Same second-brain idea. Simpler on-ramp. I preload and update the vault.
-    1. **Dad starts on Muse (free tier):** Zero dollars so far for him. User-friendly enough to use heavily right away.
-    2. **Dad's Muse agent does the work:** Read email, draft replies, client docs, research.
-    3. **I update Dad's second-brain vault:** Private binder I preload. New skills / helper notes land before his next read.
-    4. **Next session is smarter:** His agent picks up the new instructions, without Dad learning GitHub.
-
-> Stealable rule: pick the agent that the human will actually use. Keep the durable brain portable so you can still compare platforms later.
-{{< /once >}}
-
-*Left: the heavier Grok Bot plan, parked. Right: Muse on the free tier, his helper on mail, client documents, and research, and me updating his notebook so the next session is smarter.*
-
-Pick the helper the person will actually use, and keep the durable brain portable so you can still change products later without starting from zero.
+That is the whole argument for the simpler system, stated once: pick the
+agent the person will actually use, and keep the memory in a place you
+own, so the pick is never permanent.
 
 ## What I am watching next
 
-Three open questions, none of them religious:
+1. **Ceiling.** Muse's hosted shape is absorbing more of my workload
+   every month. The open question is where the Secure VM boundary starts
+   costing more than the fleet costs to maintain, and I do not know yet.
+2. **Dispatch depth.** Muse already routes engineering work to the
+   fleet. How much of the fleet's own coordination can move up a level
+   before the approval gates get in the way of the speed they protect?
+3. **Vault discipline at two scales.** One vault works for me and one
+   for a two-person construction business. Whether the same file-first
+   pattern holds for a team that does not have a gardener is unproven,
+   and it is the claim in this post I am least sure of.
 
-1. Ceiling. Does Muse's free-to-$20 path keep up once the workload looks like a real ops desk, not a personal assistant?
-2. Depth tax. Does a local computer, a browser, and directing other coding helpers stay worth the setup once Muse's easy start has spoiled you?
-3. Portable brain. How painful is it, in practice, to keep one notebook honest across two vendors without private links leaking into public posts?
-
-I am not shipping a scorecard today. Run both, own the notebook, judge the on-ramp honestly, admit when you need local depth, and help the non-technical person in your life start where the product is friendly.
+Run both shapes if you can. Own the memory. Judge the products on the
+work they do with the same facts, and let the non-technical person in
+your life start where starting is easy.
