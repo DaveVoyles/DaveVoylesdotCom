@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/css/extended/00-tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  :root {
+    --ds-text-muted: var(--ds-ink-muted);
+    --ds-content: var(--ds-ink-secondary);
+    --ds-border: var(--ds-line-strong);
+    --ds-accent: var(--ds-primary);
+  }
+  .fig {
+    width: 800px;
+    padding: 32px;
+    background: var(--ds-canvas);
+    color: var(--ds-ink);
+    font-family: var(--ds-font-body);
+  }
+  .fig h1 { font-size: 25px; line-height: 1.22; font-weight: 700; color: var(--ds-ink); }
+  .fig .sub { margin-top: 6px; font-size: 16px; color: var(--ds-ink-muted); line-height: 1.35; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; }
+  .panel {
+    border: 2px solid var(--c, var(--ds-line-strong));
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--c, var(--ds-line-strong)) 6%, var(--ds-surface));
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .panel .phead {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c, var(--ds-ink-muted));
+  }
+  .card {
+    border: 2px solid var(--c, var(--ds-line-strong));
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--c, var(--ds-line-strong)) 10%, var(--ds-canvas));
+    padding: 10px 12px;
+  }
+  .card.dashed { border-style: dashed; background: var(--ds-surface); }
+  .card .tag {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--c, var(--ds-ink-muted));
+    margin-bottom: 3px;
+  }
+  .card .t { font-size: 16px; font-weight: 700; color: var(--ds-ink); line-height: 1.25; }
+  .card .d { font-size: 14px; color: var(--ds-ink-secondary); margin-top: 3px; line-height: 1.3; }
+  .arrow { text-align: center; font-size: 16px; line-height: 1; color: var(--ds-ink-muted); font-weight: 700; }
+  .bottom {
+    margin-top: 18px;
+    border: 2px solid var(--ds-line-strong);
+    border-radius: 10px;
+    background: var(--ds-surface);
+    padding: 16px;
+  }
+  .bottom .bhead {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ds-ink-muted);
+    margin-bottom: 10px;
+  }
+  .bgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .fig .note { margin-top: 16px; font-size: 15px; color: var(--ds-ink-secondary); font-weight: 600; line-height: 1.35; }
+  code { font-family: var(--ds-font-mono, ui-monospace, monospace); font-size: 0.92em; }
+</style>
+</head>
+<body>
+<div class="fig">
+  <h1>Why the PR was green while main went red</h1>
+  <p class="sub">PR #1650 added two library files to <code>test-feed-front</code> without updating its step-map row.</p>
+
+  <div class="cols">
+    <div class="panel verified">
+      <div class="phead">1 · Pull request (<code>--changed</code>)</div>
+      <div class="card infra">
+        <span class="tag">Step map lookup</span>
+        <div class="t"><code>test-feed-front</code> row is stale</div>
+        <div class="d">Lists only old files; new <code>lib/</code> imports not matched → <strong>skipped</strong>.</div>
+      </div>
+      <div class="card dashed infra">
+        <span class="tag">Not selected for lib/</span>
+        <div class="t"><code>run-step-selftest-d</code></div>
+        <div class="d">Map self-test never runs on a library-only PR → <strong>skipped</strong>.</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="card verified">
+        <span class="tag">PR result</span>
+        <div class="t">Green → Reviewed &amp; merged</div>
+        <div class="d">Everything selected passed; the broken map row was never seen.</div>
+      </div>
+    </div>
+
+    <div class="panel blocked">
+      <div class="phead">2 · Full run on <code>main</code> (Nov 3)</div>
+      <div class="card infra">
+        <span class="tag">No shortcut</span>
+        <div class="t">Every step runs on default branch</div>
+        <div class="d">Ignores the map filter and starts <code>run-step-selftest-d</code>.</div>
+      </div>
+      <div class="card blocked">
+        <span class="tag">Map check fails</span>
+        <div class="t"><code>run-step-selftest-d</code> catches stale row</div>
+        <div class="d">Finds missing transitive deps on <code>test-feed-front</code> → <strong>red</strong>.</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="card blocked">
+        <span class="tag">Blast radius</span>
+        <div class="t">Push tool pauses project</div>
+        <div class="d">Agents blocked from landing until the red main run is fixed.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="bhead">3 · The fix &amp; Dec 16 full-suite split</div>
+    <div class="bgrid">
+      <div class="card verified">
+        <span class="tag">Map &amp; signal fixed</span>
+        <div class="t">Regenerate with <code>step-map-gen</code></div>
+        <div class="d">Row lists both files again; failing self-test now prints its own case name.</div>
+      </div>
+      <div class="card agent">
+        <span class="tag">Where full CI lives now (Dec 16)</span>
+        <div class="t">Nightly 4:17 AM ET · <code>ci-full</code> PR label</div>
+        <div class="d">Merges run <code>--changed</code> (skip if PR passed); red nightly opens one <code>ci-red</code> issue.</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="note">Repairing the row makes <code>test-feed-front</code> select again; the full suite still catches stale rows.</p>
+</div>
+</body>
+</html>

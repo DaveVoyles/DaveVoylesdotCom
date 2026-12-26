@@ -3,7 +3,7 @@ date = "2026-12-03T08:00:00-05:00"
 draft = false
 title = 'All my checks passed, and the build still broke'
 author = 'Dave Voyles'
-description = 'Our pull request checks ran only the tests a change seemed to touch, and a stale list of which test cares about which file let a real break through. Nobody saw it until the main branch went red and every push to that project stopped.'
+description = 'Our pull request checks ran only the test steps a stale step map matched to the changed files, so a real break passed review and merge, and the full run on main went red. The push tool stopped taking work for that project until the map entry was regenerated and the failing self-test named its own case.'
 categories = ['Programming', 'AI']
 tags = ['Pattern', 'CI', 'testing', 'automation', 'AI agents']
 topics = ['Tech', 'AI and Agents']
@@ -14,78 +14,42 @@ cover_object = "bookmark"
 image = "/images/posts/ci-that-only-checked-what-you-touched-drawn.svg"
 social = '/images/posts/ci-that-only-checked-what-you-touched-drawn-social.png'
 alt = 'Bookmark on a pale pink background.'
-caption = 'The pull request check was honest about what it ran. It just did not know about everything the change could break.'
+caption = 'The pull request check reported exactly what it ran. It just did not know about everything the change could break.'
 +++
 
-A change of mine merged with every check green. Then the next full run on our main branch went red, and the tool that accepts new changes refuses any new work while that branch is failing, so none of the AI agents on that project could send anything in until someone fixed it.
+A change of mine merged with every check green, and the full run on main went red. The push tool that accepts new changes stopped taking work for that project while the branch was red, so none of the agents working in it could land anything until someone fixed the break.
 
-Here's how that happens. Imagine a proofreader who, to save time, only rereads the pages you marked as changed. It's a sensible shortcut. Now imagine your edit on page 12 quietly breaks a reference on page 40. Nobody marked page 40, so the proofreader signs off a clean copy, and the first reader to reach page 40 finds out.
+Here is how that happens. A proofreader who only rereads the pages you marked as changed is a sensible shortcut, until your edit on page 12 breaks a reference on page 40, nobody marked page 40, and the proofreader signs off a clean copy. I set the checks up to work like that on purpose: on a busy project with a lot of automated contributors, waiting on every test in every corner adds up fast. The catch is that "the tests this change touches" is a guess, and the guess lives in a list that can go stale. When it does, the check stays green for a broken change, because the one test that would have caught it never ran.
 
-I set our checks up to work like that proofreader on purpose, because on a busy project with a lot of AI helpers making changes, waiting on every test in every corner adds up fast. The catch is that "the tests this change touches" is a guess, and the guess lives in a list that can go stale. When it does, the check stays green for a broken change, because the one test that would have caught it never ran.
+**We fixed it by repairing the list and making the failing self-test name its own case. When the fast check and the full run disagree, the full run is the one I believe.**
 
-**We fixed it by repairing the list and making the failing test name itself. When the fast check and the full run on the main branch disagree, the full run is the one I believe.**
+![Why the PR was green while main went red: PR #1650 added two library files to test-feed-front without updating its step-map row, so PR --changed skipped both test-feed-front and run-step-selftest-d, while the full run on main caught the stale row and paused pushes; fixed with step-map-gen and the Dec 16 nightly and ci-full split](/images/posts/ci-that-only-checked-what-you-touched-split.png)
 
-{{< once >}}
-1. **Changed file**
-2. **Test map**
-3. ✓ ✓ **Selected: runs**\
-   **Not selected: skipped**
-4. **Merged**
-5. **Full run on the default branch**\
-   ✓ ✓ **✕ Red** {blocked} ✓ ✓
-6. **Pushes to this project paused**
-{{< /once >}}
-
-*A changed file is looked up in the list. The tests that list it run, and the one that doesn't is skipped. After the merge, the full run runs everything, and the skipped test fails.*
+*A changed file is looked up in the step map. Because the `test-feed-front` row was stale and `run-step-selftest-d` is not selected on library-only PRs, the PR passed green; the full run on `main` caught the stale row and paused pushes. Regenerating the row with `step-map-gen` fixed selection, and on December 16 the full suite moved to nightly and `ci-full`.*
 
 ## Two terms, then the story
 
-The automatic checks that run whenever someone proposes a change are called **CI**, short for continuous integration. Pass them all and you're green. Fail any and you're red. Ours doesn't run every test on every change. It keeps a list, which I'll call the **step map**, that says which files each group of tests depends on, and it only runs the groups that list a file you changed. The pictures below say "default branch"; that's the project's main line, where finished work ends up.
+The automatic checks that run whenever someone proposes a change are called **CI**, short for continuous integration. Pass them all and you're green. Fail any and you're red. Ours doesn't run every test on every change. It keeps a list, which I'll call the **step map**, that says which files each group of tests depends on, and it only runs the groups that list a file you changed. The diagram says "default branch"; that's the project's main line, where finished work ends up.
 
 You get speed, and in return you trust a list to know what depends on what.
 
 ## What happened, in order
 
-{{< once title="What happened, in order" >}}
-The fast check never saw the break.
+First, a reviewed change (`#1650`) wired two library files into the code that the `test-feed-front` step exercises. Both files had existed since 2026-10-17 (`4ac1c026`); the change only made them new to that step's import chain. The new code worked. But the step's row in the map still listed only its old files, so the map didn't know the step now loaded the two files.
 
-1. Infra\
-   **Files added**\
-   Two new library files, wired in.
-2. Review\
-   **Map still old**\
-   It lists only the old files.
-3. Review\
-   **Fast check**\
-   Skipped that step. Showed *green* {verified}.
-4. Human\
-   **Merged**\
-   Reviewed, then merged.
-5. Blocked\
-   **Full run**\
-   The skipped step fails.
-6. Blocked\
-   **New work pauses**\
-   The branch is failing, so new changes wait.
-{{< /once >}}
+Second, CI on the pull request checked the changed files against the map and picked the rows that listed them. `test-feed-front`'s row didn't list the two files, so it wasn't picked, and `run-step-selftest-d` isn't selected for a library change at all. Everything that did run passed. The pull request was green, reviewed and merged.
 
-*The fast check showed green because the list was stale. The full run is the one that failed.*
+Third, the default branch didn't use the shortcut. Every landed change got the full set of steps, whatever the map said. That run also started `run-step-selftest-d`, a step that checks the map itself. It found the stale `test-feed-front` row and failed.
 
-A reviewed change added two new library files and wired them into the code that one of our test steps exercises. The new code worked. But the step's entry in the map still listed only its old files, so the map didn't know the step now cared about the new ones.
-
-The automatic checks on the proposed change looked at the changed files and picked the steps that listed them. The step that now depended on those files wasn't picked, so it didn't run. Everything that did run passed. The change was reviewed and merged.
-
-The main line doesn't use the shortcut. Every merged change gets the full set of steps, whatever the map says. That run executed the skipped step, and it failed.
-
-That is where it stopped being small. The tool that accepts new changes refuses any new work while that branch is failing. The rule exists because piling changes on a broken base makes the break harder to find, but it also means one hidden gap in a list can stop every agent on that project.
+Fourth, and this is where it stopped being small, the push tool paused. The rule exists because piling changes on a broken base makes the break harder to find, but it also means one hidden gap in a list can stop every agent on that project.
 
 | | Pull request check | Full run on the default branch |
 |---|---|---|
 | Which steps run | Only the ones the map links to the changed files | Every step |
 | Saw the broken step? | No | Yes |
-| Result | Green | Red, and new work to that project paused |
+| Result | Green | Red, and pushes to that project paused |
 
-## Why a random failure was the wrong guess
+## Why "flaky" was the wrong first guess
 
 When a test passes on the pull request and fails right after merge, the tempting explanation is that it's flaky, meaning it sometimes fails for no real reason. That guess was on the table.
 
@@ -93,33 +57,27 @@ It points you toward a retry, and here a retry would have made things worse. The
 
 ## What we changed
 
-We regenerated that step's entry with the same tool that builds the map from the code, instead of editing it by hand. That's the real repair, and the pull request check now picks that step when those files change.
+We regenerated `test-feed-front`'s row with the generator that builds the map from the code (`step-map-gen`), instead of editing it by hand. That fixes the stale row. The failing step was `run-step-selftest-d`, which checks the map: it was not selected on the pull request for a library change, so only the full main run saw the stale row. Repairing the row makes `test-feed-front` select correctly again; it does not make pull requests select `selftest-d`.
 
-{{< once >}}
-- **Map entry (before)**\
-  Changed file\
-  {art map-before}\
-  Not selected: skipped
-- **Map entry (after)**\
-  Changed file\
-  {art map-after}\
-  Two new files the step loads\
-  ✓ **Now selected**
-{{< /once >}}
+We also changed how a failing self-test reports itself. Before, the summary said a step had failed and made you dig for the case inside it. Now the failing case prints its own name as a visible annotation, so the next red run tells you where to look.
 
-*The map entry for one step, before and after. Before, it lists only the old files, so the change doesn't select the step. After, it also lists the two new files, and the same change does.*
+## Where the full run lives now
 
-We also changed how the check that tests the setup itself reports a failure. Before, the summary said a step had failed and made you dig for the case inside it. Now the failing case prints its own name as a visible annotation, so the next red run tells you where to look.
+On December 16 the full run moved off the merge path. A push to main now runs only the steps its diff selects, and skips the run entirely when the same tree already passed on its pull request. `--changed` also trims widely shared files to a 180-second budget (`ci-modes.md`). The full suite runs once a night, at 4:17 AM ET, dispatched by a scheduled job, and on a pull request carrying the `ci-full` label. A manual dispatch also runs the full suite. A red nightly opens one `ci-red` issue on the repo.
 
-## The other problems in the same red run
+The step map is still what a pull request trusts, so the repair above still matters; what changed is which run catches a stale entry. The push tool still stops at a red main: it reports the red on every push, and from the third unproven push it refuses unless the commit subject names the red run's sha.
 
-A red run is a bad time to assume there's one cause. This one had three, and only one was the map.
+## Two more red runs
 
-A check that watches for leftover background processes took a single snapshot, caught a process still shutting down, and called it a leak. The check now looks a few times over a short window and reports only what's there every time. And a set of tests that measure how long things take ran late on a machine busy with a lot of agent sessions. We didn't loosen the limits. Those tests now run on their own, and the change says plainly that the load itself isn't fixed, so they may still wobble.
+A red run is a bad time to assume there's one cause. This one had two, and only one was the map.
+
+The first red run (`94d7a34`) had two causes: the stale `test-feed-front` row that `run-step-selftest-d` caught, and a leftover background process. The process check took a single snapshot, caught a process still shutting down, and called it a leak. The check now looks a few times over a short window and reports only what's there every time.
+
+The next red run (`897341b`) was timing. A set of tests that measure how long things take ran late on a machine busy with a lot of agent sessions. We didn't loosen the limits. Those tests now run on their own, and the change says outright that the load itself is not fixed, so they may still wobble.
 
 | Problem | First guess | Cause, and what changed |
 |---|---|---|
-| The setup's own check failed after merge | Fails for no real reason | A stale map entry. The entry was regenerated, and the failing case names itself. |
+| The setup's own check failed after merge | Flaky test | A stale map entry. The entry was regenerated, and the failing case names itself. |
 | The check for leftover processes failed | Real leak | A process caught while shutting down. Look a few times, and report only what stays. |
 | Timing tests failed | Slow code | A very busy machine. Run them on their own. The limits are unchanged. |
 
@@ -129,7 +87,7 @@ I still like running only what a change touches. It saves a lot of waiting, and 
 
 1. Who or what keeps the list of "what depends on what" current, and is it generated or edited by hand?
 2. Is there a full run somewhere that can't be skipped, and do we believe it over a green fast check?
-3. When something fails, does the message name the broken case, or does it invite a shrug that it fails for no real reason?
+3. When something fails, does the message name the broken case, or does it invite a "probably flaky" shrug?
 4. When one run goes red for several reasons, does each get its own cause, fix and note about what's still open?
 
-The proofreader's shortcut is fine. It just needs somebody to keep the list of marked pages honest, and one final read of the whole book.
+The proofreader's shortcut is fine. It just needs somebody to keep the list of marked pages current, and one final read of the whole book.

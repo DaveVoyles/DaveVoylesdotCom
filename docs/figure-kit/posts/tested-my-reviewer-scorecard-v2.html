@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/css/extended/00-tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  :root {
+    --ds-text-muted: var(--ds-ink-muted);
+    --ds-content: var(--ds-ink-secondary);
+    --ds-border: var(--ds-line-strong);
+    --ds-accent: var(--ds-primary);
+  }
+  .fig {
+    width: 800px;
+    padding: 32px;
+    background: var(--ds-canvas);
+    color: var(--ds-ink);
+    font-family: var(--ds-font-body);
+  }
+  .fig h1 { font-size: 25px; line-height: 1.22; font-weight: 700; color: var(--ds-ink); }
+  .fig .sub { margin-top: 6px; font-size: 16px; color: var(--ds-ink-muted); line-height: 1.35; }
+  .bar-wrap {
+    margin-top: 22px;
+    border: 2px solid var(--ds-line-strong);
+    border-radius: 10px;
+    background: var(--ds-surface);
+    padding: 16px;
+  }
+  .bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ds-ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+  .bar {
+    display: flex;
+    height: 44px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid var(--ds-line-strong);
+  }
+  .seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .seg-caught {
+    width: 56.52%;
+    background: color-mix(in srgb, var(--ds-verified) 28%, var(--ds-canvas));
+    border-right: 2px solid var(--ds-line-strong);
+  }
+  .seg-partial {
+    width: 17.39%;
+    background: color-mix(in srgb, var(--ds-review) 28%, var(--ds-canvas));
+    border-right: 2px solid var(--ds-line-strong);
+  }
+  .seg-missed {
+    width: 26.09%;
+    background: color-mix(in srgb, var(--ds-blocked) 24%, var(--ds-canvas));
+  }
+  .cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .card {
+    border: 2px solid var(--c, var(--ds-line-strong));
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--c, var(--ds-line-strong)) 8%, var(--ds-surface));
+    padding: 12px 14px;
+  }
+  .card .num { font-size: 28px; font-weight: 700; color: var(--c, var(--ds-ink)); line-height: 1.1; }
+  .card .t { font-size: 16px; font-weight: 700; color: var(--ds-ink); margin-top: 4px; line-height: 1.25; }
+  .card .d { font-size: 14px; color: var(--ds-ink-secondary); margin-top: 4px; line-height: 1.35; }
+  .stats {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .stat {
+    border: 2px solid var(--ds-line-strong);
+    border-radius: 8px;
+    background: var(--ds-surface);
+    padding: 10px 12px;
+  }
+  .stat .k { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ds-ink-muted); }
+  .stat .v { font-size: 20px; font-weight: 700; color: var(--ds-ink); margin-top: 2px; }
+  .stat .s { font-size: 13px; color: var(--ds-ink-secondary); margin-top: 2px; line-height: 1.25; }
+  .fig .note { margin-top: 16px; font-size: 15px; color: var(--ds-ink-secondary); font-weight: 600; line-height: 1.35; }
+</style>
+</head>
+<body>
+<div class="fig">
+  <h1>The scorecard: 23 real findings across 19 past bugs</h1>
+  <p class="sub">Claude Code <code>/code-review</code> · Opus 5.5 at high effort · 3 sittings per change</p>
+
+  <div class="bar-wrap">
+    <div class="bar-label">
+      <span>23 findings from 19 buggy changes</span>
+      <span>13 + 4 + 6 = 23</span>
+    </div>
+    <div class="bar">
+      <div class="seg seg-caught">13 caught</div>
+      <div class="seg seg-partial">4</div>
+      <div class="seg seg-missed">6 missed</div>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card verified">
+      <div class="num">13</div>
+      <div class="t">Caught (≥ 2 of 3)</div>
+      <div class="d">Flagged as important in at least 2 of the 3 sittings.</div>
+    </div>
+    <div class="card review">
+      <div class="num">4</div>
+      <div class="t">Single-sitting / minor</div>
+      <div class="d">Important in 1 of 3 (PRs 885, 910, 1310); minor-only in 2 of 3 (PR 881).</div>
+    </div>
+    <div class="card blocked">
+      <div class="num">6</div>
+      <div class="t">Never raised</div>
+      <div class="d">Missed in all 3 sittings (incl. PRs 918, 1151, 609, 841, 1307, 907).</div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="k">Full run</div>
+      <div class="v">84 reviews</div>
+      <div class="s">28 changes × 3</div>
+    </div>
+    <div class="stat">
+      <div class="k">Total cost</div>
+      <div class="v">$60.14</div>
+      <div class="s">at list prices</div>
+    </div>
+    <div class="stat">
+      <div class="k">Per review</div>
+      <div class="v">~$0.72</div>
+      <div class="s">cheap to re-run</div>
+    </div>
+    <div class="stat">
+      <div class="k">Healthy controls</div>
+      <div class="v">3.9 / review</div>
+      <div class="s">unlabelled sorting pile</div>
+    </div>
+  </div>
+
+  <p class="note">At ~$0.72 a review, the exam is cheap enough to re-run whenever the reviewing changes.</p>
+</div>
+</body>
+</html>
