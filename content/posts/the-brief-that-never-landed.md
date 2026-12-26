@@ -1,6 +1,6 @@
 +++
 date = "2026-12-27T00:05:00-05:00"
-draft = false
+draft = true
 title = 'My AI waited 27 minutes for a message I never sent'
 author = 'Dave Voyles'
 description = "My script handed a task to a new AI coding assistant and reported success, but the task never arrived. The assistant sat at an empty prompt for 27 minutes. Here's why the success check was fooled, what I changed, and the fix to that fix later the same day."
