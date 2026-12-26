@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/css/extended/00-tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  :root {
+    --ds-text-muted: var(--ds-ink-muted);
+    --ds-content: var(--ds-ink-secondary);
+    --ds-border: var(--ds-line-strong);
+    --ds-accent: var(--ds-primary);
+  }
+  .fig {
+    width: 800px;
+    padding: 32px;
+    background: var(--ds-canvas);
+    color: var(--ds-ink);
+    font-family: var(--ds-font-body);
+  }
+  .fig h1 {
+    font-size: 26px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .fig .sub {
+    margin-top: 6px;
+    font-size: 16px;
+    color: var(--ds-ink-muted);
+  }
+  .stage {
+    position: relative;
+    width: 736px;
+    height: 568px;
+    margin-top: 18px;
+  }
+  .node {
+    position: absolute;
+    border: 2px solid var(--c, var(--ds-line-strong));
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--c, var(--ds-line-strong)) 10%, var(--ds-surface));
+    padding: 10px 14px;
+    z-index: 2;
+  }
+  .node .tag {
+    display: block;
+    font-size: 13px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--c, var(--ds-ink-muted));
+    margin-bottom: 3px;
+  }
+  .node .t {
+    font-size: 18px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .node .d {
+    font-size: 14px;
+    line-height: 1.3;
+    color: var(--ds-ink-secondary);
+    margin-top: 3px;
+  }
+  .wires {
+    position: absolute;
+    inset: 0;
+    width: 736px;
+    height: 568px;
+    z-index: 3;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .edge {
+    fill: none;
+    stroke: var(--ds-ink-secondary);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .edge-blocked {
+    stroke: var(--ds-blocked);
+    stroke-dasharray: 6 5;
+  }
+  .edge-verified {
+    stroke: var(--ds-verified);
+  }
+  .edge-label-bg {
+    fill: var(--ds-canvas);
+  }
+  .edge-label {
+    font-family: var(--ds-font-body);
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--ds-ink-secondary);
+    text-anchor: middle;
+  }
+  .edge-label-blocked {
+    fill: var(--ds-blocked);
+  }
+  .edge-label-verified {
+    fill: var(--ds-verified);
+  }
+  .fig .note {
+    margin-top: 16px;
+    font-size: 16px;
+    color: var(--ds-ink-secondary);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="fig">
+  <h1>Five layers between a draft and the live site</h1>
+  <p class="sub">Every layer can stop an unsupported number before it ships.</p>
+
+  <div class="stage">
+    <!-- 1. Search -->
+    <div class="node infra" style="left: 16px; top: 8px; width: 472px; height: 82px;">
+      <span class="tag">Layer 1 · Retrieval</span>
+      <div class="t">Search</div>
+      <div class="d">Prefers a source over invention; cites when the system can.</div>
+    </div>
+
+    <!-- 2. Writer agents -->
+    <div class="node agent" style="left: 16px; top: 120px; width: 472px; height: 82px;">
+      <span class="tag">Layer 2 · Draft</span>
+      <div class="t">Writer agents</div>
+      <div class="d">Draft only inside evidence; refuse to "finish" an unsourced metric.</div>
+    </div>
+
+    <!-- 3. Gates -->
+    <div class="node review" style="left: 16px; top: 232px; width: 472px; height: 108px;">
+      <span class="tag">Layer 3 · Checks</span>
+      <div class="t">Gates</div>
+      <div class="d">check-content.sh blocks authorship patterns &amp; bans Terraform/K8s on About; allowlist rule + critic stop unsupported metrics and title drift.</div>
+    </div>
+
+    <!-- 4. A person -->
+    <div class="node human" style="left: 16px; top: 370px; width: 472px; height: 82px;">
+      <span class="tag">Layer 4 · Human approval</span>
+      <div class="t">A person</div>
+      <div class="d">Owns the go / no-go on public claims that survive the checks.</div>
+    </div>
+
+    <!-- 5. The live site -->
+    <div class="node verified" style="left: 16px; top: 482px; width: 472px; height: 80px;">
+      <span class="tag">Layer 5 · Publish</span>
+      <div class="t">The live site</div>
+      <div class="d">Publishes only what survived the full chain.</div>
+    </div>
+
+    <!-- Side callout: Block & escalate -->
+    <div class="node blocked" style="left: 536px; top: 254px; width: 186px; height: 108px;">
+      <span class="tag">Stop path</span>
+      <div class="t">Block &amp; escalate</div>
+      <div class="d">Missing evidence halts ship and routes to a person.</div>
+    </div>
+
+    <svg class="wires" viewBox="0 0 736 568" aria-hidden="true">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-ink-secondary)"/>
+        </marker>
+        <marker id="arr-blocked" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-blocked)"/>
+        </marker>
+        <marker id="arr-verified" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-verified)"/>
+        </marker>
+      </defs>
+
+      <!-- Main vertical chain -->
+      <path class="edge" d="M 252 90 L 252 116" marker-end="url(#arr)"/>
+      <path class="edge" d="M 252 202 L 252 228" marker-end="url(#arr)"/>
+      <path class="edge" d="M 252 340 L 252 366" marker-end="url(#arr)"/>
+      <path class="edge edge-verified" d="M 252 452 L 252 478" marker-end="url(#arr-verified)"/>
+
+      <!-- Gates -> Block & escalate -> A person -->
+      <path class="edge edge-blocked" d="M 488 286 L 532 286" marker-end="url(#arr-blocked)"/>
+      <path class="edge edge-blocked" d="M 629 362 L 629 411 L 492 411" marker-end="url(#arr-blocked)"/>
+      <rect class="edge-label-bg" x="524" y="400" width="84" height="20" rx="4"/>
+      <text class="edge-label edge-label-blocked" x="566" y="414">escalates</text>
+    </svg>
+  </div>
+
+  <p class="note">A claim passes five layers, and every one of them can stop it.</p>
+</div>
+</body>
+</html>

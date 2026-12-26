@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/css/extended/00-tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  :root {
+    --ds-text-muted: var(--ds-ink-muted);
+    --ds-content: var(--ds-ink-secondary);
+    --ds-border: var(--ds-line-strong);
+    --ds-accent: var(--ds-primary);
+  }
+  .fig {
+    width: 800px;
+    padding: 32px;
+    background: var(--ds-canvas);
+    color: var(--ds-ink);
+    font-family: var(--ds-font-body);
+  }
+  .fig h1 {
+    font-size: 26px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .fig .sub {
+    margin-top: 6px;
+    font-size: 16px;
+    color: var(--ds-ink-muted);
+  }
+  .stage {
+    position: relative;
+    width: 736px;
+    height: 492px;
+    margin-top: 18px;
+  }
+  .zone {
+    position: absolute;
+    border: 2px solid var(--ds-line-strong);
+    border-radius: 10px;
+    background: var(--ds-surface);
+  }
+  .zone-head {
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ds-ink-muted);
+  }
+  .node {
+    position: absolute;
+    border: 2px solid var(--c, var(--ds-line-strong));
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--c, var(--ds-line-strong)) 10%, var(--ds-surface));
+    padding: 8px 11px;
+    z-index: 2;
+  }
+  .node .tag {
+    display: block;
+    font-size: 12px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--c, var(--ds-ink-muted));
+    margin-bottom: 2px;
+  }
+  .node .t {
+    font-size: 16px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .node .d {
+    font-size: 13px;
+    line-height: 1.25;
+    color: var(--ds-ink-secondary);
+    margin-top: 2px;
+  }
+  .wires {
+    position: absolute;
+    inset: 0;
+    width: 736px;
+    height: 492px;
+    z-index: 3;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .edge {
+    fill: none;
+    stroke: var(--ds-ink-secondary);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .edge-verified {
+    stroke: var(--ds-verified);
+  }
+  .edge-blocked {
+    stroke: var(--ds-blocked);
+    stroke-dasharray: 5 4;
+  }
+  .edge-label-bg {
+    fill: var(--ds-canvas);
+  }
+  .edge-label {
+    font-family: var(--ds-font-body);
+    font-size: 12px;
+    font-weight: 600;
+    fill: var(--ds-ink-secondary);
+    text-anchor: middle;
+  }
+  .edge-label-verified { fill: var(--ds-verified); }
+  .edge-label-blocked { fill: var(--ds-blocked); }
+  .fig .note {
+    margin-top: 16px;
+    font-size: 16px;
+    color: var(--ds-ink-secondary);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="fig">
+  <h1>Four pairings the OS will not check for you</h1>
+  <p class="sub">Human and agent work passes through four gates before touching live infra.</p>
+
+  <div class="stage">
+    <!-- Left column: Sources -->
+    <div class="node human" style="left: 0; top: 56px; width: 176px; height: 112px;">
+      <span class="tag">Human</span>
+      <div class="t">Operator</div>
+      <div class="d">Merges workflows, installs LaunchAgents, reads dashboard.</div>
+    </div>
+
+    <div class="node agent" style="left: 0; top: 236px; width: 176px; height: 112px;">
+      <span class="tag">Agent</span>
+      <div class="t">Automation</div>
+      <div class="d">Runs smokes, closeouts, and sweepers.</div>
+    </div>
+
+    <!-- Middle column: Four Gates -->
+    <div class="zone" style="left: 224px; top: 0; width: 222px; height: 404px;">
+      <span class="zone-head">Four gates (fail-closed)</span>
+    </div>
+
+    <div class="node review" style="left: 238px; top: 34px; width: 194px; height: 76px;">
+      <span class="tag">Gate 1</span>
+      <div class="t">Bind helper</div>
+      <div class="d">Rejects bind-all spellings</div>
+    </div>
+
+    <div class="node review" style="left: 238px; top: 126px; width: 194px; height: 76px;">
+      <span class="tag">Gate 2</span>
+      <div class="t">Runner allowlist</div>
+      <div class="d">Label → online runner</div>
+    </div>
+
+    <div class="node review" style="left: 238px; top: 218px; width: 194px; height: 76px;">
+      <span class="tag">Gate 3</span>
+      <div class="t">Plist path check</div>
+      <div class="d">Real, non-worktree path</div>
+    </div>
+
+    <div class="node review" style="left: 238px; top: 310px; width: 194px; height: 76px;">
+      <span class="tag">Gate 4</span>
+      <div class="t">Preflight</div>
+      <div class="d">Present &amp; passed to push</div>
+    </div>
+
+    <!-- Right column: Infra -->
+    <div class="zone" style="left: 514px; top: 0; width: 222px; height: 404px;">
+      <span class="zone-head">Infra pairings</span>
+    </div>
+
+    <div class="node infra" style="left: 528px; top: 34px; width: 194px; height: 76px;">
+      <span class="tag">LAN</span>
+      <div class="t">Listener address</div>
+      <div class="d">Loopback vs bind-all</div>
+    </div>
+
+    <div class="node infra" style="left: 528px; top: 126px; width: 194px; height: 76px;">
+      <span class="tag">CI</span>
+      <div class="t">Actions runners</div>
+      <div class="d">Registered &amp; online</div>
+    </div>
+
+    <div class="node infra" style="left: 528px; top: 218px; width: 194px; height: 76px;">
+      <span class="tag">macOS</span>
+      <div class="t">launchd target</div>
+      <div class="d">ProgramArguments path</div>
+    </div>
+
+    <div class="node infra" style="left: 528px; top: 310px; width: 194px; height: 76px;">
+      <span class="tag">Git</span>
+      <div class="t">Closeout push</div>
+      <div class="d">Shared branch state</div>
+    </div>
+
+    <!-- Bottom: Red exit -->
+    <div class="node blocked" style="left: 224px; top: 428px; width: 512px; height: 60px;">
+      <span class="tag">Red exit · Block or skip</span>
+      <div class="d" style="margin-top: 2px; font-weight: 600; color: var(--ds-ink);">Any unverified pairing stops the run and names the broken phase.</div>
+    </div>
+
+    <svg class="wires" viewBox="0 0 736 492" aria-hidden="true">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-ink-secondary)"/>
+        </marker>
+        <marker id="arr-verified" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-verified)"/>
+        </marker>
+        <marker id="arr-blocked" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-blocked)"/>
+        </marker>
+      </defs>
+
+      <!-- Human & Agent -> Gates spine -->
+      <path class="edge" d="M 176 112 L 200 112 L 200 202 L 220 202" marker-end="url(#arr)"/>
+      <path class="edge" d="M 176 292 L 200 292 L 200 202"/>
+
+      <!-- Each Gate -> Infra (Green exit) -->
+      <path class="edge edge-verified" d="M 432 72 L 524 72" marker-end="url(#arr-verified)"/>
+      <path class="edge edge-verified" d="M 432 164 L 524 164" marker-end="url(#arr-verified)"/>
+      <path class="edge edge-verified" d="M 432 256 L 524 256" marker-end="url(#arr-verified)"/>
+      <path class="edge edge-verified" d="M 432 348 L 524 348" marker-end="url(#arr-verified)"/>
+
+      <rect class="edge-label-bg" x="454" y="54" width="52" height="16" rx="3"/>
+      <text class="edge-label edge-label-verified" x="480" y="66">verified</text>
+
+      <!-- Gates zone -> Red exit -->
+      <path class="edge edge-blocked" d="M 335 404 L 335 424" marker-end="url(#arr-blocked)"/>
+      <rect class="edge-label-bg" x="348" y="406" width="84" height="16" rx="3"/>
+      <text class="edge-label edge-label-blocked" x="390" y="418">unverified</text>
+    </svg>
+  </div>
+
+  <p class="note">Four pairings the operating system will not check for you, and the gate that blocks on each one.</p>
+</div>
+</body>
+</html>
