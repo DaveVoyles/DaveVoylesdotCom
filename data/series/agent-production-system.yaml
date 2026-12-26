@@ -19,7 +19,7 @@ parts:
     draft: false
   - weight: 3
     slug: where-my-agents-live
-    title: "Twenty-plus containers and agent-operated ops: the computers at home where my AI helpers actually run"
+    title: "Three machines, 20+ containers: where my AI helpers live and what they operate"
     date: "2026-08-04T09:00:00-04:00"
     draft: false
   - weight: 4

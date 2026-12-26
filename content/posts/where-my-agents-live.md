@@ -1,11 +1,11 @@
 +++
-title = "Twenty-plus containers and agent-operated ops: the computers at home where my AI helpers actually run"
+title = "Three machines, 20+ containers: where my AI helpers live and what they operate"
 date = "2026-08-04T09:00:00-04:00"
 draft = false
 author = "Dave Voyles"
-description = "The computers at home where my AI helpers actually run: a small machine that does the thinking, a storage box that holds the files and the front door, and the same checks I would want on any change."
+description = "A Dockerized homelab is not a toy rack: it is the host layer for an agent production system. Hermes runs as launchd services on an M4 Pro Mac mini and operates 20+ containers across two other machines, a Mac Mini M4 under OrbStack and a Synology DS920+ NAS, with hardened Compose defaults linted in CI for the Mini and a four-step ops ladder."
 categories = ["Programming", "AI"]
-tags = ["Docker", "homelab", "AI agents", "ops", "Azure"]
+tags = ["Docker", "homelab", "AI agents", "ops"]
 topics = ["Tech", "AI and Agents"]
 series = ["Agent production system"]
 series_weight = 3
@@ -17,90 +17,98 @@ cover_object = "house"
 image = "/images/posts/where-my-agents-live-drawn.svg"
 social = "/images/posts/where-my-agents-live-drawn-social.png"
 alt = "House with two computers inside on a pale amber background."
-caption = "The helpers need a place to run. These two machines are that place."
+caption = "The helpers run on one machine and operate two others. These two are the ones they operate."
 +++
 
-Movie night is what this setup had to survive first.
+Constellation nodes: [Docker host](/about/?node=docker), [Azure / ADO](/about/?node=azure), [Dashboards](/about/?node=dashboard).
 
-Before any AI helper lived here, I had a small always-on setup in the house. People call that a **homelab**: services that keep running after the laptop lid closes, not a demo that dies with the screen. Mine runs Plex, so we can watch movies and TV. The helpers were bolted on later, onto something that already had a normal-person job. That is a healthier constraint than building a rack to impress an audience.
+Agents need somewhere to live, and a chat UI hides where that is. My helpers run on one machine and operate two others. **Hermes**, the agent runtime, runs as `launchd` services on an M4 Pro Mac mini. The other two machines are the homelab it works against: a **Mac Mini M4** running compute services under **OrbStack**, and a **Synology DS920+ NAS** handling bulk storage, VPN-gated download automation, and the public reverse proxy. The [About](/about/) page lists this as 20+ containers because it is a real ops footprint, not a laptop demo that dies when the lid closes.
 
-Helpers need somewhere to live. A chat window hides that. A house does not.
+It did not start as an AI project. It started as the place I run Plex for movie and TV night and host a backup archive of PC games I have bought over the last two decades. The agent-operated ops layer was bolted onto infrastructure that already had to work for the household. That is a healthier constraint than building a rack from scratch for an AI demo.
 
-I run **20+** boxed programs, split across two machines. A container is the box: the program plus what it needs, so it runs the same way anywhere, and a failure stays smaller than "the whole computer." The count is on my [About](/about/) page because it is a real footprint, not a laptop demo.
+## Why the host split matters
 
-The small computer is a Mac Mini M4. It does the thinking, the heavier programs and the helpers. Those boxes run under OrbStack, a lighter way to run them on Apple silicon than the usual desktop app. The storage box is a Synology. It holds the files, keeps download traffic inside a private tunnel, and owns the front door.
+Without a host layer, "multi-agent" collapses into one laptop session, one API key, and one person watching a terminal. Splitting the work across an agent host and two service hosts gives you three things that matter in practice:
 
-{{< once title="Two machines, two jobs" pair="true" >}}
-One house. The helpers need both.
+- **Isolation.** A misbehaving container on one host stays inside its own blast radius and does not take down Plex mid-episode.
+- **Repeatability.** Every service is defined in Docker Compose and per-service environment files rather than SSH folklore. When I migrated download clients and the media-automation stack off the Mac Mini and onto the NAS in 2026, the move was pointing a new host at the same Compose definitions and secrets instead of reconstructing months of manual settings.
+- **Control surfaces.** Public TLS terminates on the Synology built-in reverse proxy (Let's Encrypt) and forwards HTTP to **Traefik** on the NAS, which routes to services on the Mini and the NAS. A **Homepage** dashboard and **Uptime Kuma** sit behind it so checking health is a glance instead of SSH-ing into both service hosts.
 
-- Small computer {agent}\
-  **Does the thinking**\
-  Mac Mini
-    - Movie night
-    - The AI helpers
-    - The heavier programs
+{{< once title="Three machines, three jobs" across="true" pair="true" >}}
+The helpers run on one machine. They operate the other two.
 
-  Boxed apps, run the same way
-- Storage box {verified}\
-  **Holds the files and the front door**\
-  Synology
-    - The household files
-    - One front door
-    - Downloads in a tunnel
+- Agent host {agent}\
+  **Runs the helpers**\
+  M4 Pro Mac mini
+    - Hermes, under launchd
+    - Claude Code sessions over SSH
+    - No Docker containers here
 
-  If the tunnel drops, downloads stop
+  The helpers live here
+- Compute host {verified}\
+  **Runs the services**\
+  Mac Mini M4
+    - OrbStack
+    - Plex, natively
+    - Infisical, runners, Watchtower
 
-> A failure on one side stays on that side.
+  `compose-lint` gates these in CI
+- Storage and edge {verified}\
+  **Holds the files and the route**\
+  Synology DS920+
+    - Traefik behind Synology TLS
+    - gluetun on ProtonVPN
+    - Homepage, Grafana, ntfy
+
+  If the gluetun tunnel drops, downloads stop
+
+> A failure on one host stays on that host.
 {{< /once >}}
 
-*The Mini does the thinking. The storage box holds the files, the front door, and the downloads that have to stay in a tunnel.*
+## What is actually running
 
-## Why the split matters
+Twenty-plus containers is an abstract number until you see what earns its keep on ordinary nights.
 
-Without a place to run, "many helpers" is one laptop session, one key, and one person watching a terminal.
+**On the Mac Mini M4 (OrbStack, plus native Plex):**
 
-A misbehaving box does not take down movie night mid-episode. What breaks, if this one breaks, is that box.
+- **Plex Media Server**, running natively on macOS on the Mini for movies and TV.
+- **PC game archive**, a TypeScript SPA served by nginx over a catalog of backed-up PC games organized by platform and year, reachable from any device on the network.
+- **Infisical** (with its own Postgres and Redis containers), the self-hosted secrets vault that agents query at runtime.
+- **Self-hosted GitHub Actions runners**, **Watchtower** (auto-updating container images nightly at 20:00 local time, strictly gated by `WATCHTOWER_LABEL_ENABLE=true` so pinned images never drift), **Autoheal** (restarting only label-opted containers whose healthcheck reports unhealthy), **Uptime Kuma**, and my personal web apps.
 
-The setup can be rebuilt from a file, not from memory. That file, Compose, says which boxes to start, how they connect, and which secrets they get. When I moved download automation off the Mini and onto the storage box, the move was "point the new machine at the same file and the same secrets," not three months of settings I had to remember.
+**On the Synology DS920+ NAS:**
 
-I can also see what is broken without logging into both machines. A reverse proxy is the one front door, so I am not keeping a different address for every service. A status page behind it makes "is anything down" a glance. On the map, that is the [home computers](/about/?node=docker), [Azure](/about/?node=azure) where the work meets the cloud, and the [status pages](/about/?node=dashboard). The pages support the system. They are not the point.
+- **Media automation (*arr stack)**: **Sonarr**, **Radarr**, **Lidarr**, **Prowlarr**, **Seerr** (`seerr-team/seerr:v3.5.2`), **Unpackerr**, **Maintainerr**, and **Recyclarr** (syncing TRaSH quality profiles daily so settings stay consistent across apps). These moved from the Mini to the NAS in September 2026 to sit next to their media and download volumes and relieve memory pressure on the Mini.
+- **VPN-gated download clients**: **qBittorrent**, **SABnzbd**, **FlareSolverr**, and **Kapowarr** routed through a **gluetun** container running ProtonVPN.
+- **Edge and observability**: **Traefik** (behind Synology TLS), **Homepage**, **Prometheus**, **Grafana**, **cAdvisor**, and **ntfy** for alerts.
 
-## What the household actually gets
+Note that the agent runtime itself (Hermes) runs on a separate M4 Pro Mac mini, not in a container here. The Mini and NAS form the Dockerized homelab, CI runner host, secrets vault, and ops surface that the agents operate against.
 
-| What is running | What the household gets |
-|---|---|
-| Plex | Movie and TV night |
-| Sonarr, Radarr, and Prowlarr | Software that organizes the movie library, so I am not babysitting it |
-| Recyclarr | Quality settings stay in sync, instead of the same dropdown tuned by hand in three apps |
-| The front door and the status page | One place to enter, and one glance to see if anything is broken |
-| Watchtower | Overnight updates only for services I have labeled as allowed to change. Pinned ones stay put |
-| The VPN gateway | Downloads stay in the tunnel. If the tunnel drops, they stop, instead of leaking out the front door |
+![Plex on the Mac Mini, a grid of TV shows in the library view](/images/posts/Plex.jpg "Movie night, on a machine the helpers operate")
 
-![Plex on the Mac Mini, a grid of TV shows in the library view](/images/posts/Plex.jpg "Movie night, on the same machines as the helpers")
+*Proof of life, not a product shot: the host layer earns its keep on ordinary nights before it ever does anything agent-related.*
 
-*Ordinary nights first. The setup earns its keep before it does anything for the helpers, which is what makes the defaults below more than theory.*
+## Hardened defaults enforced in CI
 
-## Assume a mistake
+I care less about clever container tricks than about defaults that assume mistakes and compromise. On the Mac Mini, `make compose-lint` runs in CI and fails the build if a Mini Compose service breaks the baseline rules; a local `pre-commit` hook covers the same rules and warns on `read_only`:
 
-I care less about clever tricks than about defaults that assume something will go wrong.
+- **Capabilities and privileges.** `cap_drop: [ALL]` and `security_opt: [no-new-privileges:true]` on long-running services, with explicit, documented exemptions only where required (such as CI runners and Infisical).
+- **Split read-only rootfs policy.** Services on the Mini run `read_only: true` with `tmpfs` by default (`watchtower`, `autoheal`, `uptime-kuma`, `games-dashboard`), and `prowlarr`, `seerr`, and `tautulli` run the same way on the NAS. The download and import pipeline (`sonarr`, `radarr`, `lidarr`, `hardcoverr`, `unpackerr`, `monstervision`) is explicitly allowlisted to stay `read_only: false` because it writes temp and state files outside pure data volumes. The pre-commit hook warns when either side of that rule is missing; `compose-lint` fails CI for Mini services only, so NAS services are not covered by it.
+- **Resource and log bounds.** Every long-running service declares a memory limit under `deploy.resources.limits`, a `logging` block with `max-size`, and a Docker healthcheck.
+- **Network and secret isolation.** Docker networks are segmented per stack rather than placed on one flat bridge. Download clients route exclusively through the **gluetun** VPN container; if the tunnel drops, download traffic stops instead of leaking out the host interface. Compose service secrets live in per-service environment files, while runtime agent credentials live in **Infisical**.
 
-Where it can, a program does not get extra powers it does not need. Networks are separate on purpose, not one flat space where every box can see every other box. When the work allows it, a program can read its files but cannot rewrite the base of the box. Secrets live in a file for that one service, not in one pile every box can read.
+Agents that can operate containers should inherit the same least-privilege paranoia you would give a new on-call engineer on day one.
 
-The download clients are the pieces that touch traffic I do not trust. They go out through a VPN gateway, a box whose job is to hold that traffic in the tunnel. If the tunnel drops, the downloads stop with it.
+## Agent-operated does not mean unattended chaos
 
-Helpers that can operate these boxes should get the caution I would give a new on-call person on day one: only the access the job needs, not a promise to lock it down after something breaks.
+"Agent-operated" means agents can propose and execute routine ops work under the same gate stack as code, not that they get root and good intentions:
 
-## A helper operating it is not the same as nobody watching
-
-A helper may propose and run routine work under the same checks as any other change. It does not get full control of the machine.
-
-1. Plan it. A concrete description someone could compare with today's setup, not a vague intention.
-2. Try it off to the side. A dry run, or a small staged pass, before it touches a live service.
-3. Pass the automatic checks, the same idea as a test that has to pass before a proposed change goes in.
-4. Stop and ask a person if it cannot be undone, or if it is unclear. A restored config or a simple restart can undo a mistake. Anything else waits.
+1. **Plan the change.** A concrete, diffable description of what will change, on which host, and how to roll it back.
+2. **Apply in isolation.** A dry run or scoped pass before touching a live service.
+3. **Pass automated policy checks.** `docker compose config`, `compose-lint`, and pre-commit gates, the same way a test suite gates a pull request.
+4. **Escalate when irreversible or ambiguous.** Anything that cannot be undone with a config restore or a clean restart stops and waits for a human.
 
 {{< once title=`"Restart because stuck" is not ops excellence` tint="arrows" pair="true" >}}
-ELI10: the false path restarts a healthy stack on vibes. The fix path plans, applies in isolation, passes policy checks, and escalates anything irreversible.
 
 - False path: vibes ops {blocked}\
   **Felt stuck → restart**\
@@ -142,24 +150,29 @@ ELI10: the false path restarts a healthy stack on vibes. The fix path plans, app
 Restarting a healthy stack is not the job. The ladder is.
 {{< /once >}}
 
-*Left side: how do I look busy? Right side: would I have approved this before it ran?*
+If an agent restarts a healthy stack because it "felt stuck," that is a missing gate. The bar is whether I would have approved the action if I had seen it before it ran.
 
-Restarting a healthy stack because it "felt stuck" is a missing check. The bar is whether I would have said yes if I had seen it first.
+## Delivery and what changed with Azure
 
-## The cloud half, and the limits
+When I first published this post in August 2026, I still ran personal web apps on Azure App Service and Azure Container Apps and framed Azure as the cloud half of personal production. By September 2026 I deleted both Azure runtimes and moved those always-on apps onto Mac Mini Docker behind Synology TLS to keep monthly hosting costs down and consolidate ops.
 
-The cloud is not a logo strip. Azure, plus the automatic build-and-ship steps on GitHub or the same shape of pipeline beside it, is where the home setup meets a deadline you have to hit. People write that kind of promise down as a service-level agreement. Home is the helpers and the tools, close by. The cloud is the part that has to last.
+Today, personal delivery splits cleanly without paying for idle cloud containers: **GitHub Actions** builds and deploys static sites like this blog to **GitHub Pages**, while always-on personal apps run in Docker on the Mini behind Synology TLS. Azure Static Web Apps Free remains a default option for new static sites, not a live runtime for the homelab.
 
-Three limits I would rather print than smooth over.
+## What this is not, and how to start
 
-| Not this | What I mean |
+| Not this | What it actually is |
 |---|---|
-| Xbox-scale infrastructure | Two household machines are a real footprint, not a data-center line |
-| Unattended control | Routine work stays on the ladder. Irreversible work waits for a person |
-| A pile of product names | Steal the split, the cautious defaults, and the ladder |
+| Xbox-scale infrastructure | 20+ containers across two household hosts: a real ops footprint, not a data-center line |
+| Unattended root | Gated routine ops (plan, isolate, check, escalate), not an agent with sudo |
+| A product inventory | The stealable part is the host split, CI-enforced defaults, and the ops ladder |
 
-Draw the split before you add helpers. Rebuild from files and secrets, not from memory and a login. No extra powers, separate networks, secrets per service, risky traffic in the tunnel. Then the ladder, the same shape as [the human yes](/posts/human-approval-merge-button/).
+If you are setting up a host layer for agents, do four things in order:
 
-**The rule:** if you cannot draw where the computers are, you do not yet have a production system. You have a conversation with nowhere to live.
+1. **Draw the host split** between the agent host and the compute and storage/edge hosts before bolting agents onto it.
+2. **Compose the world** so every service rebuilds from git-tracked files and per-service secrets, not SSH memory.
+3. **Enforce hardened defaults in CI** (`cap_drop: [ALL]`, `no-new-privileges`, scoped networks, split `read_only` policy, VPN gateway for untrusted traffic).
+4. **Put routine ops on the same ladder as code** (plan, isolate, check, escalate), matching the shape in [human approval](/posts/human-approval-merge-button/).
 
-**Bottom line:** a prompt does not host the work. The boxes, the networks, the build-and-ship steps, and the status page do. Draw the two machines, keep the defaults cautious, and put helper work through the same checks as any other change. Or admit you are still demoing.
+Earlier in this series, [Eval gates](/posts/eval-gates-not-theater/) and [Human approval](/posts/human-approval-merge-button/) set the gates this host layer runs under. Later posts build on it: [Claim safety](/posts/claim-safety-evidence-before-metrics/), [GitHub tokens](/posts/dont-paste-your-github-key-in-chat/), and [Landing floor](/posts/landing-floor-without-a-github-app/).
+
+If you cannot draw the host layer, you do not have an agent production system. You have a conversation with nowhere to live.
