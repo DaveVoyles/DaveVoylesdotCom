@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/css/extended/00-tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  :root {
+    --ds-text-muted: var(--ds-ink-muted);
+    --ds-content: var(--ds-ink-secondary);
+    --ds-border: var(--ds-line-strong);
+    --ds-accent: var(--ds-primary);
+  }
+  .fig {
+    width: 800px;
+    padding: 32px;
+    background: var(--ds-canvas);
+    color: var(--ds-ink);
+    font-family: var(--ds-font-body);
+  }
+  .fig h1 {
+    font-size: 25px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .fig .sub {
+    margin-top: 6px;
+    font-size: 16px;
+    color: var(--ds-ink-muted);
+  }
+  .stage {
+    position: relative;
+    width: 736px;
+    height: 452px;
+    margin-top: 18px;
+  }
+  .zone {
+    position: absolute;
+    border: 2px solid var(--ds-line-strong);
+    border-radius: 10px;
+    background: var(--ds-surface);
+  }
+  .zone-main {
+    left: 0;
+    top: 0;
+    width: 736px;
+    height: 334px;
+  }
+  .zone-flock {
+    left: 0;
+    top: 350px;
+    width: 736px;
+    height: 102px;
+    border-color: var(--ds-human);
+    background: color-mix(in srgb, var(--ds-human) 6%, var(--ds-surface));
+  }
+  .zone-head {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ds-ink-muted);
+  }
+  .zone-flock .zone-head { color: var(--ds-human); }
+  .node {
+    position: absolute;
+    border: 2px solid var(--c, var(--ds-line-strong));
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--c, var(--ds-line-strong)) 10%, var(--ds-surface));
+    padding: 9px 12px;
+    z-index: 2;
+  }
+  .node .tag {
+    display: block;
+    font-size: 14px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--c, var(--ds-ink-muted));
+    margin-bottom: 3px;
+  }
+  .node .t {
+    font-size: 16px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .node .d {
+    font-size: 14px;
+    line-height: 1.25;
+    color: var(--ds-ink-secondary);
+    margin-top: 3px;
+  }
+  .flock-copy {
+    position: absolute;
+    left: 14px;
+    top: 384px;
+    width: 708px;
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--ds-ink-secondary);
+    z-index: 2;
+  }
+  .flock-copy strong { color: var(--ds-ink); }
+  .wires {
+    position: absolute;
+    inset: 0;
+    width: 736px;
+    height: 452px;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .edge {
+    fill: none;
+    stroke: var(--ds-ink-secondary);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .edge-review { stroke: var(--ds-review); }
+  .edge-verified { stroke: var(--ds-verified); }
+  .fig .note {
+    margin-top: 14px;
+    font-size: 15px;
+    color: var(--ds-ink-secondary);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="fig">
+  <h1>Three states of a mkdir lock with a pid file</h1>
+  <p class="sub">The next process reads $lock/pid and asks the process table with kill -0 whether the holder is still alive.</p>
+
+  <div class="stage">
+    <div class="zone zone-main"><span class="zone-head">lib/mkdir-lock.sh check path</span></div>
+    <div class="zone zone-flock"><span class="zone-head">Kernel lock alternative (Python fleet tools)</span></div>
+
+    <!-- Top row -->
+    <div class="node infra" style="left: 14px; top: 40px; width: 320px; height: 92px;">
+      <span class="tag">Infra</span>
+      <div class="t">Lock directory exists</div>
+      <div class="d">mkdir "$lock" fails; next run reads $lock/pid</div>
+    </div>
+
+    <div class="node agent" style="left: 390px; top: 40px; width: 332px; height: 92px;">
+      <span class="tag">Agent</span>
+      <div class="t">Check holder with kill -0</div>
+      <div class="d">Asks the OS process table if that pid is alive</div>
+    </div>
+
+    <!-- Three outcome cards -->
+    <div class="node review" style="left: 14px; top: 184px; width: 222px; height: 134px;">
+      <span class="tag">Review · Live pid</span>
+      <div class="t">Holder is alive</div>
+      <div class="d">Print already running, exit 5, and retry later.</div>
+    </div>
+
+    <div class="node verified" style="left: 256px; top: 184px; width: 224px; height: 134px;">
+      <span class="tag">Verified · Dead pid</span>
+      <div class="t">Stale lock cleared</div>
+      <div class="d">Run rm -f "$lock/pid" and rmdir "$lock", log, retry.</div>
+    </div>
+
+    <div class="node blocked" style="left: 500px; top: 184px; width: 222px; height: 134px;">
+      <span class="tag">Blocked · Missing pid</span>
+      <div class="t">No pid file written</div>
+      <div class="d">Sketch clears at once; lib waits out stale window.</div>
+    </div>
+
+    <!-- Bottom flock note -->
+    <div class="flock-copy">
+      <strong>Python tools such as autoland use fcntl.flock:</strong> a kernel lock releases automatically when the process dies, with no stale directory race. macOS has no flock CLI, so shell scripts use mkdir + pid while Python tools call fcntl.flock directly.
+    </div>
+
+    <svg class="wires" viewBox="0 0 736 452" aria-hidden="true">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-ink-secondary)"/>
+        </marker>
+        <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-review)"/>
+        </marker>
+        <marker id="arr-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-verified)"/>
+        </marker>
+      </defs>
+      <path class="edge" d="M 334 86 L 386 86" marker-end="url(#arr)"/>
+      <path class="edge edge-review" d="M 556 132 L 556 158 L 125 158 L 125 180" marker-end="url(#arr-r)"/>
+      <path class="edge edge-verified" d="M 556 132 L 556 158 L 368 158 L 368 180" marker-end="url(#arr-v)"/>
+      <path class="edge" d="M 556 132 L 556 158 L 611 158 L 611 180" marker-end="url(#arr)"/>
+    </svg>
+  </div>
+
+  <p class="note">Used by agent-push.sh, stranded-work, and worktree-sweeper via lib/mkdir-lock.sh. bin/land takes no lock of its own.</p>
+</div>
+</body>
+</html>

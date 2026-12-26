@@ -87,7 +87,7 @@ class MainLine(unittest.TestCase):
         text = rt.main_line(post.read_text(encoding="utf-8"))
         self.assertNotIn("take_lock", text)
         self.assertNotIn("motion-figure", text)
-        self.assertIn("Put a name on the sign", text)
+        self.assertIn("Put the pid in the lock", text)
 
 
 class Scoring(unittest.TestCase):

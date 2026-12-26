@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/css/extended/00-tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  :root {
+    --ds-text-muted: var(--ds-ink-muted);
+    --ds-content: var(--ds-ink-secondary);
+    --ds-border: var(--ds-line-strong);
+    --ds-accent: var(--ds-primary);
+  }
+  .fig {
+    width: 800px;
+    padding: 32px;
+    background: var(--ds-canvas);
+    color: var(--ds-ink);
+    font-family: var(--ds-font-body);
+  }
+  .fig h1 {
+    font-size: 25px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .fig .sub {
+    margin-top: 6px;
+    font-size: 16px;
+    color: var(--ds-ink-muted);
+  }
+  .stage {
+    position: relative;
+    width: 736px;
+    height: 368px;
+    margin-top: 18px;
+  }
+  .zone {
+    position: absolute;
+    border: 2px solid var(--ds-line-strong);
+    border-radius: 10px;
+    background: var(--ds-surface);
+  }
+  .zone-term {
+    left: 0;
+    top: 0;
+    width: 736px;
+    height: 168px;
+    border-color: var(--ds-verified);
+    background: color-mix(in srgb, var(--ds-verified) 5%, var(--ds-surface));
+  }
+  .zone-launchd {
+    left: 0;
+    top: 188px;
+    width: 736px;
+    height: 180px;
+    border-color: var(--ds-blocked);
+    background: color-mix(in srgb, var(--ds-blocked) 5%, var(--ds-surface));
+  }
+  .zone-head {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ds-ink-muted);
+  }
+  .zone-term .zone-head { color: var(--ds-verified); }
+  .zone-launchd .zone-head { color: var(--ds-blocked); }
+  .node {
+    position: absolute;
+    border: 2px solid var(--c, var(--ds-line-strong));
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--c, var(--ds-line-strong)) 10%, var(--ds-surface));
+    padding: 9px 12px;
+    z-index: 2;
+  }
+  .node .tag {
+    display: block;
+    font-size: 14px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--c, var(--ds-ink-muted));
+    margin-bottom: 3px;
+  }
+  .node .t {
+    font-size: 16px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .node .d {
+    font-size: 14px;
+    line-height: 1.25;
+    color: var(--ds-ink-secondary);
+    margin-top: 3px;
+  }
+  .wires {
+    position: absolute;
+    inset: 0;
+    width: 736px;
+    height: 368px;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .edge {
+    fill: none;
+    stroke: var(--ds-ink-secondary);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .edge-verified { stroke: var(--ds-verified); }
+  .edge-blocked { stroke: var(--ds-blocked); stroke-dasharray: 6 4; }
+  .fig .note {
+    margin-top: 14px;
+    font-size: 15px;
+    color: var(--ds-ink-secondary);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="fig">
+  <h1>Missing /usr/sbin turned 49s idle into idle_seconds=0.0</h1>
+  <p class="sub">Under launchd, ioreg was not on the plist PATH, so the fallback reported zero (laptop in use) and never started a runner.</p>
+
+  <div class="stage">
+    <div class="zone zone-term"><span class="zone-head">Interactive terminal (PATH includes /usr/sbin)</span></div>
+    <div class="zone zone-launchd"><span class="zone-head">launchd plist (PATH omits /usr/sbin)</span></div>
+
+    <!-- Top row -->
+    <div class="node human" style="left: 14px; top: 42px; width: 214px; height: 110px;">
+      <span class="tag">Human</span>
+      <div class="t">Shell PATH</div>
+      <div class="d">Includes /usr/sbin and newer Python 3.10+</div>
+    </div>
+
+    <div class="node infra" style="left: 262px; top: 42px; width: 214px; height: 110px;">
+      <span class="tag">Infra</span>
+      <div class="t">ioreg found</div>
+      <div class="d">Resolves /usr/sbin/ioreg and reads HIDIdleTime</div>
+    </div>
+
+    <div class="node verified" style="left: 510px; top: 42px; width: 212px; height: 110px;">
+      <span class="tag">Verified</span>
+      <div class="t">Real idle time</div>
+      <div class="d">Logs 49s idle; starts runner after 10 min</div>
+    </div>
+
+    <!-- Bottom row -->
+    <div class="node infra" style="left: 14px; top: 230px; width: 162px; height: 122px;">
+      <span class="tag">Infra</span>
+      <div class="t">Plist PATH</div>
+      <div class="d">User bin, Homebrew, /usr/bin, /bin only</div>
+    </div>
+
+    <div class="node blocked" style="left: 202px; top: 230px; width: 158px; height: 122px;">
+      <span class="tag">Blocked</span>
+      <div class="t">ioreg missing</div>
+      <div class="d">Bare name lookup fails; caught as unknown</div>
+    </div>
+
+    <div class="node review" style="left: 386px; top: 230px; width: 162px; height: 122px;">
+      <span class="tag">Review</span>
+      <div class="t">idle_seconds=0.0</div>
+      <div class="d">Safe default means laptop is in use</div>
+    </div>
+
+    <div class="node blocked" style="left: 574px; top: 230px; width: 148px; height: 122px;">
+      <span class="tag">Blocked</span>
+      <div class="t">Runner idle</div>
+      <div class="d">Clean exit 0, but never starts work</div>
+    </div>
+
+    <svg class="wires" viewBox="0 0 736 368" aria-hidden="true">
+      <defs>
+        <marker id="arr-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-verified)"/>
+        </marker>
+        <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-blocked)"/>
+        </marker>
+      </defs>
+      <path class="edge edge-verified" d="M 228 97 L 258 97" marker-end="url(#arr-v)"/>
+      <path class="edge edge-verified" d="M 476 97 L 506 97" marker-end="url(#arr-v)"/>
+
+      <path class="edge edge-blocked" d="M 176 291 L 198 291" marker-end="url(#arr-b)"/>
+      <path class="edge edge-blocked" d="M 360 291 L 382 291" marker-end="url(#arr-b)"/>
+      <path class="edge edge-blocked" d="M 548 291 L 570 291" marker-end="url(#arr-b)"/>
+    </svg>
+  </div>
+
+  <p class="note">Zero idle seconds means active keyboard use, not an idle laptop. Failing to zero hid the broken lookup behind a clean exit.</p>
+</div>
+</body>
+</html>

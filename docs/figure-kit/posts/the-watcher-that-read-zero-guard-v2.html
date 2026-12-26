@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/css/extended/00-tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  :root {
+    --ds-text-muted: var(--ds-ink-muted);
+    --ds-content: var(--ds-ink-secondary);
+    --ds-border: var(--ds-line-strong);
+    --ds-accent: var(--ds-primary);
+  }
+  .fig {
+    width: 800px;
+    padding: 32px;
+    background: var(--ds-canvas);
+    color: var(--ds-ink);
+    font-family: var(--ds-font-body);
+  }
+  .fig h1 {
+    font-size: 25px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .fig .sub {
+    margin-top: 6px;
+    font-size: 16px;
+    color: var(--ds-ink-muted);
+  }
+  .stage {
+    position: relative;
+    width: 736px;
+    height: 368px;
+    margin-top: 18px;
+  }
+  .zone {
+    position: absolute;
+    border: 2px solid var(--ds-line-strong);
+    border-radius: 10px;
+    background: var(--ds-surface);
+  }
+  .zone-main {
+    left: 0;
+    top: 0;
+    width: 736px;
+    height: 236px;
+  }
+  .zone-guard {
+    left: 0;
+    top: 252px;
+    width: 736px;
+    height: 116px;
+    border-color: var(--ds-review);
+    background: color-mix(in srgb, var(--ds-review) 6%, var(--ds-surface));
+  }
+  .zone-head {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ds-ink-muted);
+  }
+  .zone-guard .zone-head { color: var(--ds-review); }
+  .node {
+    position: absolute;
+    border: 2px solid var(--c, var(--ds-line-strong));
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--c, var(--ds-line-strong)) 10%, var(--ds-surface));
+    padding: 9px 12px;
+    z-index: 2;
+  }
+  .node .tag {
+    display: block;
+    font-size: 14px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--c, var(--ds-ink-muted));
+    margin-bottom: 3px;
+  }
+  .node .t {
+    font-size: 16px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .node .d {
+    font-size: 14px;
+    line-height: 1.25;
+    color: var(--ds-ink-secondary);
+    margin-top: 3px;
+  }
+  .guard-copy {
+    position: absolute;
+    left: 14px;
+    top: 286px;
+    width: 708px;
+    font-size: 15px;
+    line-height: 1.38;
+    color: var(--ds-ink-secondary);
+    z-index: 2;
+  }
+  .guard-copy strong { color: var(--ds-ink); }
+  .wires {
+    position: absolute;
+    inset: 0;
+    width: 736px;
+    height: 368px;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .edge {
+    fill: none;
+    stroke: var(--ds-verified);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .fig .note {
+    margin-top: 14px;
+    font-size: 15px;
+    color: var(--ds-ink-secondary);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="fig">
+  <h1>Full tool paths, plus an env -i check and bare-name guard</h1>
+  <p class="sub">Test background jobs with only the plist PATH so missing tools break locally instead of returning zero at 2 AM.</p>
+
+  <div class="stage">
+    <div class="zone zone-main"><span class="zone-head">Four-step verification before loading a launchd job</span></div>
+    <div class="zone zone-guard"><span class="zone-head">Automated regression guard: test-idle-watcher-dry-run.py</span></div>
+
+    <div class="node infra" style="left: 14px; top: 44px; width: 162px; height: 172px;">
+      <span class="tag">Infra</span>
+      <div class="t">1. Read plist</div>
+      <div class="d">Extract exact EnvironmentVariables.PATH with plutil</div>
+    </div>
+
+    <div class="node agent" style="left: 202px; top: 44px; width: 162px; height: 172px;">
+      <span class="tag">Agent</span>
+      <div class="t">2. Run env -i</div>
+      <div class="d">Launch script with empty shell env and only JOB_PATH</div>
+    </div>
+
+    <div class="node review" style="left: 390px; top: 44px; width: 162px; height: 172px;">
+      <span class="tag">Review</span>
+      <div class="t">3. Full paths</div>
+      <div class="d">Call /usr/sbin/ioreg, /usr/bin/pmset, /usr/bin/pgrep</div>
+    </div>
+
+    <div class="node verified" style="left: 578px; top: 44px; width: 144px; height: 172px;">
+      <span class="tag">Verified</span>
+      <div class="t">4. Real idle</div>
+      <div class="d">Reports 91.1s idle instead of 0.0 under launchd</div>
+    </div>
+
+    <div class="guard-copy">
+      <strong>Bare-name guard test:</strong> checks that the plist uses /usr/bin/env python3 with Homebrew ahead of /usr/bin, and that any bare command name resolves under the plist PATH alone. Full /-prefixed paths pass without relying on PATH.
+    </div>
+
+    <svg class="wires" viewBox="0 0 736 368" aria-hidden="true">
+      <defs>
+        <marker id="arr-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-verified)"/>
+        </marker>
+      </defs>
+      <path class="edge" d="M 176 130 L 198 130" marker-end="url(#arr-v)"/>
+      <path class="edge" d="M 364 130 L 386 130" marker-end="url(#arr-v)"/>
+      <path class="edge" d="M 552 130 L 574 130" marker-end="url(#arr-v)"/>
+    </svg>
+  </div>
+
+  <p class="note">The test failed on the old bare ioreg call and passes on the fixed full-path watcher (17 checks passing).</p>
+</div>
+</body>
+</html>
