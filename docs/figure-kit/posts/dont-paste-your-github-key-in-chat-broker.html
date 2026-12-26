@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/css/extended/00-tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  :root {
+    --ds-text-muted: var(--ds-ink-muted);
+    --ds-content: var(--ds-ink-secondary);
+    --ds-border: var(--ds-line-strong);
+    --ds-accent: var(--ds-primary);
+  }
+  .fig {
+    width: 800px;
+    padding: 32px;
+    background: var(--ds-canvas);
+    color: var(--ds-ink);
+    font-family: var(--ds-font-body);
+  }
+  .fig h1 {
+    font-size: 26px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .fig .sub {
+    margin-top: 6px;
+    font-size: 16px;
+    color: var(--ds-ink-muted);
+  }
+  .stage {
+    position: relative;
+    width: 736px;
+    height: 446px;
+    margin-top: 18px;
+  }
+  .zone {
+    position: absolute;
+    border: 2px solid var(--ds-line-strong);
+    border-radius: 10px;
+    background: var(--ds-surface);
+  }
+  .zone-broker {
+    left: 0;
+    top: 0;
+    width: 472px;
+    height: 446px;
+  }
+  .zone-github {
+    left: 496px;
+    top: 0;
+    width: 240px;
+    height: 446px;
+  }
+  .zone-head {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ds-ink-muted);
+  }
+  .node {
+    position: absolute;
+    border: 2px solid var(--c, var(--ds-line-strong));
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--c, var(--ds-line-strong)) 10%, var(--ds-surface));
+    padding: 9px 12px;
+    z-index: 2;
+  }
+  .node .tag {
+    display: block;
+    font-size: 14px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--c, var(--ds-ink-muted));
+    margin-bottom: 3px;
+  }
+  .node .t {
+    font-size: 17px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .node .d {
+    font-size: 14px;
+    line-height: 1.25;
+    color: var(--ds-ink-secondary);
+    margin-top: 2px;
+  }
+  .wires {
+    position: absolute;
+    inset: 0;
+    width: 736px;
+    height: 446px;
+    z-index: 3;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .edge {
+    fill: none;
+    stroke: var(--ds-ink-secondary);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .edge-verified {
+    stroke: var(--ds-verified);
+  }
+  .edge-blocked {
+    stroke: var(--ds-blocked);
+    stroke-dasharray: 6 5;
+  }
+  .edge-label-bg {
+    fill: var(--ds-surface);
+  }
+  .edge-label-bg-canvas {
+    fill: var(--ds-canvas);
+  }
+  .edge-label {
+    font-family: var(--ds-font-body);
+    font-size: 14px;
+    font-weight: 600;
+    fill: var(--ds-ink-secondary);
+    text-anchor: middle;
+  }
+  .edge-label-blocked {
+    fill: var(--ds-blocked);
+  }
+  .fig .note {
+    margin-top: 16px;
+    font-size: 16px;
+    color: var(--ds-ink-secondary);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="fig">
+  <h1>Two logins, one broker, no key in chat</h1>
+  <p class="sub">Short-lived tokens come from a deterministic broker; signing keys stay in a vault or 0600 file.</p>
+
+  <div class="stage">
+    <div class="zone zone-broker"><span class="zone-head">Local broker &amp; keys</span></div>
+    <div class="zone zone-github"><span class="zone-head">GitHub</span></div>
+
+    <!-- Left zone: Agent, Broker, Keys, App Token -->
+    <div class="node agent" style="left: 16px; top: 42px; width: 196px; height: 92px;">
+      <span class="tag">Caller</span>
+      <div class="t">Agent session</div>
+      <div class="d">Requests repo + action; never sees signing key</div>
+    </div>
+
+    <div class="node verified" style="left: 256px; top: 42px; width: 200px; height: 92px;">
+      <span class="tag">Policy in code</span>
+      <div class="t">Broker</div>
+      <div class="d">GRANT · DENY · ESCALATE + audit line</div>
+    </div>
+
+    <div class="node infra" style="left: 16px; top: 186px; width: 196px; height: 96px;">
+      <span class="tag">Secrets</span>
+      <div class="t">Vault &amp; signing keys</div>
+      <div class="d">Infisical or 0600 key outside any git repo</div>
+    </div>
+
+    <div class="node infra" style="left: 256px; top: 186px; width: 200px; height: 96px;">
+      <span class="tag">Short-lived</span>
+      <div class="t">GitHub App token</div>
+      <div class="d">~1 hour · scoped to one repository</div>
+    </div>
+
+    <div class="node human" style="left: 16px; top: 334px; width: 440px; height: 92px;">
+      <span class="tag">Personal lane</span>
+      <div class="t">Personal login (keychain)</div>
+      <div class="d">Opens and pushes most pull requests under your own name</div>
+    </div>
+
+    <!-- Right zone: GitHub -->
+    <div class="node review" style="left: 514px; top: 42px; width: 204px; height: 96px;">
+      <span class="tag">Robot lane</span>
+      <div class="t">App bot login</div>
+      <div class="d">Approves &amp; merges after required checks</div>
+    </div>
+
+    <div class="node verified" style="left: 514px; top: 192px; width: 204px; height: 92px;">
+      <span class="tag">Pull request</span>
+      <div class="t">PR + required checks</div>
+      <div class="d">Checks &amp; fresh read pinned to head SHA</div>
+    </div>
+
+    <div class="node blocked" style="left: 514px; top: 334px; width: 204px; height: 92px;">
+      <span class="tag">Refused</span>
+      <div class="t">Self-approval</div>
+      <div class="d">Same login cannot approve its own PR</div>
+    </div>
+
+    <!-- Arrows -->
+    <svg class="wires" viewBox="0 0 736 446" aria-hidden="true">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-ink-secondary)"/>
+        </marker>
+        <marker id="arr-verified" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-verified)"/>
+        </marker>
+        <marker id="arr-blocked" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-blocked)"/>
+        </marker>
+      </defs>
+
+      <!-- Agent <-> Broker -->
+      <path class="edge" d="M 212 88 L 252 88" marker-end="url(#arr)" marker-start="url(#arr)"/>
+
+      <!-- Vault -> Broker -->
+      <path class="edge" d="M 114 186 L 114 158 L 310 158 L 310 138" marker-end="url(#arr)"/>
+      <rect class="edge-label-bg" x="150" y="147" width="110" height="20" rx="4"/>
+      <text class="edge-label" x="205" y="161">signs JWT</text>
+
+      <!-- Broker -> App Token -->
+      <path class="edge edge-verified" d="M 356 134 L 356 182" marker-end="url(#arr-verified)"/>
+      <rect class="edge-label-bg" x="326" y="147" width="60" height="20" rx="4"/>
+      <text class="edge-label" x="356" y="161">mints</text>
+
+      <!-- App Token -> App bot login -->
+      <path class="edge edge-verified" d="M 456 234 L 484 234 L 484 90 L 510 90" marker-end="url(#arr-verified)"/>
+
+      <!-- App bot login -> PR -->
+      <path class="edge edge-verified" d="M 616 138 L 616 188" marker-end="url(#arr-verified)"/>
+      <rect class="edge-label-bg" x="556" y="152" width="120" height="20" rx="4"/>
+      <text class="edge-label" x="616" y="166">approves &amp; merges</text>
+
+      <!-- Personal login -> PR -->
+      <path class="edge" d="M 456 380 L 484 380 L 484 252 L 510 252" marker-end="url(#arr)"/>
+
+      <!-- PR -> Refused (read from author) -->
+      <path class="edge edge-blocked" d="M 616 284 L 616 330" marker-end="url(#arr-blocked)"/>
+      <rect class="edge-label-bg" x="556" y="296" width="120" height="20" rx="4"/>
+      <text class="edge-label edge-label-blocked" x="616" y="310">read from author</text>
+    </svg>
+  </div>
+
+  <p class="note">Two logins, one broker: most pull requests open on my personal login, the App bot clicks after the checks, and the signing key never goes in a chat.</p>
+</div>
+</body>
+</html>

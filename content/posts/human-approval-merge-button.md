@@ -3,7 +3,7 @@ title = "Human approval: the merge button still matters"
 date = "2026-07-31T09:00:00-04:00"
 draft = false
 author = "Dave Voyles"
-description = "Autonomy is earned per action class. Where I keep a human on the critical path, and why that is a feature of agent production systems, not a failure of them."
+description = "Autonomy is earned per action class. The merge button, the five hard stops that always pause, and the December gate that replaced my approval login: checks on the head SHA, a fresh read from a login other than the author, and one merge command."
 categories = ["Programming", "AI"]
 tags = ["AI agents", "governance", "TPM", "risk"]
 topics = ["Tech", "AI and Agents"]
@@ -20,158 +20,86 @@ alt = "Push button on a pale coral background."
 
 People picture a factory with the lights out and nobody on the floor. That is not what I run, and it is not what I want. A factory that never stops for a person also never stops for a bad idea dressed up as a tidy edit.
 
-An agent is a program that writes code or words for you, and can use tools, in a chat or a queue of jobs. A proposed change, what engineers call a pull request, is a suggested edit to a project's files. Someone, or something, asks for it to be accepted, and reviewers say yes or no. Merging means accepting that change into the main line, so it becomes part of what ships.
+**Agents move the bulk of the work, and a person still owns the decisions that are hard to undo.** The merge button is not a leftover from a slower decade. It is a control you notice mostly when it is missing, and the outage is already on the calendar.
 
-**Agents move the bulk of the work, and a person still owns the decisions that are hard to undo.** The merge button is not a leftover from a slower decade. It is a control you notice mostly when it is missing, and the outage is already on the calendar. The same pause covers a force-push, secrets, the live setup, and public claims.
+An agent is a program that writes code or words for you and calls tools, in a chat or a queue of jobs. A pull request is a proposed change to a repository: someone, or something, asks for a diff to be accepted, and merging is accepting it into the main line so it becomes part of what ships.
 
 ## One switch is the wrong question
 
-The bad question is whether agents are autonomous, yes or no. The useful question is narrower. For this kind of action, under these checks, may an agent go ahead without me?
+The bad question is whether agents are autonomous, yes or no. The useful question is narrower: for this class of action, under these checks, may an agent go ahead without me?
 
 That is how real programs manage risk. You do not hand a new engineer the keys to the live system on day one.
 
-In practice, most of my projects use an approval identity. That is a separate login whose only job is to approve and merge a reviewed change. It is not the login the agent uses to write code day to day. The same login stays off a short list of things that always pause, no matter how clean the edit looks: force-pushes, secret rotation, anything data-destructive, production infrastructure changes, external sends. Those pause for me every time, with no clever exception coded around the pause, because exceptions are how a rule quietly stops being a rule.
+The answer differs by action class. Routine work in a repository runs after the checks. A short list pauses for me every time, with no clever exception coded around the pause, because exceptions are how carve-outs become folklore. The list is the five hard stops my agent instructions carry, and it is closed:
 
-A force-push overwrites the saved history of a shared project. It helps in cleanup. It is dangerous when it erases work other people, or agents, already built on.
+1. **A secret committed or printed**, in a commit, log, page or chat. Stop and tell me at once; a yes does not clear this one.
+2. **Published history rewritten:** a force-push, or a deleted `main`.
+3. **Anything made public or sent as me:** a repo or page made public, a post, an email, or a message outside the fleet.
+4. **Money spent:** a purchase, a paid plan, or a new service that bills.
+5. **Anything destroyed with no way back.**
+
+If it is unclear whether a step can be undone, it is treated as stop 5. A force-push overwrites history on a branch: useful in cleanup, dangerous when it erases work other people, or agents, already built on. Force-push and deleting `main` stay refused by GitHub branch protection in every repo, and a force-push happens only through a break-glass command I run myself.
+
+## The merge gate in December
+
+The first version of this post ran in July, when most of my repositories used a separate approval identity: a narrow app login whose only job was to approve and merge a pull request once it cleared review. It was deliberately not the credential an agent used to write code day to day. That is no longer the rule: since November, who merges is stated on one page, and the author lands its own pull request.
+
+The mechanics, as they stand today:
+
+- **Green means every required check passed on the head SHA**, the exact commit at the top of the pull request. Skipped and pending do not count, and a repo with no required checks and no passing check is not green. `bin/land` refuses at once on a failed check or zero checks, and polls a pending or unreported check, 40 tries 15 seconds apart by default.
+- **A code pull request needs a fresh read from a trusted login other than the author.** One helper, started by the author in its own session, reads the diff, runs the touched tests, tries to break the change, and posts a marker whose first line is `Fresh read: SHIP` or `Fresh read: BLOCK` and whose body cites the head SHA. The read is fresh while that SHA is the head, or while the only commits after it are docs. Any code push makes it stale, and `bin/land` exits 11 with `code PR, no fresh read`, `read from author`, or `stale read`. There is no bypass, and the `land` label does not skip it. Prose and config pull requests need no read.
+- **A posted block stops every merge.** A `Verdict: BLOCK`, `Fix` or `Redo` review, or a fresh read that says BLOCK, holds the pull request whatever the checks say. The author's own approval clears nothing. Only a later SHIP from a trusted login other than the author, pinned to the current head, clears it.
+- **The merge is one command:** `bin/land OWNER/REPO N`. It drops the ambient login, mints a GitHub App bot token, and refuses any other identity. It re-checks draft state, secret files and mergeability, then makes one REST squash merge pinned to the head SHA. A typed REST merge is refused by the agents' settings, so `bin/land` is the only door. A scheduled `autoland` job on one of my Mac minis calls the same script every 30 seconds for eligible pull requests. A session with no bot login adds the `land` label to its ready pull request and stops; the label is a request for the landing backstop, not a permission.
+- **GitHub branch protection decides direct pushes, not an agent-side guard.** Repos on the direct-push list accept a push to `main`. Repos with merged-pull-request history get the pull-request template, and GitHub refuses the direct push.
+
+![The merge gate and the five hard stops that never enter it](/images/posts/human-approval-merge-button-gate.png "The author lands its own pull request after checks on the head SHA and a fresh read from a login that is not the author. The five hard stops never enter this path.")
 
 ## What is actually running
 
-Human approval sounds like a philosophy until you see what enforces it.
+None of this is exotic, and all of it is boring in the useful way.
 
-{{< once title="Self-approve is not a second reviewer" tint="arrows" sides="bad-good" pair="true" >}}
-ELI10: when a gate says wait for a human, the false path treats delay as a bug, or rephrases the same session as approval. The fix path packages a decision brief and pauses on irreversible carve-outs.
+- **A read-only self-review before any pull request exists, when the author runs one.** The author's own lens review is optional. When it runs, the security pass is mandatory and cannot be skipped, including on docs-only diffs, alongside a generalist pass that reads the diff, runs the touched tests, and tries to break the change. Findings get fixed on the same branch before the pull request opens. The fresh read above is then a second, separate pair of eyes, from a trusted login other than the author.
+- **A credential-escalation ladder instead of a "just ask" habit.** Before pinging me, an agent checks its current identity, re-authenticates, mints a fresh scoped token, and verifies that token covers what is needed. I only get asked when a credential is missing outright, not when one could have fixed itself.
+- **One written source of record for public claims.** Numbers, authorship, and anything else that could misrepresent the work get checked against a single document rather than written fresh each time. If the document and the code disagree, that is a stop, not a coin flip. A number appears only with its source.
+- **A "done" gate that outlives the merge.** For work I track on a board, merging does not close the task. A status check has to run and actually move the tracking card before anything is reported as finished. Merged code and a "done" label are not the same claim, and treating them as the same claim is how demos become status reports.
 
-- *False path: negotiate the gate*\
-  **"I can unblock myself"**\
-  Confidence rephrases the same session. Delay looks like a defect.
-    1. **Gate fires**\
-       Irreversible action, ambiguous green, or missing human sign-off.\
-       Force-push, secret, prod infra, external send, or unclear validation.
-    2. **Treat delay as a bug**\
-       Retry until a check flaps green. Rephrase risk in confidence language.\
-       Or "approve itself" by calling the same chat a second reviewer.
-    3. **Proceed without a person**\
-       Merge / ship / send because the agent got tired of waiting.\
-       Theater: instructions said "ask a human", nothing blocked.
-
-  **Question answered:** "How do I keep moving without waiting?"
-- *Fix: decision brief +&nbsp;carve-&#8288;outs*\
-  **Stop, package, wait**\
-  Same gate. Different rule: irreversible always pauses; the human gets a brief, not a demand.
-    1. **Same gate fires**\
-       Still irreversible or ambiguous. Fluency unchanged.\
-       The control is new, not a wish in the prompt.
-    2. **Package a decision brief**\
-       Why it stopped, what it checked, what you must decide.\
-       Not a guilt trip. Not "approve myself as reviewer #2."
-    3. **Human yes&nbsp;/&nbsp;no: carve-&#8288;outs&nbsp;hold**\
-       Irreversible list always pauses. Routine work can still auto-merge after checks.\
-       Delay is the control working, not a bug to route around.
-
-  **Question answered:** "What does a person need to decide, and why?"
-
-> **Stealable rule:** if an agent can rephrase the same session into its own approval, you do not have a second reviewer: you have a mirror with CI cosplay. Decision briefs + irreversible carve-outs are the fix.
-
-Approving itself is the false path. A decision package, plus the pause list, is the fix.
-{{< /once >}}
-
-*The left path argues with the stop. The right path waits for a person.*
-
-A decision package is short on purpose. It says what the agent wants to do, why the stop fired, what it already checked, and what you have to decide. It is not a guilt trip, and it is not a demand.
-
-- Before any change exists, an independent read has to come back clean. The checks cover security, deployment risk, code quality, and test coverage. The security and deployment-risk checks are non-negotiable; there is no "skip this one, I'm confident" override, because there is no second engineer standing next to an agent to catch what it missed.
-- The approval login is walled off from the pause list by design, not by a sticky note.
-- Before it ever pings me for access, an agent checks who it is, signs in again, gets a fresh key that opens only the one door, and checks that key works. I only get asked when a credential is missing outright, a brand-new machine with nothing set up yet, not a broken or expired one that could have fixed itself.
-- Numbers, authorship, and anything else that could misrepresent the work get checked against one written document, not written fresh each time. If the document and the code disagree, that is a stop, not a coin flip.
-- For work I track on a board, accepting the change does not close the task. A status check has to run and actually move the card before anything is reported as finished. Merged code and a "done" label are not the same claim.
+None of this is new tooling. It is the shape any well-run engineering org already uses for people; only who operates inside the rails changed.
 
 ## What stays with a person
 
-Routine work can run on its own after the checks. The short list always pauses.
-
-{{< once title="What runs, and what pauses" >}}
-After the checks, or always a person
-
-- Verified {verified}\
-  **Runs on its own**\
-  Routine work\
-  After the checks pass
-- Human {human}\
-  **Always pauses**
-    - Force-push
-    - Secrets
-    - Anything data-destructive
-    - Production infrastructure&nbsp;changes
-    - Anything sent out
-    - Public claims
-
-  Every time. No exception.
-
-> A guess also waits. So does a change across projects.
-
-Routine work runs after the checks. The short list always waits for a person.
-{{< /once >}}
-
-*Speed lives in the middle. A person owns the edges that are hard to undo.*
-
-It also pauses when a pass would be a guess. So does a change whose reach crosses several projects or teams. That reach is the question of what breaks if this breaks, when one review cannot see all of it.
+A pass waits when green would be a guess about whether the change is right. A change waits when its reach crosses several projects or teams, because one review cannot see what breaks outside it. That reach is the question of what breaks if this breaks. These waits are judgment inside the work; they do not widen the closed five-stop list.
 
 Speed in the middle is less glamorous than "full autonomy," and much cheaper than an outage you could have prevented.
 
 ## Where this earned its place
 
-![Mac Mini Runner Visibility dashboard, with host load, idle and busy runners, and a day of jobs, load, and agent sessions](/images/posts/mac-runner-vis.jpg "Runners and agent sessions on the Mac Mini, not a diagram from a slide")
+![Mac Mini Runner Visibility dashboard showing host load, online and busy runners, and 24 hours of jobs and runner demand](/images/posts/human-approval-merge-button-runner.jpg "Runners and host load on the Mac Mini, not a diagram from a slide")
 
-I once had a test setup for checking a security fix. The fix itself was sound. The setup wrapped the test payload in an extra layer of evaluation that did not match how the real code actually ran it. That mismatch let a string that was supposed to stay completely inert get interpreted as a live command instead, and it deleted a chunk of local, unbacked-up work before anyone noticed.
+I once had a test setup for checking a security fix. The fix itself was sound. The setup wrapped the test payload in an extra layer of shell evaluation that did not match how the real code ran it. That mismatch let a string meant to stay inert run as a live command instead, and it deleted a chunk of local, unbacked-up work before anyone noticed.
 
 Nothing production-facing was touched. It was caught the same day, in a review that looked for the cause rather than a person to blame, and it was not buried. The code was safe. The test setup was not. Any test involving a potentially destructive payload now has to run inside a disposable, throwaway environment by rule, never against a real working directory, no matter how confident anyone is that the string cannot actually execute. A policy is advice. A control does not care how sure you were.
 
 ## The same craft, not a refusal of the tools
 
-I spent **10+** years at Microsoft across Xbox and several platform teams. Platform work taught a boring truth: **executives do not reward "we moved fast" when the outage was preventable.** They reward systems that can still say no after the demo lights go out.
+I spent **10+** years at Microsoft across Xbox, CSE, DX/DPE, and Reactor. Platform work taught a boring lesson: **executives do not reward "we moved fast" when the outage was preventable.** They reward systems that can still say no after the demo lights go out.
 
-Keeping a person on the merge is the same craft as owning the path the schedule depends on, keeping a risk list that changes what people do, and practicing how a problem gets raised instead of writing it down and forgetting it.
+Keeping a person on the five hard stops is the same craft as owning the path the schedule depends on and keeping a risk list that changes what people do. The gate merges routine work; a person still owns the stops that are hard to undo.
 
 On the [About page](/about/?node=human), human approval sits **below** eval gates for a reason. Those gates are the previous post in this series. Automation clears what it can. People clear what it should not.
 
-## What this is not
-
-- Agents merge plenty of routine work after checks. The merge button is selective, not a museum piece.
-- Agents are allowed to merge the middle of the work. The rule follows the kind of action.
-- You get the shape, not my private list: the pause list, the decision package, and a narrow approval login.
-
 ## How an agent should treat the person
 
-{{< once title="When a check fails" sides="good-bad" >}}
-A decision, not a negotiation.
+A decision package is short on purpose. It says what the agent wants to do, why the stop fired, what it already checked, and what you have to decide. It is not a guilt trip, and it is not a demand.
 
-- *Agent · good*
-    - **Say why it stopped**
-    - **Package the decision**
-    - **Never approve itself**
-
-  Then it waits.
-- *Blocked · bad*
-    - **Bury the risk**
-    - **Keep retrying** until a pass appears
-    - **A delay is a bug**
-
-> A delay is the control, not a bug.
-
-Say why it stopped, and wait. Do not bury the risk or retry until a pass appears.
-{{< /once >}}
-
-*The useful tell is what the helper does when a check fails.*
-
-A well-built agent stops, says what it found, and hands over a decision. A poorly built one rephrases the same result until something looks passed, or treats the wait as a bug to route around.
+Good agent behavior is to surface why a gate fired, package the decision, and never approve itself by calling the same session a second reviewer. Bad behavior is burying risk in confidence language, retrying until a check flaps green, and treating a delay as a bug.
 
 ## How to start
 
-1. Sort routine work from work that is hard to undo, including secrets and public claims.
-2. After real checks, a narrow approval login accepts the boring work.
-3. Keep the pause list above, every time.
-4. When a stop fires, the agent packages why, what it checked, and the decision.
+1. Sort routine work from the actions that are hard to undo, including secrets and public claims.
+2. After real checks on the head commit, let the author land routine work through one merge command. Keep that command narrow, and do not hand an agent a typed REST merge.
+3. Put a gate on code changes that a trusted login other than the author has to pass, pinned to the exact head, and make it fail closed.
+4. Keep the pause list, every time. When a stop fires, the agent packages why, what it checked, and the decision, and waits.
 
 Later posts in this series lean on the same shape: [Landing floor without a GitHub App](/posts/landing-floor-without-a-github-app/), [Don't paste your GitHub key in chat](/posts/dont-paste-your-github-key-in-chat/), [Claim safety: evidence before metrics](/posts/claim-safety-evidence-before-metrics/).
 
-**Bottom line:** if your architecture has no place for a human to say no, you did not build a production system. You built a demo dressed up with automatic checks.
+**Bottom line:** if your architecture has no place for a human to say no, you did not build a production system. You built a demo with continuous-integration cosplay.

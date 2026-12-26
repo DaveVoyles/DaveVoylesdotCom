@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/css/extended/00-tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  :root {
+    --ds-text-muted: var(--ds-ink-muted);
+    --ds-content: var(--ds-ink-secondary);
+    --ds-border: var(--ds-line-strong);
+    --ds-accent: var(--ds-primary);
+  }
+  .fig {
+    width: 800px;
+    padding: 32px;
+    background: var(--ds-canvas);
+    color: var(--ds-ink);
+    font-family: var(--ds-font-body);
+  }
+  .fig h1 {
+    font-size: 26px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .fig .sub {
+    margin-top: 6px;
+    font-size: 16px;
+    color: var(--ds-ink-muted);
+  }
+  .stage {
+    position: relative;
+    width: 736px;
+    height: 368px;
+    margin-top: 18px;
+  }
+  .zone {
+    position: absolute;
+    border: 2px solid var(--ds-line-strong);
+    border-radius: 10px;
+    background: var(--ds-surface);
+  }
+  .zone-a {
+    left: 0;
+    top: 0;
+    width: 736px;
+    height: 158px;
+  }
+  .zone-b {
+    left: 0;
+    top: 182px;
+    width: 736px;
+    height: 186px;
+  }
+  .zone-head {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ds-ink-muted);
+  }
+  .node {
+    position: absolute;
+    border: 2px solid var(--c, var(--ds-line-strong));
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--c, var(--ds-line-strong)) 10%, var(--ds-surface));
+    padding: 9px 12px;
+    z-index: 2;
+  }
+  .node .tag {
+    display: block;
+    font-size: 14px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--c, var(--ds-ink-muted));
+    margin-bottom: 3px;
+  }
+  .node .t {
+    font-size: 17px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .node .d {
+    font-size: 14px;
+    line-height: 1.25;
+    color: var(--ds-ink-secondary);
+    margin-top: 2px;
+  }
+  .wires {
+    position: absolute;
+    inset: 0;
+    width: 736px;
+    height: 368px;
+    z-index: 3;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .edge {
+    fill: none;
+    stroke: var(--ds-ink-secondary);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .edge-blocked {
+    stroke: var(--ds-blocked);
+  }
+  .edge-verified {
+    stroke: var(--ds-verified);
+  }
+  .edge-label-bg {
+    fill: var(--ds-canvas);
+  }
+  .edge-label {
+    font-family: var(--ds-font-body);
+    font-size: 14px;
+    font-weight: 600;
+    fill: var(--ds-ink-secondary);
+    text-anchor: middle;
+  }
+  .fig .note {
+    margin-top: 16px;
+    font-size: 16px;
+    color: var(--ds-ink-secondary);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="fig">
+  <h1>Version A vs. Version B: the read only fits one commit</h1>
+  <p class="sub">Any code push after a read makes the old receipt stale until a new read cites head B.</p>
+
+  <div class="stage">
+    <div class="zone zone-a"><span class="zone-head">Version A</span></div>
+    <div class="zone zone-b"><span class="zone-head">Version B (after a code push)</span></div>
+
+    <!-- Row 1: Version A -->
+    <div class="node infra" style="left: 14px; top: 42px; width: 204px; height: 96px;">
+      <span class="tag">Commit A</span>
+      <div class="t">Head SHA = A</div>
+      <div class="d">Pull request open; checks run on A</div>
+    </div>
+
+    <div class="node review" style="left: 254px; top: 42px; width: 228px; height: 96px;">
+      <span class="tag">Fresh read</span>
+      <div class="t">Read posted for A</div>
+      <div class="d">Body cites head A from trusted non-author</div>
+    </div>
+
+    <div class="node agent" style="left: 518px; top: 42px; width: 204px; height: 96px;">
+      <span class="tag">New push</span>
+      <div class="t">One-line code push</div>
+      <div class="d">Head advances from A to B</div>
+    </div>
+
+    <!-- Row 2: Version B -->
+    <div class="node infra" style="left: 14px; top: 224px; width: 160px; height: 124px;">
+      <span class="tag">Gate check</span>
+      <div class="t">Compare A → B</div>
+      <div class="d">Finds code file changed in between</div>
+    </div>
+
+    <div class="node blocked" style="left: 200px; top: 224px; width: 176px; height: 124px;">
+      <span class="tag">Exit 11</span>
+      <div class="t">stale read</div>
+      <div class="d">Also refuses: no fresh read · read from author</div>
+    </div>
+
+    <div class="node review" style="left: 402px; top: 224px; width: 162px; height: 124px;">
+      <span class="tag">New read</span>
+      <div class="t">Fresh read for B</div>
+      <div class="d">Trusted non-author cites head B</div>
+    </div>
+
+    <div class="node verified" style="left: 590px; top: 224px; width: 132px; height: 124px;">
+      <span class="tag">Shipped</span>
+      <div class="t">Merge B</div>
+      <div class="d">Squash pinned to head B</div>
+    </div>
+
+    <!-- Arrows -->
+    <svg class="wires" viewBox="0 0 736 368" aria-hidden="true">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-ink-secondary)"/>
+        </marker>
+        <marker id="arr-blocked" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-blocked)"/>
+        </marker>
+        <marker id="arr-verified" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-verified)"/>
+        </marker>
+      </defs>
+
+      <!-- Row 1 arrows -->
+      <path class="edge" d="M 218 90 L 250 90" marker-end="url(#arr)"/>
+      <path class="edge" d="M 482 90 L 514 90" marker-end="url(#arr)"/>
+
+      <!-- Wrap from Row 1 end to Row 2 start -->
+      <path class="edge" d="M 620 138 L 620 170 L 94 170 L 94 220" marker-end="url(#arr)"/>
+      <rect class="edge-label-bg" x="288" y="159" width="160" height="22" rx="4"/>
+      <text class="edge-label" x="368" y="175">gate reads head B</text>
+
+      <!-- Row 2 arrows -->
+      <path class="edge edge-blocked" d="M 174 286 L 196 286" marker-end="url(#arr-blocked)"/>
+      <path class="edge" d="M 376 286 L 398 286" marker-end="url(#arr)"/>
+      <path class="edge edge-verified" d="M 564 286 L 586 286" marker-end="url(#arr-verified)"/>
+    </svg>
+  </div>
+
+  <p class="note">A read on version A does not transfer to version B. The gate compares the cited SHA against the head.</p>
+</div>
+</body>
+</html>

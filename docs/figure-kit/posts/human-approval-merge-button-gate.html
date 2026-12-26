@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/css/extended/00-tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  :root {
+    --ds-text-muted: var(--ds-ink-muted);
+    --ds-content: var(--ds-ink-secondary);
+    --ds-border: var(--ds-line-strong);
+    --ds-accent: var(--ds-primary);
+  }
+  .fig {
+    width: 800px;
+    padding: 32px;
+    background: var(--ds-canvas);
+    color: var(--ds-ink);
+    font-family: var(--ds-font-body);
+  }
+  .fig h1 {
+    font-size: 26px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .fig .sub {
+    margin-top: 6px;
+    font-size: 16px;
+    color: var(--ds-ink-muted);
+  }
+  .stage {
+    position: relative;
+    width: 736px;
+    height: 454px;
+    margin-top: 18px;
+  }
+  .zone {
+    position: absolute;
+    border: 2px solid var(--ds-line-strong);
+    border-radius: 10px;
+    background: var(--ds-surface);
+  }
+  .zone-gate {
+    left: 0;
+    top: 0;
+    width: 736px;
+    height: 292px;
+  }
+  .zone-guard {
+    left: 0;
+    top: 310px;
+    width: 736px;
+    height: 144px;
+    border-color: var(--ds-blocked);
+    background: color-mix(in srgb, var(--ds-blocked) 6%, var(--ds-surface));
+  }
+  .zone-head {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ds-ink-muted);
+  }
+  .zone-guard .zone-head {
+    color: var(--ds-blocked);
+  }
+  .node {
+    position: absolute;
+    border: 2px solid var(--c, var(--ds-line-strong));
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--c, var(--ds-line-strong)) 10%, var(--ds-surface));
+    padding: 9px 12px;
+    z-index: 2;
+  }
+  .node .tag {
+    display: block;
+    font-size: 14px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--c, var(--ds-ink-muted));
+    margin-bottom: 3px;
+  }
+  .node .t {
+    font-size: 17px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .node .d {
+    font-size: 14px;
+    line-height: 1.25;
+    color: var(--ds-ink-secondary);
+    margin-top: 2px;
+  }
+  .stops-list {
+    position: absolute;
+    left: 14px;
+    top: 344px;
+    width: 472px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--ds-ink-secondary);
+    z-index: 2;
+  }
+  .stops-list strong {
+    color: var(--ds-ink);
+  }
+  .wires {
+    position: absolute;
+    inset: 0;
+    width: 736px;
+    height: 454px;
+    z-index: 3;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .edge {
+    fill: none;
+    stroke: var(--ds-ink-secondary);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .edge-verified {
+    stroke: var(--ds-verified);
+  }
+  .edge-blocked {
+    stroke: var(--ds-blocked);
+    stroke-dasharray: 6 5;
+  }
+  .edge-label-bg {
+    fill: var(--ds-surface);
+  }
+  .edge-label {
+    font-family: var(--ds-font-body);
+    font-size: 14px;
+    font-weight: 600;
+    fill: var(--ds-ink-secondary);
+    text-anchor: middle;
+  }
+  .edge-label-blocked {
+    fill: var(--ds-blocked);
+  }
+  .fig .note {
+    margin-top: 16px;
+    font-size: 16px;
+    color: var(--ds-ink-secondary);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="fig">
+  <h1>The merge gate, and the five stops that never enter it</h1>
+  <p class="sub">Checks and a non-author fresh read pin to the head SHA; hard stops pause for a person.</p>
+
+  <div class="stage">
+    <div class="zone zone-gate"><span class="zone-head">Routine repository path</span></div>
+    <div class="zone zone-guard"><span class="zone-head">Guard box · Five hard stops (closed list)</span></div>
+
+    <!-- Row 1: Agent -> PR -> bin/land -> Merge -->
+    <div class="node agent" style="left: 14px; top: 42px; width: 158px; height: 92px;">
+      <span class="tag">Agent</span>
+      <div class="t">Agent session</div>
+      <div class="d">Writes diff · optional self-review</div>
+    </div>
+
+    <div class="node infra" style="left: 204px; top: 42px; width: 164px; height: 92px;">
+      <span class="tag">Pull request</span>
+      <div class="t">Head SHA</div>
+      <div class="d">Exact commit at top of PR</div>
+    </div>
+
+    <div class="node verified" style="left: 400px; top: 42px; width: 156px; height: 92px;">
+      <span class="tag">Gate</span>
+      <div class="t">bin/land</div>
+      <div class="d">Green · no block · fresh read</div>
+    </div>
+
+    <div class="node verified" style="left: 586px; top: 42px; width: 136px; height: 92px;">
+      <span class="tag">Shipped</span>
+      <div class="t">Merge</div>
+      <div class="d">REST squash pinned to SHA</div>
+    </div>
+
+    <!-- Row 2: Required checks + Fresh-read gate -->
+    <div class="node verified" style="left: 14px; top: 184px; width: 224px; height: 92px;">
+      <span class="tag">Checks</span>
+      <div class="t">Required checks</div>
+      <div class="d">Every required check green on head SHA</div>
+    </div>
+
+    <div class="node review" style="left: 274px; top: 184px; width: 282px; height: 92px;">
+      <span class="tag">Review · Non-author</span>
+      <div class="t">Fresh-read gate</div>
+      <div class="d">Trusted non-author posts Fresh read: SHIP citing head SHA</div>
+    </div>
+
+    <!-- Guard box contents -->
+    <div class="stops-list">
+      <strong>1.</strong> Secret committed or printed &nbsp;·&nbsp;
+      <strong>2.</strong> Published history rewritten (force-push / delete main)<br>
+      <strong>3.</strong> Made public or sent as me &nbsp;·&nbsp;
+      <strong>4.</strong> Money spent &nbsp;·&nbsp;
+      <strong>5.</strong> Destroyed with no way back
+    </div>
+
+    <div class="node human" style="left: 536px; top: 342px; width: 186px; height: 92px;">
+      <span class="tag">Human</span>
+      <div class="t">Stops at a person</div>
+      <div class="d">Never enters bin/land</div>
+    </div>
+
+    <!-- Arrows -->
+    <svg class="wires" viewBox="0 0 736 454" aria-hidden="true">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-ink-secondary)"/>
+        </marker>
+        <marker id="arr-verified" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-verified)"/>
+        </marker>
+        <marker id="arr-blocked" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-blocked)"/>
+        </marker>
+      </defs>
+
+      <!-- Agent -> PR -->
+      <path class="edge" d="M 172 88 L 200 88" marker-end="url(#arr)"/>
+      <!-- PR -> bin/land -->
+      <path class="edge" d="M 368 88 L 396 88" marker-end="url(#arr)"/>
+      <!-- bin/land -> Merge -->
+      <path class="edge edge-verified" d="M 556 88 L 582 88" marker-end="url(#arr-verified)"/>
+
+      <!-- Required checks -> PR head SHA -->
+      <path class="edge" d="M 126 184 L 126 158 L 256 158 L 256 138" marker-end="url(#arr)"/>
+      <!-- Fresh-read -> PR head SHA -->
+      <path class="edge" d="M 360 184 L 360 158 L 316 158 L 316 138" marker-end="url(#arr)"/>
+      <!-- Fresh-read -> bin/land -->
+      <path class="edge edge-verified" d="M 478 184 L 478 138" marker-end="url(#arr-verified)"/>
+      <rect class="edge-label-bg" x="444" y="150" width="68" height="20" rx="4"/>
+      <text class="edge-label" x="478" y="164">verifies</text>
+
+      <!-- Guard box -> Person -->
+      <path class="edge edge-blocked" d="M 492 388 L 532 388" marker-end="url(#arr-blocked)"/>
+    </svg>
+  </div>
+
+  <p class="note">The author lands its own pull request after checks on the head SHA and a fresh read from a login that is not the author. The five hard stops never enter this path.</p>
+</div>
+</body>
+</html>
