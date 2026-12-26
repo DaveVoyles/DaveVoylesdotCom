@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/css/extended/00-tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  :root {
+    --ds-text-muted: var(--ds-ink-muted);
+    --ds-content: var(--ds-ink-secondary);
+    --ds-border: var(--ds-line-strong);
+    --ds-accent: var(--ds-primary);
+  }
+  .fig {
+    width: 800px;
+    padding: 32px;
+    background: var(--ds-canvas);
+    color: var(--ds-ink);
+    font-family: var(--ds-font-body);
+  }
+  .fig h1 {
+    font-size: 25px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .fig .sub {
+    margin-top: 6px;
+    font-size: 16px;
+    color: var(--ds-ink-muted);
+  }
+  .stage {
+    position: relative;
+    width: 736px;
+    height: 416px;
+    margin-top: 18px;
+  }
+  .zone {
+    position: absolute;
+    border: 2px solid var(--ds-line-strong);
+    border-radius: 10px;
+    background: var(--ds-surface);
+  }
+  .zone-main {
+    left: 0;
+    top: 0;
+    width: 736px;
+    height: 244px;
+  }
+  .zone-stop {
+    left: 0;
+    top: 262px;
+    width: 736px;
+    height: 154px;
+    border-color: var(--ds-blocked);
+    background: color-mix(in srgb, var(--ds-blocked) 6%, var(--ds-surface));
+  }
+  .zone-head {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ds-ink-muted);
+  }
+  .zone-stop .zone-head {
+    color: var(--ds-blocked);
+  }
+  .node {
+    position: absolute;
+    border: 2px solid var(--c, var(--ds-line-strong));
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--c, var(--ds-line-strong)) 10%, var(--ds-surface));
+    padding: 10px 12px;
+    z-index: 2;
+  }
+  .node .tag {
+    display: block;
+    font-size: 14px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c, var(--ds-ink-muted));
+    margin-bottom: 4px;
+  }
+  .node .t {
+    font-size: 17px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .node .d {
+    font-size: 14px;
+    line-height: 1.28;
+    color: var(--ds-ink-secondary);
+    margin-top: 4px;
+  }
+  .wires {
+    position: absolute;
+    inset: 0;
+    width: 736px;
+    height: 416px;
+    z-index: 3;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .edge {
+    fill: none;
+    stroke: var(--ds-ink-secondary);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .edge-verified {
+    stroke: var(--ds-verified);
+  }
+  .edge-blocked {
+    stroke: var(--ds-blocked);
+    stroke-dasharray: 6 5;
+  }
+  .edge-label-bg {
+    fill: var(--ds-surface);
+  }
+  .edge-label {
+    font-family: var(--ds-font-body);
+    font-size: 14px;
+    font-weight: 600;
+    fill: var(--ds-ink-secondary);
+    text-anchor: middle;
+  }
+  .edge-label-blocked {
+    fill: var(--ds-blocked);
+  }
+  .fig .note {
+    margin-top: 16px;
+    font-size: 16px;
+    color: var(--ds-ink-secondary);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="fig">
+  <h1>Check mergeability and retarget stacked PRs before merging</h1>
+  <p class="sub">Exit 8 stops on conflict or UNKNOWN; GitHub's delete_branch_on_merge removes the branch after merge.</p>
+
+  <div class="stage">
+    <div class="zone zone-main"><span class="zone-head">Land sequence (clean path)</span></div>
+    <div class="zone zone-stop"><span class="zone-head">Refuse to merge (early exits)</span></div>
+
+    <!-- Main row: 4 steps across 736px -->
+    <div class="node review" style="left: 14px; top: 44px; width: 160px; height: 152px;">
+      <span class="tag">Review · Check</span>
+      <div class="t">1. Ask GitHub</div>
+      <div class="d">Check mergeable state first; short retry if UNKNOWN</div>
+    </div>
+
+    <div class="node agent" style="left: 192px; top: 44px; width: 164px; height: 152px;">
+      <span class="tag">Agent · Stack</span>
+      <div class="t">2. Retarget PRs</div>
+      <div class="d">PATCH each waiting PR's base to main before merging</div>
+    </div>
+
+    <div class="node verified" style="left: 374px; top: 44px; width: 142px; height: 152px;">
+      <span class="tag">Verified</span>
+      <div class="t">3. Merge PR</div>
+      <div class="d">Merge once checks and retargets pass; no manual delete</div>
+    </div>
+
+    <div class="node infra" style="left: 534px; top: 44px; width: 188px; height: 152px;">
+      <span class="tag">Infra · GitHub</span>
+      <div class="t">4. Cleanup</div>
+      <div class="d">delete_branch_on_merge removes head (since Nov 24)</div>
+    </div>
+
+    <!-- Refusal row -->
+    <div class="node blocked" style="left: 14px; top: 300px; width: 320px; height: 102px;">
+      <span class="tag">Blocked · Exit 8</span>
+      <div class="t">Conflict or still UNKNOWN</div>
+      <div class="d">Stops early; never treats undecided as yes</div>
+    </div>
+
+    <div class="node blocked" style="left: 360px; top: 300px; width: 362px; height: 102px;">
+      <span class="tag">Blocked · Refused</span>
+      <div class="t">Any retarget fails</div>
+      <div class="d">Refuses merge so waiting PRs stay open on their base</div>
+    </div>
+
+    <svg class="wires" viewBox="0 0 736 416" aria-hidden="true">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-ink-secondary)"/>
+        </marker>
+        <marker id="arr-verified" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-verified)"/>
+        </marker>
+        <marker id="arr-blocked" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-blocked)"/>
+        </marker>
+      </defs>
+
+      <!-- 1 -> 2 -->
+      <path class="edge" d="M 174 120 L 188 120" marker-end="url(#arr)"/>
+      <!-- 2 -> 3 -->
+      <path class="edge edge-verified" d="M 356 120 L 370 120" marker-end="url(#arr-verified)"/>
+      <!-- 3 -> 4 -->
+      <path class="edge" d="M 516 120 L 530 120" marker-end="url(#arr)"/>
+
+      <!-- 1 -> Conflict/UNKNOWN -->
+      <path class="edge edge-blocked" d="M 94 196 L 94 296" marker-end="url(#arr-blocked)"/>
+      <rect class="edge-label-bg" x="32" y="214" width="124" height="22" rx="4"/>
+      <text class="edge-label edge-label-blocked" x="94" y="230">conflict / unknown</text>
+
+      <!-- 2 -> Retarget fails -->
+      <path class="edge edge-blocked" d="M 274 196 L 274 228 L 440 228 L 440 296" marker-end="url(#arr-blocked)"/>
+      <rect class="edge-label-bg" x="312" y="216" width="96" height="22" rx="4"/>
+      <text class="edge-label edge-label-blocked" x="360" y="232">retarget fails</text>
+    </svg>
+  </div>
+
+  <p class="note">Every waiting PR moves off the base branch before merge. If any check or retarget fails, the tool stops.</p>
+</div>
+</body>
+</html>
