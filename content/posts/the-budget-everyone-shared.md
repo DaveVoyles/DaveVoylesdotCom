@@ -1,157 +1,189 @@
 +++
-title = "All my AI assistants were spending from the same wallet"
-date = "2026-12-23T00:05:00-05:00"
+date = '2026-12-23T00:05:00-05:00'
 draft = false
-author = "Dave Voyles"
-description = "On the Tuesday before Thanksgiving, none of my coding assistants could merge anything, and the tests were fine. They all spend from one hourly allowance on my GitHub account, and a big job had used it up. Here is what I moved off that allowance, and the rule that keeps it off."
-categories = ["Programming", "AI"]
-tags = ["AI agents", "GitHub", "rate limits", "automation", "Pattern"]
-topics = ["Tech", "AI and Agents"]
+title = 'All my AI assistants were spending from the same wallet'
+author = 'Dave Voyles'
+description = 'On Tuesday, November 24, none of my coding assistants could merge a change and the tests were green. Most of the fleet acted as one GitHub user, so every personal token spent the same 5,000 GraphQL points per hour. Here is which jobs spent them, the REST limit that sits beside them, and the floor, written rule and automatic check that keep a board scan from stalling a merge.'
+categories = ['Programming', 'AI']
+tags = ['AI agents', 'GitHub', 'rate limits', 'automation', 'Pattern']
+topics = ['Tech', 'AI and Agents']
 stop = "control"
 post_kind = "story"
 cover_object = "credit-card"
 [cover]
-image = "/images/posts/the-budget-everyone-shared-drawn.svg"
-social = "/images/posts/the-budget-everyone-shared-drawn-social.png"
-alt = "Credit card on a pale coral background."
-caption = "Every agent was spending from it."
+image = '/images/posts/the-budget-everyone-shared-drawn.svg'
+social = '/images/posts/the-budget-everyone-shared-drawn-social.png'
+alt = 'Credit card on a pale coral background.'
+caption = 'Every agent was spending from it.'
 +++
 
-On Tuesday, November 24, none of my coding assistants could merge a change. The tests were fine, and no reviewer had said no. My GitHub account had used up its hourly allowance, and every assistant was spending from it, because they all talk to GitHub with keys that count against my account. Some of them even reported the empty allowance in a way that looked like broken code.
+On Tuesday, November 24, none of my coding assistants could merge a
+change. The tests were green and no reviewer had asked for anything. My
+GitHub account had used up its hourly GraphQL points, and every
+assistant spent that one allowance, because they all talked to GitHub
+with keys that counted against my user. Some of them reported the refusal
+in a form that looked like failing code, so an assistant went hunting
+for a bug in a change that was fine.
 
-{{< once title="Five jobs, one card" tint="meter" >}}
-Keys that count against my account
+The stack is a set of agents and background jobs on my own hardware,
+which on that Tuesday all acted as the GitHub user `DaveVoyles`. The
+points for the hour were gone early in the day: projects-board scans and
+two pollers had spent them, and the tool that merges a change was left
+with nothing to read its checks with. The board scans still read the
+board with a personal token, so they still draw on that pool; the merge
+tool now mints a bot token, which GitHub meters on its own allowance.
+This post names the two GitHub limits,
+which jobs were spending it, and what I changed so a board
+scan cannot stall a merge again.
 
-- **Board scans**
-- **Status record**
-- **Review checker**
-- **Merge tool**
-- **Daily summary**
+## Two limits, not one
 
-↓
+GitHub meters API calls in two separate primary limits. Both are per
+hour, and they reset on their own clocks.
 
-* Wallet {infra}\
-  **Shared card**\
-  Hourly allowance
-    - *Used up*
+The REST API allows 5,000 requests per hour for an authenticated user.
+Each request costs one, however large the reply. The GraphQL API has a
+separate bucket of 5,000 points per hour per user, and there a call can
+cost far more than one. Points are the size of the query: add up the
+requests needed to resolve every connection it touches, divide by 100,
+round to a whole number, minimum 1. GitHub's own example query over
+repositories, issues and labels lands at 5,101 internal requests, which
+is 51 points. A board snapshot that nests items, field values, labels
+and linked pull requests inside each other is that shape of query. A
+flat REST read of the same data is many requests, each counted against
+the REST limit instead of the points pool.
 
-> Any one of them can empty it for the rest.
-{{< /once >}}
+Two parts of that cost me the Tuesday. For a user, the GraphQL
+limit counts requests made with a personal access token and requests a
+GitHub App or OAuth app makes on the user's behalf in the same 5,000.
+And the GraphQL bucket is not the REST bucket: a job that moves from
+GraphQL to REST stops spending points, and a job that stays on GraphQL
+can empty the hour for everything else on the account.
 
-*Five jobs, one card. The card ran out.*
+{{< motion-figure gif="/images/posts/the-budget-everyone-shared-fig1-the-hour-the-pool-emptied.webp" still="/images/posts/the-budget-everyone-shared-fig1-the-hour-the-pool-emptied-final.png" width="1200" height="675" alt="A timeline of one hour. A meter labeled GraphQL budget starts at 5,000 points per hour and drains as board scan blocks fire, while two small poller drips tick steadily the whole time. At zero, the merge lane turns amber and reads waiting." >}}
 
-Picture a company card the whole team shares. Everyone swipes it for small things all month and nobody checks the balance. Then one person books a huge group dinner, the card declines, and nobody can buy anything, including the person who only needed a coffee. That card was my GitHub account.
+*On November 24 the big board scans did the heavy draining, two small
+background jobs ticked the whole hour, and merging was left waiting.
+The meter in the picture is the GraphQL points pool.*
 
-**If several automations act as one account, they share one wallet, and any one of them can empty it for the rest.** If you run more than a couple against one GitHub account, you probably share one too, noticed or not.
+## Who was spending the points
 
-## Two wallets, not one
+The big spender was my projects board, a GitHub Projects v2 board on my
+personal account where the assistants and I track work. Some jobs read
+the whole board at once, and on November 24 those full scans drained the
+hour.
 
-GitHub offers two ways for a program to ask for things. The older way (REST) is like ordering one dish at a time, and each order counts as one request. The newer way (GraphQL) is like ordering a whole tasting menu in one go: every open change, plus its checks, plus its comments. That's convenient, but GitHub bills it in points, and a big nested order costs far more than a small one.
+Underneath, two background jobs ran around the clock. The status record
+for each change ran every minute, asking GraphQL about changes that had
+already merged, including their check rollups and comments. The review
+checker polled GraphQL for open changes that needed a review. Neither
+was expensive alone, and together they were the steadiest drain.
 
-Here's what I'd skimmed past. GitHub's docs say a user gets 5,000 of those points per hour, and that this covers my personal keys and any app acting on my behalf. The older way has its own separate allowance, counted in plain requests. So there are two wallets, and a lot of my tools were crowding into the points one without anyone choosing that. My reviewers and bots looped on everyday GitHub commands that quietly spent from that wallet.
+Then came the confusing part. The lander, the small tool that merges a
+change once its checks pass, polled the checks over GraphQL. When the
+points ran out, the reply still came back looking normal to a caller
+that was not reading for the error inside it, so the lander reported
+failing checks. An assistant read that as "tests are red", which means
+"go find a bug", in a diff that was fine. The daily board summary had a
+cousin of the same mistake: when it could not read the board it
+reported an empty one, which reads exactly like a quiet, healthy day.
 
-{{< once title="Points wallet" tint="drain" >}}
-5,000 points an hour
+## The fix I wanted, and why it could not work
 
-- 5,000
-- 0
+My first plan was to stop reading the board as the user. A GitHub App
+installation token gets its own allowance, at least 5,000 points an
+hour, so board reads running as an installation would not compete with
+the rest of the fleet.
 
-* **Board scans**
-* **Background jobs**
-* **Merge**\
-  *waiting*
-
-The points wallet drains. Merging waits.
-{{< /once >}}
-
-*The big scans did the heavy draining, two small background jobs ticked the whole hour, and merging was left waiting. The meter in the picture is the points wallet.*
-
-## Who was swiping the card
-
-The big spender was the project board where my assistants and I track our work. Some jobs read the whole board at once, and on November 24 those full reads drained the hour.
-
-Underneath, two background jobs ran around the clock. One kept a record of where each change stood, every minute, and kept asking about changes that had already merged. The other kept checking for open changes needing review. Neither was costly alone, but together they were the steadiest drain.
-
-Then came the confusing part. The tool that merges a change watched its checks through the points wallet. When the wallet ran dry, it couldn't read the checks, and it reported that as failing checks. An assistant saw "tests are red," which means "go hunt for a bug," in code that was fine. The daily board summary had a cousin of this mistake: when it couldn't read the board, it reported an empty one, which looks just like a calm, healthy one.
-
-## The fix I wanted, and why I couldn't have it
-
-My first plan was to stop reading the board as me. A GitHub app gets its own allowance of at least 5,000 units an hour, so board reads run as an app wouldn't compete with everything else.
-
-That didn't survive my setup. My board belongs to my personal account, not an organization, and the app route couldn't read it. GitHub's docs point the same way: apps get a board permission only for organizations. Some people online say it can be made to work, but I didn't need to settle that day. I needed merges back.
+That did not survive my setup. My board belongs to a personal account,
+not an organization, and an App installation cannot read it. GitHub's
+docs point the same way: an installation gets the projects permission
+only for organizations. Some people online say it can be made to work,
+and I did not need to settle that day. I needed merges back.
 
 ## The changes that worked
 
-{{< once title="What moved, and what stayed" tint="wallets" >}}
-- **Points wallet**\
-  5,000 points an hour {75%}\
-  *floor*
-    - **Board scans**
-    - *Review checker*
-    - *Merge tool*
-    - *Merge*
+![Connection diagram showing five jobs routed across two GitHub rate-limit buckets. Projects board scans hit the 5,000 points per hour GraphQL API only when remaining points are above an 800-point floor, while an automatic check blocks new GraphQL scripts. The review checker and lander use the separate 5,000 requests per hour REST API, and the lander merges with one REST PUT pinned to the head SHA.](/images/posts/the-budget-everyone-shared-quota.png)
 
-  **Automatic check**\
-  refuses new spenders
-- moved
-- **The other wallet**\
-  Separate limit {89%}
-    - **Review checker**
-    - **Merge tool**
-    - **Merge**
-{{< /once >}}
+*The review checker and the lander moved to REST; the board scan that stayed on GraphQL has to clear a floor before it runs.*
 
-*What moved to the other wallet, and what stayed behind a floor.*
-
-| What I changed | In plain words |
+| What I changed | What it does now |
 | :--- | :--- |
-| A floor in front of big reads | Check the balance first, and stop if it's low |
-| A written rule | Every assistant reads it, so the fix doesn't drift back |
-| Lighter background jobs | Stop asking about merged changes, and ask less often |
-| An automatic check | Refuses any new script that would spend from the shared wallet |
+| A floor in front of big reads | Live board scans read the remaining GraphQL points first and skip the scan below 800 |
+| A written rule | Board reads go one page at a time, bots do not read the board, reviewers and bots use REST |
+| Lighter background jobs | The status record runs every five minutes instead of every minute and skips merged changes; the review checker lists over REST and caches per repo |
+| An automatic check | Refuses a new script that would spend GraphQL points |
 
-The floor means big board reads check what's left before they start. The daily summary now reads a saved snapshot, and if it can't, it fails loudly instead of reporting a healthy empty board. Engineers call that **failing closed**: when a tool can't tell, it says so and stops, instead of guessing the happy answer.
+The floor means a live board scan asks what is left before it starts. A
+script probes the live GraphQL limit and, below 800 points remaining,
+logs what was there and exits without scanning. It does not read the
+cheap `rate_limit` endpoint, because that endpoint can report a
+different counter from the one refusing calls; it sends three small
+GraphQL probes instead, about one point each.
+The daily summary now reads a saved snapshot, and if it cannot read
+that, it fails loudly instead of reporting a healthy empty board.
+Engineers call that **failing closed**: when a tool cannot tell, it says
+so and stops instead of guessing the answer it prefers.
 
-The written rule went in as three small updates one morning: read the board one page at a time, bots don't read it at all, and reviewers and bots use the older wallet. Fixing one job helps once. Writing the rule down keeps the next script from drifting back, and the automatic check catches the script that never read it.
+The written rule went into the shared profile's AGENTS.md as three small
+lines one morning: read the board one page at a time, bots do not read it
+at all, reviewers and bots use REST. Three pull requests, not one: the
+first two landed on November 24, the third on December 26. Fixing one
+job helps once. Writing
+the rule down keeps the next script from drifting back, and the
+automatic check catches the script that never read the rule.
 
-The diet is simple too. The status record now runs every five minutes instead of every minute, and it no longer asks about the checks and comments on changes that have already merged. The review checker remembers what the list looked like for each project, and if nothing changed, GitHub says "nothing changed." GitHub's docs say that answer doesn't count against the hourly limit, so checking an unchanged list costs nothing.
+The pollers got cheaper too. The status record runs every five minutes
+instead of every minute and no longer asks about the check rollups and
+comments on changes that have already merged. The review checker lists
+open changes over REST and keeps the `ETag` each repo returned; if
+nothing changed, GitHub answers `304 Not Modified`. GitHub's docs say a
+conditional request that returns 304 and carries an `Authorization`
+header does not count against the primary limit, so checking an
+unchanged list costs nothing.
 
 ## Merging, before and after
 
-{{< once title="The merge tool" tint="fork" sides="bad-good" >}}
-- *Before*
-    1. **Merge tool**
-    2. Checks through the points wallet\
-       **Points wallet**\
-       5,000 points an hour {6%}\
-       **0**
-    3. **Checks failed**
-- *After*
-    1. **Merge tool**\
-       20 minute deadline
-    2. Checks through the other wallet\
-       **The other wallet**\
-       Separate limit
-    - **Rate limit**\
-      means wait
-    - **One call**\
-      Tied to the exact latest version the checks ran on
-{{< /once >}}
+![Before and after for the lander. Before: it checks status over GraphQL, the points run out, and the result reads checks failed. After: it reads checks over REST with a 20 minute deadline, a rate limit goes to its own exit code, and the merge is one REST call pinned to the head commit.](/images/posts/the-budget-everyone-shared-fig2-the-lander-before-and-after-final.png)
 
-*The same merge tool, before and after.*
+*The same lander, before and after.*
 
-Before, the tool kept asking through the points wallet, "what are the checks on this change?", until they finished. On November 24 the wallet hit zero partway through. GitHub's docs say that when you're out of points, the reply still arrives looking normal, with an error tucked inside. A tool that isn't looking for that sees "no passing checks," so it reported failing checks, and the assistant went looking for a bug that wasn't there.
+Before, the lander polled GraphQL for the checks on a change until they
+finished. On November 24 the points hit zero partway through. GitHub's
+GraphQL docs say that when the primary limit is exceeded the response
+status is still 200 and the error is in the body, with
+`x-ratelimit-remaining` at 0. A caller that is not reading for that
+error sees "no passing checks", so the lander reported failing checks
+and an assistant looked for a bug that was not there.
 
-After, three things differ. The tool reads checks through the separate wallet and gives up after 20 minutes instead of waiting forever. If GitHub says it's rate limited, the tool reports a result of its own, so the assistant sees "GitHub didn't answer," which means wait, not fix your code. And the merge is one call, tied to the exact latest version the checks ran on, so if someone added something meanwhile, it refuses instead of shipping work nobody checked.
+After, three things differ. The lander polls check runs over REST,
+which spends requests from the other bucket, and gives up after 20
+minutes instead of waiting forever. A rate limit or API error exits
+with its own code, so the assistant sees "GitHub did not answer", which
+means wait, not fix the code. And the merge is one REST call pinned to
+the head commit, so if someone pushed something in the meantime, it
+refuses instead of shipping a version nobody checked.
 
 ## Questions to ask your own team
 
-- Who shares the wallet? Every personal key and every app acting as you counts against the same one, 5,000 units an hour on a normal account.
-- Can anyone see the balance before spending it? Looking is free.
-- Does "couldn't read" look different from "empty"? A summary that can't load data should fail, not report a quiet day.
-- Does a rate limit have its own result? One that looks like failing tests sends someone to fix tests that aren't broken.
+- Who shares the allowance? Every personal token and every app acting
+  for a user counts against the same 5,000 GraphQL points an hour.
+- Can anyone see what is left before spending it? A live read costs a
+  little, so a check has to be cheap enough to run before every scan.
+- Does "could not read" look different from "empty"? A summary that
+  cannot load data should fail, not report a quiet day.
+- Does a rate limit have its own result? One that looks like failing
+  tests sends someone to fix tests that are not broken.
 - Is the rule written down, with a check behind it?
 
 ## What changes for me
 
-I used to think of a rate limit as a ceiling you hit when you do too much. With assistants sharing one account, it's closer to the shared card that any one job can empty for everybody else. So the question I ask about a new script is "which wallet does this spend, and who else is swiping it?" The merge, the call that matters most, now spends the least, and when the allowance does run out, my assistants can tell "wait an hour" from "your code is broken." That alone would have saved me a lot of that Tuesday.
+I used to treat a rate limit as a ceiling you hit when you do too much.
+With a fleet on one account, it is a pool that any one job can empty
+for everybody else. So the question I ask about a new script is "which
+limit does this spend, and who else is in that pool?" The merge, the
+call that matters most, now spends the cheapest unit in the system, a
+single REST request, on an allowance of its own, and when a limit does
+run out the assistants can
+tell "wait for the reset" from "your code is broken". That alone would
+have saved me most of that Tuesday.

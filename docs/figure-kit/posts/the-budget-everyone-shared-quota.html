@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/css/extended/00-tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  :root {
+    --ds-text-muted: var(--ds-ink-muted);
+    --ds-content: var(--ds-ink-secondary);
+    --ds-border: var(--ds-line-strong);
+    --ds-accent: var(--ds-primary);
+  }
+  .fig {
+    width: 800px;
+    padding: 32px;
+    background: var(--ds-canvas);
+    color: var(--ds-ink);
+    font-family: var(--ds-font-body);
+  }
+  .fig h1 {
+    font-size: 26px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .fig .sub {
+    margin-top: 6px;
+    font-size: 16px;
+    color: var(--ds-ink-muted);
+  }
+  .stage {
+    position: relative;
+    width: 736px;
+    height: 446px;
+    margin-top: 18px;
+  }
+  .col-label {
+    position: absolute;
+    top: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ds-ink-muted);
+  }
+  .node {
+    position: absolute;
+    border: 2px solid var(--c, var(--ds-line-strong));
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--c, var(--ds-line-strong)) 10%, var(--ds-surface));
+    padding: 8px 11px;
+    z-index: 2;
+  }
+  .node.dashed {
+    border-style: dashed;
+  }
+  .node .tag {
+    display: block;
+    font-size: 12px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--c, var(--ds-ink-muted));
+    margin-bottom: 2px;
+  }
+  .node .t {
+    font-size: 16px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .node .d {
+    font-size: 13px;
+    line-height: 1.22;
+    color: var(--ds-ink-secondary);
+    margin-top: 2px;
+  }
+  .wires {
+    position: absolute;
+    inset: 0;
+    width: 736px;
+    height: 446px;
+    z-index: 3;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .edge {
+    fill: none;
+    stroke: var(--ds-ink-secondary);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .edge-review {
+    stroke: var(--ds-review);
+  }
+  .edge-blocked {
+    stroke: var(--ds-blocked);
+    stroke-dasharray: 6 5;
+  }
+  .edge-verified {
+    stroke: var(--ds-verified);
+  }
+  .edge-label-bg {
+    fill: var(--ds-canvas);
+  }
+  .edge-label {
+    font-family: var(--ds-font-body);
+    font-size: 12.5px;
+    font-weight: 600;
+    fill: var(--ds-ink-secondary);
+    text-anchor: middle;
+  }
+  .edge-label-review {
+    fill: var(--ds-review);
+  }
+  .edge-label-blocked {
+    fill: var(--ds-blocked);
+  }
+  .edge-label-verified {
+    fill: var(--ds-verified);
+  }
+  .fig .note {
+    margin-top: 16px;
+    font-size: 15.5px;
+    color: var(--ds-ink-secondary);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="fig">
+  <h1>Five jobs, two GitHub rate-limit buckets</h1>
+  <p class="sub">The review checker and lander moved to REST; board scans stay on GraphQL behind an 800-point floor.</p>
+
+  <div class="stage">
+    <span class="col-label" style="left: 0;">Five jobs</span>
+    <span class="col-label" style="left: 256px;">Guards</span>
+    <span class="col-label" style="left: 504px;">GitHub APIs &amp; merge</span>
+
+    <!-- Left column: Five jobs -->
+    <div class="node review" style="left: 0px; top: 26px; width: 204px; height: 70px;">
+      <span class="tag">Job 1</span>
+      <div class="t">Projects board scan</div>
+      <div class="d">User-owned Projects v2</div>
+    </div>
+
+    <div class="node infra" style="left: 0px; top: 108px; width: 204px; height: 70px;">
+      <span class="tag">Job 2</span>
+      <div class="t">Daily board summary</div>
+      <div class="d">Reads snapshot; fails closed</div>
+    </div>
+
+    <div class="node infra" style="left: 0px; top: 190px; width: 204px; height: 70px;">
+      <span class="tag">Job 3</span>
+      <div class="t">Status record</div>
+      <div class="d">Every 5m; skips merged PRs</div>
+    </div>
+
+    <div class="node agent" style="left: 0px; top: 272px; width: 204px; height: 70px;">
+      <span class="tag">Job 4</span>
+      <div class="t">Review checker</div>
+      <div class="d">Lists open PRs + ETag</div>
+    </div>
+
+    <div class="node verified" style="left: 0px; top: 354px; width: 204px; height: 82px;">
+      <span class="tag">Job 5</span>
+      <div class="t">Lander</div>
+      <div class="d">Polls checks + merges PR</div>
+    </div>
+
+    <!-- Middle column: Guards -->
+    <div class="node review" style="left: 256px; top: 26px; width: 194px; height: 88px;">
+      <span class="tag">Gate · Floor</span>
+      <div class="t">800-point floor</div>
+      <div class="d">Skips live scan if &lt; 800 pts left</div>
+    </div>
+
+    <div class="node blocked dashed" style="left: 256px; top: 132px; width: 194px; height: 84px;">
+      <span class="tag">Automatic check</span>
+      <div class="t">GraphQL script guard</div>
+      <div class="d">Refuses new GraphQL scripts</div>
+    </div>
+
+    <!-- Right column: APIs & Merge -->
+    <div class="node review" style="left: 504px; top: 26px; width: 232px; height: 112px;">
+      <span class="tag">Bucket 1 · User pool</span>
+      <div class="t">GitHub GraphQL API</div>
+      <div class="d">5,000 points / hour<br>Shared across user tokens</div>
+    </div>
+
+    <div class="node verified" style="left: 504px; top: 224px; width: 232px; height: 108px;">
+      <span class="tag">Bucket 2 · Separate</span>
+      <div class="t">GitHub REST API</div>
+      <div class="d">5,000 requests / hour<br>304 Not Modified = 0 cost</div>
+    </div>
+
+    <div class="node verified" style="left: 504px; top: 354px; width: 232px; height: 82px;">
+      <span class="tag">Outcome</span>
+      <div class="t">Merge</div>
+      <div class="d">1 REST call pinned to head SHA</div>
+    </div>
+
+    <svg class="wires" viewBox="0 0 736 446" aria-hidden="true">
+      <defs>
+        <marker id="arr-review" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-review)"/>
+        </marker>
+        <marker id="arr-blocked" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-blocked)"/>
+        </marker>
+        <marker id="arr-verified" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-verified)"/>
+        </marker>
+      </defs>
+
+      <!-- Projects board scan -> 800-point floor -->
+      <path class="edge edge-review" d="M 204 61 L 252 61" marker-end="url(#arr-review)"/>
+
+      <!-- 800-point floor -> GitHub GraphQL API -->
+      <path class="edge edge-review" d="M 450 61 L 500 61" marker-end="url(#arr-review)"/>
+      <rect class="edge-label-bg" x="453" y="38" width="44" height="16" rx="3"/>
+      <text class="edge-label edge-label-review" x="475" y="50">&gt; 800</text>
+
+      <!-- Automatic check -> GitHub GraphQL API -->
+      <path class="edge edge-blocked" d="M 450 174 L 478 174 L 478 106 L 500 106" marker-end="url(#arr-blocked)"/>
+      <rect class="edge-label-bg" x="454" y="132" width="48" height="16" rx="3"/>
+      <text class="edge-label edge-label-blocked" x="478" y="144">blocks</text>
+
+      <!-- Review checker -> GitHub REST API -->
+      <path class="edge edge-verified" d="M 204 307 L 430 307 L 430 264 L 500 264" marker-end="url(#arr-verified)"/>
+      <rect class="edge-label-bg" x="268" y="295" width="132" height="18" rx="3"/>
+      <text class="edge-label edge-label-verified" x="334" y="308">open PRs over REST</text>
+
+      <!-- Lander -> GitHub REST API (checks) -->
+      <path class="edge edge-verified" d="M 204 376 L 456 376 L 456 296 L 500 296" marker-end="url(#arr-verified)"/>
+      <rect class="edge-label-bg" x="268" y="364" width="132" height="18" rx="3"/>
+      <text class="edge-label edge-label-verified" x="334" y="377">checks over REST</text>
+
+      <!-- Lander -> Merge -->
+      <path class="edge edge-verified" d="M 204 410 L 500 410" marker-end="url(#arr-verified)"/>
+      <rect class="edge-label-bg" x="268" y="398" width="132" height="18" rx="3"/>
+      <text class="edge-label edge-label-verified" x="334" y="411">1 REST PUT merge</text>
+    </svg>
+  </div>
+
+  <p class="note">The review checker and the lander moved to REST; the board scan that stayed on GraphQL has to clear a floor before it runs.</p>
+</div>
+</body>
+</html>

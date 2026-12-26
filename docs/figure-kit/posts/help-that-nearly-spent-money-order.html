@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/css/extended/00-tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  :root {
+    --ds-text-muted: var(--ds-ink-muted);
+    --ds-content: var(--ds-ink-secondary);
+    --ds-border: var(--ds-line-strong);
+    --ds-accent: var(--ds-primary);
+  }
+  .fig {
+    width: 800px;
+    padding: 32px;
+    background: var(--ds-canvas);
+    color: var(--ds-ink);
+    font-family: var(--ds-font-body);
+  }
+  .fig h1 {
+    font-size: 26px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .fig .sub {
+    margin-top: 6px;
+    font-size: 16px;
+    color: var(--ds-ink-muted);
+  }
+  .stage {
+    position: relative;
+    width: 736px;
+    height: 416px;
+    margin-top: 18px;
+  }
+  .zone {
+    position: absolute;
+    left: 0;
+    width: 736px;
+    border: 2px solid var(--c, var(--ds-line-strong));
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--c, var(--ds-line-strong)) 5%, var(--ds-surface));
+  }
+  .zone-before {
+    top: 0;
+    height: 180px;
+    --c: var(--ds-blocked);
+  }
+  .zone-after {
+    top: 202px;
+    height: 214px;
+    --c: var(--ds-verified);
+  }
+  .zone-head {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c, var(--ds-ink-muted));
+  }
+  .node {
+    position: absolute;
+    border: 2px solid var(--c, var(--ds-line-strong));
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--c, var(--ds-line-strong)) 10%, var(--ds-surface));
+    padding: 9px 11px;
+    z-index: 2;
+  }
+  .node .tag {
+    display: block;
+    font-size: 12.5px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--c, var(--ds-ink-muted));
+    margin-bottom: 3px;
+  }
+  .node .t {
+    font-size: 16.5px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .node .d {
+    font-size: 13px;
+    line-height: 1.25;
+    color: var(--ds-ink-secondary);
+    margin-top: 3px;
+  }
+  .wires {
+    position: absolute;
+    inset: 0;
+    width: 736px;
+    height: 416px;
+    z-index: 3;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .edge {
+    fill: none;
+    stroke: var(--ds-ink-secondary);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .edge-blocked {
+    stroke: var(--ds-blocked);
+  }
+  .edge-verified {
+    stroke: var(--ds-verified);
+  }
+  .edge-label-bg {
+    fill: var(--ds-surface);
+  }
+  .edge-label {
+    font-family: var(--ds-font-body);
+    font-size: 12.5px;
+    font-weight: 600;
+    fill: var(--ds-ink-secondary);
+    text-anchor: middle;
+  }
+  .edge-label-blocked {
+    fill: var(--ds-blocked);
+  }
+  .edge-label-verified {
+    fill: var(--ds-verified);
+  }
+  .fig .note {
+    margin-top: 16px;
+    font-size: 15.5px;
+    color: var(--ds-ink-secondary);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="fig">
+  <h1>Two paths through the same audio tool</h1>
+  <p class="sub">The help flag is now checked first — before the request file, credentials, or network.</p>
+
+  <div class="stage">
+    <div class="zone zone-before"><span class="zone-head">Before · Help flag ignored</span></div>
+    <div class="zone zone-after"><span class="zone-head">After · Help checked first</span></div>
+
+    <!-- Before lane -->
+    <div class="node agent" style="left: 16px; top: 48px; width: 148px; height: 108px;">
+      <span class="tag">Request</span>
+      <div class="t">Audio tool</div>
+      <div class="d">Assistant asks for --help</div>
+    </div>
+
+    <div class="node review" style="left: 202px; top: 48px; width: 150px; height: 108px;">
+      <span class="tag">Step 1</span>
+      <div class="t">Request file</div>
+      <div class="d">Opens job file in folder</div>
+    </div>
+
+    <div class="node infra" style="left: 390px; top: 48px; width: 150px; height: 108px;">
+      <span class="tag">Step 2</span>
+      <div class="t">Credentials</div>
+      <div class="d">Loads provider API keys</div>
+    </div>
+
+    <div class="node blocked" style="left: 578px; top: 48px; width: 142px; height: 108px;">
+      <span class="tag">Step 3 · Bills</span>
+      <div class="t">Billing provider</div>
+      <div class="d">Runs voice, music &amp; sound</div>
+    </div>
+
+    <!-- After lane -->
+    <div class="node agent" style="left: 16px; top: 264px; width: 148px; height: 108px;">
+      <span class="tag">Request</span>
+      <div class="t">Audio tool</div>
+      <div class="d">Request arrives at CLI</div>
+    </div>
+
+    <div class="node verified" style="left: 202px; top: 264px; width: 154px; height: 108px;">
+      <span class="tag">Gate · First</span>
+      <div class="t">Help flag?</div>
+      <div class="d">Checked before any I/O</div>
+    </div>
+
+    <div class="node verified" style="left: 414px; top: 238px; width: 306px; height: 74px;">
+      <span class="tag">On --help · Exits 0</span>
+      <div class="t">Print USAGE &amp; stop</div>
+      <div class="d">Never opens file, keys, or network</div>
+    </div>
+
+    <div class="node infra" style="left: 414px; top: 326px; width: 306px; height: 74px;">
+      <span class="tag">On real request</span>
+      <div class="t">Run normal job path</div>
+      <div class="d">Request file → Credentials → Provider</div>
+    </div>
+
+    <svg class="wires" viewBox="0 0 736 416" aria-hidden="true">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-ink-secondary)"/>
+        </marker>
+        <marker id="arr-blocked" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-blocked)"/>
+        </marker>
+        <marker id="arr-verified" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-verified)"/>
+        </marker>
+      </defs>
+
+      <!-- Before arrows -->
+      <path class="edge edge-blocked" d="M 164 102 L 198 102" marker-end="url(#arr-blocked)"/>
+      <path class="edge edge-blocked" d="M 352 102 L 386 102" marker-end="url(#arr-blocked)"/>
+      <path class="edge edge-blocked" d="M 540 102 L 574 102" marker-end="url(#arr-blocked)"/>
+
+      <!-- After arrows -->
+      <path class="edge" d="M 164 318 L 198 318" marker-end="url(#arr)"/>
+
+      <!-- Help flag? -> Print USAGE & stop -->
+      <path class="edge edge-verified" d="M 356 296 L 384 296 L 384 275 L 410 275" marker-end="url(#arr-verified)"/>
+      <rect class="edge-label-bg" x="369" y="255" width="30" height="16" rx="3"/>
+      <text class="edge-label edge-label-verified" x="384" y="267">yes</text>
+
+      <!-- Help flag? -> Normal job path -->
+      <path class="edge" d="M 356 340 L 384 340 L 384 363 L 410 363" marker-end="url(#arr)"/>
+      <rect class="edge-label-bg" x="371" y="366" width="26" height="16" rx="3"/>
+      <text class="edge-label" x="384" y="378">no</text>
+    </svg>
+  </div>
+
+  <p class="note">The help answer now comes before the request file, the credentials and the network.</p>
+</div>
+</body>
+</html>

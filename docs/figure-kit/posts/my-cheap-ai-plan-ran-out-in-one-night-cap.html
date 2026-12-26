@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/css/extended/00-tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  :root {
+    --ds-text-muted: var(--ds-ink-muted);
+    --ds-content: var(--ds-ink-secondary);
+    --ds-border: var(--ds-line-strong);
+    --ds-accent: var(--ds-primary);
+  }
+  .fig {
+    width: 800px;
+    padding: 32px;
+    background: var(--ds-canvas);
+    color: var(--ds-ink);
+    font-family: var(--ds-font-body);
+  }
+  .fig h1 {
+    font-size: 26px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .fig .sub {
+    margin-top: 6px;
+    font-size: 16px;
+    color: var(--ds-ink-muted);
+  }
+  .section {
+    margin-top: 18px;
+    border: 2px solid var(--ds-line-strong);
+    border-radius: 10px;
+    background: var(--ds-surface);
+    padding: 16px 18px;
+  }
+  .sec-head {
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ds-ink-muted);
+    margin-bottom: 12px;
+  }
+  .row {
+    margin-top: 10px;
+  }
+  .row:first-of-type {
+    margin-top: 0;
+  }
+  .row-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 5px;
+  }
+  .row-label {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .row-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ds-ink-secondary);
+  }
+  .row-val.bad {
+    color: var(--ds-blocked);
+  }
+  .row-val.good {
+    color: var(--ds-verified);
+  }
+  .track {
+    position: relative;
+    height: 30px;
+    border-radius: 6px;
+    background: var(--ds-canvas);
+    border: 1.5px solid var(--ds-line-strong);
+    overflow: hidden;
+  }
+  .bar-fresh {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: var(--ds-agent);
+  }
+  .bar-cached-bill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: color-mix(in srgb, var(--ds-verified) 55%, var(--ds-surface));
+  }
+  .bar-cached-cap {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: var(--ds-blocked);
+  }
+  .bar-plus {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: var(--ds-verified);
+  }
+  .tick {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    border-left: 2px dashed var(--ds-review);
+  }
+  .tick-labels {
+    position: relative;
+    height: 18px;
+    margin-top: 4px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ds-review);
+  }
+  .tick-lbl {
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .legend {
+    display: flex;
+    gap: 18px;
+    margin-top: 12px;
+    font-size: 13.5px;
+    color: var(--ds-ink-secondary);
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .fig .note {
+    margin-top: 16px;
+    font-size: 15.5px;
+    color: var(--ds-ink-secondary);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="fig">
+  <h1>Same overnight burst, two weekly caps</h1>
+  <p class="sub">124.9M input tokens (98% cached) cost pennies on the bill, hit 100% of Base, and use 20% of Plus.</p>
+
+  <div class="section">
+    <div class="sec-head">1 · Same night, two rulers (124.9M input tokens)</div>
+
+    <div class="row">
+      <div class="row-meta">
+        <span class="row-label">What the bill saw</span>
+        <span class="row-val good">2.2M fresh + 122.7M cached at discount → tiny bill</span>
+      </div>
+      <div class="track">
+        <div class="bar-fresh" style="width: 2%;"></div>
+        <div class="bar-cached-bill" style="left: 2%; width: 7%;"></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="row-meta">
+        <span class="row-label">What the cap counted</span>
+        <span class="row-val bad">2.2M fresh + 122.7M cached at 100% weight → 124.9M</span>
+      </div>
+      <div class="track">
+        <div class="bar-fresh" style="width: 2%;"></div>
+        <div class="bar-cached-cap" style="left: 2%; width: 98%;"></div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background: var(--ds-agent);"></span>Fresh input (2.2M)</span>
+      <span class="leg-item"><span class="swatch" style="background: color-mix(in srgb, var(--ds-verified) 55%, var(--ds-surface));"></span>Cached (bill discount)</span>
+      <span class="leg-item"><span class="swatch" style="background: var(--ds-blocked);"></span>Cached (full weight on cap)</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">2 · Rolling 7-day input cap: Base (125M) vs. Plus (625M, 5×)</div>
+
+    <div class="row">
+      <div class="row-meta">
+        <span class="row-label">DeepRelay Base · 125M / 7 days</span>
+        <span class="row-val bad">125.2M used · HTTP 429 lockout in 2h 18m</span>
+      </div>
+      <div class="track" style="width: 20%;">
+        <div class="bar-cached-cap" style="left: 0; width: 100%;"></div>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top: 14px;">
+      <div class="row-meta">
+        <span class="row-label">DeepRelay Plus · 625M / 7 days (5×)</span>
+        <span class="row-val good">Same 124.9M burst = 20% · alerts at 50% &amp; 80% + fallback</span>
+      </div>
+      <div class="track">
+        <div class="bar-plus" style="width: 20%;"></div>
+        <div class="tick" style="left: 50%;"></div>
+        <div class="tick" style="left: 80%;"></div>
+      </div>
+      <div class="tick-labels">
+        <span class="tick-lbl" style="left: 20%; color: var(--ds-verified);">124.9M (20%)</span>
+        <span class="tick-lbl" style="left: 50%;">50% alert (312.5M)</span>
+        <span class="tick-lbl" style="left: 80%;">80% alert (500M)</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="note">The price tells you what a token costs. The cap tells you how many you get.</p>
+</div>
+</body>
+</html>
