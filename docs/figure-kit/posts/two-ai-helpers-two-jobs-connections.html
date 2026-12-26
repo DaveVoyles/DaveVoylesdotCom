@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/css/extended/00-tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  :root {
+    --ds-text-muted: var(--ds-ink-muted);
+    --ds-content: var(--ds-ink-secondary);
+    --ds-border: var(--ds-line-strong);
+    --ds-accent: var(--ds-primary);
+  }
+  .fig {
+    width: 800px;
+    padding: 32px;
+    background: var(--ds-canvas);
+    color: var(--ds-ink);
+    font-family: var(--ds-font-body);
+  }
+  .fig h1 {
+    font-size: 26px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .fig .sub {
+    margin-top: 6px;
+    font-size: 16px;
+    color: var(--ds-ink-muted);
+  }
+  .stage {
+    position: relative;
+    width: 736px;
+    height: 452px;
+    margin-top: 18px;
+  }
+  .zone {
+    position: absolute;
+    border: 2px solid var(--ds-line-strong);
+    border-radius: 10px;
+    background: var(--ds-surface);
+  }
+  .zone-mini {
+    left: 0;
+    top: 136px;
+    width: 316px;
+    height: 168px;
+  }
+  .zone-pro {
+    left: 404px;
+    top: 136px;
+    width: 332px;
+    height: 168px;
+  }
+  .zone-head {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ds-ink-muted);
+  }
+  .zone-foot {
+    position: absolute;
+    bottom: 10px;
+    left: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ds-human);
+  }
+  .node {
+    position: absolute;
+    border: 2px solid var(--c, var(--ds-line-strong));
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--c, var(--ds-line-strong)) 10%, var(--ds-surface));
+    padding: 9px 12px;
+    z-index: 2;
+  }
+  .node.parked {
+    border-style: dashed;
+    opacity: 0.85;
+  }
+  .node .tag {
+    display: block;
+    font-size: 13px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--c, var(--ds-ink-muted));
+    margin-bottom: 3px;
+  }
+  .node .t {
+    font-size: 17px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ds-ink);
+  }
+  .node .d {
+    font-size: 13.5px;
+    line-height: 1.25;
+    color: var(--ds-ink-secondary);
+    margin-top: 2px;
+  }
+  .wires {
+    position: absolute;
+    inset: 0;
+    width: 736px;
+    height: 452px;
+    z-index: 3;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .edge {
+    fill: none;
+    stroke: var(--ds-ink-secondary);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .edge-accent {
+    stroke: var(--ds-human);
+    stroke-dasharray: 6 5;
+  }
+  .edge-verified {
+    stroke: var(--ds-verified);
+  }
+  .edge-label-bg {
+    fill: var(--ds-canvas);
+  }
+  .edge-label-bg-surface {
+    fill: var(--ds-surface);
+  }
+  .edge-label {
+    font-family: var(--ds-font-body);
+    font-size: 13.5px;
+    font-weight: 600;
+    fill: var(--ds-ink-secondary);
+    text-anchor: middle;
+  }
+  .edge-label-human {
+    fill: var(--ds-human);
+  }
+  .edge-label-verified {
+    fill: var(--ds-verified);
+  }
+  .fig .note {
+    margin-top: 16px;
+    font-size: 15.5px;
+    color: var(--ds-ink-secondary);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="fig">
+  <h1>Two brains, two direct doors (September 2026)</h1>
+  <p class="sub">Shared gateways parked; each door proved by a live nonce check.</p>
+
+  <div class="stage">
+    <div class="zone zone-mini"><span class="zone-head">Base Mac mini</span></div>
+    <div class="zone zone-pro">
+      <span class="zone-head">Mac mini Pro</span>
+      <span class="zone-foot">Shared Pro: Sept 22 → Oct 13 (Maya retired)</span>
+    </div>
+
+    <!-- Top row -->
+    <div class="node human" style="left: 16px; top: 8px; width: 176px; height: 76px;">
+      <span class="tag">Human</span>
+      <div class="t">Dave</div>
+      <div class="d">Direct doors only</div>
+    </div>
+
+    <div class="node blocked parked" style="left: 248px; top: 8px; width: 236px; height: 76px;">
+      <span class="tag">Parked · Bypassed</span>
+      <div class="t">Shared gateways</div>
+      <div class="d">Slack · Telegram · Buzz</div>
+    </div>
+
+    <div class="node verified" style="left: 536px; top: 8px; width: 184px; height: 76px;">
+      <span class="tag">Capability smoke</span>
+      <div class="t">Nonce check</div>
+      <div class="d">Fresh token echo</div>
+    </div>
+
+    <!-- Host nodes -->
+    <div class="node agent" style="left: 16px; top: 176px; width: 284px; height: 86px;">
+      <span class="tag">Engineering</span>
+      <div class="t">Bender (Hermes)</div>
+      <div class="d">Repo access · started here Sept 1</div>
+    </div>
+
+    <div class="node agent" style="left: 420px; top: 176px; width: 300px; height: 86px;">
+      <span class="tag">Assistant</span>
+      <div class="t">Maya (OpenClaw)</div>
+      <div class="d">Calendar &amp; logistics · no merge rights</div>
+    </div>
+
+    <!-- Bottom row: CI & merge -->
+    <div class="node verified" style="left: 16px; top: 360px; width: 300px; height: 82px;">
+      <span class="tag">Isolated CI runner</span>
+      <div class="t">Review runner</div>
+      <div class="d">Reviews PRs · fails loud · never merges</div>
+    </div>
+
+    <div class="node infra" style="left: 420px; top: 360px; width: 300px; height: 82px;">
+      <span class="tag">Separate step</span>
+      <div class="t">Merger bot run</div>
+      <div class="d">Lands approved PRs (retired Nov 24)</div>
+    </div>
+
+    <!-- Connectors / arrows -->
+    <svg class="wires" viewBox="0 0 736 452" aria-hidden="true">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-ink-secondary)"/>
+        </marker>
+        <marker id="arr-human" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-human)"/>
+        </marker>
+        <marker id="arr-verified" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ds-verified)"/>
+        </marker>
+      </defs>
+
+      <!-- Dave -> Bender (direct door) -->
+      <path class="edge" d="M 76 84 L 76 172" marker-end="url(#arr)"/>
+      <rect class="edge-label-bg" x="34" y="102" width="84" height="20" rx="4"/>
+      <text class="edge-label" x="76" y="116">direct door</text>
+
+      <!-- Dave -> Maya (direct door, routed below parked gateways) -->
+      <path class="edge" d="M 136 84 L 136 112 L 496 112 L 496 172" marker-end="url(#arr)"/>
+      <rect class="edge-label-bg" x="304" y="102" width="84" height="20" rx="4"/>
+      <text class="edge-label" x="346" y="116">direct door</text>
+
+      <!-- Nonce check -> Maya -->
+      <path class="edge edge-verified" d="M 628 84 L 628 172" marker-end="url(#arr-verified)"/>
+      <rect class="edge-label-bg" x="588" y="102" width="80" height="20" rx="4"/>
+      <text class="edge-label edge-label-verified" x="628" y="116">nonce echo</text>
+
+      <!-- Nonce check -> Bender (routed cleanly at y=126) -->
+      <path class="edge edge-verified" d="M 564 84 L 564 126 L 236 126 L 236 172" marker-end="url(#arr-verified)"/>
+
+      <!-- Sept 22 move: Bender -> Mac mini Pro -->
+      <path class="edge edge-accent" d="M 300 218 L 400 218" marker-end="url(#arr-human)"/>
+      <rect class="edge-label-bg" x="312" y="192" width="88" height="20" rx="4"/>
+      <text class="edge-label edge-label-human" x="356" y="206">Sept 22 move</text>
+
+      <!-- Bender -> Review runner -->
+      <path class="edge" d="M 158 262 L 158 356" marker-end="url(#arr)"/>
+      <rect class="edge-label-bg" x="116" y="318" width="84" height="20" rx="4"/>
+      <text class="edge-label" x="158" y="332">opens PRs</text>
+
+      <!-- Review runner -> Merger bot run -->
+      <path class="edge edge-verified" d="M 316 401 L 416 401" marker-end="url(#arr-verified)"/>
+      <rect class="edge-label-bg" x="322" y="376" width="90" height="20" rx="4"/>
+      <text class="edge-label edge-label-verified" x="367" y="390">approves only</text>
+    </svg>
+  </div>
+
+  <p class="note">Two brains, two doors, and for the last three weeks of the split, one shared host.</p>
+</div>
+</body>
+</html>
