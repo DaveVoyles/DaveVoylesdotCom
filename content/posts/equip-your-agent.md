@@ -76,7 +76,7 @@ agent do those things inside your mail account, not on copies you paste in.
 
 ## What a skill looks like inside
 
-A skill is a short page in plain language. The ones that work fit on a page.
+A skill is a short page in everyday language. The ones that work fit on a page.
 Each one says three things: when to use it, what steps to follow, and how
 to check the work at the end. That is all. No code and no settings, just what you would write for a
 human hire, because that is exactly what it is.
@@ -142,7 +142,7 @@ regretted and replaced.
 > The agent asks to reach your mail.
 {{< /step >}}
 {{< step label="Consent screen" >}}
-> The mail service shows you a consent screen: what it wants, in plain words.
+> The mail service shows you a consent screen: what it wants, in clear words.
 {{< /step >}}
 {{< step label="You accept" >}}
 > You accept, or you walk away. The level is often set by which connector you added, or by its switches in your tool.
@@ -257,7 +257,7 @@ help page or a colleague says "just add the MCP server," so the phrase
 sounds like what it is: hand over one scoped key, through the standard
 doorway.
 
-One honest exception: some connectors are still set up the older way,
+One real exception: some connectors are still set up the older way,
 with a key typed into a settings file, instead of a consent screen.
 Where a consent-based connector exists, prefer it.
 {{< /deeper >}}

@@ -12,6 +12,24 @@
   margin-inline: auto;
   font-family: "Inter Tight", "Inter Tight Fallback", var(--ds-font-body);
 }
+
+/* Wide visual breakout stage: stays inside the column on mobile and expands
+   smoothly up to --ds-column-wide (64rem) on desktop with zero overflow. */
+.guide > .stop-scene,
+.guide .fig-breakout,
+.guide .agent-scene {
+  width: 100%;
+  max-width: 100%;
+}
+@media (min-width: 1024px) {
+  .guide > .stop-scene,
+  .guide .fig-breakout,
+  .guide .agent-scene {
+    width: min(var(--ds-column-wide), calc(100vw - var(--gap) * 2));
+    max-width: none;
+    margin-inline: calc((100% - min(var(--ds-column-wide), calc(100vw - var(--gap) * 2))) / 2);
+  }
+}
 /* Arial set to Inter Tight's width, so a guide's lines do not rewrap (and the
    page jump) when the web font arrives. */
 @font-face {

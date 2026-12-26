@@ -3,7 +3,7 @@
 // Usage: check-voice.mjs [--dir content/posts] [--since 2026-11-01] [--phrases FILE]
 // Prints one "WARN <file>: <rule>: <detail>" line per finding. Exits 1 when there is
 // any finding (blocking, D8). VOICE_WARN_ONLY=1 reports without failing.
-// Rule names: score, bold, em-dash, retired-phrase, checklist-headings,
+// Rule names: score, bold, em-dash, retired-phrase, banned-word, checklist-headings,
 // first-sentence, final-heading, shared-headings.
 // A post opts out with front matter: voice_exempt = ["bold"] plus voice_exempt_reason = "why".
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -23,7 +23,8 @@ const PHRASES = arg('--phrases', join(HERE, 'retired-phrases.txt'));
 const SCORE_LIMIT = 20;
 const WORDS_PER_BOLD = 120;
 const CHECKLIST = ['in brief', 'situation', 'why it matters', 'decision', 'system model', 'implementation detail', 'failure modes', 'put it into practice', 'next in the system'];
-const RULES = ['score', 'bold', 'em-dash', 'retired-phrase', 'checklist-headings', 'first-sentence', 'final-heading', 'shared-headings'];
+const BANNED_WORD = /\b(plain|plainly|honest|honestly)\b/gi;
+const RULES = ['score', 'bold', 'em-dash', 'retired-phrase', 'banned-word', 'checklist-headings', 'first-sentence', 'final-heading', 'shared-headings'];
 
 function walk(dir) {
   const out = [];
@@ -142,6 +143,18 @@ posts.forEach((p, idx) => {
   for (const { phrase, max } of phrases) {
     const n = countOf(flat, phrase);
     if (n > max) add('retired-phrase', `"${phrase}" used ${n} time${n > 1 ? 's' : ''}${max ? ` (allowed ${max})` : ''}`);
+  }
+
+  const banned = p.text.match(BANNED_WORD) || [];
+  if (banned.length) {
+    const counts = new Map();
+    for (const w of banned) {
+      const k = w.toLowerCase();
+      counts.set(k, (counts.get(k) || 0) + 1);
+    }
+    for (const [word, n] of counts) {
+      add('banned-word', `"${word}" used ${n} time${n > 1 ? 's' : ''}`);
+    }
   }
 
   const listed = p.heads.filter((h) => CHECKLIST.includes(h));

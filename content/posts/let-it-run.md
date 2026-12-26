@@ -82,7 +82,7 @@ waiting to be written.*
 
 **On a schedule.** A small job at a set time: the morning summary, the
 nightly tidy, the weekly roundup. Scheduled jobs are the training wheels
-and, honestly, where most of the value lives. They are small, frequent,
+and, in practice, where most of the value lives. They are small, frequent,
 and easy to check, so trust builds on evidence.
 
 **A long shift.** A list of tasks worked through while you are away,
@@ -201,7 +201,7 @@ folder, waiting for you each morning.
 {{< /try-it >}}
 
 {{< deeper title="How my overnight runs are set up" id="overnight-setup" >}}
-Plainly, with no machine names: the runs start on a schedule in the
+Simply, with no machine names: the runs start on a schedule in the
 evening. The run works in a separate copy of the project, on a dated
 branch, apart from the day's work; one run a night. The
 caps are enforced by the runner

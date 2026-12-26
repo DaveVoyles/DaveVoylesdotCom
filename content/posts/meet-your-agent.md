@@ -23,7 +23,7 @@ I set my dad up with an AI helper for his business.
 
 The original plan was the powerful one: a roster of specialist bots.
 He runs a small business. He does not run a software team. Partway
-through explaining the plan, I could tell
+through the pitch, I could tell
 it was too much machine for the job.
 
 So we parked the big plan and started him on the simple option instead.
@@ -74,14 +74,7 @@ checks, the things you'd never hand over (stops 4 through 7), and the
 day you let a good assistant run the morning routine alone (stop 8):
 each stop is just the next thing a good manager would set up.
 
-{{< toggle title="One request, two results" ask="Tell me what's in this folder and what looks stale." >}}
-{{< step label="Chatbot" >}}
-> Paragraphs of advice about organizing folders. The folder is untouched.
-{{< /step >}}
-{{< step label="Agent" >}}
-> Read the folder, sorted what is in it, flagged the stale files, and a short report at the end.
-{{< /step >}}
-{{< /toggle >}}
+{{< agent-scene name="chatbot-vs-agent" >}}
 
 *One request, two results. Advice on one side, steps and a report on the
 other.*
@@ -101,30 +94,14 @@ Read, decide, act, look, report. That's the loop. When an agent
 impresses you, it's that loop running well. When one frustrates you,
 it's usually the loop running on bad information, which is fixable.
 
-{{< stepper title="The loop on one tiny job" ask="Summarize what is in this folder." >}}
-{{< step label="Read" >}}
-Read the task.
-{{< /step >}}
-{{< step label="Decide" >}}
-Decide to open the folder.
-{{< /step >}}
-{{< step label="Act" >}}
-Act: read the files.
-{{< /step >}}
-{{< step label="Look" >}}
-Look: is this what was asked for?
-{{< /step >}}
-{{< step label="Report" >}}
-Report back with the summary.
-{{< /step >}}
-{{< /stepper >}}
+{{< agent-scene name="agent-loop" >}}
 
-*Five plain steps. Every agent you'll ever use runs some version of
+*Five short steps. Every agent you'll ever use runs some version of
 this loop.*
 
 ## What it's good at, and where it falls down
 
-The honest section, because you'll find these edges anyway.
+Here are the rough edges, because you'll run into them anyway.
 
 An agent is tireless at the loop. It will work through two hundred
 messages, or a folder of documents, item after item, and show its work
@@ -184,31 +161,12 @@ And the step up, once your mail is connected (that connection is stop
   sit in your drafts folder for
   approval, like a new hire's would, because of the permission, not
   because you told it to behave. One sentence that
-  belongs in plain sight: mail from strangers is still text from
+  is worth saying out loud: mail from strangers is still text from
   strangers, and it can carry instructions written for the agent rather
   than for you, which is another reason the drafts, and your read of
   them, come first.
 
-{{< sorter title="Safe or not yet?" >}}
-{{< job label="Drafting replies" verdict="safe" >}}
-Safe on day one when the mail connection is draft-only. The drafts wait for you.
-{{< /job >}}
-{{< job label="Summarizing a folder" verdict="safe" >}}
-Safe, with read-only access to the folder. Reading and reporting change nothing, and a mistake in a copy costs nothing.
-{{< /job >}}
-{{< job label="Researching a purchase" verdict="safe" >}}
-It brings back a brief; the decision and the money stay with you.
-{{< /job >}}
-{{< job label="Sending email" verdict="not-yet" >}}
-Sending is the line where work leaves the building.
-{{< /job >}}
-{{< job label="Spending money" verdict="not-yet" >}}
-It is your money and your card, so the spending decision stays with you.
-{{< /job >}}
-{{< job label="Deleting files" verdict="not-yet" >}}
-Deletion is the job with no undo worth trusting.
-{{< /job >}}
-{{< /sorter >}}
+{{< agent-scene name="safety-gate" >}}
 
 *Safe on day one: work you can read before it counts. Not yet: anything
 that sends, spends, or deletes.*
@@ -217,7 +175,7 @@ that sends, spends, or deletes.*
 1. Pick a folder you know well and have been meaning to tidy. Make a
    copy if it matters.
 2. Open your agent, give it read-only access to the folder where
-   your tool allows it, and give it the folder job in plain words: "Go
+   your tool allows it, and give it the folder job the way you'd say it: "Go
    through this folder. Tell me what's in it, what looks out of date,
    and what you would ask me about. Just report; change nothing."
 3. Read the report first, before you open a single file it mentions.
@@ -230,8 +188,8 @@ of a typist.
 {{< /try-it >}}
 
 {{< deeper title="What \"tools\" means here" id="tools" >}}
-When I say the assistant uses the tools on its desk, I mean it the plain
-way. A tool is anything the agent can reach beyond its own words: your
+When I say the assistant uses the tools on its desk, I mean it
+literally. A tool is anything the agent can reach beyond its own words: your
 inbox, your calendar, your files, a web browser, a spreadsheet. A
 chatbot has none of these; it can only talk. An agent's usefulness is
 mostly the usefulness of the tools you've handed it. A great assistant

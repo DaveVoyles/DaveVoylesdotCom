@@ -133,7 +133,7 @@ This is the line that separates help from harm. A model that writes a confident 
 
 I **extend and operate** multi-agent systems. I will not automate, or write by hand, a story that steals the original authors’ credit. Claim safety is a boundary, not a style guide ([claim safety](/posts/claim-safety-evidence-before-metrics/)).
 
-The failure feels good. You ran the stack hard, so the draft says “I built.” The honest sentence is usually longer and less shiny. Public pages, résumés, and the page that describes a project all get the same gate: only numbers I can show, past tense where true, no pile of logos.
+The failure feels good. You ran the stack hard, so the draft says “I built.” The true sentence is usually longer and less shiny. Public pages, résumés, and the page that describes a project all get the same gate: only numbers I can show, past tense where true, no pile of logos.
 
 ### 4. Coaching and the people who trust me
 

@@ -139,6 +139,21 @@ d="$(new_dir phrase)"; post "$d" new 2026-11-10 "$GOOD_BODY
 That was the annoying part."
 expect_rule "retired-phrase rule fires" "$d" retired-phrase
 
+# 5b. banned words (plain, plainly, honest, honestly) — case-insensitive whole words only
+for w in plain Plainly honest HONESTLY; do
+  d="$(new_dir "banned-$w")"
+  post "$d" new 2026-11-10 "$GOOD_BODY
+
+This is $w enough to read."
+  expect_rule "banned-word rule fires on $w" "$d" banned-word
+done
+d="$(new_dir banned-substrings)"
+post "$d" new 2026-11-10 "$GOOD_BODY
+
+Let me explain why a dishonest bot fails."
+out="$(run "$d")"
+if echo "$out" | grep -q '^WARN'; then bad "banned-word false-positived on explain/dishonest"; echo "$out" | sed 's/^/     /'; else ok "banned-word ignores substrings like explain and dishonest"; fi
+
 # 6. four checklist headings
 d="$(new_dir checklist)"
 post "$d" new 2026-11-10 "$GOOD_BODY

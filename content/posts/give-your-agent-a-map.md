@@ -3,7 +3,7 @@ date = "2026-12-23T09:00:00-05:00"
 draft = false
 title = 'Give Your Agent a Map: the simple instruction file that stops your AI helper guessing'
 author = 'Dave Voyles'
-description = "Why my agents guess less than most: one plain Markdown file that gives them the tour, layered from global to project to folder so the closest rules win. What belongs in it, what ruins it, and a template you can steal."
+description = "Why my agents guess less than most: one simple Markdown file that gives them the tour, layered from global to project to folder so the closest rules win. What belongs in it, what ruins it, and a template you can steal."
 categories = ['Programming']
 tags = ['Build-log', 'AI agents', 'automation']
 topics = ['Tech']
@@ -33,7 +33,7 @@ that the folder named `final-v2` is a trap.
 So they do what any smart person does when they're missing information. They
 guess. Confidently.
 
-AGENTS.md is the tour. It's a plain Markdown file (a README written for
+AGENTS.md is the tour. It's a simple Markdown file (a README written for
 agents instead of humans) that sits in the folder your agents work in. When
 an agent starts a task there, it reads the file first: what this place is,
 what's where, and what the rules are. Most AI coding tools read it natively,
@@ -163,7 +163,7 @@ So the rules I run by:
   developer-written ones helped, modestly. It makes sense. A generated file
   restates the obvious, and the obvious is exactly what the agent didn't need.
 
-One honest caveat: a map is not magic. One study found a stated rule broken
+One real caveat: a map is not magic. One study found a stated rule broken
 in about 38% of runs when it lived in the file, versus under 2% when the same
 rule was repeated right before the task, so for a rule that absolutely
 cannot break, enforce it with tooling (settings that refuse the action,

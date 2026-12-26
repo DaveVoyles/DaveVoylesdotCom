@@ -55,7 +55,7 @@ All three are open typefaces, self-hosted latin subsets in `static/fonts/` with 
 Scale `--ds-fs-1` to `--ds-fs-8` = 12, 14, 16, 18, 21, 26, 32, 48px, plus `--ds-fs-display`. Reading pages use fluid sizes: prose `--ds-fs-prose` 17 to 18px (line height 1.7), titles `--ds-fs-title` 30 to 44px (`-long` 26 to 36), `--ds-fs-h2` 26 to 34.
 
 ## Spacing & Layout
-- **Columns:** post prose `--ds-column` 35rem (60 to 75 characters), title block `--ds-column-head` 48rem, lists `--ds-column-list` 56rem, home 62rem, About 58rem, header and wide pages `--nav-width` 1440px.
+- **Columns:** post prose `--ds-column` 46rem (75 to 90 characters), visual breakout stage `--ds-column-wide` 64rem (`.stop-scene`, `.fig-breakout`, `.agent-scene`), title block `--ds-column-head` 56rem, lists `--ds-column-list` 64rem, home 62rem, About 58rem, header and wide pages `--nav-width` 1440px.
 - **No sidebar or bio rail.** Every page is one centred column.
 - **Posts:** contents are a closed fold-out under the title below 1024px, a sticky rail from 1024px, and from 1440px an empty column on the left balances the rail so the article sits at the centre.
 - **Lists:** post cards sit two to a row from 640px.

@@ -32,11 +32,14 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 .post-toc-rail { min-width: 0; margin-bottom: var(--ds-space-5); }
 
 @media (min-width: 1024px) {
-  .post-shell:not(.post-shell--no-toc) { grid-template-columns: minmax(0, var(--ds-column)) minmax(0, 16rem); }
+  .post-shell:not(.post-shell--no-toc) { grid-template-columns: minmax(0, var(--ds-column)) minmax(0, 15rem); }
   .post-shell > .post-single { grid-column: 1; grid-row: 2; }
   /* The title block is wider than the prose and starts on the same edge. */
-  .post-shell > .post-header { grid-column: 1 / -1; width: var(--ds-column-head); }
-  .post-shell--no-toc > .post-header { margin-right: calc(var(--ds-column) - var(--ds-column-head)); }
+  .post-shell > .post-header { grid-column: 1 / -1; width: min(var(--ds-column-head), 100%); }
+  .post-shell--no-toc > .post-header {
+    width: min(var(--ds-column-head), calc(100vw - var(--gap) * 2));
+    margin-right: calc((100% - min(var(--ds-column-head), calc(100vw - var(--gap) * 2))) / 2);
+  }
   .post-toc-rail {
     grid-column: 2;
     grid-row: 2;
@@ -46,11 +49,18 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
     max-height: calc(100vh - var(--gap) * 2);
     overflow-y: auto;
   }
+  /* Visual breakout stage for wide figures and agent scenes on posts without a TOC rail. */
+  .post-shell--no-toc .post-content .fig-breakout,
+  .post-shell--no-toc .post-content .agent-scene {
+    width: min(var(--ds-column-wide), calc(100vw - var(--gap) * 2));
+    max-width: none;
+    margin-inline: calc((100% - min(var(--ds-column-wide), calc(100vw - var(--gap) * 2))) / 2);
+  }
 }
 
 /* With room for a rail on both sides, the article sits at the page's centre. */
 @media (min-width: 1440px) {
-  .post-shell:not(.post-shell--no-toc) { grid-template-columns: 18rem var(--ds-column) 18rem; }
+  .post-shell:not(.post-shell--no-toc) { grid-template-columns: minmax(0, 15rem) minmax(0, var(--ds-column)) minmax(0, 15rem); }
   .post-shell:not(.post-shell--no-toc) > .post-header { grid-column: 2 / -1; }
   .post-shell:not(.post-shell--no-toc) > .post-single { grid-column: 2; }
   .post-toc-rail { grid-column: 3; }

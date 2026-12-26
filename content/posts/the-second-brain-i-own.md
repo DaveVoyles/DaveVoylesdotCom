@@ -23,7 +23,7 @@ Chat memory is convenient until you change apps.
 
 I run a Grok Bot roster every week: Chief of Staff, specialists, digests, drafts. I also point other agent platforms at the same durable facts about how I work. If those facts only live inside one vendor's chat memory, I am not building a system. I am renting amnesia with a nice screen.
 
-So I keep a **second brain** I own: long-term notes, habits, preferences, standing rules, how work really runs, that agents can read and update. Mine is **MainVault**, plain text notes for the work and for who I am, not app code. I already wrote about the owned notebook both tools get when [piloting Muse beside Grok Bot](/posts/trying-a-new-ai-assistant-beside-my-old-one/). This post is how that notebook works day to day. No private repo links. The point is the pattern.
+So I keep a **second brain** I own: long-term notes, habits, preferences, standing rules, how work really runs, that agents can read and update. Mine is **MainVault**, Markdown text notes for the work and for who I am, not app code. I already wrote about the owned notebook both tools get when [piloting Muse beside Grok Bot](/posts/trying-a-new-ai-assistant-beside-my-old-one/). This post is how that notebook works day to day. No private repo links. The point is the pattern.
 
 ## Why a second brain beats chat memory alone
 
@@ -151,7 +151,7 @@ Mail, digests, and drafts consult the notebook so they do not contradict each ot
 
 ## What I actually gain, and what stays out
 
-A shared notebook makes an agent comparison honest. Otherwise I am comparing two amnesias, and filing durable facts means less re-explaining. Standing rules survive roster changes. Specialists open a topic page instead of getting a whole life in every prompt. The notes are plain text, so I can still read them if the agents misbehave. Claimable work stays on a board. Secrets stay in a secret store. The vault holds context, not passwords and not every task.
+A shared notebook makes an agent comparison fair. Otherwise I am comparing two amnesias, and filing durable facts means less re-explaining. Standing rules survive roster changes. Specialists open a topic page instead of getting a whole life in every prompt. The notes are readable text files, so I can still read them if the agents misbehave. Claimable work stays on a board. Secrets stay in a secret store. The vault holds context, not passwords and not every task.
 
 Public posts never link private vault paths or private GitHub blob URLs. Diagrams and prose have to carry the idea without exposing the private wiring.
 
