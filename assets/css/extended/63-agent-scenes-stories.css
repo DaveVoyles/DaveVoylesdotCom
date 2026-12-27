@@ -96,8 +96,7 @@
 [data-stop-wave="st1"].is-live[data-beat="3"] .st1-cap[data-i="3"],
 [data-stop-wave="st1"].is-live[data-beat="4"] .st1-cap[data-i="4"] { display: block; }
 
-/* active beat spotlight */
-[data-stop-wave="st1"].is-live .st1-node { opacity: 0.72; }
+/* active beat spotlight (keep full opacity so inactive cards hold AA contrast) */
 [data-agent-scene="shared-vault-topology"].is-live[data-beat="0"] .st1-n-muse,
 [data-agent-scene="shared-vault-topology"].is-live[data-beat="1"] .st1-n-hermes,
 [data-agent-scene="shared-vault-topology"].is-live[data-beat="2"] :is(.st1-n-vault, .st1-n-muse, .st1-n-hermes),

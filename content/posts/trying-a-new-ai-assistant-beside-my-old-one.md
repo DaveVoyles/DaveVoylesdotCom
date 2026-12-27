@@ -108,6 +108,7 @@ by both, turns the question into the one worth asking: given the same
 facts about me, which system does better work with them?
 
 {{< agent-scene name="shared-vault-topology" >}}
+
 *Two agent systems, one memory each side of the family, and the vaults are the part that does not change when a vendor does.*
 
 ## Where each one wins

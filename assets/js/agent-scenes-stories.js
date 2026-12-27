@@ -45,7 +45,10 @@ function initScene(fig) {
     beat = i;
     elapsed = 0;
     fig.dataset.beat = beat;
-    beats.forEach((b, idx) => b.toggleAttribute('aria-current', idx === beat));
+    beats.forEach((b, idx) => {
+      if (idx === beat) b.setAttribute('aria-current', 'step');
+      else b.removeAttribute('aria-current');
+    });
   }
 
   function size() {
