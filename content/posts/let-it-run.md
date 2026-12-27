@@ -57,23 +57,7 @@ the first night the job gets enthusiastic. Caps that live in the
 settings hold. The budget side of this has two stories of its own, in
 the fold-out below.
 
-{{< switches title="The night shift checklist" >}}
-{{< switch label="Bounded" >}}
-The job wanders into work nobody approved.
-{{< /switch >}}
-{{< switch label="Watchable" >}}
-You get a result and no way to check it.
-{{< /switch >}}
-{{< switch label="Stoppable" >}}
-Your only brake is unplugging something and hoping.
-{{< /switch >}}
-{{< switch label="Capped" >}}
-One enthusiastic night can spend the month's allowance.
-{{< /switch >}}
-{{< all-on >}}
-> All four on: it can run while you are away.
-{{< /all-on >}}
-{{< /switches >}}
+{{< agent-scene name="night-shift-checklist" >}}
 
 *Four switches. A run with one of them off is a story at this stop
 waiting to be written.*
@@ -120,17 +104,7 @@ how trouble hides. If a report ever reads "nothing to report," ask what
 it could not see. That sentence has a story at this stop, and it is not
 a comforting one.
 
-{{< toggle title="The morning report" >}}
-{{< step label="Done" >}}
-> What finished, each with its check beside it.
-{{< /step >}}
-{{< step label="Skipped" >}}
-> What was left alone, and the reason, in one line each.
-{{< /step >}}
-{{< step label="Needs you" >}}
-> The decisions only a person can make. Nothing else should be on this list.
-{{< /step >}}
-{{< /toggle >}}
+{{< agent-scene name="morning-report" >}}
 
 *Done, skipped, needs you. If a report cannot be sorted into those
 three, it is not finished.*
@@ -147,26 +121,7 @@ Three lessons, one line each, each with its story at this stop:
 - A watcher that cannot see will report a calm, confident zero.
   [My computer thought I never left my desk](/posts/the-watcher-that-read-zero/)
 
-{{< scrubber title="One night, 11 PM to 7 AM" >}}
-{{< step label="11:00 PM" >}}
-> 11:00 PM, the list is set and the caps are on.
-{{< /step >}}
-{{< step label="11:20 PM" >}}
-> 11:20 PM, first task done and checked.
-{{< /step >}}
-{{< step label="1:00 AM" >}}
-> 1:00 AM, one task waits: it needs a file only you can unlock.
-{{< /step >}}
-{{< step label="3:00 AM" >}}
-> 3:00 AM, one task skipped, reason logged.
-{{< /step >}}
-{{< step label="6:30 AM" >}}
-> 6:30 AM, the report is written.
-{{< /step >}}
-{{< step label="7:00 AM" >}}
-> 7:00 AM, you read it with coffee.
-{{< /step >}}
-{{< /scrubber >}}
+{{< agent-scene name="overnight-timeline" >}}
 
 *Drag through the night. Notice what the night produces besides work: a
 trail you can walk back along.*

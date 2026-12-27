@@ -1,0 +1,29 @@
+{{- $sw := slice
+  (slice "Bounded" "Edges set: task list, folder, time cap." "Without it: job wanders past scope.")
+  (slice "Watchable" "Step-by-step replay log and evidence." "Without it: result with no way to verify.")
+  (slice "Stoppable" "One-action brake tested on a calm day." "Without it: unplugging and hoping.")
+  (slice "Capped" "Hard spend and change limits in settings." "Without it: one night empties the budget.")
+-}}
+<div class="s68-nsc">
+  <div class="s68-nsc-panel">
+    {{- range $i, $s := $sw }}
+    <button type="button" class="s68-breaker is-on" data-switch="{{ $i }}" data-pt="sw-{{ $i }}" aria-pressed="true">
+      <span class="s68-breaker-top">
+        <b>{{ index $s 0 }}</b>
+        <span class="s68-toggle" aria-hidden="true"><span class="s68-toggle-knob"></span></span>
+      </span>
+      <span class="s68-breaker-on">{{ index $s 1 }}</span>
+      <span class="s68-breaker-off">{{ index $s 2 }}</span>
+    </button>
+    {{- end }}
+  </div>
+
+  <div class="s68-beacon is-ready" data-pt="beacon" aria-live="polite">
+    <span class="s68-beacon-ring" aria-hidden="true">
+      <span class="s68-beacon-core"></span>
+    </span>
+    <span class="s68-beacon-count" data-nsc-count>4 / 4 locks engaged</span>
+    <b class="s68-beacon-title" data-nsc-title>Ready for overnight run</b>
+    <span class="s68-beacon-sub" data-nsc-sub>Click any breaker to test a missing safeguard.</span>
+  </div>
+</div>

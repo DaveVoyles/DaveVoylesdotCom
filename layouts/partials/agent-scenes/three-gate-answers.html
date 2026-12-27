@@ -1,0 +1,54 @@
+<div class="s68-tga">
+  <div class="s68-tga-head">
+    <div class="s68-signal-box" aria-hidden="true">
+      <span class="s68-lamp s68-lamp-g"></span>
+      <span class="s68-lamp s68-lamp-a"></span>
+      <span class="s68-lamp s68-lamp-r"></span>
+    </div>
+    <div class="s68-tga-meta">
+      <b>Eval Gate Switchboard</b>
+      <span>Every change routes to one of three explicit outcomes.</span>
+    </div>
+  </div>
+
+  <div class="s68-tga-board">
+    <button type="button" class="s68-tga-row s68-tga-green" data-jump="0" data-pt="row-0">
+      <span class="s68-tga-badge">Green</span>
+      <span class="s68-tga-track" data-pt="track-0">
+        <span class="s68-tga-node">Check</span>
+        <span class="s68-tga-rail" aria-hidden="true"></span>
+        <span class="s68-tga-end">Auto-proceed</span>
+      </span>
+      <span class="s68-tga-copy">
+        <b>Every automatic check passed</b>
+        <span>Nothing sits on the safety list. Moves forward without a human click.</span>
+      </span>
+    </button>
+
+    <button type="button" class="s68-tga-row s68-tga-amber" data-jump="1" data-pt="row-1">
+      <span class="s68-tga-badge">Amber</span>
+      <span class="s68-tga-track" data-pt="track-1">
+        <span class="s68-tga-node">Check</span>
+        <span class="s68-tga-rail" aria-hidden="true"></span>
+        <span class="s68-tga-end">Human pause</span>
+      </span>
+      <span class="s68-tga-copy">
+        <b>Ambiguous, missing, or borderline</b>
+        <span>Holds in place for a human eye. Never rounds itself up to green.</span>
+      </span>
+    </button>
+
+    <button type="button" class="s68-tga-row s68-tga-red" data-jump="2" data-pt="row-2">
+      <span class="s68-tga-badge">Red</span>
+      <span class="s68-tga-track" data-pt="track-2">
+        <span class="s68-tga-node">Check</span>
+        <span class="s68-tga-rail" aria-hidden="true"></span>
+        <span class="s68-tga-end">Hard stop</span>
+      </span>
+      <span class="s68-tga-copy">
+        <b>Failed check or hard-gated policy</b>
+        <span>Stops immediately. Failure returns to the agent and an alert goes out.</span>
+      </span>
+    </button>
+  </div>
+</div>

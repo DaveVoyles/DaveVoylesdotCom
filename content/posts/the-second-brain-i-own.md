@@ -51,23 +51,7 @@ Agents already have something like **RAM**: the current thread and a thin profil
 
 The split worth stealing is simple: **hot and disposable stays in short memory; durable and reusable goes in the notebook.** Mixing them is how you get "the agent swore it remembered" and a notebook that never grew.
 
-{{< toggle title="Chat or notebook?" ask="What are you telling the agent?" >}}
-{{< step label="A one-off" >}}
-"Remind me of the draft title we just picked." "Keep going on this proposed change."
-
-> It stays in short memory, and it is fine if it evaporates.
-{{< /step >}}
-{{< step label="A standing rule" >}}
-"Prefer lighter covers." Standing rules, who owns which page, how the desk actually works.
-
-> It goes in the notebook, on its own page.
-{{< /step >}}
-{{< step label="A password" >}}
-Secrets stay in a secret store.
-
-> A password never goes in the notebook.
-{{< /step >}}
-{{< /toggle >}}
+{{< agent-scene name="chat-or-notebook" >}}
 
 *Chat memory is fast and fine if it evaporates. The notebook is shared and still there next month.*
 
@@ -88,22 +72,7 @@ It is an ops hub, not a wiki of the whole internet.
 *Inbox, projects, areas, and the pages agents use to find their way.*
 {{< /deeper >}}
 
-{{< toggle title="Where an agent looks first" ask="What is the question about?" >}}
-{{< step label="A project" >}}
-1. The start-here page
-2. The repo index
-3. The hot list
-4. Open items
-5. Findings
-
-> Project questions start at the start-here page.
-{{< /step >}}
-{{< step label="Who I am" >}}
-Family, coaching, desk preferences, and career loops live in Personal, under Areas, so any agent platform can share who I am.
-
-> Questions about who I am start at Personal.
-{{< /step >}}
-{{< /toggle >}}
+{{< agent-scene name="where-agent-looks" >}}
 
 Personal, under Areas, is a deliberate carve-out: family, coaching, desk preferences, and career loops, so any agent platform can share who I am. Project questions start at the start-here page, then the repo index, the hot list, open items, and findings. Questions about who I am start at Personal. A missing catalogue entry is filled in the catalogue first. That split keeps the notebook from becoming one endless diary.
 
@@ -111,23 +80,7 @@ Personal, under Areas, is a deliberate carve-out: family, coaching, desk prefere
 
 GitHub is the shared copy everyone else has to meet. A note that is not sent does not exist for the rest of the roster. Ordinary durable facts get saved and sent there. Edits are easy to undo, so the habit is to save the fact rather than open a proposed change and wait. Rolling back is fine. Copies drifting apart is what sending updates on their own is meant to fix.
 
-{{< toggle title="What a copy does when it syncs" ask="What state is this copy in?" >}}
-{{< step label="Behind" >}}
-GitHub has notes this copy does not.
-
-> A clean copy that is behind catches up.
-{{< /step >}}
-{{< step label="Ahead" >}}
-This copy has notes GitHub does not.
-
-> A clean copy that is ahead sends.
-{{< /step >}}
-{{< step label="Unsaved or drifted" >}}
-The copy has unsaved changes, or has drifted.
-
-> It is skipped, and nothing is overwritten.
-{{< /step >}}
-{{< /toggle >}}
+{{< agent-scene name="vault-sync-states" >}}
 
 *GitHub is the shared copy. The desk Mac and the laptop are the working copies. A fact stuck in one chat, or a copy with unsaved changes, is the false path.*
 

@@ -1,0 +1,58 @@
+<div class="s45-key-flow">
+  <div class="s45-oauth-lane">
+    <button type="button" class="s45-station s45-st-ask" data-jump="0" data-pt="req">
+      <span class="s45-st-num">1</span>
+      <b>Agent asks</b>
+      <span class="s45-st-sub">Requests mail access. Never sees your password.</span>
+      <code class="s45-code-pill">scope: mail.readonly</code>
+    </button>
+
+    <button type="button" class="s45-station s45-st-consent" data-jump="1" data-pt="consent">
+      <span class="s45-st-num">2</span>
+      <b>Service consent screen</b>
+      <span class="s45-consent-box">
+        <span class="s45-consent-row is-on"><span class="s45-box-mark" aria-hidden="true">✓</span> Read messages</span>
+        <span class="s45-consent-row"><span class="s45-box-mark" aria-hidden="true">×</span> Send or delete mail</span>
+      </span>
+      <span class="s45-consent-btn" aria-hidden="true">Allow scoped access</span>
+    </button>
+
+    <button type="button" class="s45-station s45-st-human" data-jump="2" data-pt="human">
+      <span class="s45-st-num">3</span>
+      <b>You accept</b>
+      <span class="s45-st-sub">Service issues one narrow, revocable key token.</span>
+      <span class="s45-key-badge" data-pt="token"><span class="s45-key-dot" aria-hidden="true"></span>key_mail_ro · revocable</span>
+    </button>
+  </div>
+
+  <div class="s45-scope-compare" data-pt="compare">
+    <button type="button" class="s45-scope s45-scope-ro" data-jump="3" data-pt="ro">
+      <span class="s45-scope-head">
+        <span class="s45-shield-ro" aria-hidden="true"></span>
+        <span>
+          <span class="s45-scope-pill s45-pill-safe">Safe · Day 1</span>
+          <b>Read-only</b>
+        </span>
+      </span>
+      <span class="s45-scope-desc">The agent can look and report back. It cannot change, move, or send anything.</span>
+    </button>
+
+    <button type="button" class="s45-scope s45-scope-rw" data-jump="3" data-pt="rw">
+      <span class="s45-scope-head">
+        <span class="s45-badge-rw" aria-hidden="true">!</span>
+        <span>
+          <span class="s45-scope-pill s45-pill-warn">Elevated · Earn it</span>
+          <b>Read &amp; Write</b>
+        </span>
+      </span>
+      <span class="s45-scope-desc">The agent can draft and file inside the account. Grant one doorway at a time.</span>
+    </button>
+  </div>
+</div>
+
+<div class="s45-caption-stack" aria-live="polite">
+  <div class="s45-cap" data-i="0"><b>Agent asks:</b> The agent requests access to one service; your password stays with you.</div>
+  <div class="s45-cap" data-i="1"><b>Consent screen:</b> The service holds the pen and spells out the exact scope being requested.</div>
+  <div class="s45-cap" data-i="2"><b>You accept:</b> You approve or walk away, and only a narrow, revocable token comes back.</div>
+  <div class="s45-cap" data-i="3"><b>Read-only vs Write:</b> Start with a read-only shield on day one; add write access only when a job earns it.</div>
+</div>
