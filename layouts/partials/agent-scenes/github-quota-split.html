@@ -1,0 +1,50 @@
+<div class="st1-quota">
+  <div class="st1-lane st1-lane--gql">
+    <div class="st1-lane-head">
+      <span class="st1-role st1-role--review">GraphQL · 5,000 pts/hr</span>
+      <span class="st1-lane-note">Heavy nested reads · gated</span>
+    </div>
+    <div class="st1-lane-row">
+      <button type="button" class="st1-node st1-q-scan" data-jump="0" data-pt="scan">
+        <b>Board scan &amp; 5m status</b>
+        <span class="st1-sub">Board reads one page at a time; status runs every 5m and skips merged changes.</span>
+      </button>
+      <button type="button" class="st1-node st1-q-floor" data-jump="1" data-pt="floor">
+        <span class="st1-badge st1-badge--warn">Gate · 800-pt floor</span>
+        <b>3 live 1-pt probes</b>
+        <span class="st1-sub">Skips live board scan below 800 pts left; fails closed instead of empty.</span>
+      </button>
+      <button type="button" class="st1-node st1-q-guard" data-jump="2" data-pt="guard">
+        <span class="st1-badge st1-badge--block">CI check</span>
+        <b>Blocks new GraphQL scripts</b>
+        <span class="st1-sub">Enforces AGENTS.md rule so new tools cannot drift back.</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="st1-lane st1-lane--rest">
+    <div class="st1-lane-head">
+      <span class="st1-role st1-role--verified">REST · 5,000 req/hr</span>
+      <span class="st1-lane-note">Separate bucket · flat 1 req per call</span>
+    </div>
+    <div class="st1-lane-row">
+      <button type="button" class="st1-node st1-q-rev" data-jump="3" data-pt="rev">
+        <b>Review checker</b>
+        <span class="st1-sub">Lists open changes over REST with ETag caching (304 Not Modified = 0 cost).</span>
+      </button>
+      <button type="button" class="st1-node st1-q-land" data-jump="4" data-pt="land">
+        <span class="st1-badge st1-badge--ok">Bot token · own pool</span>
+        <b>Lander (bin/land)</b>
+        <span class="st1-sub">Polls checks over REST; merges with one REST call pinned to head SHA.</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Board scan &amp; status:</b> Personal Projects v2 reads one page at a time; the status record runs every 5 minutes and skips already-merged changes.</div>
+  <div class="st1-cap" data-i="1"><b>800-pt floor:</b> Three cheap live GraphQL probes run first; below 800 points remaining, the live board scan exits without spending.</div>
+  <div class="st1-cap" data-i="2"><b>CI guard:</b> An automatic check refuses any new script that spends from the shared GraphQL pool.</div>
+  <div class="st1-cap" data-i="3"><b>REST review checker:</b> Lists open changes over REST with per-repo ETag caching, so unchanged 304 responses cost nothing.</div>
+  <div class="st1-cap" data-i="4"><b>REST merge:</b> The lander uses its own bot token and merges with a single REST call pinned to the head commit.</div>
+</div>

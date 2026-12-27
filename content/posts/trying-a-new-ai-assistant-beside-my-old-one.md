@@ -107,7 +107,8 @@ fleet remembers, and you are benchmarking two amnesias. One vault, read
 by both, turns the question into the one worth asking: given the same
 facts about me, which system does better work with them?
 
-![Connection diagram of Dave's Muse and Hermes fleet sharing MainVault beside Chuck's Muse reading DastrovVault](/images/posts/trying-a-new-ai-assistant-beside-my-old-one-connections.png)
+{{< agent-scene name="shared-vault-topology" >}}
+
 *Two agent systems, one memory each side of the family, and the vaults are the part that does not change when a vendor does.*
 
 ## Where each one wins

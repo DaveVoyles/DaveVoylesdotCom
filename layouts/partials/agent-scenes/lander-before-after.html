@@ -1,0 +1,42 @@
+<div class="st1-ba">
+  <div class="st1-ba-col st1-ba-col--bad">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--blocked">Before · Nov 24</span>
+      <b>GraphQL poll hid the rate limit</b>
+    </div>
+    <button type="button" class="st1-node st1-ba-b1" data-jump="0" data-pt="b1">
+      <b>1. Polls checks over GraphQL</b>
+      <span class="st1-sub">Shared 5,000-pt user pool hits 0 partway through the hour.</span>
+      <code class="st1-code">HTTP 200 · remaining: 0</code>
+    </button>
+    <button type="button" class="st1-node st1-ba-b2" data-jump="1" data-pt="b2">
+      <b>2. Misread as failing checks</b>
+      <span class="st1-sub">Caller misses error inside 200 body; assistant hunts a bug in green code.</span>
+      <span class="st1-badge st1-badge--block">False red &rarr; wasted debug</span>
+    </button>
+  </div>
+
+  <div class="st1-ba-col st1-ba-col--good">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--verified">After · Fixed</span>
+      <b>REST poll + separate exit code</b>
+    </div>
+    <button type="button" class="st1-node st1-ba-a1" data-jump="2" data-pt="a1">
+      <b>1. Polls check runs over REST</b>
+      <span class="st1-sub">Separate 5,000 req/hr pool, 20-minute deadline, rate limit gets its own exit code.</span>
+      <code class="st1-code">rate limit &rarr; own exit code</code>
+    </button>
+    <button type="button" class="st1-node st1-ba-a2" data-jump="3" data-pt="a2">
+      <b>2. One REST PUT pinned to SHA</b>
+      <span class="st1-sub">Refuses if a newer commit landed since checks passed.</span>
+      <span class="st1-badge st1-badge--ok">REST merge &middot; head SHA pinned &#10003;</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Before (GraphQL):</b> The lander polled checks on the shared GraphQL pool until remaining points hit zero.</div>
+  <div class="st1-cap" data-i="1"><b>Before (False red):</b> GraphQL still returned HTTP 200 with the error in the body, so the assistant thought tests failed.</div>
+  <div class="st1-cap" data-i="2"><b>After (REST + 20m):</b> Checks poll over REST with a 20-minute deadline, and a rate limit exits with its own code so agents wait instead of debugging.</div>
+  <div class="st1-cap" data-i="3"><b>After (Pinned PUT):</b> Merge is a single REST call pinned to the exact head SHA that passed checks.</div>
+</div>
