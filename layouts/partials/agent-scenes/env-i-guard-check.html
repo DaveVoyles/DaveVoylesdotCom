@@ -1,8 +1,8 @@
 <div class="st1-lock">
   <div class="st1-lock-entry" data-pt="eg0">
     <span class="st1-role st1-role--verified">Reproducing launchd locally</span>
-    <b>Test background jobs with nothing borrowed from your shell</b>
-    <span class="st1-sub">Extract the plist's exact <code>PATH</code> via <code>plutil</code> and run under <code>env -i</code>.</span>
+    <b>Four checks in order, with nothing borrowed from your shell</b>
+    <span class="st1-sub">Call tools by full path, guard bare names in tests, run under <code>env -i</code> with the plist <code>PATH</code>, and confirm a real reading.</span>
   </div>
 
   <div class="st1-lock-branches">
@@ -13,22 +13,29 @@
     </button>
 
     <button type="button" class="st1-node st1-b2-eg2" data-jump="1" data-pt="eg2">
-      <span class="st1-badge st1-badge--warn">2 · env -i + guard test</span>
-      <b>Empty env &amp; bare-name test</b>
-      <span class="st1-sub"><code>env -i HOME="$HOME" PATH="$JOB_PATH"</code> plus a unit test verifying every bare tool name resolves.</span>
+      <span class="st1-badge st1-badge--warn">2 · Guard test</span>
+      <b>Check bare tool names</b>
+      <span class="st1-sub">A unit test verifies every bare tool name resolves against the plist PATH before it can ship.</span>
     </button>
 
     <button type="button" class="st1-node st1-b2-eg3" data-jump="2" data-pt="eg3">
-      <span class="st1-badge st1-badge--ok">3 · Real reading</span>
+      <span class="st1-badge st1-badge--warn">3 · env -i check</span>
+      <b>Run with empty env &amp; plist PATH</b>
+      <span class="st1-sub">Extracts the plist <code>PATH</code> with <code>plutil</code> and runs under <code>env -i HOME="$HOME" PATH="$JOB_PATH"</code>.</span>
+    </button>
+
+    <button type="button" class="st1-node st1-b2-eg4" data-jump="3" data-pt="eg4">
+      <span class="st1-badge st1-badge--ok">4 · Real reading</span>
       <b>Returns 91.1s idle time</b>
-      <span class="st1-sub">Verified under the plist's real environment instead of reporting a confident zero.</span>
+      <span class="st1-sub">Verified on the laptop under the plist environment instead of reporting a confident zero.</span>
       <code class="st1-code">idle_seconds = 91.1 &#10003;</code>
     </button>
   </div>
 </div>
 
 <div class="st1-caps">
-  <div class="st1-cap" data-i="0"><b>Full paths:</b> System tools are called by their explicit full paths, matching the rest of the dispatch code.</div>
-  <div class="st1-cap" data-i="1"><b>env -i &amp; guard test:</b> Running with an empty environment and plist PATH exposes missing binaries immediately; a test guards bare names.</div>
-  <div class="st1-cap" data-i="2"><b>Real reading:</b> Under the real launchd PATH, the watcher returned 91.1 seconds of idle time instead of zero.</div>
+  <div class="st1-cap" data-i="0"><b>1. Full paths:</b> System tools are called by their explicit full paths, matching the rest of the dispatch code.</div>
+  <div class="st1-cap" data-i="1"><b>2. Guard test:</b> A bare-name guard test catches any unprefixed tool missing from the plist PATH.</div>
+  <div class="st1-cap" data-i="2"><b>3. env -i check:</b> Running with an empty environment and the extracted plist PATH exposes missing binaries immediately.</div>
+  <div class="st1-cap" data-i="3"><b>4. Real reading:</b> Under the real launchd PATH, the watcher returned 91.1 seconds of idle time instead of zero.</div>
 </div>

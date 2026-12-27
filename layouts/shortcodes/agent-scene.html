@@ -32,8 +32,8 @@
   "ci-queue-and-reaper" (dict "eyebrow" "Self-hosted runner fix" "title" "One shared queue plus a workspace reaper" "beats" (slice "Shared queue" "Workspace reaper" "Protected paths") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
   "render-three-outcomes" (dict "eyebrow" "Outside tool calls" "title" "Three ways a video render can end" "beats" (slice "Finished cleanly" "Stopped at deadline" "Old silent hang") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
   "apad-deadline-fix" (dict "eyebrow" "Audio filter & wrapper" "title" "Bounding apad and adding a 15-minute deadline" "beats" (slice "Unbounded apad" "4% silent stall" "whole_dur=T" "0 / 150 stalls") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
-  "launchd-path-zero" (dict "eyebrow" "Environment drift" "title" "How a missing PATH entry turned 49s idle into 0.0" "beats" (slice "In terminal (49s)" "launchd misses ioreg" "Silent zero") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
-  "env-i-guard-check" (dict "eyebrow" "Reproducing launchd" "title" "Full paths, env -i check, and bare-name guard" "beats" (slice "Full tool paths" "env -i & guard test" "91.1s reading") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "launchd-path-zero" (dict "eyebrow" "Environment drift" "title" "How a missing PATH entry turned 49s idle into 0.0" "beats" (slice "In terminal" "launchd misses ioreg" "Silent zero") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "env-i-guard-check" (dict "eyebrow" "Reproducing launchd" "title" "Full paths, guard test, env -i check, and 91.1s reading" "beats" (slice "Full paths" "Guard test" "env -i check" "91.1s reading") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
   "age-vs-freshness-filter" (dict "eyebrow" "Alert strip filter" "title" "Hide unverified rows, never old ones" "beats" (slice "Old & verified" "Old & unverified") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
   "blocked-pr-80h-fix" (dict "eyebrow" "Wrong clock vs right clock" "title" "Why an 80-hour blocked PR now stays counted" "beats" (slice "Before: updated_at" "After: last verified") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
 -}}

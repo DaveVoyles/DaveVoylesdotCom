@@ -6,8 +6,8 @@
     </div>
     <button type="button" class="st1-node st1-b2-lp1" data-jump="0" data-pt="lp1">
       <b>Finds ioreg in /usr/sbin</b>
-      <span class="st1-sub">Interactive shell PATH includes <code>/usr/sbin</code>, so the watcher reads real idle time.</span>
-      <code class="st1-code">idle_seconds = 49.0</code>
+      <span class="st1-sub">Interactive shell PATH includes <code>/usr/sbin</code>, so <code>ioreg</code> can measure real idle time (49s while launchd logged 0).</span>
+      <span class="st1-badge st1-badge--ok">Finds ioreg · reads idle</span>
     </button>
   </div>
 
@@ -29,7 +29,7 @@
 </div>
 
 <div class="st1-caps">
-  <div class="st1-cap" data-i="0"><b>In terminal:</b> Your interactive shell PATH includes <code>/usr/sbin</code>, so <code>ioreg</code> returns the real 49s idle reading.</div>
+  <div class="st1-cap" data-i="0"><b>In terminal:</b> Your interactive shell PATH includes <code>/usr/sbin</code>, so <code>ioreg</code> runs normally (the laptop had actually been idle for 49 seconds).</div>
   <div class="st1-cap" data-i="1"><b>Under launchd (missing PATH):</b> The plist PATH left out <code>/usr/sbin</code>, so the bare <code>ioreg</code> call could not find the tool.</div>
   <div class="st1-cap" data-i="2"><b>Silent zero:</b> The "unknown" fallback filled in 0.0 seconds and exited cleanly, hiding the broken measurement.</div>
 </div>

@@ -9,7 +9,7 @@
     <button type="button" class="st1-node st1-b2-rn1" data-jump="0" data-pt="rn1">
       <span class="st1-badge st1-badge--ok">Outcome 1 · Done</span>
       <b>Finishes cleanly</b>
-      <span class="st1-sub">Audio and video match length; decoded output writes and exits 0.</span>
+      <span class="st1-sub">Audio and video match length; the render completes normally.</span>
     </button>
 
     <button type="button" class="st1-node st1-b2-rn2" data-jump="1" data-pt="rn2">
@@ -21,7 +21,7 @@
     <button type="button" class="st1-node st1-b2-rn3" data-jump="2" data-pt="rn3">
       <span class="st1-badge st1-badge--block">Old way · Removed</span>
       <b>Hangs forever in silence</b>
-      <span class="st1-sub">1 in 25 renders stopped talking with no error, indistinguishable from still working.</span>
+      <span class="st1-sub">About 1 in 25 renders in a loop test stopped talking with no error, indistinguishable from still working.</span>
     </button>
   </div>
 </div>
@@ -29,5 +29,5 @@
 <div class="st1-caps">
   <div class="st1-cap" data-i="0"><b>Finished:</b> The render completes and produces the finished video.</div>
   <div class="st1-cap" data-i="1"><b>Stopped at deadline:</b> If a tool stalls, the wrapper stops it and prints which tool hung and for how long.</div>
-  <div class="st1-cap" data-i="2"><b>Old way (removed):</b> Without a deadline, ~1 in 25 runs froze silently forever.</div>
+  <div class="st1-cap" data-i="2"><b>Old way (removed):</b> With an unbounded pad and no deadline, about 1 in 25 loop runs froze silently forever.</div>
 </div>

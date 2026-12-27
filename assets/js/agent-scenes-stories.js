@@ -25,7 +25,7 @@ const HOLDS = {
   'render-three-outcomes': [2400, 2600, 2600],
   'apad-deadline-fix': [2400, 2600, 2600, 2800],
   'launchd-path-zero': [2400, 2600, 2800],
-  'env-i-guard-check': [2400, 2600, 2600],
+  'env-i-guard-check': [2400, 2400, 2400, 2800],
   'age-vs-freshness-filter': [2600, 2600],
   'blocked-pr-80h-fix': [2600, 2800]
 };
@@ -138,12 +138,16 @@ function initScene(fig) {
       const a = pt(pfx + '1'), b = pt(pfx + '2'), c = pt(pfx + '3'), d = pt(pfx + '4');
       if (a && b && beat <= 1) beam(a.cx, a.y + a.h, b.cx, b.y, col('blocked'), clock, 3, 0);
       if (c && d && beat >= 2) beam(c.cx, c.y + c.h, d.cx, d.y, col('verified'), clock, 3, 0);
-    } else if (name === 'retarget-merge-flow' || name === 'bats-sleep-leak' || name === 'render-three-outcomes' || name === 'env-i-guard-check') {
+    } else if (name === 'retarget-merge-flow') {
+      const rt0 = pt('rt0'), rt1 = pt('rt1'), rt2 = pt('rt2'), rt3 = pt('rt3');
+      if (beat === 0 && rt0 && rt1) beam(rt0.cx, rt0.y + rt0.h, rt1.cx, rt1.y, col('blocked'), clock, 3, 0);
+      else if (beat === 1 && rt0 && rt2) beam(rt0.cx, rt0.y + rt0.h, rt2.cx, rt2.y, col('review'), clock, 3, 0);
+      else if (beat === 2 && rt2 && rt3) beam(rt2.x + rt2.w, rt2.cy, rt3.x, rt3.cy, col('verified'), clock, 3, 0);
+    } else if (name === 'bats-sleep-leak' || name === 'render-three-outcomes' || name === 'env-i-guard-check') {
       const map = {
-        'retarget-merge-flow': ['rt0', ['rt1', 'rt2', 'rt3'], ['blocked', 'review', 'verified']],
         'bats-sleep-leak': ['sl0', ['sl1', 'sl2', 'sl3'], ['review', 'infra', 'blocked']],
         'render-three-outcomes': ['rn0', ['rn1', 'rn2', 'rn3'], ['verified', 'review', 'blocked']],
-        'env-i-guard-check': ['eg0', ['eg1', 'eg2', 'eg3'], ['verified', 'review', 'verified']]
+        'env-i-guard-check': ['eg0', ['eg1', 'eg2', 'eg3', 'eg4'], ['verified', 'review', 'review', 'verified']]
       }[name];
       const src = pt(map[0]), dst = pt(map[1][beat]);
       if (src && dst) beam(src.cx, src.y + src.h, dst.cx, dst.y, col(map[2][beat]), clock, 3, 0);

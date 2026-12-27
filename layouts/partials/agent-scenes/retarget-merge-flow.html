@@ -7,21 +7,21 @@
 
   <div class="st1-lock-branches">
     <button type="button" class="st1-node st1-b2-rt1" data-jump="0" data-pt="rt1">
-      <span class="st1-badge st1-badge--block">Stop · exit 8</span>
-      <b>Conflict or UNKNOWN</b>
+      <span class="st1-badge st1-badge--block">Branch · exit 8</span>
+      <b>If conflict or UNKNOWN, stop</b>
       <span class="st1-sub">Waits and retries if undecided; never treats UNKNOWN as yes. Stops with exit code 8.</span>
-      <code class="st1-code">exit 8 (rebase first)</code>
+      <code class="st1-code">exit 8 (update branch first)</code>
     </button>
 
     <button type="button" class="st1-node st1-b2-rt2" data-jump="1" data-pt="rt2">
-      <span class="st1-badge st1-badge--warn">Gate · Retarget</span>
+      <span class="st1-badge st1-badge--warn">Step 2 · Retarget</span>
       <b>Move waiting PRs to main</b>
       <span class="st1-sub">Finds open PRs built on A and PATCHes each base to <code>main</code>. Any failure refuses the merge.</span>
       <code class="st1-code">fail &rarr; refuse merge</code>
     </button>
 
     <button type="button" class="st1-node st1-b2-rt3" data-jump="2" data-pt="rt3">
-      <span class="st1-badge st1-badge--ok">Clean run</span>
+      <span class="st1-badge st1-badge--ok">Step 3 · Merge</span>
       <b>Merge &amp; auto-clean branch</b>
       <span class="st1-sub">Only a clean run merges A. GitHub's <code>delete_branch_on_merge</code> removes the head branch.</span>
       <code class="st1-code">merged &middot; B open &#10003;</code>
