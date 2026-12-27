@@ -1,0 +1,545 @@
+/* Start Here (/start-here/) AAA editorial upgrade.
+   Scoped under .guide-map so it never touches other pages, and uses higher
+   specificity than guide-map.css (which loads after the extended bundle).
+   Tokens only: zero raw color literals, only --ds-* custom properties,
+   canonical 640px / 1024px / 1440px breakpoints. */
+
+/* ---------- wide-screen editorial shell ---------- */
+@media (min-width: 1440px) {
+  main.main:has(> .guide-map) {
+    max-width: calc(78rem + var(--gap) * 2);
+  }
+}
+
+/* ---------- hero command stage ---------- */
+.guide-map .guide-map-head {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: var(--ds-space-7);
+  padding: var(--ds-space-6) var(--ds-space-4) var(--ds-space-5);
+  border: 1px solid color-mix(in srgb, var(--ds-line-strong) 85%, transparent);
+  border-radius: calc(var(--ds-radius-lg) + 6px);
+  background:
+    radial-gradient(
+      90% 110% at 10% 0%,
+      color-mix(in srgb, var(--ds-stop-1) 12%, transparent) 0%,
+      transparent 58%
+    ),
+    radial-gradient(
+      80% 100% at 92% 10%,
+      color-mix(in srgb, var(--ds-stop-4) 11%, transparent) 0%,
+      transparent 56%
+    ),
+    linear-gradient(
+      180deg,
+      var(--ds-surface) 0%,
+      color-mix(in srgb, var(--ds-canvas) 65%, var(--ds-surface)) 100%
+    );
+  box-shadow: var(--ds-shadow-2);
+}
+
+.guide-map .guide-map-head > :not(.map-hero-canvas) {
+  position: relative;
+  z-index: 1;
+}
+
+.guide-map .map-hero-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.guide-map .guide-map-head h1 {
+  font-size: clamp(2.125rem, 1.55rem + 2.4vw, 3.375rem);
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+}
+
+.guide-map .guide-map-head > p {
+  max-width: 34em;
+  margin-top: var(--ds-space-3);
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  line-height: 1.45;
+  color: var(--ds-ink-secondary);
+}
+
+/* hero CTA + expand/collapse toggle row */
+.guide-map .map-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-3);
+  margin-top: var(--ds-space-4);
+}
+
+.guide-map .map-hero-actions .home-btn {
+  margin-top: 0;
+}
+
+.guide-map .map-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--ds-space-4);
+  border: 1px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-full);
+  background: color-mix(in srgb, var(--ds-surface) 88%, transparent);
+  color: var(--ds-ink);
+  font: 600 var(--ds-fs-3) / 1 var(--ds-font-body);
+  cursor: pointer;
+  transition:
+    background-color var(--ds-dur-fast) var(--ds-ease),
+    border-color var(--ds-dur-fast) var(--ds-ease),
+    transform var(--ds-dur-fast) var(--ds-ease);
+}
+
+.guide-map .map-expand-btn:hover {
+  border-color: var(--ds-ink-muted);
+  background: var(--ds-surface);
+  transform: translateY(-1px);
+}
+
+.guide-map .map-expand-btn[aria-pressed="true"] {
+  border-color: var(--ds-primary);
+  background: color-mix(in srgb, var(--ds-primary) 10%, var(--ds-surface));
+  color: var(--ds-primary-deep);
+}
+
+/* The site's pause button (50-scene.css), in the row rather than over a picture.
+   It keeps its place while the script arrives, so nothing shifts. */
+.guide-map .map-hero-actions .motion-btn {
+  position: static;
+  visibility: hidden;
+}
+
+.guide-map.is-moving .map-hero-actions .motion-btn {
+  visibility: visible;
+}
+
+.guide-map.is-still .map-hero-actions .motion-btn,
+.guide-map.is-still .map-hero-canvas {
+  display: none;
+}
+
+/* below 640px it is the 44px icon button the stop scenes use, so it sits beside
+   "Expand all stories" and adds no row; its words stay for screen readers */
+@media not all and (min-width: 640px) {
+  .guide-map .map-hero-actions .motion-btn {
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+  }
+
+  .guide-map .map-hero-actions .motion-btn span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* ---------- enhanced progress card with SVG ring + bar ---------- */
+.guide-map .guide-map-head .map-progress {
+  display: none;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ds-space-3) var(--ds-space-4);
+  max-width: none;
+  margin-top: var(--ds-space-5);
+  padding: var(--ds-space-4);
+  border: 1px solid color-mix(in srgb, var(--ds-line-strong) 90%, transparent);
+  border-radius: var(--ds-radius-lg);
+  background: color-mix(in srgb, var(--ds-surface) 92%, transparent);
+  box-shadow: var(--ds-shadow-1);
+}
+
+@media (scripting: enabled) {
+  .guide-map .guide-map-head .map-progress {
+    display: grid;
+    visibility: hidden;
+  }
+}
+
+.guide-map .guide-map-head .map-progress.is-live {
+  display: grid;
+  visibility: visible;
+}
+
+.guide-map .guide-map-head .map-progress.is-off {
+  display: none;
+}
+
+.guide-map .map-progress-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex: none;
+}
+
+.guide-map .map-progress-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.guide-map .map-ring-track {
+  fill: none;
+  stroke: var(--ds-line);
+  stroke-width: 4;
+}
+
+.guide-map .map-ring-fill {
+  fill: none;
+  stroke: var(--ds-primary);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset var(--ds-dur-slow) var(--ds-ease);
+}
+
+.guide-map .map-ring-pct {
+  position: absolute;
+  font: 700 var(--ds-fs-1) / 1 var(--ds-font-mono);
+  color: var(--ds-ink);
+}
+
+.guide-map .map-progress-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2);
+  min-width: 0;
+}
+
+.guide-map .guide-map-head .map-progress .map-count {
+  white-space: normal;
+  font: 700 var(--ds-fs-4) / 1.2 var(--ds-font-display);
+  color: var(--ds-ink);
+}
+
+.guide-map .map-progress-bar {
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-line);
+}
+
+.guide-map .map-progress-fill {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: var(--ds-radius-full);
+  background: linear-gradient(90deg, var(--ds-stop-1), var(--ds-stop-4), var(--ds-stop-7));
+  transition: width var(--ds-dur-slow) var(--ds-ease);
+}
+
+.guide-map .guide-map-head .map-progress .map-actions {
+  grid-column: 1 / -1;
+  min-height: 0;
+}
+
+.guide-map .guide-map-head .map-progress .map-actions:has(button:not([hidden])) {
+  min-height: 44px;
+}
+
+.guide-map .guide-map-head .map-progress .map-note {
+  grid-column: 1 / -1;
+  color: var(--ds-ink-muted);
+  font-size: var(--ds-fs-2);
+}
+
+/* ---------- 8-stop quick-jump pill bar ---------- */
+.guide-map .map-jump {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ds-space-2);
+  margin-top: var(--ds-space-5);
+  padding-top: var(--ds-space-4);
+  border-top: 1px solid var(--ds-line);
+}
+
+.guide-map .map-jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  min-height: 44px;
+  min-width: 0;
+  padding: var(--ds-space-1) var(--ds-space-3) var(--ds-space-1) var(--ds-space-2);
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-full);
+  background: color-mix(in srgb, var(--ds-surface) 90%, transparent);
+  color: var(--ds-ink);
+  font: 600 var(--ds-fs-2) / 1.1 var(--ds-font-body);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--ds-dur-fast) var(--ds-ease),
+    border-color var(--ds-dur-fast) var(--ds-ease),
+    box-shadow var(--ds-dur-fast) var(--ds-ease),
+    transform var(--ds-dur-fast) var(--ds-ease);
+}
+
+.guide-map .map-jump-pill:hover {
+  border-color: var(--ds-stop);
+  background: var(--ds-stop-tint);
+  transform: translateY(-1px);
+}
+
+.guide-map .map-jump-pill.is-active {
+  border-color: var(--ds-stop);
+  background: var(--ds-stop-tint);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ds-stop) 22%, transparent);
+}
+
+.guide-map .map-jump-dot {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-stop);
+  color: var(--ds-on-btn);
+  font: 700 var(--ds-fs-1) / 1 var(--ds-font-mono);
+}
+
+.guide-map .map-jump-pill.is-read .map-jump-dot {
+  background: var(--ds-ink);
+  box-shadow: 0 0 0 2px var(--ds-stop);
+}
+
+.guide-map .map-jump-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- living 3D alternating stop cards ---------- */
+.guide-map .map-line--cards .map-card {
+  position: relative;
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--ds-line-strong) 85%, transparent);
+  box-shadow: var(--ds-shadow-1);
+  transition:
+    transform var(--ds-dur-base) var(--ds-ease),
+    box-shadow var(--ds-dur-base) var(--ds-ease),
+    border-color var(--ds-dur-base) var(--ds-ease);
+}
+
+.guide-map .map-line--cards .map-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--ds-stop) 0%,
+    color-mix(in srgb, var(--ds-stop) 45%, transparent) 100%
+  );
+}
+
+.guide-map .map-line--cards .map-stop.is-current .map-card {
+  border-color: color-mix(in srgb, var(--ds-stop) 65%, var(--ds-line-strong));
+  box-shadow:
+    var(--ds-shadow-2),
+    0 0 0 1px color-mix(in srgb, var(--ds-stop) 20%, transparent);
+}
+
+.guide-map .map-line--cards .map-num {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin-bottom: var(--ds-space-2);
+  padding: 4px 12px;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-stop-tint);
+  font-size: var(--ds-fs-2);
+  line-height: 1.2;
+}
+
+.guide-map .map-line--cards .map-guide {
+  border: 1px solid color-mix(in srgb, var(--ds-stop) 22%, transparent);
+  transition:
+    transform var(--ds-dur-fast) var(--ds-ease),
+    box-shadow var(--ds-dur-fast) var(--ds-ease),
+    border-color var(--ds-dur-fast) var(--ds-ease);
+}
+
+.guide-map .map-line--cards .map-guide:hover {
+  border-color: var(--ds-stop);
+  transform: translateY(-1px);
+}
+
+/* glowing active node ring */
+.guide-map .map-line--cards .map-node {
+  transition:
+    border-color var(--ds-dur-slow) var(--ds-ease),
+    box-shadow var(--ds-dur-base) var(--ds-ease),
+    transform var(--ds-dur-base) var(--ds-ease);
+}
+
+.guide-map .map-line--cards .map-stop.is-on .map-node {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ds-stop) 18%, transparent);
+}
+
+.guide-map .map-line--cards .map-stop.is-current .map-node {
+  transform: scale(1.08);
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--ds-stop) 24%, transparent),
+    0 0 18px color-mix(in srgb, var(--ds-stop) 40%, transparent);
+}
+
+/* ---------- motion-safe hover 3D depth & spine pulse ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ds-shine-pulse {
+    0% { stroke-dashoffset: 60; }
+    100% { stroke-dashoffset: 0; }
+  }
+
+  /* guide-map.js moves each shine into its own drawing and marks those on
+     screen. With no script there is no pause button, so nothing moves. */
+  .guide-map.is-moving .map-seg--shine path.map-shine {
+    stroke-dasharray: 18 42;
+    animation: ds-shine-pulse 2.6s linear infinite paused;
+  }
+
+  /* A phone steps the dash 30 times a second, as it draws the canvas. */
+  @media (pointer: coarse) {
+    .guide-map.is-moving .map-seg--shine path.map-shine {
+      animation-timing-function: steps(78);
+    }
+  }
+
+  .guide-map.is-moving:not(.is-halted) .map-seg--shine.is-pulsing {
+    will-change: transform;
+  }
+
+  .guide-map.is-moving:not(.is-halted) .map-seg--shine.is-pulsing path.map-shine {
+    animation-play-state: running;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .guide-map .map-line--cards .map-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        260px circle at var(--ds-mx, 50%) var(--ds-my, 20%),
+        color-mix(in srgb, var(--ds-stop) 11%, transparent) 0%,
+        transparent 70%
+      );
+      transition: opacity var(--ds-dur-base) var(--ds-ease);
+    }
+
+    .guide-map .map-line--cards .map-card:hover {
+      border-color: color-mix(in srgb, var(--ds-stop) 70%, var(--ds-line-strong));
+      box-shadow: var(--ds-shadow-2);
+      transform:
+        perspective(900px)
+        rotateX(var(--ds-tilt-x, 0deg))
+        rotateY(var(--ds-tilt-y, 0deg))
+        translateY(-4px);
+    }
+
+    .guide-map .map-line--cards .map-card:hover::after {
+      opacity: 1;
+    }
+  }
+}
+
+.guide-map .map-line--cards .map-seg--shine {
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-map .map-hero-canvas,
+  .guide-map .map-hero-actions .motion-btn {
+    display: none;
+  }
+}
+
+/* Without script these controls would do nothing, so they are not shown. */
+@media (scripting: none) {
+  .guide-map .map-expand-btn,
+  .guide-map .map-hero-actions .motion-btn,
+  .guide-map .map-jump {
+    display: none;
+  }
+}
+
+/* ---------- responsive layout (640px / 1024px / 1440px) ---------- */
+@media (min-width: 640px) {
+  .guide-map .guide-map-head {
+    padding: var(--ds-space-7) var(--ds-space-6) var(--ds-space-5);
+  }
+
+  .guide-map .map-jump {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .guide-map .guide-map-head {
+    grid-template-columns: minmax(0, 1fr) 23rem;
+    column-gap: var(--ds-space-7);
+    padding: var(--ds-space-7) var(--ds-space-7) var(--ds-space-5);
+  }
+
+  .guide-map .guide-map-head .map-progress {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: start;
+    margin-top: 0;
+  }
+
+  .guide-map .map-jump {
+    grid-column: 1 / -1;
+    margin-top: var(--ds-space-6);
+  }
+
+  .guide-map .map-line--cards .map-card {
+    padding: var(--ds-space-5) var(--ds-space-5) var(--ds-space-4);
+  }
+}
+
+@media (min-width: 1440px) {
+  .guide-map .map-jump {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: var(--ds-space-2);
+  }
+
+  .guide-map .map-jump-pill {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding-inline: var(--ds-space-2) var(--ds-space-3);
+  }
+
+  .guide-map .map-line--cards .map-stop {
+    --ds-node-x: calc(50% - 56px);
+    --ds-swing: 112px;
+  }
+
+  .guide-map .map-line--cards .map-stop:nth-child(even) {
+    --ds-node-x: calc(50% + 56px);
+  }
+
+  .guide-map .map-line--cards .map-seg {
+    left: calc(50% - 56px);
+  }
+
+  .guide-map .map-line--cards .map-card {
+    width: calc(50% - 108px);
+    padding: var(--ds-space-6) var(--ds-space-6) var(--ds-space-5);
+  }
+}
