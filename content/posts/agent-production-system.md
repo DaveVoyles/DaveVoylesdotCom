@@ -53,8 +53,6 @@ waits for me.
 
 ![Connections diagram showing Dave messaging Muse (Rex) and Hermes (Bender), both reading and committing to MainVault, Hermes dispatching Claude Code sessions over SSH and Tailscale, sessions reading secrets from Infisical via agent-env, and opening pull requests gated by GitHub Actions and bin/land](/images/posts/agent-production-system-connections.png "One request, six named systems: a front door, a worker in its own checkout, the checks that gate the merge, the vault both agents read, and the secrets store they query at runtime.")
 
-*One request, six named systems: a front door, a worker in its own checkout, the checks that gate the merge, the vault both agents read, and the secrets store they query at runtime.*
-
 {{< agent-scene name="production-pipeline" >}}
 
 ## Agents and orchestration
