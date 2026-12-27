@@ -33,7 +33,7 @@ By "floor" I mean the copy of the rule that actually runs everywhere the agents 
 
 ## A sticky note is not a lock
 
-![Crumpled sticky policy note beside a real lock that still requires a key](/images/posts/prove-hook-before-floor-locked-hatch.jpg "A note on the door asks nicely. A lock is the thing that can say no.")
+{{< agent-scene name="sticky-note-vs-lock" >}}
 
 In my setup, a small guard (a hook that runs before the agent's action) gets a vote before an agent can delete something, write outside its scratch folder, or run a command that matters. The question I'd ask about any control is this:
 
@@ -45,13 +45,13 @@ A design doc that only lives in Confluence is the same kind of note. You need a 
 
 A green result means the check ran and passed. A hook that looks right in the repo is not green.
 
-![Self-test stamp that fits the prove block and misses the hollow one](/images/posts/prove-hook-before-floor-self-test-stamp.jpg "Looks installed is not the same as passed.")
+{{< agent-scene name="hook-looks-vs-proved" >}}
 
 Back to that install. A session could pull the latest guards and drop them onto every machine with no proof the new copy worked, and the org would think it had a control when it didn't.
 
 Before a hook becomes the floor, the install stages it and runs a short `--self-test` if the hook defines one. That is true of 5 of the 46 script hooks in the harness manifest; the rest install with an `UNVERIFIED (not a failure)` note, and any artifact identical to the installed copy is skipped. Where a self-test exists, a failure or a timeout refuses the whole install and the previous good copy stays on disk. The install script doesn't get to wave the test through by sounding sure; the exit code decides. That is the same shape as an eval gate, one level down: the check that must pass before the check is allowed to run.
 
-![How install_hooks.py gates a new guard: 46 script hooks in hooks/manifest.json are staged; unchanged hooks are skipped, 5 of 46 run --self-test (passed promotes to the floor, failed or timed out refuses install and keeps the previous good copy), and 41 of 46 install with an UNVERIFIED notice](/images/posts/prove-hook-before-floor-installer.png)
+{{< agent-scene name="installer-hook-gate" >}}
 
 *How `install_hooks.py` gates the 46 script hooks: unchanged files are skipped, 5 of 46 run `--self-test` before promotion, and 41 of 46 install with an `UNVERIFIED` notice.*
 
@@ -59,7 +59,7 @@ Don't replace a working control with an unproven one.
 
 ## When one check fails, keep the rest
 
-![Red gate down while prior check receipts stay on the clipboard](/images/posts/prove-hook-before-floor-red-gate-receipts.jpg "A red result stops the line. It doesn't erase the results from checks that already passed.")
+{{< agent-scene name="red-gate-keeps-receipts" >}}
 
 Checks run as a set, and one of them going red used to wipe the results from the ones that had already passed. You lost the signal you needed and spent the next hour re-running work that had already given its answer.
 

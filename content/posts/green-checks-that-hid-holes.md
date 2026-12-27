@@ -155,7 +155,7 @@ when no runner claims its label. A suite stays green if it never spells the
 dangerous bind form. The gates exist to check the pairings the machine will not
 check for you.
 
-![Human and Agent automation feed work through four fail-closed gates — Bind helper, Runner allowlist, Plist path check, and Preflight — in front of four infra pairings, with a red block-or-skip exit naming the broken phase.](/images/posts/green-checks-that-hid-holes-gates.png)
+{{< agent-scene name="green-checks-four-gates" >}}
 
 *Four pairings the operating system will not check for you, and the gate that blocks on each one.*
 

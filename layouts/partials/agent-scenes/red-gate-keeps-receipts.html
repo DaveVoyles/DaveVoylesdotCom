@@ -1,0 +1,40 @@
+<div class="st1-ba">
+  <div class="st1-ba-col st1-ba-col--bad">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--blocked">Before &middot; Signal wiped</span>
+      <b>One failure erased every green check</b>
+    </div>
+    <button type="button" class="st1-node st1-b4-rg1" data-jump="0" data-pt="rg1">
+      <b>1. One check in the set goes red</b>
+      <span class="st1-sub">Checks run as a set; one failing check stops the pipeline.</span>
+    </button>
+    <button type="button" class="st1-node st1-b4-rg2" data-jump="1" data-pt="rg2">
+      <b>2. Prior passing receipts wiped</b>
+      <span class="st1-sub">Results from checks that already passed were lost, forcing a full re-run of green work.</span>
+      <span class="st1-badge st1-badge--block">Signal lost</span>
+    </button>
+  </div>
+
+  <div class="st1-ba-col st1-ba-col--good">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--verified">After &middot; Stop &amp; preserve</span>
+      <b>Red stops the line, receipts survive</b>
+    </div>
+    <button type="button" class="st1-node st1-b4-rg3" data-jump="2" data-pt="rg3">
+      <b>1. Red gate stops the pipeline</b>
+      <span class="st1-sub">The failing check still blocks promotion; missing proof is never treated as a pass.</span>
+    </button>
+    <button type="button" class="st1-node st1-b4-rg4" data-jump="3" data-pt="rg4">
+      <b>2. Passing receipts stay on disk</b>
+      <span class="st1-sub">Records from every finished check survive so you fix the red check instead of repeating green runs.</span>
+      <span class="st1-badge st1-badge--ok">Receipts kept &#10003;</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Before (red check):</b> One check in a set failed and halted the run.</div>
+  <div class="st1-cap" data-i="1"><b>Before (wiped receipts):</b> The failure wiped prior passing results, burning time re-running checks that already answered.</div>
+  <div class="st1-cap" data-i="2"><b>After (stop the line):</b> A red check still blocks the pipeline, and missing proof never counts as a pass.</div>
+  <div class="st1-cap" data-i="3"><b>After (keep the rest):</b> Every finished check keeps its receipt so you keep what you already learned.</div>
+</div>

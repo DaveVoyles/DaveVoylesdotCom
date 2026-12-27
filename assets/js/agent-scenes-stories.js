@@ -35,7 +35,18 @@ const HOLDS = {
   'isolation-failure-modes': [2200, 2200, 2200, 2400, 2600],
   'two-brains-doors': [2400, 2600, 2600, 2800],
   'triage-confidence-floor': [2400, 2600, 2600, 2800],
-  'step-map-pr-vs-main': [2400, 2600, 2600, 2800]
+  'step-map-pr-vs-main': [2400, 2600, 2600, 2800],
+  'claim-safety-layers': [2400, 2400, 2600, 2600, 2600],
+  'green-checks-four-gates': [2500, 2500, 2500, 2600],
+  'watch-chain-hops': [2400, 2400, 2600, 2600],
+  'hermex-visibility-flags': [2500, 2500, 2500, 2600],
+  'sticky-note-vs-lock': [2400, 2400, 2500, 2500],
+  'hook-looks-vs-proved': [2600, 2800],
+  'installer-hook-gate': [2500, 2700, 2600],
+  'red-gate-keeps-receipts': [2400, 2400, 2500, 2500],
+  'reviewer-exam-deck': [2500, 2500, 2600],
+  'reviewer-scorecard': [2500, 2600, 2500, 2700],
+  'reviewer-weakest-subject': [2500, 2500, 2600, 2600]
 };
 
 function initScene(fig) {
@@ -141,7 +152,7 @@ function initScene(fig) {
       if (lock && target) {
         beam(lock.cx, lock.y + lock.h, target.cx, target.y, colors[beat], clock, 3, 0);
       }
-    } else if (name === 'stacked-pr-paths' || name === 'apad-deadline-fix' || name === 'help-flag-order' || name === 'checkout-scratch-split' || name === 'receipts-follow-env' || name === 'triage-confidence-floor' || name === 'step-map-pr-vs-main') {
+    } else if (name === 'stacked-pr-paths' || name === 'apad-deadline-fix' || name === 'help-flag-order' || name === 'checkout-scratch-split' || name === 'receipts-follow-env' || name === 'triage-confidence-floor' || name === 'step-map-pr-vs-main' || name === 'hermex-visibility-flags' || name === 'sticky-note-vs-lock' || name === 'red-gate-keeps-receipts' || name === 'reviewer-weakest-subject') {
       const pfx = {
         'stacked-pr-paths': 'sp',
         'apad-deadline-fix': 'ap',
@@ -149,7 +160,11 @@ function initScene(fig) {
         'checkout-scratch-split': 'cs',
         'receipts-follow-env': 'rf',
         'triage-confidence-floor': 'tc',
-        'step-map-pr-vs-main': 'sm'
+        'step-map-pr-vs-main': 'sm',
+        'hermex-visibility-flags': 'hv',
+        'sticky-note-vs-lock': 'sn',
+        'red-gate-keeps-receipts': 'rg',
+        'reviewer-weakest-subject': 'rw'
       }[name];
       const a = pt(pfx + '1'), b = pt(pfx + '2'), c = pt(pfx + '3'), d = pt(pfx + '4');
       if (a && b && beat <= 1) beam(a.cx, a.y + a.h, b.cx, b.y, col('blocked'), clock, 3, 0);
@@ -159,15 +174,31 @@ function initScene(fig) {
       if (beat === 0 && rt0 && rt1) beam(rt0.cx, rt0.y + rt0.h, rt1.cx, rt1.y, col('blocked'), clock, 3, 0);
       else if (beat === 1 && rt0 && rt2) beam(rt0.cx, rt0.y + rt0.h, rt2.cx, rt2.y, col('review'), clock, 3, 0);
       else if (beat === 2 && rt2 && rt3) beam(rt2.x + rt2.w, rt2.cy, rt3.x, rt3.cy, col('verified'), clock, 3, 0);
-    } else if (name === 'bats-sleep-leak' || name === 'render-three-outcomes' || name === 'env-i-guard-check' || name === 'checkout-artifact-classes') {
+    } else if (name === 'bats-sleep-leak' || name === 'render-three-outcomes' || name === 'env-i-guard-check' || name === 'checkout-artifact-classes' || name === 'green-checks-four-gates' || name === 'hook-looks-vs-proved' || name === 'installer-hook-gate' || name === 'reviewer-exam-deck' || name === 'reviewer-scorecard') {
       const map = {
         'bats-sleep-leak': ['sl0', ['sl1', 'sl2', 'sl3'], ['review', 'infra', 'blocked']],
         'render-three-outcomes': ['rn0', ['rn1', 'rn2', 'rn3'], ['verified', 'review', 'blocked']],
         'env-i-guard-check': ['eg0', ['eg1', 'eg2', 'eg3', 'eg4'], ['verified', 'review', 'review', 'verified']],
-        'checkout-artifact-classes': ['ca0', ['ca1', 'ca2', 'ca3', 'ca4'], ['verified', 'verified', 'infra', 'verified']]
+        'checkout-artifact-classes': ['ca0', ['ca1', 'ca2', 'ca3', 'ca4'], ['verified', 'verified', 'infra', 'verified']],
+        'green-checks-four-gates': ['gc0', ['gc1', 'gc2', 'gc3', 'gc4'], ['blocked', 'review', 'review', 'blocked']],
+        'hook-looks-vs-proved': ['hl0', ['hl1', 'hl2'], ['blocked', 'verified']],
+        'installer-hook-gate': ['ih0', ['ih1', 'ih2', 'ih3'], ['infra', 'verified', 'review']],
+        'reviewer-exam-deck': ['re0', ['re1', 're2', 're3'], ['blocked', 'verified', 'infra']],
+        'reviewer-scorecard': ['rs0', ['rs1', 'rs2', 'rs3', 'rs4'], ['verified', 'review', 'blocked', 'infra']]
       }[name];
       const src = pt(map[0]), dst = pt(map[1][beat]);
       if (src && dst) beam(src.cx, src.y + src.h, dst.cx, dst.y, col(map[2][beat]), clock, 3, 0);
+    } else if (name === 'watch-chain-hops') {
+      const wc1 = pt('wc1'), wc2 = pt('wc2'), wc3 = pt('wc3'), wc4 = pt('wc4');
+      const wide = wc1 && wc2 && wc2.x >= wc1.x + wc1.w - 4;
+      if (wide) {
+        if (wc1 && wc2 && (beat === 0 || beat === 1)) beam(wc1.x + wc1.w, wc1.cy, wc2.x, wc2.cy, col('verified'), clock, 3, 0);
+        if (wc2 && wc3 && beat === 2) beam(wc2.cx, wc2.y + wc2.h, wc3.cx, wc3.y, col('agent'), clock, 3, 0);
+        if (wc2 && wc4 && beat === 3) beam(wc2.x + wc2.w, wc2.cy, wc4.x, wc4.cy, col('review'), clock, 3, 0);
+      } else {
+        if (wc1 && wc2 && (beat === 0 || beat === 1)) beam(wc1.cx, wc1.y + wc1.h, wc2.cx, wc2.y, col('verified'), clock, 3, 0);
+        if (wc2 && wc3 && beat === 2) beam(wc2.cx, wc2.y + wc2.h, wc3.cx, wc3.y, col('agent'), clock, 3, 0);
+      }
     } else if (name === 'two-brains-doors') {
       const tb1 = pt('tb1'), tb2 = pt('tb2'), tb3 = pt('tb3'), tb4 = pt('tb4');
       const wide = tb1 && tb2 && tb2.x >= tb1.x + tb1.w - 4;

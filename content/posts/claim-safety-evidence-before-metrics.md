@@ -114,7 +114,7 @@ Claim safety is not one checkbox at the end. It is a job at every layer that tou
 | A person | Still owns the go / no-go on public claims that survive the checks. |
 | The live site | Publish only what survived the funnel. |
 
-![Five layers between a draft and the live site: Search, Writer agents, Gates, A person, and The live site, with a block-and-escalate path from Gates to A person.](/images/posts/claim-safety-evidence-before-metrics-layers.png)
+{{< agent-scene name="claim-safety-layers" >}}
 
 *A claim passes five layers, and every one of them can stop it.*
 

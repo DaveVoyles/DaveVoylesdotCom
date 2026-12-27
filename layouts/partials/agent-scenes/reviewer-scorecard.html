@@ -1,0 +1,37 @@
+<div class="st1-lock">
+  <div class="st1-lock-entry" data-pt="rs0">
+    <span class="st1-role st1-role--review">Scorecard &middot; 23 findings</span>
+    <b>13 caught, 4 single-sitting or minor, 6 never raised</b>
+    <span class="st1-sub">A finding counts as caught when flagged important in at least 2 of 3 sittings.</span>
+  </div>
+
+  <div class="st1-lock-branches">
+    <button type="button" class="st1-node st1-b4-rs1" data-jump="0" data-pt="rs1">
+      <span class="st1-badge st1-badge--ok">13 of 23 &middot; Caught</span>
+      <b>Important in 2+ of 3 sittings</b>
+      <span class="st1-sub">Raised consistently as important across repeated runs.</span>
+    </button>
+    <button type="button" class="st1-node st1-b4-rs2" data-jump="1" data-pt="rs2">
+      <span class="st1-badge st1-badge--warn">4 of 23 &middot; Partial</span>
+      <b>1 of 3 important or minor only</b>
+      <span class="st1-sub">PRs 885, 910, 1310 important in 1 of 3 (minor in 1); PR 881 minor only in 2 of 3.</span>
+    </button>
+    <button type="button" class="st1-node st1-b4-rs3" data-jump="2" data-pt="rs3">
+      <span class="st1-badge st1-badge--block">6 of 23 &middot; Missed</span>
+      <b>Never raised in any sitting</b>
+      <span class="st1-sub">Walked past in all three high-effort reviews.</span>
+    </button>
+    <button type="button" class="st1-node st1-b4-rs4" data-jump="3" data-pt="rs4">
+      <span class="st1-badge st1-badge--infra">9 controls &middot; 3.9/review</span>
+      <b>3.9 important comments per review</b>
+      <span class="st1-sub">Sorting pile, not pure false alarms: not all checked yet, and some are genuine unspotted bugs.</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>13 caught:</b> Flagged as important in at least 2 of the 3 sittings.</div>
+  <div class="st1-cap" data-i="1"><b>4 partial:</b> PRs 885, 910, and 1310 were important in 1 of 3 (and minor in 1); PR 881 was minor only in 2 of 3.</div>
+  <div class="st1-cap" data-i="2"><b>6 never raised:</b> Missed in every sitting across the full 84-review run.</div>
+  <div class="st1-cap" data-i="3"><b>Healthy controls (3.9/review):</b> The sorting pile left for a human; some comments are real bugs nobody had spotted yet.</div>
+</div>
