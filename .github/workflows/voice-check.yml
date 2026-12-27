@@ -6,7 +6,10 @@ name: Voice check
 on:
   pull_request:
     paths:
-      - "content/posts/**"
+      - "content/**"
+      - "layouts/**"
+      - "data/**"
+      - "hugo.toml"
       - "tools/voice/**"
       - "scripts/check-voice.sh"
       - ".github/workflows/voice-check.yml"

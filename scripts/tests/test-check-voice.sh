@@ -355,5 +355,36 @@ if make -n check-voice 2>&1 | grep -q 'check-voice.sh'; then ok "make check-voic
 if grep -l 'check-voice' .github/workflows/*.yml | grep -v voice-check.yml | grep -q .; then bad "another workflow calls check-voice"; else ok "only voice-check.yml calls check-voice"; fi
 if grep -q '^  pull_request:' .github/workflows/voice-check.yml && ! grep -Eq '^  (push|schedule|workflow_dispatch):' .github/workflows/voice-check.yml; then ok "voice-check.yml triggers on pull_request only"; else bad "voice-check.yml triggers"; fi
 
+# 16. pages outside posts: banned words only, comments and code names ignored
+site() { # NAME -> a small clean site, echoes the path
+  local r="$TMP/$1"
+  mkdir -p "$r/content/posts" "$r/layouts" "$r/data"
+  printf '+++\ntitle = "About" # plain note\n+++\n\n<!-- plain -->\nText, {{/* plain */}} `plain` and plainify.\n' > "$r/content/about.md"
+  printf '{{- /* plain */ -}}\n<!-- plain -->\n<style>/* plain */</style>\n<p class="plain">{{ .Title | plainify }}</p>\n<script>\n// plain\nvar plainify = "x"; /* plain */\n</script>\n' > "$r/layouts/index.html"
+  printf '# plain\n- name: Meet # plain\n  text: "plainify"\n' > "$r/data/stops.yaml"
+  printf '# plain\ntitle = "Site" # plain\n' > "$r/hugo.toml"
+  echo "$r"
+}
+pages() { node tools/voice/check-pages.mjs --root "$1" 2>&1; }
+
+r="$(site pages-clean)"
+if out="$(pages "$r")"; then ok "comments, code and plainify pass"; else bad "clean site has findings"; echo "$out" | sed 's/^/     /'; fi
+
+planted() { # name file text
+  local r out rc; r="$(site "pages-$1")"
+  printf -- "$3" > "$r/$2"
+  out="$(pages "$r")"; rc=$?
+  if [ "$rc" -eq 1 ] && echo "$out" | grep -Fq "WARN $2: banned-word: \"plain\""; then ok "banned word in $1 fails"; else bad "banned word in $1"; echo "$out" | sed 's/^/     /'; fi
+}
+planted "a page body" content/about.md '+++\ntitle = "About"\n+++\n\nIn Plain words.\n'
+planted "a page title" content/about.md '+++\ntitle = "A plain map"\n+++\n\nText.\n'
+planted "layout text" layouts/index.html '<p>A plain-English guide.</p>\n'
+planted "a layout attribute" layouts/index.html '<img alt="A plain map">\n'
+planted "a layout string" layouts/index.html '{{ $d := "A plain guide." }}\n'
+planted "a data value" data/stops.yaml '- name: A plain name\n'
+planted "a data list item" data/stops.yaml '- A plain item\n'
+planted "a config value" hugo.toml 'description = "A plain site"\n'
+if make -n check-voice 2>&1 | grep -q 'check-pages.mjs'; then ok "make check-voice runs the page check"; else bad "page check not in make check-voice"; fi
+
 echo
 if [ "$fails" -eq 0 ]; then echo "check-voice tests: all passed"; else echo "check-voice tests: $fails failed"; exit 1; fi
