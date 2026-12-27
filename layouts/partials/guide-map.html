@@ -4,13 +4,27 @@
 */ -}}
 <div class="guide-map">
   <header class="guide-map-head">
+    <canvas class="map-hero-canvas" data-map-canvas aria-hidden="true"></canvas>
     <h1>{{ (partial "map-words.html" .).title }}</h1>
     <p>Eight stops. Start anywhere, or start at the beginning.</p>
-    <a class="home-btn" href="{{ partial "guide-start-url.html" . }}">Start at stop 1</a>
+    <div class="map-hero-actions">
+      <a class="home-btn" href="{{ partial "guide-start-url.html" . }}">Start at stop 1</a>
+      <button type="button" class="map-expand-btn" data-expand-all aria-pressed="false">Expand all stories</button>
+    </div>
     {{- /* Reading progress (D17). Shown by assets/js/guide-progress.js, and only
            when the browser can store the marks. */}}
     <div class="map-progress" data-progress>
-      <p class="map-count" role="status"><span data-count>0</span> of 8 stops read</p>
+      <div class="map-progress-ring" aria-hidden="true">
+        <svg viewBox="0 0 44 44" focusable="false">
+          <circle class="map-ring-track" cx="22" cy="22" r="18"/>
+          <circle class="map-ring-fill" cx="22" cy="22" r="18" pathLength="100" data-progress-ring/>
+        </svg>
+        <span class="map-ring-pct" data-progress-pct>0%</span>
+      </div>
+      <div class="map-progress-body">
+        <p class="map-count" role="status"><span data-count>0</span> of 8 stops read</p>
+        <div class="map-progress-bar" aria-hidden="true"><span class="map-progress-fill" data-progress-bar></span></div>
+      </div>
       <div class="map-actions">
         <button type="button" data-clear hidden>Clear my progress</button>
         <button type="button" data-undo hidden>Undo</button>
@@ -20,6 +34,15 @@
     {{- /* Inline: a browser that refuses storage drops the panel before the first
            paint, so the map never jumps when the deferred script arrives. */}}
     <script>(() => { const panel = document.currentScript.previousElementSibling; try { const k = "guide-read-probe"; localStorage.getItem(k); localStorage.setItem(k, "1"); localStorage.removeItem(k); } catch { panel.classList.add("is-off"); } })();</script>
+    <nav class="map-jump" aria-label="Jump to a stop">
+      {{- range $i, $stop := hugo.Data.stops }}
+      {{- $n := add $i 1 }}
+      <button type="button" class="map-jump-pill" data-jump-stop="{{ $n }}" style="{{ printf "--ds-stop:var(--ds-stop-%d);--ds-stop-text:var(--ds-stop-%d-text);--ds-stop-tint:var(--ds-stop-%d-tint)" $n $n $n | safeCSS }}">
+        <span class="map-jump-dot" aria-hidden="true">{{ $n }}</span>
+        <span class="map-jump-label">{{ $stop.name }}</span>
+      </button>
+      {{- end }}
+    </nav>
   </header>
   {{- partial "map-line.html" (dict "cards" true) }}
 </div>
