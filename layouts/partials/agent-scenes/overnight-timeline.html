@@ -1,0 +1,38 @@
+{{- $ev := slice
+  (slice "11:00 PM" "Caps on" "LOCKED" "The task list is set and hard spend and scope caps are locked in.")
+  (slice "11:20 PM" "First task done" "VERIFIED" "First task finishes and passes every automated check.")
+  (slice "1:00 AM" "Held for you" "PAUSED" "One task pauses: it needs a file only you can unlock.")
+  (slice "3:00 AM" "Skipped, logged" "LOGGED" "One task is skipped with a one-line reason written to the trail.")
+  (slice "6:30 AM" "Report written" "COMPILED" "The shift wraps up and compiles the three-column morning report.")
+  (slice "7:00 AM" "Read with coffee" "READY" "You read the full report and audit trail with coffee.")
+-}}
+<div class="s68-ot">
+  <div class="s68-ot-sky" data-pt="sky">
+    <div class="s68-ot-horizon" aria-hidden="true">
+      <span>Night shift</span>
+      <span>Dawn</span>
+    </div>
+    <div class="s68-ot-nodes">
+      {{- range $i, $e := $ev }}
+      <button type="button" class="s68-ot-node s68-ot-n{{ $i }}" data-jump="{{ $i }}" data-pt="n{{ $i }}">
+        <span class="s68-ot-dot" aria-hidden="true"></span>
+        <span class="s68-ot-time">{{ index $e 0 }}</span>
+        <span class="s68-ot-short">{{ index $e 1 }}</span>
+      </button>
+      {{- end }}
+    </div>
+  </div>
+
+  <div class="s68-ot-logs">
+    {{- range $i, $e := $ev }}
+    <div class="s68-ot-log" data-i="{{ $i }}">
+      <div class="s68-ot-log-head">
+        <span class="s68-ot-log-time">{{ index $e 0 }}</span>
+        <span class="s68-ot-log-tag">{{ index $e 2 }}</span>
+      </div>
+      <b>{{ index $e 1 }}</b>
+      <p>{{ index $e 3 }}</p>
+    </div>
+    {{- end }}
+  </div>
+</div>

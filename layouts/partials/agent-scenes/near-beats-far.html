@@ -1,0 +1,81 @@
+<div class="s23-depth-grid">
+  <div class="s23-stack" data-pt="stack">
+    <div class="s23-probe" data-pt="probe" aria-hidden="true">
+      <span class="s23-probe-dot"></span>
+      <span>Agent</span>
+    </div>
+
+    <button type="button" class="s23-layer s23-layer-0" data-jump="0" data-pt="l0">
+      <span class="s23-layer-head">
+        <span class="s23-folder-tag">~/.agents/</span>
+        <span class="s23-layer-badge s23-badge-global">Global</span>
+      </span>
+      <span class="s23-layer-rule">indent: 2 spaces</span>
+      <span class="s23-layer-state">Overridden</span>
+    </button>
+
+    <button type="button" class="s23-layer s23-layer-1" data-jump="1" data-pt="l1">
+      <span class="s23-layer-head">
+        <span class="s23-folder-tag">project/</span>
+        <span class="s23-layer-badge s23-badge-project">Project</span>
+      </span>
+      <span class="s23-layer-rule">indent: 4 spaces</span>
+      <span class="s23-layer-state">
+        <span data-show="0">Wins</span>
+        <span data-show="1">Wins</span>
+        <span data-show="2">Overridden</span>
+        <span data-show="3">Overridden</span>
+      </span>
+    </button>
+
+    <button type="button" class="s23-layer s23-layer-2" data-jump="2" data-pt="l2">
+      <span class="s23-layer-head">
+        <span class="s23-folder-tag">project/src/legacy/</span>
+        <span class="s23-layer-badge s23-badge-nested">Nested</span>
+      </span>
+      <span class="s23-layer-rule">indent: tabs</span>
+      <span class="s23-layer-state">
+        <span data-show="0">Out of scope</span>
+        <span data-show="1">Out of scope</span>
+        <span data-show="2">Wins</span>
+        <span data-show="3">Wins</span>
+      </span>
+    </button>
+  </div>
+
+  <div class="s23-verdict" data-pt="verdict">
+    <div class="s23-verdict-eyebrow">Active resolution</div>
+    <div class="s23-verdict-pane" data-show="0">
+      <b>Working in <code>project/</code></b>
+      <div class="s23-verdict-win">
+        <span class="s23-win-pill">Winner</span>
+        <code>indent: 4 spaces</code>
+      </div>
+      <p>Project rules beat Global. Nested <code>src/legacy/</code> is out of scope.</p>
+    </div>
+    <div class="s23-verdict-pane" data-show="1">
+      <b>Working in <code>project/src/</code></b>
+      <div class="s23-verdict-win">
+        <span class="s23-win-pill">Winner</span>
+        <code>indent: 4 spaces</code>
+      </div>
+      <p>No local file in <code>src/</code>, so the nearest file above (Project) still wins.</p>
+    </div>
+    <div class="s23-verdict-pane" data-show="2">
+      <b>Working in <code>project/src/legacy/</code></b>
+      <div class="s23-verdict-win">
+        <span class="s23-win-pill">Winner</span>
+        <code>indent: tabs</code>
+      </div>
+      <p>The nested file sits right beside the code, overriding both Project and Global.</p>
+    </div>
+    <div class="s23-verdict-pane" data-show="3">
+      <b>Closest rule always wins</b>
+      <div class="s23-verdict-win">
+        <span class="s23-win-pill">Near beats far</span>
+        <code>indent: tabs</code>
+      </div>
+      <p>Global sets the baseline, Project tunes the repo, and Nested has the final say.</p>
+    </div>
+  </div>
+</div>

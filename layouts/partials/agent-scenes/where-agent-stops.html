@@ -1,0 +1,39 @@
+{{- $cats := slice
+  (slice "Cannot undo" "Prepares the change, names what could break, and waits." "History rewrites, secret keys, live wipes, and public promises stay on a human gate.")
+  (slice "People & work" "Lists what shipped and summarizes long threads." "Performance reviews, hiring calls, and fair credit belong to a person.")
+  (slice "Credit" "Collects verified numbers and links every source." "Upstream authors keep credit. Operate and extend, never invent.")
+  (slice "Coaching" "Charts game stats and sorts playbook clips." "Athlete trust, lineups, and Thursday-night parent talks stay with the coach.")
+  (slice "A fight" "Writes a decision brief with options, risks, and costs." "A model cannot sit in that room. Stakeholders settle the trade-off.")
+-}}
+<div class="s68-was">
+  <div class="s68-was-arena">
+    <div class="s68-was-col s68-was-left" data-pt="draft">
+      <div class="s68-was-kicker">Agent may draft</div>
+      <div class="s68-was-stack">
+        {{- range $i, $c := $cats }}
+        <div class="s68-was-card" data-i="{{ $i }}">
+          <b>{{ index $c 0 }}</b>
+          <span>{{ index $c 1 }}</span>
+        </div>
+        {{- end }}
+      </div>
+    </div>
+
+    <div class="s68-was-wall" data-pt="wall" aria-hidden="true">
+      <span class="s68-wall-crest"></span>
+      <span class="s68-wall-label">Human boundary</span>
+    </div>
+
+    <div class="s68-was-col s68-was-right" data-pt="human">
+      <div class="s68-was-kicker">Human decides</div>
+      <div class="s68-was-stack">
+        {{- range $i, $c := $cats }}
+        <div class="s68-was-card" data-i="{{ $i }}">
+          <b>{{ index $c 0 }}</b>
+          <span>{{ index $c 2 }}</span>
+        </div>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</div>

@@ -50,22 +50,7 @@ I keep the list boring on purpose. Boring is the point. A gate that needs a spec
 - **Claim safety.** Public numbers and words about who made a thing stay lined up with the evidence, not with whatever sounds most impressive in the moment. A later post in this series is about that.
 - **Checks finished.** A pass means the automatic checks ran to the end, not that someone started them and walked away. People call that pass green: the board's color for "the checks we asked for have passed." A run that is still going is not a pass. It is an open question.
 
-{{< stepper title="Work, then the check" >}}
-{{< step label="Work" >}}
-> The agent finishes the work.
-{{< /step >}}
-{{< step label="Check" >}}
-- Tests and lint
-- Safety list
-- Claim safety
-- Checks finished
-
-> The check that must pass runs, and waits until the checks finish.
-{{< /step >}}
-{{< step label="Three ways out" >}}
-> Green proceeds, amber pauses, or red stops.
-{{< /step >}}
-{{< /stepper >}}
+{{< agent-scene name="work-then-check" >}}
 
 *Put simply: the work finishes, the check runs, and only then does the change proceed, pause, or stop.*
 
@@ -89,23 +74,7 @@ Stopping on an unclear answer flips that bet:
 
 Not every result is a simple pass or fail. In my system it is closer to a traffic light, and the middle state does most of the real work.
 
-{{< toggle title="Three answers from the check" ask="What did the check say?" >}}
-{{< step label="Green" >}}
-**What it means:** Every automatic check passed, and nothing is on the hard-gated list.
-
-> Proceeds without a person in the loop.
-{{< /step >}}
-{{< step label="Amber" >}}
-**What it means:** A check is ambiguous, missing, or borderline.
-
-> Pauses for a human decision, and never auto-resolves to green.
-{{< /step >}}
-{{< step label="Red" >}}
-**What it means:** A check failed, or the action hit a hard-gated policy.
-
-> Stops. The agent gets the failure back, a human gets notified.
-{{< /step >}}
-{{< /toggle >}}
+{{< agent-scene name="three-gate-answers" >}}
 
 *Put simply: green goes on, amber waits for a person, and red stops.*
 

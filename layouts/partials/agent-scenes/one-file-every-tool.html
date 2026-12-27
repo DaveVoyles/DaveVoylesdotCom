@@ -1,0 +1,55 @@
+<div class="s23-hub-grid">
+  <button type="button" class="s23-hub" data-jump="0" data-pt="hub">
+    <span class="s23-hub-top">
+      <span class="s23-dot" aria-hidden="true"></span>
+      <span class="s23-mono">AGENTS.md</span>
+      <span class="s23-pill">Source</span>
+    </span>
+    <span class="s23-code-lines">
+      <span># Project map</span>
+      <span>Build: npm run build</span>
+      <span>Rule: never edit legacy/</span>
+    </span>
+    <span class="s23-hub-foot">Edited once · open standard</span>
+  </button>
+
+  <div class="s23-targets">
+    <div class="s23-group s23-native-group">
+      <div class="s23-group-label">Native readers</div>
+      <div class="s23-tool-row">
+        <button type="button" class="s23-tool" data-jump="1" data-pt="t0">
+          <span class="s23-tool-head"><b>Cursor</b><span class="s23-check" aria-hidden="true">✓</span></span>
+          <span class="s23-tool-sub">Reads AGENTS.md directly</span>
+        </button>
+        <button type="button" class="s23-tool" data-jump="1" data-pt="t1">
+          <span class="s23-tool-head"><b>Codex</b><span class="s23-check" aria-hidden="true">✓</span></span>
+          <span class="s23-tool-sub">Reads AGENTS.md directly</span>
+        </button>
+        <button type="button" class="s23-tool" data-jump="1" data-pt="t2">
+          <span class="s23-tool-head"><b>Copilot</b><span class="s23-check" aria-hidden="true">✓</span></span>
+          <span class="s23-tool-sub">Reads AGENTS.md directly</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="s23-group s23-bridge-group">
+      <div class="s23-group-label">One-line bridge</div>
+      <div class="s23-bridge-lane">
+        <button type="button" class="s23-bridge" data-jump="2" data-pt="bridge">
+          <span class="s23-mono">CLAUDE.md</span>
+          <code class="s23-import">@AGENTS.md</code>
+        </button>
+        <button type="button" class="s23-tool s23-claude" data-jump="2" data-pt="claude">
+          <span class="s23-tool-head"><b>Claude Code</b><span class="s23-check" aria-hidden="true">✓</span></span>
+          <span class="s23-tool-sub">Imports via CLAUDE.md</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="s23-status-bar" data-pt="status">
+  <span class="s23-status-item" data-show="0">One Markdown file holds the rules in one place.</span>
+  <span class="s23-status-item" data-show="1">Cursor, Codex, and Copilot read AGENTS.md natively.</span>
+  <span class="s23-status-item" data-show="2">CLAUDE.md holds one line: @AGENTS.md. Claude Code pulls the rest.</span>
+  <span class="s23-status-item" data-show="3">Edit one file, and every tool stays synced.</span>
+</div>

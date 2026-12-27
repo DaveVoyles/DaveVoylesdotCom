@@ -43,25 +43,7 @@ Those eight words are the whole toolkit. Now the point.
 
 People mix two ideas. One is “the agent can do it.” The other is “the agent should do it.” They are not the same. I let the agent do the middle of the work path. I will not let it own a Thursday-night talk with a parent after a loss. The goal was never “automate everything.” The goal is a system that moves work fast **and** still has a place for a person to say no.
 
-{{< stepper title="The work path" >}}
-{{< step label="Start" >}}
-The edge, where someone can get hurt.
-
-> A person stands at the start.
-{{< /step >}}
-{{< step label="Middle" >}}
-- Plans
-- Code
-- Tests
-
-> Speed lives in the middle.
-{{< /step >}}
-{{< step label="Finish" >}}
-The other edge, where someone can get hurt.
-
-> A person stands at the finish.
-{{< /step >}}
-{{< /stepper >}}
+{{< agent-scene name="human-bookends" >}}
 
 *Speed in the middle. A person at the start and at the finish.*
 
@@ -87,33 +69,7 @@ I used to do this job at Xbox. My job was keeping a plan moving, and stopping it
 
 ## Five things I will not automate
 
-{{< toggle title="Where the agent stops" ask="Which kind of work?" >}}
-{{< step label="Cannot undo" >}}
-Agents can prepare the change, name what could break, and wait.
-
-> These stay on a **human** gate.
-{{< /step >}}
-{{< step label="People and work" >}}
-Agents can draft a list of what I did, or sum up a thread.
-
-> Agents draft; humans own the relationship and the fairness.
-{{< /step >}}
-{{< step label="Credit" >}}
-Only numbers I can show, past tense where true, no pile of logos.
-
-> Upstream authors keep credit. Operate and extend, don’t invent.
-{{< /step >}}
-{{< step label="Coaching" >}}
-Tools can chart stats and sort playbooks. The human still stands in the huddle.
-
-> I will not automate a Thursday-night conversation after a loss.
-{{< /step >}}
-{{< step label="A fight" >}}
-Agents are good at a decision brief: options, risks, what each path costs, what evidence exists.
-
-> A model cannot sit in that room.
-{{< /step >}}
-{{< /toggle >}}
+{{< agent-scene name="where-agent-stops" >}}
 
 ### 1. The last say on things you cannot undo
 

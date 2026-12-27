@@ -55,6 +55,8 @@ waits for me.
 
 *One request, six named systems: a front door, a worker in its own checkout, the checks that gate the merge, the vault both agents read, and the secrets store they query at runtime.*
 
+{{< agent-scene name="production-pipeline" >}}
+
 ## Agents and orchestration
 
 - **Front door: Hermes.** One agent on the Mac mini Pro (M4 Pro), live as

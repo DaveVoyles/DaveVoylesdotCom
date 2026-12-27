@@ -1,0 +1,60 @@
+<div class="s23-lookup-wrap">
+  <div class="s23-queries">
+    <button type="button" class="s23-query s23-q-proj" data-jump="0" data-pt="q0">
+      <span class="s23-q-label">Project query</span>
+      <b>"What is open on the blog repo?"</b>
+    </button>
+    <button type="button" class="s23-query s23-q-pers" data-jump="2" data-pt="q1">
+      <span class="s23-q-label">Personal query</span>
+      <b>"How does Dave run desk reviews?"</b>
+    </button>
+  </div>
+
+  <div class="s23-trees">
+    <div class="s23-branch s23-branch-proj">
+      <div class="s23-branch-head">Project lookup path</div>
+      <div class="s23-chain">
+        <button type="button" class="s23-hop" data-jump="0" data-pt="p0">
+          <span class="s23-hop-n">1</span>
+          <span class="s23-mono">start-here</span>
+        </button>
+        <button type="button" class="s23-hop" data-jump="1" data-pt="p1">
+          <span class="s23-hop-n">2</span>
+          <span class="s23-mono">repo-index</span>
+        </button>
+        <button type="button" class="s23-hop" data-jump="1" data-pt="p2">
+          <span class="s23-hop-n">3</span>
+          <span class="s23-mono">hot-list</span>
+        </button>
+        <button type="button" class="s23-hop" data-jump="1" data-pt="p3">
+          <span class="s23-hop-n">4</span>
+          <span class="s23-mono">open-items</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="s23-branch s23-branch-pers">
+      <div class="s23-branch-head">Personal lookup path</div>
+      <div class="s23-chain">
+        <button type="button" class="s23-hop" data-jump="2" data-pt="u0">
+          <span class="s23-hop-n">1</span>
+          <span class="s23-mono">Areas/</span>
+        </button>
+        <button type="button" class="s23-hop" data-jump="3" data-pt="u1">
+          <span class="s23-hop-n">2</span>
+          <span class="s23-mono">Personal/</span>
+        </button>
+        <button type="button" class="s23-hop" data-jump="3" data-pt="u2">
+          <span class="s23-hop-n">3</span>
+          <span class="s23-mono">Desk &amp; loops</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="s23-status-bar">
+  <span class="s23-status-item" data-show="0">Project questions always enter at start-here first.</span>
+  <span class="s23-status-item" data-show="1">From start-here, the agent hops repo-index, hot-list, then open-items.</span>
+  <span class="s23-status-item" data-show="2">Questions about who you are take a separate branch under Areas/.</span>
+  <span class="s23-status-item" data-show="3">Personal/ holds desk preferences and loops, keeping work and life clean.</span>
+</div>

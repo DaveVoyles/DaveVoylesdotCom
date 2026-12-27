@@ -1,0 +1,62 @@
+<div class="s23-sync-grid">
+  <div class="s23-machine s23-local" data-pt="local">
+    <div class="s23-machine-head">
+      <b>Local Copy</b>
+      <span class="s23-sync-tag">
+        <span data-show="0">Clean · Behind</span>
+        <span data-show="1">Clean · Ahead</span>
+        <span data-show="2">Unsaved draft</span>
+        <span data-show="3">Protected</span>
+      </span>
+    </div>
+    <div class="s23-commits">
+      <div class="s23-commit"><code>c1a4</code><span>standing-locks.md</span></div>
+      <div class="s23-commit s23-commit-local"><code>d8f2</code><span>new-desk-note.md</span></div>
+      <div class="s23-commit s23-commit-dirty"><code>WIP</code><span>unsaved-draft.md</span></div>
+    </div>
+  </div>
+
+  <div class="s23-sync-gate" data-pt="gate">
+    <span class="s23-gate-shield" aria-hidden="true"></span>
+    <span class="s23-gate-arrow" aria-hidden="true">
+      <span data-show="0">←</span>
+      <span data-show="1">→</span>
+      <span data-show="2">✕</span>
+      <span data-show="3">✓</span>
+    </span>
+    <b>
+      <span data-show="0">Pull updates</span>
+      <span data-show="1">Push notes</span>
+      <span data-show="2">Hold sync</span>
+      <span data-show="3">Zero overwrite</span>
+    </b>
+    <span class="s23-gate-sub">
+      <span data-show="0">Catching up cleanly</span>
+      <span data-show="1">Sending to origin</span>
+      <span data-show="2">Local edits guarded</span>
+      <span data-show="3">Skipped safely</span>
+    </span>
+  </div>
+
+  <div class="s23-machine s23-origin" data-pt="origin">
+    <div class="s23-machine-head">
+      <b>Origin Vault</b>
+      <span class="s23-sync-tag">
+        <span data-show="0">+2 new notes</span>
+        <span data-show="1">Receiving</span>
+        <span data-show="2">Waiting</span>
+        <span data-show="3">Unchanged</span>
+      </span>
+    </div>
+    <div class="s23-commits">
+      <div class="s23-commit"><code>c1a4</code><span>standing-locks.md</span></div>
+      <div class="s23-commit s23-commit-remote"><code>e9b0</code><span>hot-list.md</span></div>
+    </div>
+  </div>
+</div>
+<div class="s23-status-bar">
+  <span class="s23-status-item" data-show="0">Behind: origin has newer notes, so a clean local copy pulls and catches up.</span>
+  <span class="s23-status-item" data-show="1">Ahead: this copy has new notes, so a clean local copy pushes to origin.</span>
+  <span class="s23-status-item" data-show="2">Drifted: unsaved local changes trigger the safety shield before any pull runs.</span>
+  <span class="s23-status-item" data-show="3">Protected: sync skips the dirty copy cleanly so zero work is ever overwritten.</span>
+</div>

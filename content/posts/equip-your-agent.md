@@ -60,19 +60,9 @@ cut, and it matters: the inbox reaches the desk *through* a connector.
 The tool is reading and drafting. The connector is the key that lets the
 agent do those things inside your mail account, not on copies you paste in.
 
-{{< toggle title="What is on your agent's desk?" >}}
-{{< step label="Read a file" >}}
-> A tool. The agent can do this with no account of yours involved, just the file in front of it.
-{{< /step >}}
-{{< step label="Your mail account" >}}
-> A connector. A key you hand over, scoped to mail, and revocable whenever you like.
-{{< /step >}}
-{{< step label="How we write a status report here" >}}
-> A skill. A recipe you wrote once, followed each time the job comes up.
-{{< /step >}}
-{{< /toggle >}}
+{{< agent-scene name="agent-desk-parts" >}}
 
-*Tap each item. If you can sort these three, you have the whole stop.*
+*Tap each module on the desk. If you can sort these three, you have the whole stop.*
 
 ## What a skill looks like inside
 
@@ -94,25 +84,9 @@ Here is the shape, in an example card for a status report:
 The agent reads the card when a matching job arrives, not before. A
 report card does not get in the way of a morning spent sorting mail.
 
-{{< stepper title="Reading a skill" >}}
-{{< step label="A job arrives" >}}
-> A job arrives: the weekly status report.
-{{< /step >}}
-{{< step label="The card" >}}
-> The agent finds the card that matches.
-{{< /step >}}
-{{< step label="The steps" >}}
-> It reads when to use it, then the steps, in order.
-{{< /step >}}
-{{< step label="It does them" >}}
-> It does the steps.
-{{< /step >}}
-{{< step label="The check" >}}
-> It runs the check at the end before the report counts as done.
-{{< /step >}}
-{{< /stepper >}}
+{{< agent-scene name="reading-a-skill" >}}
 
-*Five taps. A skill is not magic; it is a card, read at the right moment.*
+*Five steps. A skill is not magic; it is a card, read at the right moment.*
 
 ## Connectors: the agent asks, the service decides
 
@@ -137,28 +111,7 @@ and a tired human pasting it: [Don't paste your GitHub key in chat](/posts/dont-
 A consent screen can be scoped and revoked. A pasted key can only be
 regretted and replaced.
 
-{{< stepper title="Handing over one key" >}}
-{{< step label="The agent asks" >}}
-> The agent asks to reach your mail.
-{{< /step >}}
-{{< step label="Consent screen" >}}
-> The mail service shows you a consent screen: what it wants, in clear words.
-{{< /step >}}
-{{< step label="You accept" >}}
-> You accept, or you walk away. The level is often set by which connector you added, or by its switches in your tool.
-{{< /step >}}
-{{< step label="The permission" >}}
-> A narrow permission comes back, for that much and no more.
-{{< /step >}}
-{{< mode >}}
-{{< step label="Read-only" >}}
-> The agent can look, and report. It cannot change anything.
-{{< /step >}}
-{{< step label="Read and write" >}}
-> The agent can draft and file inside the account. Hand this over one doorway at a time.
-{{< /step >}}
-{{< /mode >}}
-{{< /stepper >}}
+{{< agent-scene name="handing-over-key" >}}
 
 *The service decides, not the agent. One limit on that comfort: a
 read-only key still lets text written by strangers reach the agent, and

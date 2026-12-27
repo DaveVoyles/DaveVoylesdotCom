@@ -1,15 +1,38 @@
-{{- /* {{< agent-scene name="chatbot-vs-agent|agent-loop|safety-gate" >}}
-  Markup is the finished state, so it reads without script; agent-scenes.js rewinds and plays it. */ -}}
+{{- /* {{< agent-scene name="..." >}}
+  Markup is the finished state, so it reads without script; wave JS bundle rewinds and plays it. */ -}}
 {{- $name := .Get "name" -}}
-{{- $titles := dict "chatbot-vs-agent" (slice "Words versus work" "One request, two results") "agent-loop" (slice "Under the hood" "The loop on one tiny job") "safety-gate" (slice "First jobs" "Safe or not yet?") -}}
-{{- $t := index $titles $name -}}
-{{- if not $t -}}{{- errorf "agent-scene: unknown name %q, at %s" $name .Position -}}{{- end -}}
+{{- $scenes := dict
+  "chatbot-vs-agent" (dict "eyebrow" "Words versus work" "title" "One request, two results" "beats" (slice "Ask" "Read" "Scan" "Sort" "Report") "wave" "s1" "bundle" "js/agent-scenes.js")
+  "agent-loop" (dict "eyebrow" "Under the hood" "title" "The loop on one tiny job" "beats" (slice "Read" "Decide" "Act" "Look" "Report") "wave" "s1" "bundle" "js/agent-scenes.js")
+  "safety-gate" (dict "eyebrow" "First jobs" "title" "Safe or not yet?" "beats" (slice "Drafting replies" "Summarizing a folder" "Researching a purchase" "Sending email" "Spending money" "Deleting files") "wave" "s1" "bundle" "js/agent-scenes.js")
+  "one-file-every-tool" (dict "eyebrow" "One source of truth" "title" "One file, every tool" "beats" (slice "AGENTS.md" "Most tools" "Claude Code" "Synced") "wave" "s23" "bundle" "js/agent-scenes-s23.js")
+  "near-beats-far" (dict "eyebrow" "Folder scope" "title" "Near beats far" "beats" (slice "Project root" "src/" "src/legacy/" "Rule wins") "wave" "s23" "bundle" "js/agent-scenes-s23.js")
+  "grows-from-failures" (dict "eyebrow" "Living manual" "title" "The file grows from failures" "beats" (slice "Mistake twice" "Add one rule" "Next run" "Prune stale") "wave" "s23" "bundle" "js/agent-scenes-s23.js")
+  "chat-or-notebook" (dict "eyebrow" "Where facts live" "title" "Chat or notebook?" "beats" (slice "One-off" "Standing rule" "Password" "Sorted") "wave" "s23" "bundle" "js/agent-scenes-s23.js")
+  "where-agent-looks" (dict "eyebrow" "Lookup order" "title" "Where an agent looks first" "beats" (slice "Project question" "Index → Hot list" "Personal question" "Areas → Profile") "wave" "s23" "bundle" "js/agent-scenes-s23.js")
+  "vault-sync-states" (dict "eyebrow" "Safe sync" "title" "What a copy does when it syncs" "beats" (slice "Behind" "Ahead" "Drifted" "Protected") "wave" "s23" "bundle" "js/agent-scenes-s23.js")
+  "agent-desk-parts" (dict "eyebrow" "Three building blocks" "title" "What is on your agent's desk?" "beats" (slice "Tool" "Connector" "Skill" "Full desk") "wave" "s45" "bundle" "js/agent-scenes-s45.js")
+  "reading-a-skill" (dict "eyebrow" "Reusable playbook" "title" "Reading a skill" "beats" (slice "Job arrives" "The card" "The steps" "Execute" "The check") "wave" "s45" "bundle" "js/agent-scenes-s45.js")
+  "handing-over-key" (dict "eyebrow" "Scoped access" "title" "Handing over one key" "beats" (slice "Agent asks" "Consent screen" "You accept" "Read-only vs Write") "wave" "s45" "bundle" "js/agent-scenes-s45.js")
+  "production-pipeline" (dict "eyebrow" "The full system" "title" "How a job moves through the fleet" "beats" (slice "Brief" "Orchestrator" "Parallel workers" "Vault & CI gates" "Landed PR") "wave" "s45" "bundle" "js/agent-scenes-s45.js")
+  "work-then-check" (dict "eyebrow" "Verification loop" "title" "Work, then the check" "beats" (slice "Work" "Automated gates" "Three ways out") "wave" "s68" "bundle" "js/agent-scenes-s68.js")
+  "three-gate-answers" (dict "eyebrow" "Gate verdicts" "title" "Three answers from the check" "beats" (slice "Green" "Amber" "Red") "wave" "s68" "bundle" "js/agent-scenes-s68.js")
+  "human-bookends" (dict "eyebrow" "Human in the loop" "title" "The work path" "beats" (slice "Start (You)" "Middle (Agent speed)" "Finish (You)") "wave" "s68" "bundle" "js/agent-scenes-s68.js")
+  "where-agent-stops" (dict "eyebrow" "Hard boundaries" "title" "Where the agent stops" "beats" (slice "Cannot undo" "People & work" "Credit" "Coaching" "A fight") "wave" "s68" "bundle" "js/agent-scenes-s68.js")
+  "night-shift-checklist" (dict "eyebrow" "Before bed" "title" "The night shift checklist" "beats" (slice "Bounded" "Watchable" "Stoppable" "Capped" "Ready to run") "wave" "s68" "bundle" "js/agent-scenes-s68.js")
+  "morning-report" (dict "eyebrow" "Overnight digest" "title" "The morning report" "beats" (slice "Done" "Skipped" "Needs you") "wave" "s68" "bundle" "js/agent-scenes-s68.js")
+  "overnight-timeline" (dict "eyebrow" "11 PM to 7 AM" "title" "One night, 11 PM to 7 AM" "beats" (slice "11:00 PM" "11:20 PM" "1:00 AM" "3:00 AM" "6:30 AM" "7:00 AM") "wave" "s68" "bundle" "js/agent-scenes-s68.js")
+-}}
+{{- $scene := index $scenes $name -}}
+{{- if not $scene -}}{{- errorf "agent-scene: unknown name %q, at %s" $name .Position -}}{{- end -}}
 {{- $id := printf "agent-scene-%s-%d" $name .Ordinal -}}
-<figure class="agent-scene fig-breakout" data-agent-scene="{{ $name }}" aria-labelledby="{{ $id }}">
+{{- $wave := index $scene "wave" -}}
+{{- $bundle := index $scene "bundle" -}}
+<figure class="agent-scene fig-breakout" data-agent-scene="{{ $name }}" data-stop-wave="{{ $wave }}" aria-labelledby="{{ $id }}">
   <div class="as-head">
     <div>
-      <div class="as-eyebrow">{{ index $t 0 }}</div>
-      <div class="as-title" id="{{ $id }}">{{ index $t 1 }}</div>
+      <div class="as-eyebrow">{{ index $scene "eyebrow" }}</div>
+      <div class="as-title" id="{{ $id }}">{{ index $scene "title" }}</div>
     </div>
     <button type="button" class="as-play" hidden>Pause</button>
   </div>
@@ -63,7 +86,7 @@
         </div>
       </div>
       <div class="as-note">Job not done? Go round again, then report.</div>
-{{- else }}
+{{- else if eq $name "safety-gate" }}
       {{- $jobs := slice
         (slice "Drafting replies" "safe" "Draft-only mail. The drafts wait for you.")
         (slice "Summarizing a folder" "safe" "Read-only access. Reading changes nothing.")
@@ -100,19 +123,21 @@
         </div>
         <div class="as-flyer" aria-hidden="true"></div>
       </div>
+{{- else }}
+      {{ partial (printf "agent-scenes/%s.html" $name) . }}
 {{- end }}
       <span class="as-sheen" aria-hidden="true"></span>
     </div>
   </div>
   <div class="as-bar" role="group" aria-label="{{ if eq $name "safety-gate" }}Send a task to the gate{{ else }}Jump to a step{{ end }}" hidden>
-    {{- $beats := dict "chatbot-vs-agent" (slice "Ask" "Read" "Scan" "Sort" "Report") "agent-loop" (slice "Read" "Decide" "Act" "Look" "Report") "safety-gate" (slice "Drafting replies" "Summarizing a folder" "Researching a purchase" "Sending email" "Spending money" "Deleting files") }}
-    {{- range $i, $b := index $beats $name }}
+    {{- range $i, $b := index $scene "beats" }}
     <button type="button" class="as-beat" data-jump="{{ $i }}"><span class="as-beat-fill" aria-hidden="true"></span><span class="as-beat-text">{{ $b }}</span></button>
     {{- end }}
   </div>
 </figure>
-{{- if not (.Page.Scratch.Get "agentScenesJs") }}
-{{- .Page.Scratch.Set "agentScenesJs" true }}
-{{- $js := resources.Get "js/agent-scenes.js" | js.Build (dict "minify" true) | fingerprint }}
+{{- $scratchKey := printf "agentScenesJs_%s" $wave -}}
+{{- if not (.Page.Scratch.Get $scratchKey) }}
+{{- .Page.Scratch.Set $scratchKey true }}
+{{- $js := resources.Get $bundle | js.Build (dict "minify" true) | fingerprint }}
 <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
 {{- end }}

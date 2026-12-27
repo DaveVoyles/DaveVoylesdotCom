@@ -1,0 +1,61 @@
+<div class="s45-skill-pipe">
+  <div class="s45-skill-col">
+    <button type="button" class="s45-ticket" data-jump="0" data-pt="job">
+      <span class="s45-chip s45-chip-stop4">Incoming job</span>
+      <b>Weekly status report</b>
+      <span class="s45-ticket-sub">“Summarize what shipped, what is stuck, and what is next.”</span>
+    </button>
+
+    <button type="button" class="s45-shelf" data-jump="1" data-pt="shelf">
+      <span class="s45-shelf-head">Skill Card Index</span>
+      <span class="s45-shelf-row"><span>inbox-triage.md</span><span class="s45-shelf-tag">skip</span></span>
+      <span class="s45-shelf-row is-match"><span>status-report.md</span><span class="s45-shelf-tag">match</span></span>
+      <span class="s45-shelf-row"><span>meeting-prep.md</span><span class="s45-shelf-tag">skip</span></span>
+    </button>
+  </div>
+
+  <div class="s45-card" data-pt="card">
+    <button type="button" class="s45-card-head" data-jump="2">
+      <span class="s45-chip s45-chip-stop4">Skill Card</span>
+      <b>status-report.md</b>
+      <span class="s45-card-when">When: project update is due</span>
+    </button>
+    <div class="s45-steps">
+      <button type="button" class="s45-step" data-step="0" data-jump="3">
+        <span class="s45-step-num" aria-hidden="true">1</span>
+        <span class="s45-step-text">Read the project notebook page</span>
+        <span class="s45-step-ok" aria-hidden="true">✓</span>
+      </button>
+      <button type="button" class="s45-step" data-step="1" data-jump="3">
+        <span class="s45-step-num" aria-hidden="true">2</span>
+        <span class="s45-step-text">List shipped, stuck, and next</span>
+        <span class="s45-step-ok" aria-hidden="true">✓</span>
+      </button>
+      <button type="button" class="s45-step" data-step="2" data-jump="3">
+        <span class="s45-step-num" aria-hidden="true">3</span>
+        <span class="s45-step-text">Keep each item to one line</span>
+        <span class="s45-step-ok" aria-hidden="true">✓</span>
+      </button>
+    </div>
+  </div>
+
+  <button type="button" class="s45-verify" data-jump="4" data-pt="verify">
+    <span class="s45-chip s45-chip-ok">Final check</span>
+    <b>Source trace verified</b>
+    <span class="s45-verify-rule">Every claim traces to a note or message. Unsourced lines get cut.</span>
+    <span class="s45-traces">
+      <span class="s45-trace">Shipped · notes.md</span>
+      <span class="s45-trace">Stuck · #eng-sync</span>
+      <span class="s45-trace">Next · roadmap.md</span>
+    </span>
+    <span class="s45-stamp-ok">PASSED · READY</span>
+  </button>
+</div>
+
+<div class="s45-caption-stack" aria-live="polite">
+  <div class="s45-cap" data-i="0"><b>Job arrives:</b> A weekly status report request lands on the desk.</div>
+  <div class="s45-cap" data-i="1"><b>The card:</b> The agent scans its skill index and pulls only the matching card.</div>
+  <div class="s45-cap" data-i="2"><b>The steps:</b> It unfolds the card and reads the trigger and numbered steps in order.</div>
+  <div class="s45-cap" data-i="3"><b>Execute:</b> It runs each step against the real project notebook, checking them off as it goes.</div>
+  <div class="s45-cap" data-i="4"><b>The check:</b> Before the draft counts as done, every line passes the source-trace check.</div>
+</div>

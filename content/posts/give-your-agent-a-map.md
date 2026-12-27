@@ -41,20 +41,7 @@ including Codex and Grok Build (formerly Cursor). Claude Code runs the same play
 name, CLAUDE.md, and a one-line import lets the two coexist. The format is
 stewarded as an open standard, so this isn't one vendor's trick.
 
-{{< toggle title="One file, every tool" >}}
-{{< step label="Most tools" >}}
-`AGENTS.md` → Codex, Grok Build, Aider and a growing list
-
-> Most read it natively.
-{{< /step >}}
-{{< step label="Claude Code" >}}
-`CLAUDE.md` holds one line: `@AGENTS.md`
-
-Claude Code reads `CLAUDE.md`, which imports the rest.
-
-> Claude Code arrives by a one-line bridge.
-{{< /step >}}
-{{< /toggle >}}
+{{< agent-scene name="one-file-every-tool" >}}
 
 ## The part most people miss: it layers
 
@@ -76,56 +63,7 @@ far.* My agents behave consistently across
 tools and sessions mostly because of this: every agent, everywhere, starts
 from the same map, with the local detail layered on top.
 
-{{< toggle title="Near beats far" ask="Where is the agent working?" >}}
-{{< step label="At the project root" >}}
-Example
-
-- **project/**
-  - src/
-    - legacy/
-
-* Global\
-  indent with 2 spaces: Overridden
-* Project\
-  indent with 4 spaces: Wins
-* Nested\
-  indent with tabs: Does not apply
-
-> At the project root, Project beats Global: indent with 4 spaces.
-{{< /step >}}
-{{< step label="In the src folder" >}}
-Example
-
-- project/
-  - **src/**
-    - legacy/
-
-* Global\
-  indent with 2 spaces: Overridden
-* Project\
-  indent with 4 spaces: Wins
-* Nested\
-  indent with tabs: Does not apply
-
-> In the src folder, Project still wins: indent with 4 spaces.
-{{< /step >}}
-{{< step label="In src/legacy" >}}
-Example
-
-- project/
-  - src/
-    - **legacy/**
-
-* Global\
-  indent with 2 spaces: Overridden
-* Project\
-  indent with 4 spaces: Overridden
-* Nested\
-  indent with tabs: Wins
-
-> In src/legacy, the Nested file is closest, so it wins: indent with tabs.
-{{< /step >}}
-{{< /toggle >}}
+{{< agent-scene name="near-beats-far" >}}
 
 *Three layers: global at the top, then the project, then the nested file in the folder you are working in. Every layer applies, and the closest one wins.*
 
@@ -173,23 +111,7 @@ less, ask better questions, and waste less of the usage you pay for
 wandering around. (Agents meter that usage in tokens, the units of text
 they read and write.)
 
-{{< stepper title="The file grows from failures" >}}
-{{< step label="Mistake twice" >}}
-One short rule goes into the file, in your words.
-
-> The same mistake twice earns one line in the file.
-{{< /step >}}
-{{< step label="Next run" >}}
-The mistake stops happening, quietly, every run after.
-
-> The next run reads it and the mistake stops.
-{{< /step >}}
-{{< step label="Prune" >}}
-stale line → deleted
-
-> Stale lines get pruned.
-{{< /step >}}
-{{< /stepper >}}
+{{< agent-scene name="grows-from-failures" >}}
 
 *The file grows from failures, one earned line at a time, and gets pruned as it grows.*
 

@@ -1,0 +1,54 @@
+<div class="s23-grow-grid">
+  <div class="s23-runs" data-pt="runs">
+    <div class="s23-runs-label">Agent runs</div>
+    <button type="button" class="s23-run s23-run-warn" data-jump="0" data-pt="r0">
+      <span class="s23-run-tag">Run 1 &amp; 2</span>
+      <b>Edited <code>dist/</code> twice</b>
+      <span class="s23-run-pill">Repeated mistake</span>
+    </button>
+    <button type="button" class="s23-run s23-run-ok" data-jump="2" data-pt="r1">
+      <span class="s23-run-tag">Run 3+</span>
+      <b>Skipped <code>dist/</code> automatically</b>
+      <span class="s23-run-pill">Verified clean</span>
+    </button>
+  </div>
+
+  <div class="s23-editor" data-pt="editor">
+    <div class="s23-editor-bar">
+      <span class="s23-dot" aria-hidden="true"></span>
+      <span class="s23-mono">AGENTS.md</span>
+      <span class="s23-line-count">
+        <span data-show="0">3 lines</span>
+        <span data-show="1">4 lines (+1)</span>
+        <span data-show="2">4 lines (active)</span>
+        <span data-show="3">3 lines (-1 stale)</span>
+      </span>
+    </div>
+    <div class="s23-editor-body">
+      <div class="s23-line">
+        <span class="s23-ln">1</span>
+        <code>Build: npm run build</code>
+      </div>
+      <div class="s23-line">
+        <span class="s23-ln">2</span>
+        <code>Test: npm test</code>
+      </div>
+      <button type="button" class="s23-line s23-line-stale" data-jump="3" data-pt="stale">
+        <span class="s23-ln">3</span>
+        <code>Old API: use v1 endpoint</code>
+        <span class="s23-diff-tag">PRUNED</span>
+      </button>
+      <button type="button" class="s23-line s23-line-earned" data-jump="1" data-pt="earned">
+        <span class="s23-ln">4</span>
+        <code>Never edit dist/ (generated)</code>
+        <span class="s23-diff-tag">EARNED</span>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="s23-status-bar">
+  <span class="s23-status-item" data-show="0">The same mistake twice is the signal that a rule is missing.</span>
+  <span class="s23-status-item" data-show="1">Add one short line in your own words. No encyclopedia.</span>
+  <span class="s23-status-item" data-show="2">Every run after reads the line and stops making the mistake.</span>
+  <span class="s23-status-item" data-show="3">When an old rule stops mattering, prune it so the map stays sharp.</span>
+</div>

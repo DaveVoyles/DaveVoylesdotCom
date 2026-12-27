@@ -1,0 +1,60 @@
+<div class="s45-fleet">
+  <button type="button" class="s45-fnode s45-f-brief" data-jump="0" data-pt="brief">
+    <span class="s45-f-tag">01 · Input</span>
+    <b>Job Brief</b>
+    <span class="s45-f-sub">Issue or card arrives with scope and acceptance bar.</span>
+    <code class="s45-f-code">issue #3247</code>
+  </button>
+
+  <button type="button" class="s45-fnode s45-f-orch" data-jump="1" data-pt="orch">
+    <span class="s45-f-tag">02 · Front door</span>
+    <b>Orchestrator</b>
+    <span class="s45-f-sub">Hermes on M4 Pro reads rules and dispatches worktrees.</span>
+    <span class="s45-f-chips">
+      <span>SSH</span><span>tmux</span><span>3 slices</span>
+    </span>
+  </button>
+
+  <div class="s45-workers" data-pt="workers">
+    <div class="s45-workers-head">03 · Parallel Workers</div>
+    <button type="button" class="s45-worker s45-w-impl" data-jump="2" data-pt="w0">
+      <span class="s45-w-led" aria-hidden="true"></span>
+      <span class="s45-w-info"><b>Implementer</b><span>wt/impl · code</span></span>
+    </button>
+    <button type="button" class="s45-worker s45-w-des" data-jump="2" data-pt="w1">
+      <span class="s45-w-led" aria-hidden="true"></span>
+      <span class="s45-w-info"><b>Designer</b><span>wt/ui · polish</span></span>
+    </button>
+    <button type="button" class="s45-worker s45-w-test" data-jump="2" data-pt="w2">
+      <span class="s45-w-led" aria-hidden="true"></span>
+      <span class="s45-w-info"><b>Tester</b><span>wt/test · specs</span></span>
+    </button>
+  </div>
+
+  <div class="s45-gates" data-pt="gates">
+    <div class="s45-workers-head">04 · Memory &amp; Gates</div>
+    <button type="button" class="s45-gate-card s45-g-vault" data-jump="3" data-pt="vault">
+      <b>MainVault Sync</b>
+      <span>AGENTS.md · CONTEXT.md</span>
+    </button>
+    <button type="button" class="s45-gate-card s45-g-ci" data-jump="3" data-pt="ci">
+      <b>CI &amp; Reviewer Gates</b>
+      <span>Tests · Lint · Fresh read</span>
+    </button>
+  </div>
+
+  <button type="button" class="s45-fnode s45-f-pr" data-jump="4" data-pt="pr">
+    <span class="s45-f-tag">05 · Verified</span>
+    <b>Squash-Merged PR</b>
+    <span class="s45-f-sub">Pinned to head SHA via bin/land after every check turns green.</span>
+    <span class="s45-stamp-ok">MERGED ✓</span>
+  </button>
+</div>
+
+<div class="s45-caption-stack" aria-live="polite">
+  <div class="s45-cap" data-i="0"><b>Brief:</b> A bounded job arrives as an issue, board card, or message to the front door.</div>
+  <div class="s45-cap" data-i="1"><b>Orchestrator:</b> Hermes loads MainVault rules and fans the job into isolated worktrees over SSH.</div>
+  <div class="s45-cap" data-i="2"><b>Parallel workers:</b> Implementer, Designer, and Tester work concurrently without colliding on disk.</div>
+  <div class="s45-cap" data-i="3"><b>Vault &amp; CI gates:</b> State stays synced with MainVault while automated checks and a fresh reviewer verify the head SHA.</div>
+  <div class="s45-cap" data-i="4"><b>Landed PR:</b> Once all required gates pass, bin/land squash-merges the verified commit cleanly.</div>
+</div>
