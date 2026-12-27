@@ -220,7 +220,38 @@
 [data-agent-scene="reviewer-weakest-subject"].is-live[data-beat="0"] .st1-b4-rw1,
 [data-agent-scene="reviewer-weakest-subject"].is-live[data-beat="1"] .st1-b4-rw2,
 [data-agent-scene="reviewer-weakest-subject"].is-live[data-beat="2"] .st1-b4-rw3,
-[data-agent-scene="reviewer-weakest-subject"].is-live[data-beat="3"] .st1-b4-rw4 {
+[data-agent-scene="reviewer-weakest-subject"].is-live[data-beat="3"] .st1-b4-rw4,
+[data-agent-scene="scheduled-vs-unscheduled-ci"].is-live[data-beat="0"] .st1-b5-su1,
+[data-agent-scene="scheduled-vs-unscheduled-ci"].is-live[data-beat="1"] .st1-b5-su2,
+[data-agent-scene="scheduled-vs-unscheduled-ci"].is-live[data-beat="2"] .st1-b5-su3,
+[data-agent-scene="scheduled-vs-unscheduled-ci"].is-live[data-beat="3"] .st1-b5-su4,
+[data-agent-scene="mixed-file-fix-spine"].is-live[data-beat="0"] .st1-b5-mf1,
+[data-agent-scene="mixed-file-fix-spine"].is-live[data-beat="1"] .st1-b5-mf2,
+[data-agent-scene="mixed-file-fix-spine"].is-live[data-beat="2"] .st1-b5-mf3,
+[data-agent-scene="pipefail-two-answers"].is-live[data-beat="0"] .st1-b5-pt1,
+[data-agent-scene="pipefail-two-answers"].is-live[data-beat="1"] .st1-b5-pt2,
+[data-agent-scene="pipefail-two-answers"].is-live[data-beat="2"] .st1-b5-pt3,
+[data-agent-scene="pipefail-two-answers"].is-live[data-beat="3"] .st1-b5-pt4,
+[data-agent-scene="herestring-vs-pipefail"].is-live[data-beat="0"] .st1-b5-hp1,
+[data-agent-scene="herestring-vs-pipefail"].is-live[data-beat="1"] .st1-b5-hp2,
+[data-agent-scene="herestring-vs-pipefail"].is-live[data-beat="2"] .st1-b5-hp3,
+[data-agent-scene="herestring-vs-pipefail"].is-live[data-beat="3"] .st1-b5-hp4,
+[data-agent-scene="grep-three-statuses"].is-live[data-beat="0"] .st1-b5-gs1,
+[data-agent-scene="grep-three-statuses"].is-live[data-beat="1"] .st1-b5-gs2,
+[data-agent-scene="grep-three-statuses"].is-live[data-beat="2"] .st1-b5-gs3,
+[data-agent-scene="merge-gate-five-stops"].is-live[data-beat="0"] .st1-b5-mg1,
+[data-agent-scene="merge-gate-five-stops"].is-live[data-beat="1"] .st1-b5-mg2,
+[data-agent-scene="merge-gate-five-stops"].is-live[data-beat="2"] .st1-b5-mg3,
+[data-agent-scene="merge-gate-five-stops"].is-live[data-beat="3"] .st1-b5-mg4,
+[data-agent-scene="merge-gate-five-stops"].is-live[data-beat="4"] .st1-b5-mg5,
+[data-agent-scene="head-sha-freshness"].is-live[data-beat="0"] .st1-b5-hs1,
+[data-agent-scene="head-sha-freshness"].is-live[data-beat="1"] .st1-b5-hs2,
+[data-agent-scene="head-sha-freshness"].is-live[data-beat="2"] .st1-b5-hs3,
+[data-agent-scene="head-sha-freshness"].is-live[data-beat="3"] .st1-b5-hs4,
+[data-agent-scene="cached-tokens-cap-vs-bill"].is-live[data-beat="0"] .st1-b5-ct1,
+[data-agent-scene="cached-tokens-cap-vs-bill"].is-live[data-beat="1"] .st1-b5-ct2,
+[data-agent-scene="cached-tokens-cap-vs-bill"].is-live[data-beat="2"] .st1-b5-ct3,
+[data-agent-scene="cached-tokens-cap-vs-bill"].is-live[data-beat="3"] .st1-b5-ct4 {
   opacity: 1;
   border-color: var(--ds-stop);
   box-shadow:
@@ -269,6 +300,8 @@
 }
 .st1-lane--gql { border-left: 4px solid var(--ds-review); }
 .st1-lane--rest { border-left: 4px solid var(--ds-verified); }
+[data-agent-scene="merge-gate-five-stops"] .st1-lane--gql { border-left-color: var(--ds-verified); }
+[data-agent-scene="merge-gate-five-stops"] .st1-lane--rest { border-left-color: var(--ds-blocked); }
 .st1-lane-head {
   display: flex;
   flex-wrap: wrap;

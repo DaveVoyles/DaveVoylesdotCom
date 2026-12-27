@@ -43,7 +43,7 @@ the cheap ones with it.
 That is a defensible trade until the day one of the cheap tests starts failing
 and the checks have no opinion about it.
 
-![A green CI board labeled All green beside a sealed Unscheduled folder with a failing, unseen test ticket inside, marked Not on the list](/images/posts/tests-that-never-ran-scheduled-vs-not.png "The board showed every scheduled check passing. The failing case sat in a file that was not on the list. (CI is the automatic check that runs when you propose a change.)")
+{{< agent-scene name="scheduled-vs-unscheduled-ci" >}}
 
 ## What broke
 
@@ -71,7 +71,7 @@ stayed green.
 | The file-name test | Quiet, so fine | Failing on `main` against the demo fixture |
 | Unconnected suites | "We'll add them later" | Later came that afternoon, and the mixed file was still left out |
 
-![Broken path: Mixed file, Omit whole, Stale aspect. Fix path: Pure alone, Read fixture, CI sees it](/images/posts/tests-that-never-ran-fix-spine.png "The fix pulled the light test out of the mixed file, pointed it at the real fixture, and put it on the list where the checks can see it. (A fixture is the small stand-in project the tests use.)")
+{{< agent-scene name="mixed-file-fix-spine" >}}
 
 ## Put the cheap test on the list by itself
 

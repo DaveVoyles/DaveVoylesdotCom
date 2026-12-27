@@ -84,7 +84,7 @@ turn. My mistake was assuming the allowance would follow the price. The
 relay's plan counts cached input against the cap at full weight, and I had
 not done the multiplication: 73,000 tokens a call, times 1,700 calls.
 
-![Two-part comparison of the 124.9M overnight burst. Top: the bill sees 2.2M fresh tokens plus 122.7M discounted cached tokens as a tiny bill, while the cap counts all 124.9M at full weight. Bottom: DeepRelay Base (125M per 7 days) hits 100 percent and locks out with HTTP 429 in 2 hours 18 minutes, while DeepRelay Plus (625M per 7 days, 5x) puts the same burst at 20 percent with alerts at 50 and 80 percent.](/images/posts/my-cheap-ai-plan-ran-out-in-one-night-cap.png)
+{{< agent-scene name="cached-tokens-cap-vs-bill" >}}
 
 *Same overnight burst (124.9M tokens, 98% cached): tiny on the bill, 100% of the 125M Base cap, and 20% of the 625M Plus cap.*
 

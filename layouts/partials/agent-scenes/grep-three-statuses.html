@@ -1,0 +1,31 @@
+<div class="st1-lock">
+  <div class="st1-lock-entry" data-pt="gs0">
+    <span class="st1-role st1-role--review">Three grep exit statuses</span>
+    <b>Not found is not the same as broken</b>
+    <span class="st1-sub">A bare <code>if grep -q</code> folds status 2 into status 1; a strict fail-closed guard handles all three.</span>
+  </div>
+
+  <div class="st1-lock-branches">
+    <button type="button" class="st1-node st1-b5-gs1" data-jump="0" data-pt="gs1">
+      <span class="st1-badge st1-badge--block">Status 0 &middot; Match</span>
+      <b>Author found in input</b>
+      <span class="st1-sub">Both the shipped check and the strict design block the merge.</span>
+    </button>
+    <button type="button" class="st1-node st1-b5-gs2" data-jump="1" data-pt="gs2">
+      <span class="st1-badge st1-badge--ok">Status 1 &middot; No match</span>
+      <b>Read all input, not found</b>
+      <span class="st1-sub">Clean negative result: both versions allow the merge.</span>
+    </button>
+    <button type="button" class="st1-node st1-b5-gs3" data-jump="2" data-pt="gs3">
+      <span class="st1-badge st1-badge--warn">Status 2 &middot; Search broke</span>
+      <b>Regex or read error</b>
+      <span class="st1-sub">Shipped <code>if grep -q</code> allowed merge (a lone bracket proved it); strict design (never shipped before Nov 24 retirement) blocks.</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Status 0 (match):</b> The search found the author and blocks the self-merge under both versions.</div>
+  <div class="st1-cap" data-i="1"><b>Status 1 (no match):</b> The search read all input without error and found no match, so the merge is allowed.</div>
+  <div class="st1-cap" data-i="2"><b>Status 2 (error):</b> A bare <code>if grep -q</code> treats regex errors as "not found" and allows merge; the strict fail-closed design blocks on status 2.</div>
+</div>

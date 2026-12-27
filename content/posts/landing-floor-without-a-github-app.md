@@ -63,7 +63,7 @@ Freshness is one comparison against the head SHA. The cited SHA is the current h
 
 **Example: the extra commit.** It is the end of the night. The agent wants to be done, which is a feeling I respect and still refuse to treat as a control. Automatic tests are green. It already reviewed version A, and it said so in chat, with the confidence of someone who has already packed their laptop. Then it pushed one more tiny change, a comment or a lock file, and the latest version is now B. From the outside, a normal merge would look fine. Chat even says it reviewed the work. Chat is not a read. The gate looks for a read pinned to **this** commit. It does not find one. It says no. It does not pretend a GitHub App approved it, and it does not ask me for a secret key.
 
-![Version A versus Version B head SHA timeline showing how a code push makes an earlier read stale](/images/posts/landing-floor-without-a-github-app-timeline.png "A read on version A does not transfer to version B. The gate compares the cited SHA against the head.")
+{{< agent-scene name="head-sha-freshness" >}}
 
 ## Who gives the final approval
 

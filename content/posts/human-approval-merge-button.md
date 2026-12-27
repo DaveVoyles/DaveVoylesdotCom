@@ -52,7 +52,7 @@ The mechanics, as they stand today:
 - **The merge is one command:** `bin/land OWNER/REPO N`. It drops the ambient login, mints a GitHub App bot token, and refuses any other identity. It re-checks draft state, secret files and mergeability, then makes one REST squash merge pinned to the head SHA. A typed REST merge is refused by the agents' settings, so `bin/land` is the only door. A scheduled `autoland` job on one of my Mac minis calls the same script every 30 seconds for eligible pull requests. A session with no bot login adds the `land` label to its ready pull request and stops; the label is a request for the landing backstop, not a permission.
 - **GitHub branch protection decides direct pushes, not an agent-side guard.** Repos on the direct-push list accept a push to `main`. Repos with merged-pull-request history get the pull-request template, and GitHub refuses the direct push.
 
-![The merge gate and the five hard stops that never enter it](/images/posts/human-approval-merge-button-gate.png "The author lands its own pull request after checks on the head SHA and a fresh read from a login that is not the author. The five hard stops never enter this path.")
+{{< agent-scene name="merge-gate-five-stops" >}}
 
 ## What is actually running
 

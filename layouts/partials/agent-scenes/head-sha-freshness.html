@@ -1,0 +1,42 @@
+<div class="st1-ba">
+  <div class="st1-ba-col st1-ba-col--bad">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--blocked">Code push &middot; Version A &rarr; B</span>
+      <b>Old read does not transfer</b>
+    </div>
+    <button type="button" class="st1-node st1-b5-hs1" data-jump="0" data-pt="hs1">
+      <b>1. Fresh read posted on Version A</b>
+      <span class="st1-sub">A trusted non-author posts <code>Fresh read: SHIP</code> citing head SHA A.</span>
+      <code class="st1-code">head &lt;sha-A&gt;</code>
+    </button>
+    <button type="button" class="st1-node st1-b5-hs2" data-jump="1" data-pt="hs2">
+      <b>2. Late code push creates Version B</b>
+      <span class="st1-sub">Compare sees code changed after A; <code>bin/land</code> exits 11 (<code>stale read</code>) and refuses to merge.</span>
+      <span class="st1-badge st1-badge--block">Exit 11 &middot; Stale</span>
+    </button>
+  </div>
+
+  <div class="st1-ba-col st1-ba-col--good">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--verified">Pinned SHA &middot; Fresh</span>
+      <b>Matches head or docs-only after A</b>
+    </div>
+    <button type="button" class="st1-node st1-b5-hs3" data-jump="2" data-pt="hs3">
+      <b>1. Docs-only push stays fresh</b>
+      <span class="st1-sub">If SHA A is an ancestor and compare shows no code file changed in between, the read still holds.</span>
+      <code class="st1-code">docs-only &rarr; fresh</code>
+    </button>
+    <button type="button" class="st1-node st1-b5-hs4" data-jump="3" data-pt="hs4">
+      <b>2. New read on B clears the gate</b>
+      <span class="st1-sub">Trusted non-author cites head SHA B; <code>bin/land</code> makes one pinned squash merge (or exits 6 &rarr; <code>land</code> label without App).</span>
+      <span class="st1-badge st1-badge--ok">Pinned merge &#10003;</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Read on Version A:</b> A trusted non-author's <code>Fresh read: SHIP</code> names one exact commit SHA.</div>
+  <div class="st1-cap" data-i="1"><b>Code push to Version B:</b> Any code change after A makes the read stale; <code>bin/land</code> exits 11 and refuses to merge.</div>
+  <div class="st1-cap" data-i="2"><b>Docs-only exception:</b> Commits after A that touch no code files keep the read fresh; compare errors or diverged heads fail closed as stale.</div>
+  <div class="st1-cap" data-i="3"><b>Fresh read on B:</b> Once a trusted non-author cites head SHA B, <code>bin/land</code> lands one squash merge pinned to B.</div>
+</div>

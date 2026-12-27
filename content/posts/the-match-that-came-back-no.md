@@ -39,7 +39,7 @@ mode is older than the retirement and is the point of this post.
 
 Nobody was clever here and nothing was hacked. An ordinary line of shell reported the status of the wrong thing. **A guard should fail closed, and "no" because it looked is a different answer from "no" because something broke.**
 
-![Two columns from one question, is the author in the list. Left, what the guard meant: Search, Found yes, Block merge. Right, what the shell reported: grep yes, printf cut off, Pipeline fail, Read as no, Merge passes.](/images/posts/the-match-that-came-back-no-d1.png)
+{{< agent-scene name="pipefail-two-answers" >}}
 
 *Same search, two answers. The guard meant "found it, block." The reader of the list was cut off, and the guard took that interruption for "no."*
 
@@ -81,7 +81,7 @@ That is how it surfaced. A test suite that tries to sneak merges past the guard 
 
 To check I was not telling myself a story, I reran the shape on a stock Linux box with a couple hundred thousand lines and the match on the first one. The piped version said "no match" on all 50 runs. Handing the searcher the same text directly said "match" on all 50. With three lines, the piped version was fine every time.
 
-![Two lanes. Break: grep exits early, printf has no reader, pipefail reports fail, the guard reads no, and the merge passes. Fix: a here-string, one status to read, Block merge, with a lint that keeps the old pattern out.](/images/posts/the-match-that-came-back-no-d2.png)
+{{< agent-scene name="herestring-vs-pipefail" >}}
 
 *The "no" came from the reader of the list, not from the search. Hand the searcher the text directly, read its own exit status, and let an automatic check keep the pipe from coming back. A here-string, `<<<`, is bash handing a command its input directly, with no second process involved.*
 
@@ -107,7 +107,7 @@ What shipped removed the SIGPIPE problem, but it never followed the rule at the 
 
 The stricter version, the one that reads all three exit statuses and blocks on status 2, was designed but never shipped before the guard was retired on 2026-11-24. That one extra branch is the rule itself: if the search never gave an answer it could stand behind, the guard says no.
 
-![Three grep exit statuses — Status 0 match, Status 1 no match, Status 2 search broke — compared across the shipped if grep -q check that folds Status 2 into allow merge and the strict fail-closed version that blocks on Status 2.](/images/posts/the-match-that-came-back-no-pipefail.png)
+{{< agent-scene name="grep-three-statuses" >}}
 
 *Three answers from a search, and two ways a check can sort them.*
 
