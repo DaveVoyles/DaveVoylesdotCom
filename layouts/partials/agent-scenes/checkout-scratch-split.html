@@ -1,0 +1,42 @@
+<div class="st1-ba">
+  <div class="st1-ba-col st1-ba-col--bad">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--blocked">Before &middot; Shared paths</span>
+      <b>Two separate collisions on one machine</b>
+    </div>
+    <button type="button" class="st1-node st1-b3-cs1" data-jump="0" data-pt="cs1">
+      <b>1. Machine-wide receipts folder</b>
+      <span class="st1-sub">Agent A passed, Agent B failed and wrote last; A's push checkpoint read B's failure and blocked A.</span>
+      <span class="st1-badge st1-badge--block">Last writer wins</span>
+    </button>
+    <button type="button" class="st1-node st1-b3-cs2" data-jump="1" data-pt="cs2">
+      <b>2. Fixed /tmp test-output filenames</b>
+      <span class="st1-sub">Concurrent CI runs wrote to <code>/tmp/harness-init-bothfail.out</code>; the second reader got the other job's output.</span>
+      <span class="st1-badge st1-badge--block">Shared /tmp collision</span>
+    </button>
+  </div>
+
+  <div class="st1-ba-col st1-ba-col--good">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--verified">After &middot; Per-checkout isolation</span>
+      <b>Each working copy owns its space</b>
+    </div>
+    <button type="button" class="st1-node st1-b3-cs3" data-jump="2" data-pt="cs3">
+      <b>1. Receipts scoped to checkout</b>
+      <span class="st1-sub">Each checkout gets its own receipts folder and names which working copy produced each receipt.</span>
+      <span class="st1-badge st1-badge--ok">Traceable receipt &#10003;</span>
+    </button>
+    <button type="button" class="st1-node st1-b3-cs4" data-jump="3" data-pt="cs4">
+      <b>2. Per-run mktemp -d scratch</b>
+      <span class="st1-sub">Tests allocate a fresh directory per run instead of sharing fixed filenames in <code>/tmp</code>.</span>
+      <code class="st1-code">mktemp -d &#10003;</code>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Before (shared receipts):</b> Two agents wrote receipts to one flat folder, so B's failure blocked A's green push.</div>
+  <div class="st1-cap" data-i="1"><b>Before (fixed /tmp):</b> Parallel CI runs overwrote the same <code>/tmp</code> output filename and read each other's text.</div>
+  <div class="st1-cap" data-i="2"><b>After (scoped receipts):</b> Every checkout writes to its own receipts folder and records which checkout produced it.</div>
+  <div class="st1-cap" data-i="3"><b>After (per-run scratch):</b> Tests use <code>mktemp -d</code> per run, eliminating parallel output collisions.</div>
+</div>

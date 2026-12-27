@@ -25,7 +25,7 @@ That's the rule I took from the first run, and it has two halves. **Triage is ad
 
 You can get this wrong in two ways. One is a comment that feels like a decision to ship. The other is a bot that posts "unknown" forever while everyone points at its activity as proof it works. Either way, people stop reading the bot.
 
-![First live run versus disabling the confidence floor: before, a 0.9 cutoff dropped 10 booleans and 2 scores so only change_kind survived as a nits verdict; after, min_confidence=0.0 and require_confidence=False keep all 13 outputs with a raw confidence column on an advisory-only surface](/images/posts/advisory-pr-triage-confidence-v2.png)
+{{< agent-scene name="triage-confidence-floor" >}}
 
 *The old flow: the cutoff eats ten booleans and both scores, and leaves a busy bot with a nearly empty triage. The fix keeps every answer and prints a raw confidence column, blank for booleans. (A "typed" answer is one with a declared category or score band.)*
 

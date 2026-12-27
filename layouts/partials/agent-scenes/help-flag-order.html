@@ -1,0 +1,42 @@
+<div class="st1-ba">
+  <div class="st1-ba-col st1-ba-col--bad">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--blocked">Before &middot; Ignored --help</span>
+      <b>Asked for directions, ran the job</b>
+    </div>
+    <button type="button" class="st1-node st1-b3-hf1" data-jump="0" data-pt="hf1">
+      <b>1. Ignores --help, opens request file</b>
+      <span class="st1-sub">The audio engine had no help guard; if a request file sat in the folder, it read the job list.</span>
+      <code class="st1-code">--help ignored</code>
+    </button>
+    <button type="button" class="st1-node st1-b3-hf2" data-jump="1" data-pt="hf2">
+      <b>2. Loads keys &amp; calls billing services</b>
+      <span class="st1-sub">Runs voice, music, and sound through paid providers from a call that only asked how it worked.</span>
+      <span class="st1-badge st1-badge--block">Paid job started</span>
+    </button>
+  </div>
+
+  <div class="st1-ba-col st1-ba-col--good">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--verified">After &middot; Guard first</span>
+      <b>Help answers before everything</b>
+    </div>
+    <button type="button" class="st1-node st1-b3-hf3" data-jump="2" data-pt="hf3">
+      <b>1. Checks help flag first</b>
+      <span class="st1-sub">Prints hard-coded <code>USAGE</code> and exits 0 before reading any request file, keys, or network.</span>
+      <code class="st1-code">USAGE &middot; exit 0 &#10003;</code>
+    </button>
+    <button type="button" class="st1-node st1-b3-hf4" data-jump="3" data-pt="hf4">
+      <b>2. Real request runs the normal job</b>
+      <span class="st1-sub">Only non-help calls proceed; tests failed on the old tool first, then passed all 61 audio tests (203 today).</span>
+      <span class="st1-badge st1-badge--ok">Normal path only &#10003;</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Before (ignored flag):</b> Without a help guard, the audio engine ignored <code>--help</code> and opened the request file in the folder.</div>
+  <div class="st1-cap" data-i="1"><b>Before (billing path):</b> It loaded credentials and started generating voice, music, and sound through paid services.</div>
+  <div class="st1-cap" data-i="2"><b>After (guard first):</b> Every tool checks the help flag first, prints <code>USAGE</code>, and exits 0 before touching files, keys, or network.</div>
+  <div class="st1-cap" data-i="3"><b>After (normal path):</b> Real jobs still run normally, backed by tests that failed on the old behavior before passing on the fix.</div>
+</div>

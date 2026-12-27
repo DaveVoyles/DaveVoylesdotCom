@@ -52,7 +52,7 @@ checkpoint that falls back to whatever is lying around will approve the
 wrong thing. After that, the paper trail the agents exist to produce stops
 being something you can believe.
 
-![Before: two separate collisions in one machine-wide receipts folder and fixed /tmp test-output filenames. After: per-checkout isolation gives each checkout its own receipts and per-run mktemp -d scratch.](/images/posts/two-agents-one-scratch-folder-split-v2.png)
+{{< agent-scene name="checkout-scratch-split" >}}
 
 *Left: two separate shared-folder collisions, one in the machine-wide
 receipts folder and another in fixed `/tmp` test-output filenames. Right:
@@ -99,7 +99,7 @@ The middle row is the trap. A product name sounds like a boundary, but
 nothing on disk enforces it. The line sits wherever the agent can really
 write.
 
-![Checkout owns every artifact class](/images/posts/per-checkout-isolation-artifact-classes.png)
+{{< agent-scene name="checkout-artifact-classes" >}}
 
 *One checkout owns every kind of file ("artifact class" in the picture):
 receipts, temp, ledger and tests, each scoped to that checkout.*
@@ -120,7 +120,7 @@ record, not a gate: it was written to note what the session did and never
 to get a vote that overrides a failed check. Its hooks are off today, so
 nothing is being noted.
 
-![Receipts follow the environment: an unbound fallback blesses the wrong leftover, while fail closed names the checkout or blocks](/images/posts/per-checkout-isolation-receipts-follow-env.png)
+{{< agent-scene name="receipts-follow-env" >}}
 
 *Left: the agent can't find its own receipt, reads an old shared folder,
 and approves the wrong leftover. Right: the receipt names checkout A, and
@@ -154,7 +154,7 @@ working copies on another machine still share the old code. Collisions
 "mysteriously" only happen on one machine, so re-sync the scheme
 everywhere parallel work can start.
 
-![Five failure modes on one glance](/images/posts/per-checkout-isolation-failure-modes.png)
+{{< agent-scene name="isolation-failure-modes" >}}
 
 *Five failure modes, each with its symptom and its fix.*
 

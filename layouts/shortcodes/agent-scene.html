@@ -36,6 +36,14 @@
   "env-i-guard-check" (dict "eyebrow" "Reproducing launchd" "title" "Full paths, guard test, env -i check, and 91.1s reading" "beats" (slice "Full paths" "Guard test" "env -i check" "91.1s reading") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
   "age-vs-freshness-filter" (dict "eyebrow" "Alert strip filter" "title" "Hide unverified rows, never old ones" "beats" (slice "Old & verified" "Old & unverified") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
   "blocked-pr-80h-fix" (dict "eyebrow" "Wrong clock vs right clock" "title" "Why an 80-hour blocked PR now stays counted" "beats" (slice "Before: updated_at" "After: last verified") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "help-flag-order" (dict "eyebrow" "Command entry order" "title" "Why --help now stops before files, keys, and billing" "beats" (slice "Ignored --help" "Paid job started" "Guard first" "Normal path") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "checkout-scratch-split" (dict "eyebrow" "Per-checkout isolation" "title" "Shared folders vs scoped receipts and mktemp -d" "beats" (slice "Shared receipts" "Fixed /tmp" "Scoped receipts" "mktemp -d") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "checkout-artifact-classes" (dict "eyebrow" "One checkout, four spaces" "title" "Every artifact class belongs to one working copy" "beats" (slice "Receipts" "Temp" "Ledger" "Tests") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "receipts-follow-env" (dict "eyebrow" "Fail closed" "title" "Unbound fallback vs checkout-bound receipts" "beats" (slice "Missing receipt" "Wrong leftover" "Named checkout" "No match -> block") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "isolation-failure-modes" (dict "eyebrow" "Five failure modes" "title" "How shared scratch comes back, and how to stop it" "beats" (slice "Shared scratch" "Helpful fallback" "Ledger as proof" "Product fence" "Half-migrated") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "two-brains-doors" (dict "eyebrow" "September 2026 role split" "title" "Direct doors to Bender and Maya, plus isolated review CI" "beats" (slice "Direct doors" "Bender (Hermes)" "Maya (OpenClaw)" "Review CI") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "triage-confidence-floor" (dict "eyebrow" "Advisory PR triage" "title" "0.9 cutoff vs keeping all 13 outputs with raw confidence" "beats" (slice "12 of 13 dropped" "Nearly empty" "Floor off" "Raw confidence") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "step-map-pr-vs-main" (dict "eyebrow" "Step map vs full run" "title" "Why PR #1650 passed green while main went red" "beats" (slice "PR #1650 green" "Main red" "step-map-gen" "Nightly + ci-full") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
 -}}
 {{- $scene := index $scenes $name -}}
 {{- if not $scene -}}{{- errorf "agent-scene: unknown name %q, at %s" $name .Position -}}{{- end -}}

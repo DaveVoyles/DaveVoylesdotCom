@@ -43,7 +43,7 @@ The smaller tools around it had their own versions of the habit. One waited arou
 
 The fix itself is almost embarrassingly simple, which is usually the sign that the problem was never technical. Each of the twelve tools now checks one thing before it does anything else: was I just asked for help? If yes, print the instructions and stop, before reading any request file, before checking any credentials, before touching the network. The usage text is hard-coded in a `USAGE` constant in each script, next to the code that reads the flags.
 
-![Two lanes through the same audio command-line tool. Before: the tool ignored --help, opened the request file, loaded provider credentials, and called the billing provider for voice, music and sound. After: the tool checks the help flag first; on --help it prints USAGE and exits 0 before opening any file, keys, or network; on a real request it runs the normal job path.](/images/posts/help-that-nearly-spent-money-order.png)
+{{< agent-scene name="help-flag-order" >}}
 
 *The help answer now comes before the request file, the credentials and the network.*
 

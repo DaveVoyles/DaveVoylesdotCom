@@ -1,0 +1,42 @@
+<div class="st1-ba">
+  <div class="st1-ba-col st1-ba-col--bad">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--blocked">Incident &middot; PR #1650</span>
+      <b>PR was green while main went red</b>
+    </div>
+    <button type="button" class="st1-node st1-b3-sm1" data-jump="0" data-pt="sm1">
+      <b>1. PR --changed read a stale step map</b>
+      <span class="st1-sub">PR #1650 wired 2 library files into <code>test-feed-front</code>; its stale row missed them, and library PRs skip <code>run-step-selftest-d</code>.</span>
+      <span class="st1-badge st1-badge--ok">PR green &middot; merged</span>
+    </button>
+    <button type="button" class="st1-node st1-b3-sm2" data-jump="1" data-pt="sm2">
+      <b>2. Full run on main caught the gap</b>
+      <span class="st1-sub">The default branch ran every step; <code>run-step-selftest-d</code> flagged the stale row and paused pushes for the project.</span>
+      <span class="st1-badge st1-badge--block">Main red &middot; pushes paused</span>
+    </button>
+  </div>
+
+  <div class="st1-ba-col st1-ba-col--good">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--verified">Fix &amp; Dec 16 split</span>
+      <b>Regenerate map + scheduled full suite</b>
+    </div>
+    <button type="button" class="st1-node st1-b3-sm3" data-jump="2" data-pt="sm3">
+      <b>1. Regenerate row &amp; name failing case</b>
+      <span class="st1-sub"><code>step-map-gen</code> rebuilt <code>test-feed-front</code> from code, and failing self-tests now print their own case name.</span>
+      <code class="st1-code">step-map-gen &#10003;</code>
+    </button>
+    <button type="button" class="st1-node st1-b3-sm4" data-jump="3" data-pt="sm4">
+      <b>2. Full suite on nightly &amp; ci-full</b>
+      <span class="st1-sub">Since Dec 16, pushes run diff-selected steps; the full suite runs nightly (4:17 AM ET) and on <code>ci-full</code> PRs.</span>
+      <span class="st1-badge st1-badge--ok">Nightly + ci-full &#10003;</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>PR #1650 (green):</b> Both <code>test-feed-front</code> and <code>run-step-selftest-d</code> were skipped by the stale map, so the PR merged green.</div>
+  <div class="st1-cap" data-i="1"><b>Main (red):</b> The full run on the default branch ran <code>run-step-selftest-d</code>, caught the stale row, and paused pushes.</div>
+  <div class="st1-cap" data-i="2"><b>Map repair:</b> Regenerating the row with <code>step-map-gen</code> restored selection, and self-test failures now annotate their case name.</div>
+  <div class="st1-cap" data-i="3"><b>Dec 16 split:</b> Diff-selected runs keep pushes fast while a 4:17 AM ET nightly and <code>ci-full</code> label carry the full suite.</div>
+</div>
