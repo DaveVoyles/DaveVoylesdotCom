@@ -1,0 +1,9 @@
+{{- /* The five steps every agent runs, with a marker going round them. */ -}}
+<svg viewBox="0 0 280 170" focusable="false">
+  <circle class="d-ring" cx="140" cy="87" r="56"/>
+  <path class="d-check d-check--ink" d="M129 88a12 12 0 1 1 4 9M129 88l-5-4M129 88l5-4"/>
+  <g class="d-orbit"><circle class="d-glow" cx="140" cy="31" r="17"/></g>
+  {{- range $i, $p := slice (slice 140 31 "Read" 140 10 "middle") (slice 193 70 "Decide" 210 74 "start") (slice 173 132 "Act" 188 147 "start") (slice 107 132 "Look" 92 147 "end") (slice 87 70 "Report" 70 74 "end") }}
+  <g class="d-step d-step-{{ add $i 1 }}"><circle class="d-node" cx="{{ index $p 0 }}" cy="{{ index $p 1 }}" r="10"/><text class="d-label" style="text-anchor:{{ index $p 5 }}" x="{{ index $p 3 }}" y="{{ index $p 4 }}">{{ index $p 2 }}</text></g>
+  {{- end }}
+</svg>

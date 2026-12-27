@@ -1,0 +1,18 @@
+{{- /* A folder that is only read, and the report that comes out of it. */ -}}
+<svg viewBox="0 0 280 170" focusable="false">
+  <path class="d-tab" d="M16 42a8 8 0 0 1 8-8h32l12 12h48a8 8 0 0 1 8 8v70a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8z"/>
+  <rect class="d-card" x="30" y="56" width="42" height="54" rx="4"/><path class="d-ink" d="M38 68h26M38 78h20M38 88h26"/>
+  <rect class="d-card" x="62" y="64" width="42" height="54" rx="4"/><path class="d-ink" d="M70 76h26M70 86h20M70 96h26"/>
+  <g class="d-lens"><circle class="d-glass" cx="50" cy="84" r="17"/><path class="d-ink d-handle" d="M62 96l13 13"/></g>
+  <text class="d-label" x="70" y="156">Read only</text>
+  <path class="d-route" d="M134 88h24M152 82l7 6-7 6"/>
+  <g class="d-report">
+    <rect class="d-card" x="174" y="20" width="92" height="118" rx="8"/>
+    <rect class="d-band" x="186" y="32" width="46" height="8" rx="4"/>
+    {{- range $i, $y := slice 58 82 106 }}
+    <path class="d-ink d-row d-row-{{ add $i 1 }}" d="M204 {{ $y }}h48"/>
+    <path class="d-check d-check--stop d-row d-row-{{ add $i 1 }}" d="M186 {{ $y }}l4 4 7-8"/>
+    {{- end }}
+  </g>
+  <text class="d-label" x="220" y="156">Report</text>
+</svg>

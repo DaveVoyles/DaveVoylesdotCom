@@ -1,0 +1,13 @@
+{{- /* Words on one side, work on the other: the guide's one test. */ -}}
+<svg viewBox="0 0 280 170" focusable="false">
+  <path class="d-card" d="M18 28h92a10 10 0 0 1 10 10v46a10 10 0 0 1-10 10H56l-20 18v-18H18A10 10 0 0 1 8 84V38a10 10 0 0 1 10-10z"/>
+  <path class="d-type d-type-1" d="M26 46h74"/><path class="d-type d-type-2" d="M26 61h60"/><path class="d-type d-type-3" d="M26 76h68"/>
+  <text class="d-label" x="64" y="146">Words</text>
+  <path class="d-split" d="M140 20v134"/>
+  <rect class="d-tray" x="162" y="22" width="108" height="104" rx="10"/>
+  {{- range $i, $y := slice 32 62 92 }}
+  <g class="d-mail d-mail-{{ add $i 1 }}"><rect class="d-card" x="172" y="{{ $y }}" width="88" height="24" rx="5"/><path class="d-ink" d="M180 {{ add $y 8 }}h34M180 {{ add $y 16 }}h50"/></g>
+  <g class="d-tick d-tick-{{ add $i 1 }}"><circle class="d-dot" cx="258" cy="{{ add $y 2 }}" r="10"/><path class="d-check" d="M253 {{ add $y 2 }}l4 4 7-8"/></g>
+  {{- end }}
+  <text class="d-label" x="216" y="146">Work</text>
+</svg>

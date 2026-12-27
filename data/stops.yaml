@@ -3,6 +3,18 @@
 - id: meet
   name: Meet
   subtitle: What an agent is, and a safe first job
+  # Optional: the "What you will leave with" row on the stop's page. Wording
+  # comes from the guide; art names layouts/partials/stop-art/<art>.html.
+  leave:
+    - art: test
+      title: The one test
+      text: "Did it take an action in the world, or did it only produce words? That is what tells an agent from a chatbot."
+    - art: loop
+      title: The loop every agent runs
+      text: "Read, decide, act, look, report. It repeats until the job is done, then it reports."
+    - art: job
+      title: One safe first job
+      text: "Ask for a one-page summary of a messy folder: what is in it and what looks out of date. Where your tool allows it, give read-only access, then check the report."
 - id: brief
   name: Brief
   subtitle: The instruction file that stops it guessing
