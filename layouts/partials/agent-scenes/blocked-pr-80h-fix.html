@@ -1,0 +1,30 @@
+<div class="st1-ba">
+  <div class="st1-ba-col st1-ba-col--bad">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--blocked">Before · Wrong clock</span>
+      <b>Checked last updated (80h ago)</b>
+    </div>
+    <button type="button" class="st1-node st1-b2-pr1" data-jump="0" data-pt="pr1">
+      <b>Blocked PR aged past 72h</b>
+      <span class="st1-sub">Rule looked at <code>updated_at</code> instead of last refresh; live blocked PR turned gray and dropped from count.</span>
+      <span class="st1-badge st1-badge--block">Hidden · count = 0</span>
+    </button>
+  </div>
+
+  <div class="st1-ba-col st1-ba-col--good">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--verified">After · Freshness clock</span>
+      <b>Checked last verified (&lt; 1m ago)</b>
+    </div>
+    <button type="button" class="st1-node st1-b2-pr2" data-jump="1" data-pt="pr2">
+      <b>Same 80h PR stays red &amp; counted</b>
+      <span class="st1-sub">Page rebuilt the open PR list a minute ago, so the blocked PR stays visible until a person acts on it.</span>
+      <span class="st1-badge st1-badge--ok">Visible · count = 1 &#10003;</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Before (wrong clock):</b> Measuring age from <code>updated_at</code> hid a live blocked PR after 72 hours, dropping it off the strip.</div>
+  <div class="st1-cap" data-i="1"><b>After (freshness clock):</b> Measuring from the last successful refresh keeps the 80-hour blocked PR red and counted.</div>
+</div>

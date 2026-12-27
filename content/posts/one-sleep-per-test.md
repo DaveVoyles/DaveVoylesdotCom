@@ -90,7 +90,7 @@ a parent of 1. A one-test file with a 30-second timeout was enough to
 reproduce it: after bats exits, a `sleep 30` is still there, and its
 parent is 1. I've only seen this on my own Macs.
 
-![Every normal test left a 10-minute sleep behind: after the test and its watchdog subshell exit, sleep 600 survives with parent 1, lifting one run from 475 to about 2,270 processes and hitting the 2,666 limit when a second run starts six minutes later](/images/posts/one-sleep-per-test-sleeps-v2.png)
+{{< agent-scene name="bats-sleep-leak" >}}
 
 *The test and its watchdog both ended. The sleep inside the watchdog
 didn't.*
@@ -164,7 +164,7 @@ touch the root folder, the temp folder and the live checkout that runs my
 home services, and it re-reads each process just before stopping it, in
 case the id now belongs to something else.
 
-![One shared concurrency queue across branches, plus a reaper scoped to the job workspace that stops about 1,800 leftover sleeps per run while refusing system folders and the live checkout](/images/posts/one-sleep-per-test-reaper-v2.png)
+{{< agent-scene name="ci-queue-and-reaper" >}}
 
 *One shared queue keeps runs from overlapping, and a workspace-scoped reaper clears the leftover sleeps.*
 

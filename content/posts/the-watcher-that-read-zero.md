@@ -35,7 +35,7 @@ didn't look like a failure at all.
 **A background job that can't take a measurement has to say so, not
 report zero.**
 
-![Missing /usr/sbin on the launchd plist PATH turned 49 seconds of real idle time into idle_seconds=0.0 while exiting cleanly](/images/posts/the-watcher-that-read-zero-path-v2.png)
+{{< agent-scene name="launchd-path-zero" >}}
 
 *The third attempt didn't crash. It reported zero idle time while the
 laptop had really been idle for 49 seconds.*
@@ -123,7 +123,7 @@ breaks right there in front of you, not at 2 AM. When I ran the fixed
 watcher that way on the laptop, it reported 91.1 seconds of idle instead
 of zero.
 
-![Full tool paths, plus an env -i check against the plist PATH and a bare-name guard test, returning a real 91.1-second idle reading](/images/posts/the-watcher-that-read-zero-guard-v2.png)
+{{< agent-scene name="env-i-guard-check" >}}
 
 *Four checks in order. The last one is a real reading: 91.1 seconds of
 idle instead of zero.*

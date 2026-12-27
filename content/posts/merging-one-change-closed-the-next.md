@@ -23,7 +23,7 @@ The setup is a stack of pull requests. I like small changes, because I can follo
 
 **Before it merges anything, the tool should move every waiting change off the one being merged, and refuse to merge if it can't.**
 
-![The observed path merges A, removes its head, and closes B. The revised path checks mergeability, retargets B to the default branch before merging, then merges and deletes A's head while B remains open.](/images/posts/landing-closed-the-next-pr-d1-incident-vs-revised-final.png)
+{{< agent-scene name="stacked-pr-paths" >}}
 
 *A and B stand in for two changes in a chain. The left path is what happened to us. The right path is the new order: check, move the waiting change to the main line, then merge and clean up. "Retargeting" in the picture means changing what a pull request is built on.*
 
@@ -53,7 +53,7 @@ Only then does it look for open changes built on this one and move each of them 
 | Merge and cleanup | Merge, delete the branch | Same, but only after the checks and moves succeed; since Nov 24 the branch delete is GitHub's setting, not a call the tool makes |
 | The next change | Closed in our incident | Stays open for review |
 
-![Check mergeability and retarget stacked PRs before merging: exit 8 stops on conflict or UNKNOWN, retarget failure refuses the merge, and GitHub's delete_branch_on_merge removes the head branch after merge.](/images/posts/merging-one-change-closed-the-next-retarget-v2.png)
+{{< agent-scene name="retarget-merge-flow" >}}
 
 *The flow in order. The tool stops with exit code 8 on a conflict or an answer that stays undecided (UNKNOWN). A waiting change that can't be moved also refuses the merge. Only a clean run reaches the merge, and GitHub's `delete_branch_on_merge` setting removes the head branch afterward.*
 

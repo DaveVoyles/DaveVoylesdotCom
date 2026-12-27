@@ -1,0 +1,41 @@
+<div class="st1-ba">
+  <div class="st1-ba-col st1-ba-col--bad">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--blocked">Observed path</span>
+      <b>Merge A, delete head, B closes</b>
+    </div>
+    <button type="button" class="st1-node st1-b2-sp1" data-jump="0" data-pt="sp1">
+      <b>1. Merge A &amp; delete A's branch</b>
+      <span class="st1-sub">Tool merged A and deleted its head branch while B still pointed at A.</span>
+    </button>
+    <button type="button" class="st1-node st1-b2-sp2" data-jump="1" data-pt="sp2">
+      <b>2. Waiting PR B closes</b>
+      <span class="st1-sub">Base branch disappeared before retargeting; B closed even though merge log looked happy.</span>
+      <span class="st1-badge st1-badge--block">PR B closed</span>
+    </button>
+  </div>
+
+  <div class="st1-ba-col st1-ba-col--good">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--verified">Revised path</span>
+      <b>Check, retarget B first, then merge</b>
+    </div>
+    <button type="button" class="st1-node st1-b2-sp3" data-jump="2" data-pt="sp3">
+      <b>1. Check mergeability &amp; retarget B</b>
+      <span class="st1-sub">Asks GitHub first, then PATCHes waiting PR B onto <code>main</code> before touching A.</span>
+      <code class="st1-code">base: A &rarr; main</code>
+    </button>
+    <button type="button" class="st1-node st1-b2-sp4" data-jump="3" data-pt="sp4">
+      <b>2. Merge A &amp; keep B open</b>
+      <span class="st1-sub">GitHub's <code>delete_branch_on_merge</code> removes A's head while B stays open for review.</span>
+      <span class="st1-badge st1-badge--ok">PR B stays open &#10003;</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Observed (merge &amp; delete):</b> Merging A and removing its head branch left waiting PR B pointing at a deleted base.</div>
+  <div class="st1-cap" data-i="1"><b>Observed (B closed):</b> PR B closed automatically while the merge log reported success on A.</div>
+  <div class="st1-cap" data-i="2"><b>Revised (retarget first):</b> Before merging A, the tool checks mergeability and moves every waiting PR onto <code>main</code>.</div>
+  <div class="st1-cap" data-i="3"><b>Revised (B stays open):</b> Only after retargeting succeeds does A merge, leaving B open and clean for review.</div>
+</div>

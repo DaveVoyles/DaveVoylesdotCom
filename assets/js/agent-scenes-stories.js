@@ -17,7 +17,17 @@ const HOLDS = {
   'shared-vault-topology': [2400, 2400, 2800, 2800],
   'github-quota-split': [2200, 2600, 2200, 2400, 2800],
   'lander-before-after': [2400, 2600, 2600, 2800],
-  'mkdir-lock-states': [2600, 2600, 2600]
+  'mkdir-lock-states': [2600, 2600, 2600],
+  'stacked-pr-paths': [2400, 2600, 2600, 2800],
+  'retarget-merge-flow': [2600, 2600, 2600],
+  'bats-sleep-leak': [2600, 2600, 2600],
+  'ci-queue-and-reaper': [2400, 2600, 2600],
+  'render-three-outcomes': [2400, 2600, 2600],
+  'apad-deadline-fix': [2400, 2600, 2600, 2800],
+  'launchd-path-zero': [2400, 2600, 2800],
+  'env-i-guard-check': [2400, 2600, 2600],
+  'age-vs-freshness-filter': [2600, 2600],
+  'blocked-pr-80h-fix': [2600, 2800]
 };
 
 function initScene(fig) {
@@ -123,6 +133,29 @@ function initScene(fig) {
       if (lock && target) {
         beam(lock.cx, lock.y + lock.h, target.cx, target.y, colors[beat], clock, 3, 0);
       }
+    } else if (name === 'stacked-pr-paths' || name === 'apad-deadline-fix') {
+      const pfx = name === 'stacked-pr-paths' ? 'sp' : 'ap';
+      const a = pt(pfx + '1'), b = pt(pfx + '2'), c = pt(pfx + '3'), d = pt(pfx + '4');
+      if (a && b && beat <= 1) beam(a.cx, a.y + a.h, b.cx, b.y, col('blocked'), clock, 3, 0);
+      if (c && d && beat >= 2) beam(c.cx, c.y + c.h, d.cx, d.y, col('verified'), clock, 3, 0);
+    } else if (name === 'retarget-merge-flow' || name === 'bats-sleep-leak' || name === 'render-three-outcomes' || name === 'env-i-guard-check') {
+      const map = {
+        'retarget-merge-flow': ['rt0', ['rt1', 'rt2', 'rt3'], ['blocked', 'review', 'verified']],
+        'bats-sleep-leak': ['sl0', ['sl1', 'sl2', 'sl3'], ['review', 'infra', 'blocked']],
+        'render-three-outcomes': ['rn0', ['rn1', 'rn2', 'rn3'], ['verified', 'review', 'blocked']],
+        'env-i-guard-check': ['eg0', ['eg1', 'eg2', 'eg3'], ['verified', 'review', 'verified']]
+      }[name];
+      const src = pt(map[0]), dst = pt(map[1][beat]);
+      if (src && dst) beam(src.cx, src.y + src.h, dst.cx, dst.y, col(map[2][beat]), clock, 3, 0);
+    } else if (name === 'ci-queue-and-reaper') {
+      const a = pt('rq1'), b = pt('rq2');
+      if (a && b && beat <= 1) beam(a.x + a.w, a.cy, b.x, b.cy, col('verified'), clock, 3, 0);
+    } else if (name === 'launchd-path-zero') {
+      const a = pt('lp2'), b = pt('lp3');
+      if (a && b && beat >= 1) beam(a.cx, a.y + a.h, b.cx, b.y, col('blocked'), clock, 3, 0);
+    } else if (name === 'age-vs-freshness-filter') {
+      const src = pt('af0'), dst = pt(beat === 0 ? 'af1' : 'af2');
+      if (src && dst) beam(src.cx, src.y + src.h, dst.cx, dst.y, col(beat === 0 ? 'verified' : 'review'), clock, 3, 0);
     }
     ctx.globalAlpha = 1;
   }

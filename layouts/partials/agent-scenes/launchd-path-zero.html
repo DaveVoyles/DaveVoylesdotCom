@@ -1,0 +1,35 @@
+<div class="st1-ba">
+  <div class="st1-ba-col st1-ba-col--good">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--verified">In terminal</span>
+      <b>/usr/sbin is on PATH</b>
+    </div>
+    <button type="button" class="st1-node st1-b2-lp1" data-jump="0" data-pt="lp1">
+      <b>Finds ioreg in /usr/sbin</b>
+      <span class="st1-sub">Interactive shell PATH includes <code>/usr/sbin</code>, so the watcher reads real idle time.</span>
+      <code class="st1-code">idle_seconds = 49.0</code>
+    </button>
+  </div>
+
+  <div class="st1-ba-col st1-ba-col--bad">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--blocked">Under launchd</span>
+      <b>Plist PATH omits /usr/sbin</b>
+    </div>
+    <button type="button" class="st1-node st1-b2-lp2" data-jump="1" data-pt="lp2">
+      <b>1. ioreg lookup fails quietly</b>
+      <span class="st1-sub">launchd only passes the plist's short PATH; <code>ioreg</code> is not found and returns unknown.</span>
+    </button>
+    <button type="button" class="st1-node st1-b2-lp3" data-jump="2" data-pt="lp3">
+      <b>2. Safe default reports 0.0 &amp; exits 0</b>
+      <span class="st1-sub">Fallback fills <code>idle_seconds=0.0</code>, so the watcher thinks you never left and never starts runners.</span>
+      <span class="st1-badge st1-badge--block">Silent zero · exit 0</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>In terminal:</b> Your interactive shell PATH includes <code>/usr/sbin</code>, so <code>ioreg</code> returns the real 49s idle reading.</div>
+  <div class="st1-cap" data-i="1"><b>Under launchd (missing PATH):</b> The plist PATH left out <code>/usr/sbin</code>, so the bare <code>ioreg</code> call could not find the tool.</div>
+  <div class="st1-cap" data-i="2"><b>Silent zero:</b> The "unknown" fallback filled in 0.0 seconds and exited cleanly, hiding the broken measurement.</div>
+</div>

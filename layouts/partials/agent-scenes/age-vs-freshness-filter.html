@@ -1,0 +1,26 @@
+<div class="st1-lock">
+  <div class="st1-lock-entry" data-pt="af0">
+    <span class="st1-role st1-role--infra">Dashboard strip filter</span>
+    <b>Two old rows enter the filter (&gt; 72 hours old)</b>
+    <span class="st1-sub">Age tells you when something started, not whether it is finished. Freshness decides.</span>
+  </div>
+
+  <div class="st1-lock-branches">
+    <button type="button" class="st1-node st1-b2-af1" data-jump="0" data-pt="af1">
+      <span class="st1-badge st1-badge--ok">Verified just now</span>
+      <b>Old, re-checked &rarr; still counts</b>
+      <span class="st1-sub">The dashboard re-read this live row within the last minute, so it stays active and counted regardless of age.</span>
+    </button>
+
+    <button type="button" class="st1-node st1-b2-af2" data-jump="1" data-pt="af2">
+      <span class="st1-badge st1-badge--warn">Stale copy</span>
+      <b>Old, could not refresh &rarr; muted</b>
+      <span class="st1-sub">Left over from a failed refresh; sorted below live rows with an explicit note to re-check before acting.</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Old and verified:</b> Because the page just checked this row, it stays loud and counted no matter how old it is.</div>
+  <div class="st1-cap" data-i="1"><b>Old and unverified:</b> Only rows the page could not refresh go quiet, labeled with a note to re-check before acting.</div>
+</div>

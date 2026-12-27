@@ -25,7 +25,7 @@ The three items were two alarms and one pull request. An **alarm**, in my setup,
 
 My agents fixed the mistake within a couple of hours, but I think it's one of the most common ones in any alert system, so here's the rule I'd write down: **how old something is tells you when you last looked at it, not whether it's finished. Hide a row because you couldn't check it, never because it's old.**
 
-![Two old rows enter a filter. Old and re-checked just now: still counts. Old and not re-checked: muted with a note to re-check before acting.](/images/posts/old-is-not-done-d1.gif)
+{{< agent-scene name="age-vs-freshness-filter" >}}
 
 *Where the fix ended up: old and verified still counts, old and unverified goes quiet with a note.*
 
@@ -45,7 +45,7 @@ My reviewer agent's review arrived after the automation had already merged the c
 
 That's close to the worst case for a strip whose whole job is to say "this needs you." A blocked change that has sat for days needs action *because* it has sat, and the rule hid it for exactly that reason.
 
-![Before: a blocked pull request last updated 80 hours ago goes gray and is not counted. After: the same row stays red and counts, because it was re-checked within the last minute.](/images/posts/old-is-not-done-d2.gif)
+{{< agent-scene name="blocked-pr-80h-fix" >}}
 
 *Same row, same age. Whether it counts should depend only on whether the data is fresh.*
 

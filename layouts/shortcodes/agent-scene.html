@@ -26,6 +26,16 @@
   "github-quota-split" (dict "eyebrow" "Two GitHub rate-limit buckets" "title" "How jobs split across GraphQL and REST" "beats" (slice "Board scan & status" "800-pt floor" "CI guard" "REST review checker" "REST merge") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
   "lander-before-after" (dict "eyebrow" "Before and after" "title" "Why the lander stopped blaming your code" "beats" (slice "Before: GraphQL" "Before: False red" "After: REST + 20m" "After: Pinned PUT") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
   "mkdir-lock-states" (dict "eyebrow" "Three lock states" "title" "How a mkdir lock with a PID file decides" "beats" (slice "Live holder" "Dead holder" "Missing PID") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "stacked-pr-paths" (dict "eyebrow" "Stacked pull requests" "title" "Observed path vs retargeting B first" "beats" (slice "Merge & delete A" "B closes" "Retarget B to main" "B stays open") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "retarget-merge-flow" (dict "eyebrow" "Ordered merge gate" "title" "Check mergeability, retarget, then merge" "beats" (slice "Conflict / UNKNOWN" "Retarget waiting PRs" "Merge & clean") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "bats-sleep-leak" (dict "eyebrow" "Process table exhaustion" "title" "How one timeout left 1,800 sleeps behind" "beats" (slice "Orphaned sleep 600" "Run 1 spike" "Run 2 hits 2,666") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "ci-queue-and-reaper" (dict "eyebrow" "Self-hosted runner fix" "title" "One shared queue plus a workspace reaper" "beats" (slice "Shared queue" "Workspace reaper" "Protected paths") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "render-three-outcomes" (dict "eyebrow" "Outside tool calls" "title" "Three ways a video render can end" "beats" (slice "Finished cleanly" "Stopped at deadline" "Old silent hang") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "apad-deadline-fix" (dict "eyebrow" "Audio filter & wrapper" "title" "Bounding apad and adding a 15-minute deadline" "beats" (slice "Unbounded apad" "4% silent stall" "whole_dur=T" "0 / 150 stalls") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "launchd-path-zero" (dict "eyebrow" "Environment drift" "title" "How a missing PATH entry turned 49s idle into 0.0" "beats" (slice "In terminal (49s)" "launchd misses ioreg" "Silent zero") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "env-i-guard-check" (dict "eyebrow" "Reproducing launchd" "title" "Full paths, env -i check, and bare-name guard" "beats" (slice "Full tool paths" "env -i & guard test" "91.1s reading") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "age-vs-freshness-filter" (dict "eyebrow" "Alert strip filter" "title" "Hide unverified rows, never old ones" "beats" (slice "Old & verified" "Old & unverified") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "blocked-pr-80h-fix" (dict "eyebrow" "Wrong clock vs right clock" "title" "Why an 80-hour blocked PR now stays counted" "beats" (slice "Before: updated_at" "After: last verified") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
 -}}
 {{- $scene := index $scenes $name -}}
 {{- if not $scene -}}{{- errorf "agent-scene: unknown name %q, at %s" $name .Position -}}{{- end -}}
