@@ -1,0 +1,25 @@
+<div class="st1-lock">
+  <div class="st1-lock-entry" data-pt="hl0">
+    <span class="st1-role st1-role--review">Lock swap check</span>
+    <b>Turn the key before swapping the lock</b>
+    <span class="st1-sub">A guard script that arrives readable on disk can still be hollow or match the wrong folder.</span>
+  </div>
+
+  <div class="st1-lock-branches">
+    <button type="button" class="st1-node st1-b4-hl1" data-jump="0" data-pt="hl1">
+      <span class="st1-badge st1-badge--block">Hollow copy</span>
+      <b>Looks installed, never tested</b>
+      <span class="st1-sub">Old install copied readable files onto every machine and counted presence as success.</span>
+    </button>
+    <button type="button" class="st1-node st1-b4-hl2" data-jump="1" data-pt="hl2">
+      <span class="st1-badge st1-badge--ok">Proved copy &#10003;</span>
+      <b>Exit code from --self-test decides</b>
+      <span class="st1-sub">Where a hook defines <code>--self-test</code> (5 of 46 today), its exit code decides promotion, never a confident summary.</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Hollow copy:</b> A hook can look right in the repo and arrive readable while quietly letting every action through.</div>
+  <div class="st1-cap" data-i="1"><b>Proved copy:</b> Where a hook defines <code>--self-test</code> (5 of 46 today), turning the key decides promotion by exit code.</div>
+</div>

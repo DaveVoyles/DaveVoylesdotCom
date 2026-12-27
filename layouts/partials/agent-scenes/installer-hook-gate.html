@@ -1,0 +1,31 @@
+<div class="st1-lock">
+  <div class="st1-lock-entry" data-pt="ih0">
+    <span class="st1-role st1-role--infra">install_hooks.py</span>
+    <b>46 script hooks staged from hooks/manifest.json</b>
+    <span class="st1-sub">Every hook in the manifest is staged first before anything replaces the running floor.</span>
+  </div>
+
+  <div class="st1-lock-branches">
+    <button type="button" class="st1-node st1-b4-ih1" data-jump="0" data-pt="ih1">
+      <span class="st1-badge st1-badge--infra">Unchanged</span>
+      <b>Identical copy skipped</b>
+      <span class="st1-sub">Any staged hook identical to the installed copy is skipped without rewriting disk.</span>
+    </button>
+    <button type="button" class="st1-node st1-b4-ih2" data-jump="1" data-pt="ih2">
+      <span class="st1-badge st1-badge--ok">5 of 46 &middot; --self-test</span>
+      <b>Pass promotes &middot; Fail keeps old</b>
+      <span class="st1-sub">Passed promotes to the floor; failed or timed out refuses the whole install and keeps the previous good copy.</span>
+    </button>
+    <button type="button" class="st1-node st1-b4-ih3" data-jump="2" data-pt="ih3">
+      <span class="st1-badge st1-badge--warn">41 of 46 &middot; No self-test</span>
+      <b>Installs with UNVERIFIED notice</b>
+      <span class="st1-sub">Installed with <code>UNVERIFIED (not a failure)</code>; closing this gap is the next step.</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Unchanged hooks:</b> Artifacts identical to what is already on disk are skipped.</div>
+  <div class="st1-cap" data-i="1"><b>5 of 46 with --self-test:</b> A passing exit code promotes the hook; a failure or timeout refuses the install and keeps the previous good copy.</div>
+  <div class="st1-cap" data-i="2"><b>41 of 46 without self-test:</b> Currently install with an <code>UNVERIFIED (not a failure)</code> notice until missing self-tests also refuse install.</div>
+</div>

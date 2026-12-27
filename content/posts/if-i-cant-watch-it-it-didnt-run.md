@@ -32,7 +32,7 @@ The correction went in afterward. The feature that lets me watch from my phone h
 
 I'm handing more of my coding work down a chain of agents, and the trust in that chain rests on one rule: **every run either has a window I can open or leaves proof behind, and a run with neither counts as not run.**
 
-![Four hops between Dave and the code: Rex on Muse, orchestrator on the Pro, and sub-agents, with Hermex verified, Claude Remote app blocked at launch on Sunday, and Ask Rex for cloud runs](/images/posts/if-i-cant-watch-it-it-didnt-run-fig1-chain.png)
+{{< agent-scene name="watch-chain-hops" >}}
 
 *Four hops between me and the code, and two surfaces that can show a session. On Sunday the Claude Remote edge was closed.*
 
@@ -65,7 +65,7 @@ Hermes taught me this part before Claude did. Bender launches every job with `--
 
 `-c` resumes a session by name, so a new one needs `--create-if-missing` alongside it. Same job, same pull request either way. The flags only decide whether I get to watch, and what the run is called when I look for it.
 
-![One flag keeps a run visible in Hermex and the other gives it a searchable name: without --source a non-TTY run is tagged oneshot and hidden; with --source cli and -c plus --create-if-missing it is listed](/images/posts/if-i-cant-watch-it-it-didnt-run-flags.png)
+{{< agent-scene name="hermex-visibility-flags" >}}
 
 *Same job, same pull request. `--source` keeps the run visible in Hermex; `-c` gives it a name.*
 

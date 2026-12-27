@@ -1,0 +1,37 @@
+<div class="st1-lock">
+  <div class="st1-lock-entry" data-pt="gc0">
+    <span class="st1-role st1-role--blocked">Fail-closed gates</span>
+    <b>Four pairings the OS will not check for you</b>
+    <span class="st1-sub">A missing or unverifiable input stops the run and names the broken phase instead of printing green.</span>
+  </div>
+
+  <div class="st1-lock-branches">
+    <button type="button" class="st1-node st1-b4-gc1" data-jump="0" data-pt="gc1">
+      <span class="st1-badge st1-badge--block">1 &middot; Bind helper</span>
+      <b>Reject bind-all listeners</b>
+      <span class="st1-sub">One shared helper plus fixtures that test dangerous listen spellings, not only localhost.</span>
+    </button>
+    <button type="button" class="st1-node st1-b4-gc2" data-jump="1" data-pt="gc2">
+      <span class="st1-badge st1-badge--warn">2 &middot; Runner allowlist</span>
+      <b>Verify online runner labels</b>
+      <span class="st1-sub">Map workflow labels to registered online runners; skip loudly when unverified instead of expiring queued.</span>
+    </button>
+    <button type="button" class="st1-node st1-b4-gc3" data-jump="2" data-pt="gc3">
+      <span class="st1-badge st1-badge--warn">3 &middot; Plist path check</span>
+      <b>Audit LaunchAgent targets</b>
+      <span class="st1-sub">Enumerate plist <code>ProgramArguments</code>; fail on deleted checkouts or worktree-rooted paths.</span>
+    </button>
+    <button type="button" class="st1-node st1-b4-gc4" data-jump="3" data-pt="gc4">
+      <span class="st1-badge st1-badge--block">4 &middot; Preflight</span>
+      <b>Block missing-as-pass closeout</b>
+      <span class="st1-sub">Missing or failing preflight blocks push unless WIP is explicit; zero checks is never <code>PASS (0/2)</code>.</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Bind helper:</b> Rejects bind-all listen spellings on purpose instead of only testing localhost.</div>
+  <div class="st1-cap" data-i="1"><b>Runner allowlist:</b> Checks every workflow label against online registered runners so jobs do not sit queued until they expire.</div>
+  <div class="st1-cap" data-i="2"><b>Plist path check:</b> Catches LaunchAgents aimed at deleted checkouts or worktree roots that the OS never flags on its own.</div>
+  <div class="st1-cap" data-i="3"><b>Preflight gate:</b> Treats a missing preflight as blocked and bans printing PASS when zero checks ran.</div>
+</div>

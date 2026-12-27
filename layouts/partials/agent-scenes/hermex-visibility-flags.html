@@ -1,0 +1,42 @@
+<div class="st1-ba">
+  <div class="st1-ba-col st1-ba-col--bad">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--blocked">No --source &middot; Hidden</span>
+      <b>Tagged oneshot without a terminal</b>
+    </div>
+    <button type="button" class="st1-node st1-b4-hv1" data-jump="0" data-pt="hv1">
+      <b>1. Non-TTY run tagged oneshot</b>
+      <span class="st1-sub">Without <code>--source</code>, a run with no terminal (or with <code>--oneshot</code> / <code>-Q</code>) gets tagged <code>oneshot</code>.</span>
+      <code class="st1-code">hermes chat -q "file the note"</code>
+    </button>
+    <button type="button" class="st1-node st1-b4-hv2" data-jump="1" data-pt="hv2">
+      <b>2. Hidden in Hermex</b>
+      <span class="st1-sub">Same machine, work, and pull request at the end, but invisible in Hermex while it runs.</span>
+      <span class="st1-badge st1-badge--block">Hidden in Hermex</span>
+    </button>
+  </div>
+
+  <div class="st1-ba-col st1-ba-col--good">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--verified">--source + -c &middot; Listed</span>
+      <b>Visible and searchable by name</b>
+    </div>
+    <button type="button" class="st1-node st1-b4-hv3" data-jump="2" data-pt="hv3">
+      <b>1. Source label + session title</b>
+      <span class="st1-sub"><code>--source cli</code> keeps it out of <code>oneshot</code>; <code>-c</code> names it and <code>--create-if-missing</code> starts a new session.</span>
+      <code class="st1-code">--source cli -c "Bender: repo#12"</code>
+    </button>
+    <button type="button" class="st1-node st1-b4-hv4" data-jump="3" data-pt="hv4">
+      <b>2. Listed in Hermex automatically</b>
+      <span class="st1-sub">Verified Nov 12; Bender's launcher now sets both flags on every job so nobody has to remember them.</span>
+      <span class="st1-badge st1-badge--ok">Listed in Hermex &#10003;</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>No source flag:</b> A non-TTY run (or <code>--oneshot</code> / <code>-Q</code>) without <code>--source</code> is tagged <code>oneshot</code>.</div>
+  <div class="st1-cap" data-i="1"><b>Hidden run:</b> Hermex hides <code>oneshot</code> sessions, even though the machine and pull request are identical.</div>
+  <div class="st1-cap" data-i="2"><b>Source and title:</b> Adding <code>--source cli</code> keeps the run visible; <code>-c</code> plus <code>--create-if-missing</code> gives it a searchable name.</div>
+  <div class="st1-cap" data-i="3"><b>Launcher default:</b> Bender's launcher sets both flags automatically, verified on Nov 12.</div>
+</div>

@@ -40,7 +40,7 @@ walked past, so I could measure how much it said and never how much it caught.
 The 19 changes supply one: every bug they shipped was fixed later, so there is
 a written record of what a good reviewer should have said at the time.
 
-![The exam on one card: a stack of 19 past changes with real bugs in them, holding 23 things a reviewer should have caught, beside a smaller stack of 9 healthy changes included as controls. Each change was reviewed 3 times: 84 reviews in a full run](/images/posts/tested-my-reviewer-fig1-the-exam.png)
+{{< agent-scene name="reviewer-exam-deck" >}}
 
 *Nineteen changes that shipped real bugs, nine healthy ones as controls, every one reviewed three times.*
 
@@ -74,7 +74,7 @@ number matters to me almost as much as the score, because an exam this cheap
 is one you can afford to re-run every time something about the reviewing changes,
 instead of treating it as a once-a-year ceremony.
 
-![The scorecard: 23 real findings across 19 past bugs split three ways: 13 caught in at least 2 of 3 sittings, 4 single-sitting or minor (PRs 885, 910, 1310 important in 1 of 3; PR 881 minor-only in 2 of 3), and 6 never raised. Full run: 84 reviews, $60.14 at list prices, about 72 cents a review, 3.9 important comments per review on 9 healthy controls](/images/posts/tested-my-reviewer-scorecard-v2.png)
+{{< agent-scene name="reviewer-scorecard" >}}
 
 *13 caught in at least 2 of 3 sittings, 4 single-sitting or minor, 6 never raised. At about 72 cents a review, the exam is cheap enough to re-run whenever the reviewing changes.*
 
@@ -116,7 +116,7 @@ Everything else it missed, it missed scattered. This one it missed as a habit,
 and a habit can be fixed in the rule set, which is why the misses went into a
 candidate rules file.
 
-![Weakest subject and what the misses became: on the left, container audio duration running longer than the video stream, caught in only 1 of 4 cases; on the right, 5 candidate rules in review-candidates.md including media duration and redaction/secret-scan completeness, with PR 918 merge-overwrite having no candidate rule yet](/images/posts/tested-my-reviewer-misses-v2.png)
+{{< agent-scene name="reviewer-weakest-subject" >}}
 
 *Its weakest area was a habit rather than a scatter of misses. Five candidate rules sit in `review-candidates.md` beside the exam, not switched on yet; the PR 918 merge-overwrite miss has no candidate rule.*
 

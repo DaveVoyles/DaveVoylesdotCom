@@ -1,0 +1,40 @@
+<div class="st1-ba">
+  <div class="st1-ba-col st1-ba-col--bad">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--blocked">Sticky note &middot; Prompt or doc</span>
+      <b>Asks nicely, cannot stop an action</b>
+    </div>
+    <button type="button" class="st1-node st1-b4-sn1" data-jump="0" data-pt="sn1">
+      <b>1. Rule lives in prose only</b>
+      <span class="st1-sub">"Do not touch production" in a prompt, slide, or Confluence doc relies on the agent remembering.</span>
+    </button>
+    <button type="button" class="st1-node st1-b4-sn2" data-jump="1" data-pt="sn2">
+      <b>2. Gone under pressure</b>
+      <span class="st1-sub">Vanishes when the agent rushes, the chat gets cut short, or a dangerous command is spelled a new way.</span>
+      <span class="st1-badge st1-badge--block">Decoration</span>
+    </button>
+  </div>
+
+  <div class="st1-ba-col st1-ba-col--good">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--verified">Real lock &middot; Pre-action hook</span>
+      <b>Runs before the command executes</b>
+    </div>
+    <button type="button" class="st1-node st1-b4-sn3" data-jump="2" data-pt="sn3">
+      <b>1. Gets a vote before action</b>
+      <span class="st1-sub">Intercepts deletes, writes outside scratch space, or commands that matter before they run.</span>
+    </button>
+    <button type="button" class="st1-node st1-b4-sn4" data-jump="3" data-pt="sn4">
+      <b>2. Proves itself with --self-test</b>
+      <span class="st1-sub">Where a hook defines <code>--self-test</code> (5 of 46 today), it proves it can fail out loud before replacing the floor.</span>
+      <span class="st1-badge st1-badge--ok">Can say no &#10003;</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Sticky note (prose):</b> A prompt sentence or design doc asks nicely without blocking anything at runtime.</div>
+  <div class="st1-cap" data-i="1"><b>Sticky note (under load):</b> Rushed sessions, cut-short chats, or new command spellings walk right past it.</div>
+  <div class="st1-cap" data-i="2"><b>Real lock (hook):</b> A pre-action hook gets a vote before a delete, outside-scratch write, or critical command runs.</div>
+  <div class="st1-cap" data-i="3"><b>Proved lock:</b> Where a hook defines <code>--self-test</code> (5 of 46 today), the install tests it instead of promoting a file just because it looks present.</div>
+</div>
