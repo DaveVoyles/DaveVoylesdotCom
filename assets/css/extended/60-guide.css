@@ -13,8 +13,8 @@
   font-family: "Inter Tight", "Inter Tight Fallback", var(--ds-font-body);
 }
 
-/* Wide visual breakout stage: stays inside the column on mobile and expands
-   smoothly up to --ds-column-wide (64rem) on desktop with zero overflow. */
+/* Wide visual breakout stage: matches the reading column below 1024px and
+   expands up to --ds-column-wide (64rem) on desktop with zero overflow. */
 .guide > .stop-scene,
 .guide .fig-breakout,
 .guide .agent-scene {
