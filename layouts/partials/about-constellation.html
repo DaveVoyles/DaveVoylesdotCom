@@ -1,8 +1,8 @@
 {{- /*
-  About constellation: SVG map + detail panel.
+  About constellation: live 60 fps telemetry canvas + accessible inline SVG + sticky detail panel.
 
   Node/edge topology comes from front matter. Positions are percent-based
-  (0–100). data-cluster / data-node-id (and the JSON blob below) are the
+  (0-100). data-cluster / data-node-id (and the JSON blob below) are the
   contract for assets/js/about-constellation.js.
 */ -}}
 {{- $nodes := .nodes }}
@@ -16,64 +16,88 @@
 
 <div class="about-constellation-stage">
   <figure class="about-constellation-figure" data-constellation-root>
-    <svg
-      class="about-constellation-svg"
-      viewBox="0 13 100 85"
-      role="img"
-      data-constellation-svg
-      aria-label="Agent production system map: orchestrator, planner, coder, search, LLM router, skills, eval gates, MCP, Docker host, Azure, dashboards, and human approval"
-    >
-      <defs>
-        <radialGradient id="about-node-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.45" />
-          <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
-        </radialGradient>
-      </defs>
+    <div class="about-constellation-toolbar">
+      <span class="about-constellation-status" data-constellation-status>
+        <span class="about-constellation-pulse" aria-hidden="true"></span>
+        <span data-constellation-status-text>Live topology</span>
+      </span>
+      <div class="about-constellation-filters" role="group" aria-label="Filter system layer">
+        <button type="button" class="about-cluster-btn is-active" data-cluster-filter="" aria-pressed="true">All</button>
+        <button type="button" class="about-cluster-btn" data-cluster-filter="agents" aria-pressed="false"><kbd>1</kbd> Agents</button>
+        <button type="button" class="about-cluster-btn" data-cluster-filter="web" aria-pressed="false"><kbd>2</kbd> Web</button>
+        <button type="button" class="about-cluster-btn" data-cluster-filter="program" aria-pressed="false"><kbd>3</kbd> Program</button>
+        <button type="button" class="about-cluster-btn" data-cluster-filter="production" aria-pressed="false"><kbd>4</kbd> Production</button>
+      </div>
+    </div>
 
-      <g class="about-constellation-edges" aria-hidden="true">
-        {{- range $edges }}
-        {{- $from := index $nodeMap .from }}
-        {{- $to := index $nodeMap .to }}
-        {{- if and $from $to }}
-        <line
-          class="about-constellation-edge"
-          data-from="{{ .from }}"
-          data-to="{{ .to }}"
-          x1="{{ $from.x }}"
-          y1="{{ $from.y }}"
-          x2="{{ $to.x }}"
-          y2="{{ $to.y }}"
-        />
-        {{- end }}
-        {{- end }}
-      </g>
+    <div class="about-constellation-viewport" data-constellation-viewport>
+      <div class="about-constellation-tilt" data-constellation-tilt>
+        <canvas
+          class="about-constellation-canvas"
+          data-constellation-canvas
+          aria-hidden="true"
+        ></canvas>
 
-      <g class="about-constellation-nodes">
-        {{- range $nodes }}
-        <g
-          class="about-constellation-node"
-          data-node-id="{{ .id }}"
-          data-cluster="{{ .cluster }}"
-          tabindex="0"
-          role="button"
-          aria-label="{{ .label }} ({{ .cluster }})"
-          aria-controls="about-node-detail"
+        <svg
+          class="about-constellation-svg"
+          viewBox="0 13 100 85"
+          role="img"
+          data-constellation-svg
+          aria-label="Agent production system map: orchestrator, planner, coder, search, LLM router, skills, eval gates, MCP, Docker host, Azure, dashboards, and human approval"
         >
-          <circle class="about-constellation-hit" cx="{{ .x }}" cy="{{ .y }}" r="7" />
-          <circle class="about-constellation-halo" cx="{{ .x }}" cy="{{ .y }}" r="5.5" fill="url(#about-node-glow)" />
-          <circle class="about-constellation-dot" cx="{{ .x }}" cy="{{ .y }}" r="2.1" />
-          <text class="about-constellation-label" x="{{ .x }}" y="{{ add .y 5.2 }}" text-anchor="middle">{{ .label }}</text>
-        </g>
-        {{- end }}
-      </g>
-    </svg>
+          <defs>
+            <radialGradient id="about-node-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="var(--ds-stop-3)" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="var(--ds-stop-3)" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <g class="about-constellation-edges" aria-hidden="true">
+            {{- range $edges }}
+            {{- $from := index $nodeMap .from }}
+            {{- $to := index $nodeMap .to }}
+            {{- if and $from $to }}
+            <line
+              class="about-constellation-edge"
+              data-from="{{ .from }}"
+              data-to="{{ .to }}"
+              x1="{{ $from.x }}"
+              y1="{{ $from.y }}"
+              x2="{{ $to.x }}"
+              y2="{{ $to.y }}"
+            />
+            {{- end }}
+            {{- end }}
+          </g>
+
+          <g class="about-constellation-nodes">
+            {{- range $nodes }}
+            <g
+              class="about-constellation-node"
+              data-node-id="{{ .id }}"
+              data-cluster="{{ .cluster }}"
+              tabindex="0"
+              role="button"
+              aria-label="{{ .label }} ({{ .cluster }})"
+              aria-controls="about-node-detail"
+            >
+              <circle class="about-constellation-hit" cx="{{ .x }}" cy="{{ .y }}" r="7" />
+              <circle class="about-constellation-halo" cx="{{ .x }}" cy="{{ .y }}" r="5.5" fill="url(#about-node-glow)" />
+              <circle class="about-constellation-dot" cx="{{ .x }}" cy="{{ .y }}" r="2.2" />
+              <text class="about-constellation-label" x="{{ .x }}" y="{{ add .y 5.4 }}" text-anchor="middle">{{ .label }}</text>
+            </g>
+            {{- end }}
+          </g>
+        </svg>
+      </div>
+    </div>
 
     <script type="application/json" data-constellation-data>
 {{- $graph | jsonify (dict "indent" "  ") | safeJS }}
     </script>
 
     <figcaption class="about-constellation-caption">
-      How the fleet is wired: agents plan and code, an orchestrator routes work, eval gates and human approval control risk, Docker and Azure host the stack, dashboards surface status. Not a career graph — a system diagram. Click any node for a plain-English&nbsp;role.
+      How the fleet is wired: agents plan and code, an orchestrator routes work, eval gates and human approval control risk, Docker and Azure host the stack, and dashboards surface status. A live system diagram, not a career graph. Click any node to inspect its&nbsp;role.
     </figcaption>
   </figure>
 
