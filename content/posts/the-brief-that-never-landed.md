@@ -1,6 +1,6 @@
 +++
 date = "2026-12-27T00:05:00-05:00"
-draft = false
+draft = true
 title = 'My AI waited 27 minutes for a message I never sent'
 author = 'Dave Voyles'
 description = "My dispatcher handed a task to a Claude Code worker in tmux and reported success, but the paste never landed. The worker sat at an empty prompt for 27 minutes. Why the screen-change check was fooled, how the submit loop and orchestrator changed, and the follow-up fix later the same day."
