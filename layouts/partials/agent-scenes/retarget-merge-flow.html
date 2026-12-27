@@ -1,0 +1,36 @@
+<div class="st1-lock">
+  <div class="st1-lock-entry" data-pt="rt0">
+    <span class="st1-role st1-role--infra">Ordered merge gate</span>
+    <b>1. Ask GitHub if PR A can merge cleanly</b>
+    <span class="st1-sub">Green tests do not prove zero conflicts. Tool queries GitHub mergeability first.</span>
+  </div>
+
+  <div class="st1-lock-branches">
+    <button type="button" class="st1-node st1-b2-rt1" data-jump="0" data-pt="rt1">
+      <span class="st1-badge st1-badge--block">Branch · exit 8</span>
+      <b>If conflict or UNKNOWN, stop</b>
+      <span class="st1-sub">Waits and retries if undecided; never treats UNKNOWN as yes. Stops with exit code 8.</span>
+      <code class="st1-code">exit 8 (update branch first)</code>
+    </button>
+
+    <button type="button" class="st1-node st1-b2-rt2" data-jump="1" data-pt="rt2">
+      <span class="st1-badge st1-badge--warn">Step 2 · Retarget</span>
+      <b>Move waiting PRs to main</b>
+      <span class="st1-sub">Finds open PRs built on A and PATCHes each base to <code>main</code>. Any failure refuses the merge.</span>
+      <code class="st1-code">fail &rarr; refuse merge</code>
+    </button>
+
+    <button type="button" class="st1-node st1-b2-rt3" data-jump="2" data-pt="rt3">
+      <span class="st1-badge st1-badge--ok">Step 3 · Merge</span>
+      <b>Merge &amp; auto-clean branch</b>
+      <span class="st1-sub">Only a clean run merges A. GitHub's <code>delete_branch_on_merge</code> removes the head branch.</span>
+      <code class="st1-code">merged &middot; B open &#10003;</code>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Conflict or UNKNOWN:</b> If GitHub reports a conflict or stays undecided, the tool stops early with exit code 8.</div>
+  <div class="st1-cap" data-i="1"><b>Retarget waiting PRs:</b> Every open PR stacked on A is moved to <code>main</code> first; if any move fails, the merge is refused.</div>
+  <div class="st1-cap" data-i="2"><b>Merge &amp; clean:</b> Once checks and retargets pass, A merges and GitHub's setting deletes its branch while B stays open.</div>
+</div>

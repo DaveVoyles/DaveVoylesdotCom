@@ -1,0 +1,33 @@
+<div class="st1-lock">
+  <div class="st1-lock-entry" data-pt="rn0">
+    <span class="st1-role st1-role--infra">Video render call</span>
+    <b>ffmpeg builds video from pictures, narration, and music</b>
+    <span class="st1-sub">Every call to an outside tool needs a deadline and a clear exit message.</span>
+  </div>
+
+  <div class="st1-lock-branches">
+    <button type="button" class="st1-node st1-b2-rn1" data-jump="0" data-pt="rn1">
+      <span class="st1-badge st1-badge--ok">Outcome 1 · Done</span>
+      <b>Finishes cleanly</b>
+      <span class="st1-sub">Audio and video match length; the render completes normally.</span>
+    </button>
+
+    <button type="button" class="st1-node st1-b2-rn2" data-jump="1" data-pt="rn2">
+      <span class="st1-badge st1-badge--warn">Outcome 2 · Deadline</span>
+      <b>Stops and says why</b>
+      <span class="st1-sub"><code>ffspawn</code> halts the call at the deadline and logs the tool name and wait time.</span>
+    </button>
+
+    <button type="button" class="st1-node st1-b2-rn3" data-jump="2" data-pt="rn3">
+      <span class="st1-badge st1-badge--block">Old way · Removed</span>
+      <b>Hangs forever in silence</b>
+      <span class="st1-sub">About 1 in 25 renders in a loop test stopped talking with no error, indistinguishable from still working.</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Finished:</b> The render completes and produces the finished video.</div>
+  <div class="st1-cap" data-i="1"><b>Stopped at deadline:</b> If a tool stalls, the wrapper stops it and prints which tool hung and for how long.</div>
+  <div class="st1-cap" data-i="2"><b>Old way (removed):</b> With an unbounded pad and no deadline, about 1 in 25 loop runs froze silently forever.</div>
+</div>

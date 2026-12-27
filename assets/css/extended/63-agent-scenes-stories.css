@@ -112,7 +112,38 @@
 [data-agent-scene="lander-before-after"].is-live[data-beat="3"] .st1-ba-a2,
 [data-agent-scene="mkdir-lock-states"].is-live[data-beat="0"] .st1-l-live,
 [data-agent-scene="mkdir-lock-states"].is-live[data-beat="1"] .st1-l-dead,
-[data-agent-scene="mkdir-lock-states"].is-live[data-beat="2"] .st1-l-missing {
+[data-agent-scene="mkdir-lock-states"].is-live[data-beat="2"] .st1-l-missing,
+[data-agent-scene="stacked-pr-paths"].is-live[data-beat="0"] .st1-b2-sp1,
+[data-agent-scene="stacked-pr-paths"].is-live[data-beat="1"] .st1-b2-sp2,
+[data-agent-scene="stacked-pr-paths"].is-live[data-beat="2"] .st1-b2-sp3,
+[data-agent-scene="stacked-pr-paths"].is-live[data-beat="3"] .st1-b2-sp4,
+[data-agent-scene="retarget-merge-flow"].is-live[data-beat="0"] .st1-b2-rt1,
+[data-agent-scene="retarget-merge-flow"].is-live[data-beat="1"] .st1-b2-rt2,
+[data-agent-scene="retarget-merge-flow"].is-live[data-beat="2"] .st1-b2-rt3,
+[data-agent-scene="bats-sleep-leak"].is-live[data-beat="0"] .st1-b2-sl1,
+[data-agent-scene="bats-sleep-leak"].is-live[data-beat="1"] .st1-b2-sl2,
+[data-agent-scene="bats-sleep-leak"].is-live[data-beat="2"] .st1-b2-sl3,
+[data-agent-scene="ci-queue-and-reaper"].is-live[data-beat="0"] .st1-b2-rq1,
+[data-agent-scene="ci-queue-and-reaper"].is-live[data-beat="1"] .st1-b2-rq2,
+[data-agent-scene="ci-queue-and-reaper"].is-live[data-beat="2"] .st1-b2-rq3,
+[data-agent-scene="render-three-outcomes"].is-live[data-beat="0"] .st1-b2-rn1,
+[data-agent-scene="render-three-outcomes"].is-live[data-beat="1"] .st1-b2-rn2,
+[data-agent-scene="render-three-outcomes"].is-live[data-beat="2"] .st1-b2-rn3,
+[data-agent-scene="apad-deadline-fix"].is-live[data-beat="0"] .st1-b2-ap1,
+[data-agent-scene="apad-deadline-fix"].is-live[data-beat="1"] .st1-b2-ap2,
+[data-agent-scene="apad-deadline-fix"].is-live[data-beat="2"] .st1-b2-ap3,
+[data-agent-scene="apad-deadline-fix"].is-live[data-beat="3"] .st1-b2-ap4,
+[data-agent-scene="launchd-path-zero"].is-live[data-beat="0"] .st1-b2-lp1,
+[data-agent-scene="launchd-path-zero"].is-live[data-beat="1"] .st1-b2-lp2,
+[data-agent-scene="launchd-path-zero"].is-live[data-beat="2"] .st1-b2-lp3,
+[data-agent-scene="env-i-guard-check"].is-live[data-beat="0"] .st1-b2-eg1,
+[data-agent-scene="env-i-guard-check"].is-live[data-beat="1"] .st1-b2-eg2,
+[data-agent-scene="env-i-guard-check"].is-live[data-beat="2"] .st1-b2-eg3,
+[data-agent-scene="env-i-guard-check"].is-live[data-beat="3"] .st1-b2-eg4,
+[data-agent-scene="age-vs-freshness-filter"].is-live[data-beat="0"] .st1-b2-af1,
+[data-agent-scene="age-vs-freshness-filter"].is-live[data-beat="1"] .st1-b2-af2,
+[data-agent-scene="blocked-pr-80h-fix"].is-live[data-beat="0"] .st1-b2-pr1,
+[data-agent-scene="blocked-pr-80h-fix"].is-live[data-beat="1"] .st1-b2-pr2 {
   opacity: 1;
   border-color: var(--ds-stop);
   box-shadow:
@@ -231,11 +262,15 @@
 @media (min-width: 640px) {
   .st1-ba { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .st1-lane--rest .st1-lane-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .st1-lock-branches:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (min-width: 1024px) {
   .st1-topo { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.95fr) minmax(0, 1fr); align-items: stretch; }
   .st1-col--vault { justify-content: center; }
   .st1-lane--gql .st1-lane-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .st1-lane--gql .st1-lane-row:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
   .st1-lock-branches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .st1-lock-branches:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .st1-lock-branches:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

@@ -32,7 +32,7 @@ unlimited version stalled only some of the time. **Every call to an
 outside tool needs a deadline, and when the call crosses it, it should say
 why.**
 
-![A render starts and branches three ways: finished; stopped at a deadline with the tool and wait time named; and the old way, marked with an X, hanging forever with no message.](/images/posts/the-silence-that-never-ended-d1.png)
+{{< agent-scene name="render-three-outcomes" >}}
 
 *A render should end one of two ways: it finishes, or it stops and says
 why. The old third way was hanging forever with nothing said.*
@@ -64,7 +64,7 @@ the fix. What I can't tell you is what ffmpeg was doing inside that chain
 of steps when it froze. Nobody traced it, so I'm not going to make up a
 story. I don't know.
 
-![Before: unbounded apad followed by atrim stalled 4% of runs with no deadline. After: apad=whole_dur=T,atrim=0:T in sound-render.mjs:72 plus a 15-minute ffspawn deadline gave 0 stalls in 150 runs with the same decoded audio.](/images/posts/the-silence-that-never-ended-filter-v2.png)
+{{< agent-scene name="apad-deadline-fix" >}}
 
 *One change to the audio step. Padding with no length stalled about 3 or 4
 times in 100. Bounding the pad with `apad=whole_dur=T,atrim=0:T` and

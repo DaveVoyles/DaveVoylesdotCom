@@ -1,0 +1,42 @@
+<div class="st1-ba">
+  <div class="st1-ba-col st1-ba-col--bad">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--blocked">Before · Unbounded</span>
+      <b>apad with no length stalled 3–4%</b>
+    </div>
+    <button type="button" class="st1-node st1-b2-ap1" data-jump="0" data-pt="ap1">
+      <b>1. Unbounded apad + atrim</b>
+      <span class="st1-sub"><code>apad</code> kept appending silence indefinitely, relying on <code>atrim</code> downstream to cut it.</span>
+      <code class="st1-code">apad,atrim=0:T</code>
+    </button>
+    <button type="button" class="st1-node st1-b2-ap2" data-jump="1" data-pt="ap2">
+      <b>2. Silent hang, no deadline</b>
+      <span class="st1-sub">Froze ~3–4 times in 100 under loop testing with no wrapper timeout to halt it.</span>
+      <span class="st1-badge st1-badge--block">~4% stall rate</span>
+    </button>
+  </div>
+
+  <div class="st1-ba-col st1-ba-col--good">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--verified">After · Bounded</span>
+      <b>whole_dur + 15-minute deadline</b>
+    </div>
+    <button type="button" class="st1-node st1-b2-ap3" data-jump="2" data-pt="ap3">
+      <b>1. Bound pad length in sound-render.mjs:72</b>
+      <span class="st1-sub">Sets total target length directly on <code>apad</code> while keeping <code>atrim</code> and closing stdin.</span>
+      <code class="st1-code">apad=whole_dur=T,atrim=0:T</code>
+    </button>
+    <button type="button" class="st1-node st1-b2-ap4" data-jump="3" data-pt="ap4">
+      <b>2. ffspawn 15-minute deadline</b>
+      <span class="st1-sub">0 stalls in 150 runs with a 15-minute wrapper deadline; a side-by-side test confirmed identical decoded audio.</span>
+      <span class="st1-badge st1-badge--ok">0 / 150 stalls &#10003;</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Before (unbounded pad):</b> Padding with no length set told ffmpeg to generate silence indefinitely.</div>
+  <div class="st1-cap" data-i="1"><b>Before (silent stall):</b> About 3–4% of loop runs froze with no error and no deadline to stop them.</div>
+  <div class="st1-cap" data-i="2"><b>After (whole_dur=T):</b> Giving <code>apad</code> the video's length stopped the stalls while producing identical decoded audio.</div>
+  <div class="st1-cap" data-i="3"><b>After (ffspawn deadline):</b> Every render call runs through a 15-minute deadline wrapper and a regression test blocks unbounded <code>apad</code>.</div>
+</div>
