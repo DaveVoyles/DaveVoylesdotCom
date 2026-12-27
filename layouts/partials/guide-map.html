@@ -10,6 +10,11 @@
     <div class="map-hero-actions">
       <a class="home-btn" href="{{ partial "guide-start-url.html" . }}">Start at stop 1</a>
       <button type="button" class="map-expand-btn" data-expand-all aria-pressed="false">Expand all stories</button>
+      <button type="button" class="motion-btn" data-motion>
+        <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z"/></svg>
+        <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5l9 5.5-9 5.5z"/></svg>
+        <span>Pause motion</span>
+      </button>
     </div>
     {{- /* Reading progress (D17). Shown by assets/js/guide-progress.js, and only
            when the browser can store the marks. */}}

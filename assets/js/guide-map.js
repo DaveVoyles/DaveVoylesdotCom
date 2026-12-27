@@ -2,7 +2,8 @@
    the hero canvas and the card tilt. The map's line is drawn in step with the
    scroll, and each stop marks itself once as the line reaches it (plan 0009
    D16). With no script, or with reduced motion, the line is already whole and
-   every stop marked. */
+   every stop marked. The canvas and the line's pulse have one pause button, and
+   stay still for reduced motion or data-saver. */
 (function () {
   const map = document.querySelector(".guide-map");
   const line = map?.querySelector(".map-line--cards");
@@ -111,12 +112,11 @@
   addEventListener("scroll", queueSpy, { passive: true });
   activeStopFromViewport();
 
-  if (reduced.matches) return;
-
   // Scroll-drawn ribbon and stop reveal.
   let frame = 0;
   function draw() {
     frame = 0;
+    if (reduced.matches) return;
     const head = innerHeight * 0.66;
     const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
     stops.forEach((stop, i) => {
@@ -132,8 +132,12 @@
     });
   }
   queueDraw = () => { if (!frame) frame = requestAnimationFrame(draw); };
-  line.classList.add("is-drawing");
-  draw();
+  function syncDrawing() {
+    line.classList.toggle("is-drawing", !reduced.matches);
+    if (!reduced.matches) return draw();
+    stops.forEach((stop) => stop.style.removeProperty("--ds-fill"));
+  }
+  syncDrawing();
   addEventListener("scroll", queueDraw, { passive: true });
   addEventListener("resize", queueDraw);
 
@@ -159,10 +163,35 @@
     });
   }
 
-  // Hero stage ambient Daylight Ribbon canvas (pauses off-screen and on hide).
+  // The moving parts: the hero canvas and the pulse on the line. One button
+  // pauses both; reduced motion and data-saver show the still page instead.
+  const motionBtn = map.querySelector("[data-motion]");
   const canvas = map.querySelector("[data-map-canvas]");
-  let stopCanvas = () => {};
+  // A phone draws the canvas at one pixel per point, 30 times a second.
+  const phone = matchMedia("(pointer: coarse)").matches;
+  let paused = false;
+  let visible = false;
+  let raf = 0;
+  const still = () => reduced.matches || Boolean(navigator.connection?.saveData);
+  const moving = () => !still() && !paused && !document.hidden;
+
+  // The pulse gets its own drawing, outside the line's shadow filter, so a step
+  // of the dash repaints a thin stroke and not the shadow. Only those on screen run.
+  const seen = new IntersectionObserver((entries) => {
+    entries.forEach((e) => e.target.classList.toggle("is-pulsing", e.isIntersecting));
+  });
+  line.querySelectorAll(".map-shine").forEach((path) => {
+    const fill = path.parentNode;
+    const shine = fill.cloneNode(false);
+    shine.classList.add("map-seg--shine");
+    shine.append(path);
+    fill.after(shine);
+    seen.observe(shine);
+  });
+
+  let run;
   if (canvas) {
+    let paint;
     const ctx = canvas.getContext("2d");
     const rootStyle = getComputedStyle(document.documentElement);
     const palette = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => rootStyle.getPropertyValue(`--ds-stop-${i}`).trim() || "currentColor");
@@ -174,28 +203,16 @@
       phase: i * 0.9,
       color: palette[i % palette.length],
     }));
-
+    const gap = phone ? 30 : 0;
     let w = 0;
     let h = 0;
-    let raf = 0;
-    let visible = true;
-    const resize = () => {
-      const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(devicePixelRatio || 1, 2);
-      w = Math.max(1, Math.round(rect.width));
-      h = Math.max(1, Math.round(rect.height));
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    const tick = (t) => {
-      raf = 0;
-      if (!visible || document.hidden || reduced.matches) return;
+    let grad;
+    let time = 0;
+    let last = 0;
+    paint = () => {
       ctx.clearRect(0, 0, w, h);
-      const time = t * 0.00045;
+      ctx.strokeStyle = grad;
       for (let band = 0; band < 3; band++) {
-        const grad = ctx.createLinearGradient(0, 0, w, 0);
-        palette.forEach((c, idx) => grad.addColorStop(idx / (palette.length - 1), c));
         ctx.beginPath();
         const baseY = h * (0.28 + band * 0.24);
         const amp = 14 + band * 8;
@@ -206,48 +223,80 @@
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = grad;
         ctx.globalAlpha = 0.14 - band * 0.03;
         ctx.lineWidth = 2.2 - band * 0.4;
         ctx.stroke();
       }
       motes.forEach((m) => {
-        m.x = (m.x + m.vx + 1) % 1;
-        const mx = m.x * w;
-        const my = m.y * h + Math.sin(time * 2 + m.phase) * 9;
         ctx.beginPath();
-        ctx.arc(mx, my, m.r, 0, Math.PI * 2);
+        ctx.arc(m.x * w, m.y * h + Math.sin(time * 2 + m.phase) * 9, m.r, 0, Math.PI * 2);
         ctx.fillStyle = m.color;
         ctx.globalAlpha = 0.22 + 0.12 * Math.sin(time * 2.5 + m.phase);
         ctx.fill();
       });
       ctx.globalAlpha = 1;
-      raf = requestAnimationFrame(tick);
     };
-    const start = () => { if (!raf && visible && !document.hidden && !reduced.matches) raf = requestAnimationFrame(tick); };
-    stopCanvas = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } };
-    resize();
-    addEventListener("resize", resize);
-    document.addEventListener("visibilitychange", () => (document.hidden ? stopCanvas() : start()));
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver((entries) => {
-        visible = entries.some((e) => e.isIntersecting);
-        if (visible) start();
-        else stopCanvas();
-      }, { threshold: 0.01 }).observe(canvas);
-    }
-    start();
+    const tick = (t) => {
+      raf = requestAnimationFrame(tick);
+      if (last && t - last < gap) return;
+      // Sixtieths of a second since the last picture, so the speed is the same
+      // at any rate; a pause is not caught up.
+      const steps = last ? Math.min(4, (t - last) / (1000 / 60)) : 1;
+      last = t;
+      time += steps * 0.0075;
+      motes.forEach((m) => { m.x = (m.x + m.vx * steps + 1) % 1; });
+      paint();
+    };
+    // Also runs when the canvas comes back after reduced motion is switched off.
+    new ResizeObserver(() => {
+      const dpr = phone ? 1 : Math.min(devicePixelRatio || 1, 2);
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      grad = ctx.createLinearGradient(0, 0, w, 0);
+      palette.forEach((c, i) => grad.addColorStop(i / (palette.length - 1), c));
+      paint();
+    }).observe(canvas);
+    new IntersectionObserver((entries) => {
+      visible = entries[entries.length - 1].isIntersecting;
+      syncMotion();
+    }).observe(canvas);
+    run = () => {
+      if (moving() && visible) {
+        if (!raf) raf = requestAnimationFrame(tick);
+      } else {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        last = 0;
+      }
+    };
   }
 
+  function syncMotion() {
+    map.classList.toggle("is-still", still());
+    map.classList.toggle("is-moving", !still());
+    map.classList.toggle("is-halted", !moving());
+    run?.();
+  }
+  motionBtn?.addEventListener("click", () => {
+    paused = !paused;
+    motionBtn.querySelector("span").textContent = paused ? "Play motion" : "Pause motion";
+    motionBtn.classList.toggle("is-paused", paused);
+    syncMotion();
+  });
+  document.addEventListener("visibilitychange", syncMotion);
+  navigator.connection?.addEventListener?.("change", syncMotion);
   reduced.addEventListener("change", () => {
+    syncMotion();
+    syncDrawing();
     if (!reduced.matches) return;
-    stopCanvas();
-    line.classList.remove("is-drawing");
     stops.forEach((stop) => {
-      stop.style.removeProperty("--ds-fill");
       const card = stop.querySelector(".map-card");
       card?.style.removeProperty("--ds-tilt-x");
       card?.style.removeProperty("--ds-tilt-y");
     });
   });
+  syncMotion();
 })();

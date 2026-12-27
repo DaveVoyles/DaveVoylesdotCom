@@ -109,6 +109,40 @@
   color: var(--ds-primary-deep);
 }
 
+/* The site's pause button (50-scene.css), in the row rather than over a picture.
+   It keeps its place while the script arrives, so nothing shifts. */
+.guide-map .map-hero-actions .motion-btn {
+  position: static;
+  visibility: hidden;
+}
+
+.guide-map.is-moving .map-hero-actions .motion-btn {
+  visibility: visible;
+}
+
+.guide-map.is-still .map-hero-actions .motion-btn,
+.guide-map.is-still .map-hero-canvas {
+  display: none;
+}
+
+/* below 640px it is the 44px icon button the stop scenes use, so it sits beside
+   "Expand all stories" and adds no row; its words stay for screen readers */
+@media not all and (min-width: 640px) {
+  .guide-map .map-hero-actions .motion-btn {
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+  }
+
+  .guide-map .map-hero-actions .motion-btn span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
 /* ---------- enhanced progress card with SVG ring + bar ---------- */
 .guide-map .guide-map-head .map-progress {
   display: none;
@@ -122,7 +156,6 @@
   border-radius: var(--ds-radius-lg);
   background: color-mix(in srgb, var(--ds-surface) 92%, transparent);
   box-shadow: var(--ds-shadow-1);
-  backdrop-filter: blur(8px);
 }
 
 @media (scripting: enabled) {
@@ -370,9 +403,26 @@
     100% { stroke-dashoffset: 0; }
   }
 
-  .guide-map .map-line--cards .map-seg path.map-shine {
+  /* guide-map.js moves each shine into its own drawing and marks those on
+     screen. With no script there is no pause button, so nothing moves. */
+  .guide-map.is-moving .map-seg--shine path.map-shine {
     stroke-dasharray: 18 42;
-    animation: ds-shine-pulse 2.6s linear infinite;
+    animation: ds-shine-pulse 2.6s linear infinite paused;
+  }
+
+  /* A phone steps the dash 30 times a second, as it draws the canvas. */
+  @media (pointer: coarse) {
+    .guide-map.is-moving .map-seg--shine path.map-shine {
+      animation-timing-function: steps(78);
+    }
+  }
+
+  .guide-map.is-moving:not(.is-halted) .map-seg--shine.is-pulsing {
+    will-change: transform;
+  }
+
+  .guide-map.is-moving:not(.is-halted) .map-seg--shine.is-pulsing path.map-shine {
+    animation-play-state: running;
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -406,8 +456,13 @@
   }
 }
 
+.guide-map .map-line--cards .map-seg--shine {
+  filter: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .guide-map .map-hero-canvas {
+  .guide-map .map-hero-canvas,
+  .guide-map .map-hero-actions .motion-btn {
     display: none;
   }
 }
@@ -415,6 +470,7 @@
 /* Without script these controls would do nothing, so they are not shown. */
 @media (scripting: none) {
   .guide-map .map-expand-btn,
+  .guide-map .map-hero-actions .motion-btn,
   .guide-map .map-jump {
     display: none;
   }
