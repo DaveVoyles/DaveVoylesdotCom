@@ -1,0 +1,200 @@
+// Wave st1 scenes (story visuals batch 1). Markup is the finished state;
+// this rewinds it on load, draws animated signal beams between named systems,
+// and handles pause/play, reduced motion, and beat-jump clicks.
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const all = (el, q) => [...el.querySelectorAll(q)];
+
+function at(el, root) {
+  let x = 0, y = 0;
+  for (let n = el; n && n !== root; n = n.offsetParent) {
+    x += n.offsetLeft;
+    y += n.offsetTop;
+  }
+  return { x, y, w: el.offsetWidth, h: el.offsetHeight, cx: x + el.offsetWidth / 2, cy: y + el.offsetHeight / 2 };
+}
+
+const HOLDS = {
+  'shared-vault-topology': [2400, 2400, 2800, 2800],
+  'github-quota-split': [2200, 2600, 2200, 2400, 2800],
+  'lander-before-after': [2400, 2600, 2600, 2800],
+  'mkdir-lock-states': [2600, 2600, 2600]
+};
+
+function initScene(fig) {
+  const name = fig.dataset.agentScene;
+  const holds = HOLDS[name];
+  if (!holds) return;
+
+  const tilt = fig.querySelector('.as-tilt');
+  const canvas = fig.querySelector('.as-canvas');
+  const ctx = canvas.getContext('2d');
+  const play = fig.querySelector('.as-play');
+  const bar = fig.querySelector('.as-bar');
+  const beats = all(bar, '.as-beat');
+
+  const css = getComputedStyle(fig);
+  const col = (t) => css.getPropertyValue('--ds-' + t).trim();
+  const pt = (k) => {
+    const el = fig.querySelector(`[data-pt="${k}"]`);
+    return el ? at(el, tilt) : null;
+  };
+
+  let beat = 0, elapsed = 0, last = 0, raf = 0, seen = false, paused = false, clock = 0;
+
+  function applyBeat(i) {
+    beat = i;
+    elapsed = 0;
+    fig.dataset.beat = beat;
+    beats.forEach((b, idx) => b.toggleAttribute('aria-current', idx === beat));
+  }
+
+  function size() {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = tilt.clientWidth * d;
+    canvas.height = tilt.clientHeight * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+
+  function dot(x, y, r, c, a) {
+    ctx.globalAlpha = a;
+    ctx.fillStyle = c;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, 6.283);
+    ctx.fill();
+  }
+
+  function beam(ax, ay, bx, by, c, t, count, bend) {
+    const mx = (ax + bx) / 2, my = (ay + by) / 2 + (bend || 0);
+    ctx.globalAlpha = 0.3;
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(ax, ay);
+    ctx.quadraticCurveTo(mx, my, bx, by);
+    ctx.stroke();
+    for (let i = 0; i < count; i++) {
+      const u = (t / 1300 + i / count) % 1, v = 1 - u;
+      const px = v * v * ax + 2 * v * u * mx + u * u * bx;
+      const py = v * v * ay + 2 * v * u * my + u * u * by;
+      dot(px, py, 2.4 + (i % 2), c, 0.85 * Math.sin(u * Math.PI));
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (still.matches) return;
+
+    if (name === 'shared-vault-topology') {
+      const muse = pt('muse'), hermes = pt('hermes'), vault = pt('vault');
+      const alfred = pt('alfred'), dvault = pt('dvault');
+      if (muse && vault && (beat === 0 || beat === 2)) {
+        beam(muse.x + muse.w, muse.cy, vault.x, vault.cy - 12, col('agent'), clock, 3, -16);
+      }
+      if (hermes && vault && (beat === 1 || beat === 2)) {
+        beam(hermes.x + hermes.w, hermes.cy, vault.x, vault.cy + 12, col('verified'), clock + 300, 3, 16);
+      }
+      if (alfred && dvault && beat === 3) {
+        beam(alfred.cx, alfred.y + alfred.h, dvault.cx, dvault.y, col('human'), clock, 3, 0);
+      }
+    } else if (name === 'github-quota-split') {
+      const scan = pt('scan'), floor = pt('floor'), rev = pt('rev'), land = pt('land');
+      if (scan && floor && (beat === 0 || beat === 1)) {
+        beam(scan.x + scan.w, scan.cy, floor.x, floor.cy, col('review'), clock, 3, 0);
+      }
+      if (rev && land && (beat === 3 || beat === 4)) {
+        beam(rev.x + rev.w, rev.cy, land.x, land.cy, col('verified'), clock, 3, 0);
+      }
+    } else if (name === 'lander-before-after') {
+      const b1 = pt('b1'), b2 = pt('b2'), a1 = pt('a1'), a2 = pt('a2');
+      if (b1 && b2 && beat <= 1) {
+        beam(b1.cx, b1.y + b1.h, b2.cx, b2.y, col('blocked'), clock, 3, 0);
+      }
+      if (a1 && a2 && beat >= 2) {
+        beam(a1.cx, a1.y + a1.h, a2.cx, a2.y, col('verified'), clock, 3, 0);
+      }
+    } else if (name === 'mkdir-lock-states') {
+      const lock = pt('lock');
+      const targets = [pt('live'), pt('dead'), pt('missing')];
+      const colors = [col('review'), col('verified'), col('infra')];
+      const target = targets[beat];
+      if (lock && target) {
+        beam(lock.cx, lock.y + lock.h, target.cx, target.y, colors[beat], clock, 3, 0);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function frame(now) {
+    const dt = Math.min(now - last, 60);
+    last = now;
+    clock += dt;
+    elapsed += dt;
+    if (elapsed > holds[beat]) applyBeat((beat + 1) % holds.length);
+    fig.style.setProperty('--ds-progress', Math.min(1, elapsed / holds[beat]));
+    draw();
+    raf = requestAnimationFrame(frame);
+  }
+
+  function sync() {
+    const run = seen && !paused && !still.matches && !document.hidden;
+    fig.classList.toggle('is-paused', !run);
+    play.textContent = paused ? 'Play' : 'Pause';
+    cancelAnimationFrame(raf);
+    if (run) {
+      size();
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
+  }
+
+  function reset() {
+    fig.classList.add('is-live');
+    play.hidden = still.matches;
+    applyBeat(still.matches ? holds.length - 1 : 0);
+    size();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    sync();
+  }
+
+  bar.hidden = false;
+  fig.addEventListener('click', (e) => {
+    const jump = e.target.closest('[data-jump]');
+    if (!jump) return;
+    applyBeat(+jump.dataset.jump);
+    fig.style.setProperty('--ds-progress', 1);
+    draw();
+  });
+
+  play.addEventListener('click', () => {
+    paused = !paused;
+    sync();
+  });
+
+  tilt.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || still.matches || paused) return;
+    const r = tilt.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    tilt.style.setProperty('--ds-ry', ((x - 0.5) * 4).toFixed(2) + 'deg');
+    tilt.style.setProperty('--ds-rx', ((0.5 - y) * 3).toFixed(2) + 'deg');
+    tilt.style.setProperty('--ds-mx', (x * 100).toFixed(1) + '%');
+    tilt.style.setProperty('--ds-my', (y * 100).toFixed(1) + '%');
+    tilt.classList.add('is-tilted');
+  });
+  tilt.addEventListener('pointerleave', () => tilt.classList.remove('is-tilted'));
+
+  new IntersectionObserver(([e]) => {
+    seen = e.isIntersecting && (e.intersectionRatio >= 0.25 || e.intersectionRect.height > innerHeight * 0.4);
+    sync();
+  }, { threshold: [0, 0.25, 0.5] }).observe(tilt);
+
+  new ResizeObserver(() => {
+    size();
+    draw();
+  }).observe(tilt);
+
+  document.addEventListener('visibilitychange', sync);
+  still.addEventListener('change', reset);
+  reset();
+}
+
+all(document, '[data-agent-scene][data-stop-wave="st1"]').forEach(initScene);

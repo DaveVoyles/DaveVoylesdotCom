@@ -103,7 +103,7 @@ and I did not need to settle that day. I needed merges back.
 
 ## The changes that worked
 
-![Connection diagram showing five jobs routed across two GitHub rate-limit buckets. Projects board scans hit the 5,000 points per hour GraphQL API only when remaining points are above an 800-point floor, while an automatic check blocks new GraphQL scripts. The review checker and lander use the separate 5,000 requests per hour REST API, and the lander merges with one REST PUT pinned to the head SHA.](/images/posts/the-budget-everyone-shared-quota.png)
+{{< agent-scene name="github-quota-split" >}}
 
 *The review checker and the lander moved to REST; the board scan that stayed on GraphQL has to clear a floor before it runs.*
 
@@ -144,7 +144,7 @@ unchanged list costs nothing.
 
 ## Merging, before and after
 
-![Before and after for the lander. Before: it checks status over GraphQL, the points run out, and the result reads checks failed. After: it reads checks over REST with a 20 minute deadline, a rate limit goes to its own exit code, and the merge is one REST call pinned to the head commit.](/images/posts/the-budget-everyone-shared-fig2-the-lander-before-and-after-final.png)
+{{< agent-scene name="lander-before-after" >}}
 
 *The same lander, before and after.*
 

@@ -1,0 +1,46 @@
+<div class="st1-topo">
+  <div class="st1-col st1-col--dave">
+    <div class="st1-col-label">Dave's setup</div>
+    <button type="button" class="st1-node st1-n-muse" data-jump="0" data-pt="muse">
+      <span class="st1-role st1-role--agent">Hosted · Secure VM</span>
+      <b>Muse (Wonder)</b>
+      <span class="st1-sub">Inbox, morning briefing, research, dispatches fleet. Sentinel gates outbound requests.</span>
+    </button>
+    <button type="button" class="st1-node st1-n-hermes" data-jump="1" data-pt="hermes">
+      <span class="st1-role st1-role--infra">Local · Mac mini</span>
+      <b>Hermes + Claude Code</b>
+      <span class="st1-sub">Driven via Hermex over Tailscale; SSH sessions query Infisical at runtime.</span>
+    </button>
+  </div>
+
+  <div class="st1-col st1-col--vault">
+    <div class="st1-col-label">Shared memory</div>
+    <button type="button" class="st1-node st1-n-vault" data-jump="2" data-pt="vault">
+      <span class="st1-role st1-role--verified">GitHub · Markdown</span>
+      <b>MainVault</b>
+      <span class="st1-sub">AGENTS.md, people, projects, standing rules. Both systems read and commit to the same files.</span>
+      <code class="st1-code">git pull · read · commit</code>
+    </button>
+  </div>
+
+  <div class="st1-col st1-col--dad">
+    <div class="st1-col-label">Dad's business (isolated)</div>
+    <button type="button" class="st1-node st1-n-alfred" data-jump="3" data-pt="alfred">
+      <span class="st1-role st1-role--human">Free tier · Spark</span>
+      <b>Chuck &rarr; Alfred (Muse)</b>
+      <span class="st1-sub">Mail, draft replies, client docs for Dastrov Construction. Zero terminal.</span>
+    </button>
+    <button type="button" class="st1-node st1-n-dvault" data-jump="3" data-pt="dvault">
+      <span class="st1-role st1-role--verified">Private vault</span>
+      <b>DastrovVault</b>
+      <span class="st1-sub">Preloaded by Dave; Alfred starts every session smarter without Chuck touching GitHub.</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps" aria-live="polite">
+  <div class="st1-cap" data-i="0"><b>Dave's front door:</b> Muse runs daily inbox, briefing, and research on a Secure VM gated by Sentinel.</div>
+  <div class="st1-cap" data-i="1"><b>Hermes fleet:</b> Local Mac mini runs Hermes, dispatches Claude Code over SSH, and pulls secrets from Infisical.</div>
+  <div class="st1-cap" data-i="2"><b>Shared MainVault:</b> Both Muse and Hermes read and write the exact same Markdown repo, so switching vendors costs an afternoon.</div>
+  <div class="st1-cap" data-i="3"><b>Dad's private vault:</b> Chuck messages Alfred on Muse's free tier; Dave tends DastrovVault behind the scenes.</div>
+</div>

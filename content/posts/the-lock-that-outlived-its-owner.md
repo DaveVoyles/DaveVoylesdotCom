@@ -30,7 +30,7 @@ That works until the script dies before it can clean up. If the computer restart
 
 **A lock should record who is holding it, so the next process in line can check whether that process is still alive.**
 
-![Three states of a mkdir lock with a pid file: live holder exits 5, dead holder clears and retries, and missing pid file clears or waits out the stale window](/images/posts/the-lock-that-outlived-its-owner-states.png)
+{{< agent-scene name="mkdir-lock-states" >}}
 
 *The lock is one directory and one pid file. The liveness question is one `kill -0` against the process table.*
 

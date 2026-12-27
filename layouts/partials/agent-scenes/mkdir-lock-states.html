@@ -1,0 +1,37 @@
+<div class="st1-lock">
+  <div class="st1-lock-entry" data-pt="lock">
+    <span class="st1-role st1-role--infra">lib/mkdir-lock.sh</span>
+    <b>mkdir "$lock" fails (held)</b>
+    <span class="st1-sub">Next run reads <code>$lock/pid</code> and probes the process table.</span>
+    <code class="st1-code">kill -0 "$held"</code>
+  </div>
+
+  <div class="st1-lock-branches">
+    <button type="button" class="st1-node st1-l-live" data-jump="0" data-pt="live">
+      <span class="st1-badge st1-badge--warn">State 1 · Live holder</span>
+      <b>PID is still running</b>
+      <span class="st1-sub"><code>kill -0</code> returns 0. Prints <code>already running</code>, exits 5, caller retries later.</span>
+      <code class="st1-code">exit 5 (back off)</code>
+    </button>
+
+    <button type="button" class="st1-node st1-l-dead" data-jump="1" data-pt="dead">
+      <span class="st1-badge st1-badge--ok">State 2 · Dead holder</span>
+      <b>PID is gone (crashed)</b>
+      <span class="st1-sub"><code>kill -0</code> fails. Logs stale PID to stderr, removes lock, and takes it cleanly.</span>
+      <code class="st1-code">rm pid &amp;&amp; rmdir &rarr; retry</code>
+    </button>
+
+    <button type="button" class="st1-node st1-l-missing" data-jump="2" data-pt="missing">
+      <span class="st1-badge st1-badge--infra">State 3 · Missing PID</span>
+      <b>No pid file written</b>
+      <span class="st1-sub">Waits out the stale window in <code>lib/mkdir-lock.sh</code> (or clears once stale), then retries.</span>
+      <code class="st1-code">stale window &rarr; clear</code>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps" aria-live="polite">
+  <div class="st1-cap" data-i="0"><b>Live holder:</b> When <code>kill -0</code> confirms the process is alive, the new run prints <code>already running</code> and exits 5.</div>
+  <div class="st1-cap" data-i="1"><b>Dead holder:</b> When the process is gone after a crash or reboot, the lock logs the dead PID, clears itself, and proceeds.</div>
+  <div class="st1-cap" data-i="2"><b>Missing PID:</b> If the directory exists with no pid file, <code>lib/mkdir-lock.sh</code> waits out the stale window before clearing it.</div>
+</div>
