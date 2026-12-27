@@ -35,7 +35,7 @@ For a while I built the recap by hand at the end of a long session. Then I set i
 
 The unattended version had hidden 10 of the 12 rows, and 9 of those were work I would happily have written about. I fixed it that night, and the lesson is one I expect to keep relearning: **a privacy rule has to say what's sensitive, not where it lives, and a filter that throws away almost everything will pass every check you wrote for a filter that leaks.**
 
-![One day of work, 27 merged pull requests, splits into two recaps. The hand-built recap marks 16 of 17 rows public. The unattended run marks 2 of 12 public. Both pass the check.](/images/posts/private-repo-not-private-work-d1.webp)
+{{< agent-scene name="recap-hand-vs-unattended" >}}
 
 *Same day, same 27 merged pull requests. The hand-built recap kept 16 of 17 rows public; the unattended run kept 2 of 12. Both passed the checker.*
 
@@ -67,7 +67,7 @@ I re-ran the practice on the same day. It wrote 17 rows, marked 16 public, and a
 
 "Is this private" was really two questions sharing one flag. One is whether a piece of work should be written about at all, a judgment about content that belongs on the row. The other is whether the writing will leak names or links that should stay internal. That is a redaction job, and in my setup it happens later: the blog bot sweeps private project names out before every handoff and before any pull request, not at the idea stage. The unattended run folded the second question into the first: a private repository name was enough to mark the whole row private. With the two jobs split, the flag can be generous and the redaction step can be strict.
 
-![Pipeline diagram showing two gates on one path. Nightly recap JSON writes rows with a public flag to Gate 1, then the weekly blog-bot reads the JSON, drops public: false rows, turns surviving rows into post ideas and drafts, and Gate 2 runs a private-name sweep before handoff and before any PR. A dashed callout marks the old rule where private-repo rows were dropped early at Gate 1 before the name sweep ever ran.](/images/posts/private-repo-not-private-work-pipeline.png)
+{{< agent-scene name="recap-two-gates-pipeline" >}}
 
 *Two gates on one path: the row's `public` flag decides whether a piece of work can be written about at all, and the name sweep decides which names have to come out before a handoff or a PR. The old rule collapsed both into the first gate.*
 

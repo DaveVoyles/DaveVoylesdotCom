@@ -1,0 +1,31 @@
+<div class="st1-lock">
+  <div class="st1-lock-entry" data-pt="ec0">
+    <span class="st1-role st1-role--verified">Evolution of one rule</span>
+    <b>Eight drifting copies &rarr; one decider &rarr; bin/land</b>
+    <span class="st1-sub">Each step kept a single place to ask and a build allowlist to stop a ninth copy.</span>
+  </div>
+
+  <div class="st1-lock-branches">
+    <button type="button" class="st1-node st1-b6-ec1" data-jump="0" data-pt="ec1">
+      <span class="st1-badge st1-badge--block">1 &middot; Eight copies</span>
+      <b>Disagreed in 11 places</b>
+      <span class="st1-sub">Four tools grew separate parsers; changing the rule took 7 PRs across 3 repos.</span>
+    </button>
+    <button type="button" class="st1-node st1-b6-ec2" data-jump="1" data-pt="ec2">
+      <span class="st1-badge st1-badge--warn">2 &middot; One decider</span>
+      <b>11 rulings, fail-closed unsure</b>
+      <span class="st1-sub">Replaced 8 parsers in November; throwaway PRs caught 4 more real-path holes.</span>
+    </button>
+    <button type="button" class="st1-node st1-b6-ec3" data-jump="2" data-pt="ec3">
+      <span class="st1-badge st1-badge--ok">3 &middot; Nov 24 simplification</span>
+      <b>lib/land_gate.py + bin/land</b>
+      <span class="st1-sub">Retired decider (<code>620fa15b</code>); green checks, no BLOCK, fresh non-author read on code (Dec 4), <code>bin/land</code> sole decider in allowlist.</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Eight copies:</b> Separate parsers disagreed in 11 places, including missing a BLOCK posted in a formal review body.</div>
+  <div class="st1-cap" data-i="1"><b>One decider:</b> Collapsed all 8 copies to one read-only command with 11 tested rulings and fail-closed <code>unsure</code>.</div>
+  <div class="st1-cap" data-i="2"><b>Simpler gate:</b> Six days later the decider retired for <code>profile/docs/landing.md</code> and <code>lib/land_gate.py</code>, with <code>bin/land</code> as the only deciding file in the allowlist.</div>
+</div>

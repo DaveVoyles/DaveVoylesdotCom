@@ -1,0 +1,37 @@
+<div class="st1-lock">
+  <div class="st1-lock-entry" data-pt="dh0">
+    <span class="st1-role st1-role--infra">Commit A &middot; Counted SHIP</span>
+    <b>Four cases that break approval on commit A</b>
+    <span class="st1-sub">Approved at this version, as it stood, by a review still in force (tests 133 &rarr; 137).</span>
+  </div>
+
+  <div class="st1-lock-branches">
+    <button type="button" class="st1-node st1-b6-dh1" data-jump="0" data-pt="dh1">
+      <span class="st1-badge st1-badge--warn">1 &middot; Edited &rarr; unsure</span>
+      <b>Comment edited later</b>
+      <span class="st1-sub">Any comment edited after the moment in question turns the answer to <code>unsure</code>.</span>
+    </button>
+    <button type="button" class="st1-node st1-b6-dh2" data-jump="1" data-pt="dh2">
+      <span class="st1-badge st1-badge--block">2 &middot; Docs-only &rarr; no</span>
+      <b>Passed with no review</b>
+      <span class="st1-sub">Unreviewed docs-only PRs report <code>counted=no</code> with a separate <code>docs_only</code> flag.</span>
+    </button>
+    <button type="button" class="st1-node st1-b6-dh3" data-jump="2" data-pt="dh3">
+      <span class="st1-badge st1-badge--block">3 &middot; Dismissed &rarr; no</span>
+      <b>SHIP dismissed (BLOCK stays)</b>
+      <span class="st1-sub">A dismissed SHIP no longer counts; a dismissed BLOCK still stands.</span>
+    </button>
+    <button type="button" class="st1-node st1-b6-dh4" data-jump="3" data-pt="dh4">
+      <span class="st1-badge st1-badge--warn">4 &middot; Commit B &rarr; unsure</span>
+      <b>New commit pushed</b>
+      <span class="st1-sub">Pushing commit B while judging makes the verdict about A <code>unsure</code>.</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Edited comment:</b> Editing a review comment after merge time makes the audit answer <code>unsure</code>.</div>
+  <div class="st1-cap" data-i="1"><b>Unreviewed docs-only:</b> Reports <code>counted=no</code> with a separate <code>docs_only</code> flag so callers never mistake it for reviewed.</div>
+  <div class="st1-cap" data-i="2"><b>Dismissed review:</b> Dismissing a SHIP clears it to <code>no</code>, while a dismissed BLOCK still stands.</div>
+  <div class="st1-cap" data-i="3"><b>Commit B pushed:</b> A new commit pushed while judging invalidates the answer on A as <code>unsure</code>.</div>
+</div>

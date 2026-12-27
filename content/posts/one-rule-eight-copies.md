@@ -45,7 +45,7 @@ Every tool that merged, audited or started a review asked the decider. Only a cl
 
 The part I cared about most was what happened when the decider couldn't tell. It answered "unsure" with a reason, and it never said yes in that state. A failed lookup, an answer it couldn't read, a missing setting or an incomplete version number all landed on unsure, and every caller treated unsure as no. Engineers call that **fail closed**: when something breaks, the cost is a change that waits for a person, not one that merges without a review.
 
-![A four-row decision table. SHIP at this commit prints counted=yes and merges. BLOCK at this commit prints counted=no and refuses. An API error and a commit that moved while judging both print counted=unsure and refuse, waiting for a person.](/images/posts/one-rule-eight-copies-fig2.png)
+{{< agent-scene name="decider-four-outcomes" >}}
 
 *Only the first row ends in a merge.*
 
@@ -60,7 +60,7 @@ The first version merged on a Saturday morning, and a second reviewing agent and
 
 The follow-up landed about an hour and a half after the first one, with the test count going from 133 to 137. Each is a case where the code answered a slightly different question than the one being asked: approved at some point, rather than approved at this version, as it stood, by a review that's still in force.
 
-![A pull request timeline. A counted SHIP lands at commit A. Four separate cases follow, each checked on its own: the comment is edited later, a docs-only change passes with no review, the review is dismissed, and a new commit B is pushed. The answers are unsure, no, no and unsure.](/images/posts/one-rule-eight-copies-fig3.png)
+{{< agent-scene name="decider-four-holes" >}}
 
 *Approved at this version, as it stood, by a review that's still in force. Each event breaks one of those three.*
 
@@ -77,7 +77,7 @@ Tests only prove the decider gives the answers I expected for the cases I though
 
 The last piece kept the work from leaking away. A new check failed any pull request that added verdict-reading code outside the decider, and the standards my agents read pointed at the rule document instead of restating the rule in their own words. I didn't trust myself, or my agents, to remember not to write a ninth copy, so the build remembered for us. That check outlived the decider: the allowlist is still there, and since Nov 24 `bin/land` is the only file on it that decides anything.
 
-![From eight rule copies to one decider, then a simpler landing gate: green checks, no standing BLOCK, and a fresh non-author read in lib/land_gate.py with bin/land as the only deciding file in the allowlist](/images/posts/one-rule-eight-copies-landing-v2.png)
+{{< agent-scene name="eight-copies-to-bin-land" >}}
 
 *Eight copies collapsed to one decider, then retired for a simpler gate with `bin/land` as the only deciding file.*
 
