@@ -1,0 +1,42 @@
+<div class="st1-ba">
+  <div class="st1-ba-col st1-ba-col--bad">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--blocked">Break &middot; Piped grep -q</span>
+      <b>Two processes, one broken pipe</b>
+    </div>
+    <button type="button" class="st1-node st1-b5-hp1" data-jump="0" data-pt="hp1">
+      <b>1. printf | grep -q on long input</b>
+      <span class="st1-sub">On a couple hundred thousand lines with the match on line 1, the piped version said "no match" on 50 of 50 runs.</span>
+      <code class="st1-code">printf ... | grep -q</code>
+    </button>
+    <button type="button" class="st1-node st1-b5-hp2" data-jump="1" data-pt="hp2">
+      <b>2. Hidden by short test inputs</b>
+      <span class="st1-sub">Three-line tests fit in the pipe buffer all at once, so the bug stayed invisible until heavy load hit.</span>
+      <span class="st1-badge st1-badge--block">50/50 false no</span>
+    </button>
+  </div>
+
+  <div class="st1-ba-col st1-ba-col--good">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--verified">Fix &middot; Here-string + lint</span>
+      <b>One status to read, guarded by lint</b>
+    </div>
+    <button type="button" class="st1-node st1-b5-hp3" data-jump="2" data-pt="hp3">
+      <b>1. Feed text via here-string &lt;&lt;&lt;</b>
+      <span class="st1-sub">No second process printing means no SIGPIPE; the same long input returned "match" on 50 of 50 runs.</span>
+      <code class="st1-code">grep -q ... &lt;&lt;&lt; "$commits"</code>
+    </button>
+    <button type="button" class="st1-node st1-b5-hp4" data-jump="3" data-pt="hp4">
+      <b>2. Lint blocks | grep -q in guards</b>
+      <span class="st1-sub">Automated check with bad and good examples fails if anyone writes <code>| grep -q</code> again.</span>
+      <span class="st1-badge st1-badge--ok">50/50 match &#10003;</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Piped failure:</b> With <code>pipefail</code> on, 50 of 50 long-input runs returned "no match" even when the match sat on line 1.</div>
+  <div class="st1-cap" data-i="1"><b>Why it hid:</b> Short 3-line inputs finished writing into the pipe buffer before <code>grep -q</code> closed, so quick tests passed.</div>
+  <div class="st1-cap" data-i="2"><b>Here-string fix:</b> Handing input directly with <code>&lt;&lt;&lt;</code> leaves one exit status to read and matched 50 of 50 long runs.</div>
+  <div class="st1-cap" data-i="3"><b>Lint guard:</b> A lint with its own good and bad fixtures keeps <code>| grep -q</code> from creeping back into guard scripts.</div>
+</div>

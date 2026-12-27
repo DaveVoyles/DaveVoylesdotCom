@@ -1,0 +1,40 @@
+<div class="st1-ba">
+  <div class="st1-ba-col st1-ba-col--bad">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--blocked">What the shell reported</span>
+      <b>SIGPIPE turned a match into "no"</b>
+    </div>
+    <button type="button" class="st1-node st1-b5-pt1" data-jump="0" data-pt="pt1">
+      <b>1. grep -q matches and exits 0 early</b>
+      <span class="st1-sub">On a long commit list, <code>grep -q</code> finds the author on an early line, exits 0, and closes its input.</span>
+    </button>
+    <button type="button" class="st1-node st1-b5-pt2" data-jump="1" data-pt="pt2">
+      <b>2. printf hits SIGPIPE &rarr; read as no</b>
+      <span class="st1-sub"><code>set -o pipefail</code> reports <code>printf</code>'s non-zero SIGPIPE; the guard reads failure as "no match" and lets the merge pass.</span>
+      <span class="st1-badge st1-badge--block">Merge passes</span>
+    </button>
+  </div>
+
+  <div class="st1-ba-col st1-ba-col--good">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--verified">What the guard meant</span>
+      <b>Found the author, block the merge</b>
+    </div>
+    <button type="button" class="st1-node st1-b5-pt3" data-jump="2" data-pt="pt3">
+      <b>1. Search commit history for author</b>
+      <span class="st1-sub"><code>self-merge-guard.sh</code> asked one question: did the PR author write a commit in this branch?</span>
+    </button>
+    <button type="button" class="st1-node st1-b5-pt4" data-jump="3" data-pt="pt4">
+      <b>2. Match found &rarr; exit 1 &amp; block</b>
+      <span class="st1-sub">Stop the author from merging their own PR (guard retired Nov 24, 2026 under author-lands-on-green).</span>
+      <span class="st1-badge st1-badge--ok">Block merge &#10003;</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Early exit:</b> <code>grep -q</code> behaved as documented, exiting 0 as soon as it found the author's name.</div>
+  <div class="st1-cap" data-i="1"><b>Wrong status:</b> With <code>pipefail</code> on, <code>printf</code>'s SIGPIPE made the pipeline exit non-zero, which the guard read as "no match."</div>
+  <div class="st1-cap" data-i="2"><b>Real question:</b> The guard only wanted to know whether the author appeared in the commit history.</div>
+  <div class="st1-cap" data-i="3"><b>Intended outcome:</b> A found match was supposed to exit 1 and block the merge, never wave it through.</div>
+</div>

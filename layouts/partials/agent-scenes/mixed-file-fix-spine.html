@@ -1,0 +1,31 @@
+<div class="st1-lock">
+  <div class="st1-lock-entry" data-pt="mf0">
+    <span class="st1-role st1-role--verified">Fix spine</span>
+    <b>Pull the pure test out, read the fixture, and put it on CI</b>
+    <span class="st1-sub">Stop treating a mixed file as all or nothing so one heavy test never hides fast checks.</span>
+  </div>
+
+  <div class="st1-lock-branches">
+    <button type="button" class="st1-node st1-b5-mf1" data-jump="0" data-pt="mf1">
+      <span class="st1-badge st1-badge--ok">1 &middot; Pure alone</span>
+      <b>Logic-only CI step</b>
+      <span class="st1-sub">Runs without Playwright or ffmpeg when files in its own area change.</span>
+    </button>
+    <button type="button" class="st1-node st1-b5-mf2" data-jump="1" data-pt="mf2">
+      <span class="st1-badge st1-badge--infra">2 &middot; Read fixture</span>
+      <b>Ask renderAspect, not memory</b>
+      <span class="st1-sub">Reads expected shape from <code>film.yaml</code> and adds an explicit <code>--aspect 16:9</code> check.</span>
+    </button>
+    <button type="button" class="st1-node st1-b5-mf3" data-jump="2" data-pt="mf3">
+      <span class="st1-badge st1-badge--warn">3 &middot; Prove red first</span>
+      <b>Confirm failure before fixing</b>
+      <span class="st1-sub">Watch a newly wired test fail for the expected reason so its green actually means something.</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Pure alone:</b> Separating fast logic tests from browser/video tests lets CI run them on every touched change.</div>
+  <div class="st1-cap" data-i="1"><b>Read fixture:</b> Querying <code>renderAspect</code> keeps the assertion tied to the demo fixture instead of a stale hardcoded name.</div>
+  <div class="st1-cap" data-i="2"><b>Prove red first:</b> Confirm the test fails for the right reason before fixing it, and note any still-skipped heavy tests in the setup.</div>
+</div>

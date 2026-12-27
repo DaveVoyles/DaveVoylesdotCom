@@ -55,6 +55,14 @@
   "reviewer-exam-deck" (dict "eyebrow" "The exam" "title" "19 buggy changes, 9 healthy controls, 84 reviews" "beats" (slice "19 buggy" "9 controls" "84 reviews · $60.14") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
   "reviewer-scorecard" (dict "eyebrow" "The scorecard" "title" "23 real findings across 3 sittings plus 9 controls" "beats" (slice "13 caught" "4 partial" "6 missed" "3.9 / control") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
   "reviewer-weakest-subject" (dict "eyebrow" "Weakest subject" "title" "Container duration habit and 5 frozen candidate rules" "beats" (slice "format.duration" "1 of 4 caught" "5 candidate rules" "Frozen exam") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "scheduled-vs-unscheduled-ci" (dict "eyebrow" "CI list gap" "title" "Scheduled green board vs unscheduled failing test" "beats" (slice "Mixed file" "Red for ~6h" "Split light test" "On the list") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "mixed-file-fix-spine" (dict "eyebrow" "Fix spine" "title" "Pure test alone, read fixture, prove red first" "beats" (slice "Pure alone" "Read fixture" "Prove red first") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "pipefail-two-answers" (dict "eyebrow" "Same search, two answers" "title" "What the shell reported vs what the guard meant" "beats" (slice "grep exits 0" "SIGPIPE → no" "Search author" "Block merge") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "herestring-vs-pipefail" (dict "eyebrow" "Break and fix" "title" "Piped grep -q vs here-string <<< and lint guard" "beats" (slice "Piped failure" "Hidden in short tests" "Here-string <<<" "Lint guard") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "grep-three-statuses" (dict "eyebrow" "Fail-closed exit codes" "title" "Three grep exit statuses: match, no match, error" "beats" (slice "Status 0: Match" "Status 1: No match" "Status 2: Error") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "merge-gate-five-stops" (dict "eyebrow" "Merge gate & hard stops" "title" "What enters bin/land vs the closed five hard stops" "beats" (slice "Green head SHA" "Fresh read" "bin/land" "Stops 1–3" "Stops 4–5") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "head-sha-freshness" (dict "eyebrow" "Pinned commit SHA" "title" "Why a code push makes Version A's read stale" "beats" (slice "Read on A" "Code push → stale" "Docs-only stays fresh" "Read on B → merge") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "cached-tokens-cap-vs-bill" (dict "eyebrow" "Bill vs allowance" "title" "98% cached: tiny bill, 100% of Base cap, 20% of Plus" "beats" (slice "124.9M burst" "Base 100% / 429" "Tiny bill" "Plus 20% + guards") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
 -}}
 {{- $scene := index $scenes $name -}}
 {{- if not $scene -}}{{- errorf "agent-scene: unknown name %q, at %s" $name .Position -}}{{- end -}}

@@ -1,0 +1,42 @@
+<div class="st1-ba">
+  <div class="st1-ba-col st1-ba-col--bad">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--blocked">Cap &middot; Full weight on cache</span>
+      <b>One night spent the 7-day allowance</b>
+    </div>
+    <button type="button" class="st1-node st1-b5-ct1" data-jump="0" data-pt="ct1">
+      <b>1. 124.9M tokens in 2h 18m</b>
+      <span class="st1-sub">1,700 calls across 53 sessions (~73,000 tokens/call); 122.7M (98%) were cache reads, all counted at full weight.</span>
+      <code class="st1-code">122.7M cached + 2.2M fresh</code>
+    </button>
+    <button type="button" class="st1-node st1-b5-ct2" data-jump="1" data-pt="ct2">
+      <b>2. Base 125M cap hits 100%</b>
+      <span class="st1-sub">125.2M of 125M rolling 7-day weighted tokens spent on day 1; every call returned HTTP 429.</span>
+      <span class="st1-badge st1-badge--block">HTTP 429 &middot; 100%</span>
+    </button>
+  </div>
+
+  <div class="st1-ba-col st1-ba-col--good">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--verified">Bill vs Plus tier &amp; guards</span>
+      <b>Tiny bill, 5x headroom, tested fallback</b>
+    </div>
+    <button type="button" class="st1-node st1-b5-ct3" data-jump="2" data-pt="ct3">
+      <b>1. Bill stayed tiny (98% cached)</b>
+      <span class="st1-sub">Only 2.2M fresh tokens paid full price; 122.7M cache hits paid the discounted cache rate.</span>
+      <code class="st1-code">98% cache hit rate</code>
+    </button>
+    <button type="button" class="st1-node st1-b5-ct4" data-jump="3" data-pt="ct4">
+      <b>2. Plus 625M (5x) + fallback + alerts</b>
+      <span class="st1-sub">Same burst is 20% of 625M; added tested 429 model fallback, cap-token usage report, and 50%/80% alerts.</span>
+      <span class="st1-badge st1-badge--ok">20% of Plus &#10003;</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Overnight burst:</b> 1,700 calls across 53 sessions sent 124.9M input tokens in 2 hours 18 minutes, 98% from cache.</div>
+  <div class="st1-cap" data-i="1"><b>Base lockout:</b> Because the cap counts cached input at full weight, DeepRelay Base (125M/7d) hit 100% and returned HTTP 429.</div>
+  <div class="st1-cap" data-i="2"><b>Why the bill looked fine:</b> Price discounted the 122.7M cache reads while the allowance counted every one of them at full weight.</div>
+  <div class="st1-cap" data-i="3"><b>Four fixes:</b> Upgraded to DeepRelay Plus (625M/7d, putting the burst at 20%), tested 429 fallback, built a cap-token report, and added 50%/80% alerts.</div>
+</div>
