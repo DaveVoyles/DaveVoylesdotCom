@@ -300,6 +300,8 @@
 }
 .st1-lane--gql { border-left: 4px solid var(--ds-review); }
 .st1-lane--rest { border-left: 4px solid var(--ds-verified); }
+[data-agent-scene="merge-gate-five-stops"] .st1-lane--gql { border-left-color: var(--ds-verified); }
+[data-agent-scene="merge-gate-five-stops"] .st1-lane--rest { border-left-color: var(--ds-blocked); }
 .st1-lane-head {
   display: flex;
   flex-wrap: wrap;

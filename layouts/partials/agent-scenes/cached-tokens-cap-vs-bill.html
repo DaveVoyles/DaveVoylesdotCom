@@ -5,8 +5,8 @@
       <b>One night spent the 7-day allowance</b>
     </div>
     <button type="button" class="st1-node st1-b5-ct1" data-jump="0" data-pt="ct1">
-      <b>1. 124.9M tokens in 2h 18m</b>
-      <span class="st1-sub">1,700 calls across 53 sessions (~73,000 tokens/call); 122.7M (98%) were cache reads, all counted at full weight.</span>
+      <b>1. 124.9M tokens in a 7-hour window</b>
+      <span class="st1-sub">1,700 calls across 53 sessions (~73,000 tokens/call), almost all in a 2h 18m burst; 122.7M (98%) were cache reads counted at full weight.</span>
       <code class="st1-code">122.7M cached + 2.2M fresh</code>
     </button>
     <button type="button" class="st1-node st1-b5-ct2" data-jump="1" data-pt="ct2">
@@ -35,7 +35,7 @@
 </div>
 
 <div class="st1-caps">
-  <div class="st1-cap" data-i="0"><b>Overnight burst:</b> 1,700 calls across 53 sessions sent 124.9M input tokens in 2 hours 18 minutes, 98% from cache.</div>
+  <div class="st1-cap" data-i="0"><b>Overnight window:</b> 1,700 calls across 53 sessions sent 124.9M input tokens in a 7-hour window (almost all in a 2h 18m burst), 98% from cache.</div>
   <div class="st1-cap" data-i="1"><b>Base lockout:</b> Because the cap counts cached input at full weight, DeepRelay Base (125M/7d) hit 100% and returned HTTP 429.</div>
   <div class="st1-cap" data-i="2"><b>Why the bill looked fine:</b> Price discounted the 122.7M cache reads while the allowance counted every one of them at full weight.</div>
   <div class="st1-cap" data-i="3"><b>Four fixes:</b> Upgraded to DeepRelay Plus (625M/7d, putting the burst at 20%), tested 429 fallback, built a cap-token report, and added 50%/80% alerts.</div>
