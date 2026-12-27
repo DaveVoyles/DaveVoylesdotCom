@@ -3,9 +3,10 @@
 
   All structure/copy comes from content/about.md front matter under .Params.about.
   Progressive enhancement:
-    - static HTML always readable
-    - assets/js/about-constellation.js wires pill ↔ node highlight, node detail
-      panel and ?cluster= / ?node= deep links
+    - static HTML always readable with final stat values and interactive SVG
+    - assets/js/about-constellation.js wires pill ↔ node highlight, 60 fps canvas
+      telemetry, 3D perspective tilt, KPI count-up, node detail panel, and
+      ?cluster= / ?node= deep links
 */ -}}
 {{- define "main" }}
 {{- $a := .Params.about }}
@@ -14,24 +15,12 @@
 {{- end }}
 
 <article class="about-page" id="about">
-  {{/* -------- Hero -------- */}}
+  {{/* -------- Hero (2-column executive-engineering showcase at >=1024px) -------- */}}
   <header class="about-hero">
-    <div class="about-hero-main">
-      {{- with $a.photo }}
-      <div class="about-hero-photo" data-fx="film-grade:warm,grain=0.25,vignette=0.3">
-        <img
-          src="{{ . | relURL }}"
-          alt="{{ $a.photo_alt | default "Dave Voyles" }}"
-          width="160"
-          height="160"
-          loading="eager"
-          decoding="async"
-        />
-      </div>
-      {{- end }}
-      <div class="about-hero-copy">
+    <div class="about-hero-grid">
+      <div class="about-hero-content">
         {{- with $a.badge }}
-        <p class="about-badge">{{ . }}</p>
+        <p class="about-badge"><span class="about-badge-dot" aria-hidden="true"></span>{{ . }}</p>
         {{- end }}
         <h1 class="about-headline">
           <span class="about-headline-main">{{ $a.headline }}</span>
@@ -45,54 +34,65 @@
         {{- with $a.location }}
         <p class="about-location">{{ . }}</p>
         {{- end }}
-      </div>
-    </div>
 
-    {{- if or $a.focus $a.building }}
-    <div class="about-status" aria-label="Current focus">
-      {{- with $a.focus }}
-      <div class="about-status-row">
-        <span class="about-status-label">Looking for</span>
-        <p class="about-status-text">{{ . }}</p>
-      </div>
-      {{- end }}
-      {{- with $a.building }}
-      <div class="about-status-row">
-        <span class="about-status-label">Currently building</span>
-        <p class="about-status-text">{{ . }}</p>
-      </div>
-      {{- end }}
-    </div>
-    {{- end }}
+        {{- if or $a.focus $a.building }}
+        <div class="about-status" aria-label="Current focus">
+          {{- with $a.focus }}
+          <div class="about-status-row about-status-row--focus">
+            <span class="about-status-label">Looking for</span>
+            <p class="about-status-text">{{ . }}</p>
+          </div>
+          {{- end }}
+          {{- with $a.building }}
+          <div class="about-status-row about-status-row--building">
+            <span class="about-status-label">Currently building</span>
+            <p class="about-status-text">{{ . }}</p>
+          </div>
+          {{- end }}
+        </div>
+        {{- end }}
 
-    {{- with $a.ctas }}
-    <div class="about-ctas">
-      {{- range . }}
-      <a class="about-cta{{ if .primary }} about-cta--primary{{ end }}" href="{{ .url }}"{{ if strings.HasPrefix .url "http" }} rel="noopener noreferrer" target="_blank"{{ end }}>{{ .label }}{{ if strings.HasPrefix .url "http" }}<span class="sr-only"> (opens in a new tab)</span>{{ end }}</a>
+        {{- with $a.ctas }}
+        <div class="about-ctas">
+          {{- range . }}
+          <a class="about-cta{{ if .primary }} about-cta--primary{{ end }}" href="{{ .url }}"{{ if strings.HasPrefix .url "http" }} rel="noopener noreferrer" target="_blank"{{ end }}>{{ .label }}{{ if strings.HasPrefix .url "http" }}<span class="sr-only"> (opens in a new tab)</span>{{ end }}</a>
+          {{- end }}
+          <a class="about-cta" href="{{ "/posts/agent-production-system/" | relURL }}">Case study</a>
+        </div>
+        {{- end }}
+      </div>
+
+      {{- with $a.photo }}
+      <div class="about-hero-media">
+        <figure class="about-hero-portrait">
+          <div class="about-hero-photo" data-fx="film-grade:warm,grain=0.25,vignette=0.3">
+            <img
+              src="{{ . | relURL }}"
+              alt="{{ $a.photo_alt | default "Dave Voyles" }}"
+              width="320"
+              height="320"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="about-hero-portrait-meta">
+            <span class="about-hero-portrait-name">{{ $a.photo_alt | default "Dave Voyles" }}</span>
+            <span class="about-hero-portrait-role">Salesforce · Ex-Xbox / Microsoft</span>
+          </figcaption>
+        </figure>
+      </div>
       {{- end }}
-      <a class="about-cta" href="{{ "/posts/agent-production-system/" | relURL }}">Case study</a>
     </div>
-    {{- end }}
   </header>
 
-  {{/* -------- Film (studio motion pipeline; lazy, captions track, never autoplays) -------- */}}
-  {{- with $a.film }}
-  <section class="about-film" aria-label="{{ .title }}">
-    <video controls preload="none" playsinline width="{{ .width }}" height="{{ .height }}" poster="{{ .poster | relURL }}">
-      <source src="{{ .src | relURL }}" type="video/mp4">
-      <track kind="captions" src="{{ .captions | relURL }}" srclang="en" label="English" default>
-    </video>
-  </section>
-  {{- end }}
-
-  {{/* -------- Stats -------- */}}
+  {{/* -------- Stats (tactile KPI strip with progressive count-up) -------- */}}
   {{- with $a.stats }}
   <section class="about-stats" aria-label="Highlights">
-    {{- range . }}
-    <div class="about-stat">
-      <div class="about-stat-value">{{ .value }}</div>
-      <div class="about-stat-label">{{ .label }}</div>
-      {{- with .detail }}
+    {{- range $idx, $stat := . }}
+    <div class="about-stat" data-stat-index="{{ $idx }}">
+      <div class="about-stat-value" data-stat-value="{{ $stat.value }}">{{ $stat.value }}</div>
+      <div class="about-stat-label">{{ $stat.label }}</div>
+      {{- with $stat.detail }}
       <div class="about-stat-detail">{{ . }}</div>
       {{- end }}
     </div>
@@ -100,10 +100,29 @@
   </section>
   {{- end }}
 
-  {{/* -------- Constellation (SVG + detail panel) -------- */}}
+  {{/* -------- Film (studio motion pipeline; lazy, captions track, never autoplays) -------- */}}
+  {{- with $a.film }}
+  <section class="about-film-section" aria-label="{{ .title }}">
+    <div class="about-film">
+      <div class="about-film-bar">
+        <span class="about-film-kicker">{{ .title }}</span>
+        <span class="about-film-meta">1080P · CAPTIONS</span>
+      </div>
+      <div class="about-film-screen">
+        <video controls preload="none" playsinline width="{{ .width }}" height="{{ .height }}" poster="{{ .poster | relURL }}">
+          <source src="{{ .src | relURL }}" type="video/mp4">
+          <track kind="captions" src="{{ .captions | relURL }}" srclang="en" label="English" default>
+        </video>
+      </div>
+    </div>
+  </section>
+  {{- end }}
+
+  {{/* -------- Constellation (live 60 fps telemetry + SVG + detail panel) -------- */}}
   {{- with $a.constellation }}
   <section class="about-constellation" aria-labelledby="about-constellation-title">
     <div class="about-section-head">
+      <p class="about-eyebrow">01 / System topology</p>
       <h2 id="about-constellation-title">{{ .title }}</h2>
       {{- with .subtitle }}
       <p class="about-section-sub">{{ . }}{{ with $a.constellation.subtitle_keys }} <span class="about-keys">{{ . }}</span>{{ end }}</p>
@@ -116,6 +135,7 @@
   {{/* -------- Skills -------- */}}
   <section class="about-skills" aria-labelledby="about-skills-title">
     <div class="about-section-head">
+      <p class="about-eyebrow">02 / Capabilities</p>
       <h2 id="about-skills-title">Core competencies</h2>
       <p class="about-section-sub">Agents lead. Web supports. Platform and production keep it real.</p>
     </div>
@@ -137,6 +157,22 @@
     </div>
     {{- end }}
 
+    {{- with $a.skills_secondary }}
+    <div class="about-skills-secondary">
+      {{- range . }}
+      {{- $cluster := .cluster }}
+      <div class="about-skills-card" data-cluster="{{ $cluster }}">
+        <h3>{{ .title }}</h3>
+        <ul class="about-pills">
+          {{- range .pills }}
+          <li><button type="button" class="about-pill" data-cluster="{{ $cluster }}" data-pill="{{ . }}">{{ . }}</button></li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </div>
+    {{- end }}
+
     {{- with $a.skills_web }}
     {{- $cluster := .cluster }}
     <div class="about-skills-web" data-cluster="{{ $cluster }}">
@@ -153,28 +189,13 @@
       </ul>
     </div>
     {{- end }}
-
-    {{- with $a.skills_secondary }}
-    <div class="about-skills-secondary">
-      {{- range . }}
-      {{- $cluster := .cluster }}
-      <div class="about-skills-card" data-cluster="{{ $cluster }}">
-        <h3>{{ .title }}</h3>
-        <ul class="about-pills">
-          {{- range .pills }}
-          <li><button type="button" class="about-pill" data-cluster="{{ $cluster }}" data-pill="{{ . }}">{{ . }}</button></li>
-          {{- end }}
-        </ul>
-      </div>
-      {{- end }}
-    </div>
-    {{- end }}
   </section>
 
   {{/* -------- Selected impact -------- */}}
   {{- with $a.impact }}
   <section class="about-impact" aria-labelledby="about-impact-title">
     <div class="about-section-head">
+      <p class="about-eyebrow">03 / Track record</p>
       <h2 id="about-impact-title">Selected impact</h2>
     </div>
     <div class="about-impact-grid">
@@ -199,6 +220,7 @@
   {{- with $a.approach }}
   <section class="about-approach" aria-labelledby="about-approach-title">
     <div class="about-section-head">
+      <p class="about-eyebrow">04 / Operating model</p>
       <h2 id="about-approach-title">{{ .title }}</h2>
       {{- with .tagline }}
       <p class="about-approach-tagline">{{ . }}</p>
@@ -207,7 +229,15 @@
     {{- with .steps }}
     <ol class="about-approach-steps">
       {{- range . }}
-      <li>{{ . }}</li>
+      {{- $parts := split . ": " }}
+      <li class="about-approach-step">
+        {{- if gt (len $parts) 1 }}
+        <strong class="about-step-verb">{{ index $parts 0 }}</strong>
+        <span class="about-step-copy">{{ delimit (after 1 $parts) ": " }}</span>
+        {{- else }}
+        <span class="about-step-copy">{{ . }}</span>
+        {{- end }}
+      </li>
       {{- end }}
     </ol>
     {{- end }}
