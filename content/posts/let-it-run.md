@@ -123,7 +123,7 @@ Three lessons, one line each, each with its story at this stop:
 
 {{< agent-scene name="overnight-timeline" >}}
 
-*Drag through the night. Notice what the night produces besides work: a
+*Step through the night. Notice what the night produces besides work: a
 trail you can walk back along.*
 
 ## Start smaller than feels useful

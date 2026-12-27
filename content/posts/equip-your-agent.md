@@ -62,7 +62,7 @@ agent do those things inside your mail account, not on copies you paste in.
 
 {{< agent-scene name="agent-desk-parts" >}}
 
-*Tap each module on the desk. If you can sort these three, you have the whole stop.*
+*Watch each piece light up, or click any module to jump to it. If you can sort these three, you have the whole stop.*
 
 ## What a skill looks like inside
 
