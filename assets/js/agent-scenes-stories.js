@@ -170,9 +170,16 @@ function initScene(fig) {
       if (src && dst) beam(src.cx, src.y + src.h, dst.cx, dst.y, col(map[2][beat]), clock, 3, 0);
     } else if (name === 'two-brains-doors') {
       const tb1 = pt('tb1'), tb2 = pt('tb2'), tb3 = pt('tb3'), tb4 = pt('tb4');
-      if (tb1 && tb2 && (beat === 0 || beat === 1)) beam(tb1.x + tb1.w, tb1.cy - 10, tb2.x, tb2.cy, col('verified'), clock, 3, -12);
-      if (tb1 && tb3 && (beat === 0 || beat === 2)) beam(tb1.x + tb1.w, tb1.cy + 10, tb3.x, tb3.cy, col('agent'), clock + 250, 3, 12);
-      if (tb2 && tb4 && beat === 3) beam(tb2.x + tb2.w, tb2.cy, tb4.x, tb4.cy, col('review'), clock, 3, 0);
+      const wide = tb1 && tb2 && tb2.x >= tb1.x + tb1.w - 4;
+      if (wide) {
+        if (tb1 && tb2 && (beat === 0 || beat === 1)) beam(tb1.x + tb1.w, tb1.cy - 10, tb2.x, tb2.cy, col('verified'), clock, 3, -12);
+        if (tb1 && tb3 && (beat === 0 || beat === 2)) beam(tb1.x + tb1.w, tb1.cy + 10, tb3.x, tb3.cy, col('agent'), clock + 250, 3, 12);
+        if (tb2 && tb4 && beat === 3) beam(tb2.x + tb2.w, tb2.cy, tb4.x, tb4.cy, col('review'), clock, 3, 0);
+      } else {
+        if (tb1 && tb2 && (beat === 0 || beat === 1)) beam(tb1.cx, tb1.y + tb1.h, tb2.cx, tb2.y, col('verified'), clock, 3, 0);
+        if (tb2 && tb3 && beat === 2) beam(tb2.cx, tb2.y + tb2.h, tb3.cx, tb3.y, col('agent'), clock, 3, 0);
+        if (tb3 && tb4 && beat === 3) beam(tb3.cx, tb3.y + tb3.h, tb4.cx, tb4.y, col('review'), clock, 3, 0);
+      }
     } else if (name === 'ci-queue-and-reaper') {
       const a = pt('rq1'), b = pt('rq2');
       if (a && b && beat <= 1) beam(a.x + a.w, a.cy, b.x, b.cy, col('verified'), clock, 3, 0);
