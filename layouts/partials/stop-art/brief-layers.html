@@ -1,0 +1,23 @@
+{{- /* Three stacked layers: Global, Project, Folder. The closest one wins. */ -}}
+<svg viewBox="0 0 300 184" focusable="false">
+  <rect class="d-shadow" x="34" y="24" width="150" height="44" rx="8"/>
+  <rect class="d-subcard d-layer d-layer-1" x="30" y="18" width="150" height="44" rx="8"/>
+  <path class="d-ink-soft" d="M46 35h54M46 47h82"/>
+  <text class="d-label d-label--muted" x="218" y="45" style="text-anchor:start">Global</text>
+
+  <rect class="d-shadow" x="58" y="68" width="150" height="44" rx="8"/>
+  <rect class="d-subcard d-layer d-layer-2" x="54" y="62" width="150" height="44" rx="8"/>
+  <path class="d-ink-soft" d="M70 79h60M70 91h88"/>
+  <text class="d-label d-label--muted" x="220" y="89" style="text-anchor:start">Project</text>
+
+  <rect class="d-shadow" x="82" y="112" width="150" height="46" rx="8"/>
+  <g class="d-layer d-layer-3">
+    <rect class="d-tray" x="78" y="106" width="150" height="46" rx="8"/>
+    <path class="d-ink" d="M94 123h58M94 135h86"/>
+    <g class="d-tick d-tick-1">
+      <circle class="d-dot" cx="226" cy="110" r="11"/>
+      <path class="d-check" d="M221 110l3.5 3.5 6.5-7"/>
+    </g>
+  </g>
+  <text class="d-label" x="153" y="172">Closest wins</text>
+</svg>

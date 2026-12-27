@@ -1,0 +1,23 @@
+{{- /* AGENTS.md gives the tour: where, commands, and rules feeding a folder map. */ -}}
+<svg viewBox="0 0 300 184" focusable="false">
+  <rect class="d-shadow" x="22" y="28" width="110" height="114" rx="10"/>
+  <rect class="d-card" x="18" y="22" width="110" height="114" rx="10"/>
+  <rect class="d-band" x="30" y="34" width="58" height="8" rx="4"/>
+  {{- range $i, $y := slice 58 82 106 }}
+  <circle class="d-dot d-seq d-seq-{{ add $i 1 }}" cx="35" cy="{{ $y }}" r="5"/>
+  <path class="d-ink d-row d-row-{{ add $i 1 }}" d="M48 {{ $y }}h64"/>
+  {{- end }}
+  <text class="d-label" x="73" y="160">AGENTS.md</text>
+
+  <path class="d-route d-flow" d="M136 80h30M160 74l7 6-7 6"/>
+
+  <rect class="d-shadow" x="178" y="34" width="104" height="102" rx="10"/>
+  <rect class="d-tray" x="174" y="28" width="104" height="102" rx="10"/>
+  <path class="d-ring" d="M194 106c18-24 44-16 62-44"/>
+  <circle class="d-node" cx="194" cy="106" r="7"/>
+  <g class="d-pin">
+    <circle class="d-glow" cx="256" cy="62" r="14"/>
+    <circle class="d-dot" cx="256" cy="62" r="8"/>
+  </g>
+  <text class="d-label" x="226" y="160">Oriented</text>
+</svg>

@@ -1,0 +1,27 @@
+{{- /* Morning report sorted into three buckets: Done, Skipped, Needs you. */ -}}
+<svg viewBox="0 0 300 184" focusable="false">
+  <rect class="d-shadow" x="48" y="22" width="208" height="130" rx="12"/>
+  <rect class="d-card" x="44" y="16" width="208" height="130" rx="12"/>
+
+  <g class="d-row d-row-1">
+    <rect class="d-tray" x="58" y="30" width="180" height="28" rx="6"/>
+    <circle class="d-state-ok" cx="76" cy="44" r="6"/>
+    <text class="d-label" x="116" y="48" style="font-size:12px">Done</text>
+    <path class="d-ink" d="M150 44h74"/>
+  </g>
+
+  <g class="d-row d-row-2">
+    <rect class="d-subcard" x="58" y="68" width="180" height="28" rx="6"/>
+    <circle class="d-state-warn" cx="76" cy="82" r="6"/>
+    <text class="d-label" x="122" y="86" style="font-size:12px">Skipped</text>
+    <path class="d-ink-soft" d="M162 82h62"/>
+  </g>
+
+  <g class="d-row d-row-3">
+    <rect class="d-tray" x="58" y="106" width="180" height="28" rx="6"/>
+    <circle class="d-dot" cx="76" cy="120" r="6"/>
+    <text class="d-label" x="128" y="124" style="font-size:12px">Needs you</text>
+    <path class="d-ink" d="M174 120h50"/>
+  </g>
+  <text class="d-label d-label--muted" x="148" y="170">One-screen verdict</text>
+</svg>

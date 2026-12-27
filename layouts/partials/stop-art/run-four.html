@@ -1,0 +1,13 @@
+{{- /* Four switches on before night shift: bounded, watchable, stoppable, capped. */ -}}
+<svg viewBox="0 0 300 184" focusable="false">
+  {{- range $i, $p := slice (slice 26 24 "Bounded") (slice 156 24 "Watchable") (slice 26 92 "Stoppable") (slice 156 92 "Capped") }}
+  <rect class="d-shadow" x="{{ add (index $p 0) 4 }}" y="{{ add (index $p 1) 5 }}" width="118" height="54" rx="10"/>
+  <g class="d-pulse-card d-pulse-{{ add (mod $i 3) 1 }}">
+    <rect class="d-card" x="{{ index $p 0 }}" y="{{ index $p 1 }}" width="118" height="54" rx="10"/>
+    <rect class="d-tray" x="{{ add (index $p 0) 14 }}" y="{{ add (index $p 1) 12 }}" width="36" height="18" rx="9"/>
+    <circle class="d-dot" cx="{{ add (index $p 0) 41 }}" cy="{{ add (index $p 1) 21 }}" r="6"/>
+    <text class="d-label" x="{{ add (index $p 0) 59 }}" y="{{ add (index $p 1) 44 }}" style="font-size:12px">{{ index $p 2 }}</text>
+  </g>
+  {{- end }}
+  <text class="d-label d-label--muted" x="150" y="170">All four enforced</text>
+</svg>

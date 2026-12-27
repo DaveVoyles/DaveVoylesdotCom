@@ -1,0 +1,21 @@
+{{- /* Narrow writers, shared readers: everyone reads, only the owner writes. */ -}}
+<svg viewBox="0 0 300 184" focusable="false">
+  {{- range $i, $y := slice 42 88 134 }}
+  <circle class="d-center-plate" cx="46" cy="{{ $y }}" r="15"/>
+  <circle class="d-node d-seq d-seq-{{ add $i 1 }}" cx="46" cy="{{ $y }}" r="7"/>
+  <path class="d-ring" d="M64 {{ $y }}h58"/>
+  {{- end }}
+  <text class="d-label d-label--muted" x="46" y="168">Read</text>
+
+  <rect class="d-shadow" x="132" y="28" width="94" height="114" rx="10"/>
+  <rect class="d-card" x="128" y="22" width="94" height="114" rx="10"/>
+  <rect class="d-band" x="142" y="34" width="48" height="8" rx="4"/>
+  <rect class="d-tray d-row d-row-2" x="140" y="54" width="70" height="28" rx="6"/>
+  <path class="d-ink" d="M150 68h48"/>
+  <path class="d-ink-soft" d="M142 98h64M142 114h52"/>
+  <text class="d-label" x="175" y="168">Scoped page</text>
+
+  <path class="d-route d-flow" d="M266 68h-34M239 62l-7 6 7 6"/>
+  <circle class="d-dot" cx="272" cy="68" r="9"/>
+  <text class="d-label" x="266" y="102">Owner</text>
+</svg>

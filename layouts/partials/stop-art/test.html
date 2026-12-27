@@ -1,0 +1,26 @@
+{{- /* Words on one side, work on the other: the guide's one test. */ -}}
+<svg viewBox="0 0 300 184" focusable="false">
+  <rect class="d-shadow" x="18" y="34" width="108" height="68" rx="12"/>
+  <path class="d-card" d="M22 28h92a10 10 0 0 1 10 10v46a10 10 0 0 1-10 10H60l-18 16v-16H22a10 10 0 0 1-10-10V38a10 10 0 0 1 10-10z"/>
+  <path class="d-type d-type-1" d="M28 47h74"/>
+  <path class="d-type d-type-2" d="M28 62h58"/>
+  <path class="d-type d-type-3" d="M28 77h66"/>
+  <text class="d-label d-label--muted" x="68" y="158">Words</text>
+
+  <path class="d-split" d="M150 22v140"/>
+
+  <rect class="d-shadow" x="176" y="28" width="112" height="106" rx="12"/>
+  <rect class="d-tray" x="172" y="22" width="112" height="106" rx="12"/>
+  {{- range $i, $y := slice 32 63 94 }}
+  <g class="d-mail d-mail-{{ add $i 1 }}">
+    <rect class="d-subcard" x="182" y="{{ $y }}" width="90" height="24" rx="6"/>
+    <path class="d-ink" d="M191 {{ add $y 9 }}h36"/>
+    <path class="d-ink-soft" d="M191 {{ add $y 16 }}h52"/>
+  </g>
+  <g class="d-tick d-tick-{{ add $i 1 }}">
+    <circle class="d-dot" cx="272" cy="{{ add $y 4 }}" r="10"/>
+    <path class="d-check" d="M267 {{ add $y 4 }}l3.5 3.5 6.5-7"/>
+  </g>
+  {{- end }}
+  <text class="d-label" x="228" y="158">Work</text>
+</svg>

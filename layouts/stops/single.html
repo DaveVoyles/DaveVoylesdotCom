@@ -1,58 +1,143 @@
 {{- /*
-  One stop's page (plan 0009 D16): its name and subtitle, its guide, the stories
-  from it and the next-stop button (D17). Built only with the setting on
-  (content/stops/_content.gotmpl).
+  One stop's page (plan 0009 D16): full-bleed angled stage with its name,
+  subtitle, scene and guide link, what the reader leaves with (data/stops.yaml,
+  optional), the gradient line of eight stops, editorial stories from it and
+  the next-stop panel (D17). Styles in assets/css/extended/71-stop-pages.css.
+  Built only with the setting on (content/stops/_content.gotmpl).
 */ -}}
 {{- define "main" }}
 {{- $n := .Weight }}
 {{- $total := len hugo.Data.stops }}
 {{- $stop := index hugo.Data.stops (sub $n 1) }}
 {{- $here := partial "stop-posts.html" $stop.id }}
+{{- $scene := partial "stop-scene.html" $stop.id }}
+{{- $art := findRE "scene-art" $scene }}
 <article class="stop-page" style="{{ printf "--ds-stop:var(--ds-stop-%d);--ds-stop-text:var(--ds-stop-%d-text);--ds-stop-tint:var(--ds-stop-%d-tint)" $n $n $n | safeCSS }}">
-  <header class="stop-head">
-    <p class="map-num">Stop {{ $n }} of {{ $total }}{{ if eq $n 1 }} <span class="map-flag">Start</span>{{ else if eq $n $total }} <span class="map-flag">End</span>{{ end }}</p>
-    <h1>{{ .Title }}</h1>
-    <p class="map-sub">{{ $stop.subtitle }}</p>
-  </header>
-  {{- /* The stop's scene (plan 0009 D18 to D21) sits with its first guide, in
-         place of the guide's thumbnail; a stop with no guide shows it alone. */}}
-  {{- $scene := partial "stop-scene.html" $stop.id }}
-  {{- $art := findRE "scene-art" $scene }}
-  {{- range $i, $guide := $here.guides }}
-  <div class="stop-guide">
-    {{- if and $art (eq $i 0) }}
-    {{- $scene | safeHTML }}
-    {{- else }}
-    {{- partial "home-thumb.html" (dict "page" $guide "eager" true) }}
-    {{- end }}
-    <a class="map-guide" href="{{ $guide.RelPermalink }}"><span class="map-kind">Guide</span> <span>{{ $guide.Title }}</span></a>
-  </div>
-  {{- else }}
-  {{- if $art }}
-  <div class="stop-guide stop-guide--alone">
-    {{- $scene | safeHTML }}
-  </div>
-  {{- end }}
-  {{- end }}
-  <section class="stop-stories" aria-labelledby="stop-stories">
-    <h2 id="stop-stories">Stories from this stop</h2>
-    {{- if $here.stories }}
-    <ul>
-      {{- range $here.stories }}
-      <li>
-        {{- partial "home-thumb.html" (dict "page" . "eager" false) }}
-        <a href="{{ .RelPermalink }}"><span class="map-kind">Story</span> <span>{{ .Title }}</span></a>
-      </li>
+  <section class="stop-hero">
+    <div class="stop-wrap stop-hero-grid">
+      <header class="stop-head">
+        <p class="map-num"><span class="stop-dot" aria-hidden="true"></span>Stop {{ $n }} of {{ $total }}{{ if eq $n 1 }} <span class="map-flag">Start</span>{{ else if eq $n $total }} <span class="map-flag">End</span>{{ end }}</p>
+        <h1>{{ .Title }}</h1>
+        <p class="map-sub">{{ $stop.subtitle }}</p>
+      </header>
+      {{- range $i, $guide := $here.guides }}
+      <div class="stop-guide">
+        {{- if and $art (eq $i 0) }}
+        {{- $scene | safeHTML }}
+        {{- else }}
+        {{- partial "home-thumb.html" (dict "page" $guide "eager" true) }}
+        {{- end }}
+        <a class="map-guide" href="{{ $guide.RelPermalink }}"><span class="map-kind">Guide</span> <span>{{ $guide.Title }}</span></a>
+      </div>
+      {{- else }}
+      {{- if $art }}
+      <div class="stop-guide stop-guide--alone">
+        {{- $scene | safeHTML }}
+      </div>
       {{- end }}
-    </ul>
-    {{- else }}
-    <p class="map-empty">Stories land here as they are written.</p>
-    {{- end }}
+      {{- end }}
+    </div>
   </section>
-  {{- partial "next-stop.html" $n }}
-  {{- /* At the last stop the button above already leads to the map. */}}
-  {{- if lt $n $total }}
-  <p class="stop-foot"><a href="{{ "start-here/" | relURL }}">See the whole map</a></p>
-  {{- end }}
+
+  <div class="stop-body stop-wrap">
+    {{- /* Only a stop with a "leave" list in data/stops.yaml has this row. Each
+           drawing is layouts/partials/stop-art/<art>.html. */}}
+    {{- with $stop.leave }}
+    <section class="stop-leave" aria-labelledby="stop-leave">
+      <div class="stop-leave-head">
+        <div>
+          <p class="stop-kicker">Inside this stop</p>
+          <h2 id="stop-leave">What you will leave with</h2>
+        </div>
+        <button type="button" class="motion-btn" data-leave-motion hidden>
+          <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z"/></svg>
+          <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5l9 5.5-9 5.5z"/></svg>
+          <span>Pause motion</span>
+        </button>
+      </div>
+      <ul>
+        {{- range $idx, $item := . }}
+        <li class="stop-card" tabindex="0">
+          <div class="stop-draw stop-draw--{{ $item.art }}" aria-hidden="true">
+            <span class="stop-step-num">{{ printf "%02d" (add $idx 1) }}</span>
+            {{- partial (printf "stop-art/%s.html" $item.art) $item }}
+          </div>
+          <div class="stop-card-copy">
+            <h3>{{ $item.title }}</h3>
+            <p>{{ $item.text }}</p>
+          </div>
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+
+    <nav class="stop-journey" aria-label="The eight stops">
+      <div class="stop-journey-track" aria-hidden="true"></div>
+      <ol>
+        {{- range $i, $s := hugo.Data.stops }}
+        {{- $at := add $i 1 }}
+        <li{{ if eq $at $n }} class="is-here"{{ else if lt $at $n }} class="is-past"{{ end }} style="{{ printf "--ds-node:var(--ds-stop-%d)" $at | safeCSS }}">
+          <a href="{{ printf "stops/%s/" $s.id | relURL }}"{{ if eq $at $n }} aria-current="step"{{ end }}>
+            <span class="stop-node">{{ $at }}</span>
+            <span class="stop-node-name">{{ $s.name }}</span>
+            <span class="stop-node-tip" aria-hidden="true">{{ $s.subtitle }}</span>
+          </a>
+        </li>
+        {{- end }}
+      </ol>
+    </nav>
+
+    <section class="stop-stories" aria-labelledby="stop-stories">
+      <div class="stop-stories-head">
+        <div>
+          <p class="stop-kicker">Field notes</p>
+          <h2 id="stop-stories">Stories from this stop</h2>
+        </div>
+      </div>
+      {{- if $here.stories }}
+      <ul>
+        {{- range $here.stories }}
+        <li class="stop-story-card">
+          {{- partial "home-thumb.html" (dict "page" . "eager" false) }}
+          <div class="stop-story-body">
+            <div class="stop-story-meta">
+              <span class="map-kind">Story</span>
+              <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+            </div>
+            <a class="stop-story-link" href="{{ .RelPermalink }}"><span>{{ .Title }}</span></a>
+            {{- if (ne (.Param "hideSummary") true) }}
+            <p class="stop-story-sum">{{ .Summary | plainify | htmlUnescape | truncate 150 }}</p>
+            {{- end }}
+          </div>
+        </li>
+        {{- end }}
+      </ul>
+      {{- else }}
+      <p class="map-empty">Stories land here as they are written.</p>
+      {{- end }}
+    </section>
+
+    {{- /* The panel takes the next stop's colour; the last stop keeps its own. */}}
+    {{- $after := cond (lt $n $total) (add $n 1) $n }}
+    <div class="stop-onward" style="{{ printf "--ds-stop:var(--ds-stop-%d);--ds-stop-text:var(--ds-stop-%d-text);--ds-stop-tint:var(--ds-stop-%d-tint)" $after $after $after | safeCSS }}">
+      {{- /* The next stop's own cover drawing; a link for the pointer only, the
+             button beside it is the keyboard's way. */}}
+      {{- $ahead := slice }}
+      {{- if lt $n $total }}{{ $ahead = (partial "stop-posts.html" (index hugo.Data.stops $n).id).guides }}{{ end }}
+      {{- range first 1 $ahead }}
+      <div class="stop-onward-art">{{ partial "home-thumb.html" (dict "page" . "eager" false) }}</div>
+      {{- else }}
+      <span class="stop-onward-num" aria-hidden="true">{{ if lt $n $total }}{{ $after }}{{ else }}&#10003;{{ end }}</span>
+      {{- end }}
+      {{- partial "next-stop.html" $n }}
+    </div>
+    {{- /* At the last stop the button above already leads to the map. */}}
+    {{- if lt $n $total }}
+    <p class="stop-foot"><a href="{{ "start-here/" | relURL }}">See the whole map</a></p>
+    {{- end }}
+  </div>
 </article>
+{{- $js := resources.Get "js/stop-page.js" | js.Build (dict "format" "esm") | resources.Minify | fingerprint }}
+<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
 {{- end }}
