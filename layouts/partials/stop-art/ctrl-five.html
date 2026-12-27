@@ -1,0 +1,16 @@
+{{- /* Five hard stops behind a barrier that waits for a person's yes. */ -}}
+<svg viewBox="0 0 300 184" focusable="false">
+  {{- range $i, $x := slice 22 74 126 178 230 }}
+  <rect class="d-shadow" x="{{ add $x 3 }}" y="34" width="44" height="54" rx="8"/>
+  <g class="d-pulse-card d-pulse-{{ add (mod $i 3) 1 }}">
+    <rect class="d-card" x="{{ $x }}" y="28" width="44" height="54" rx="8"/>
+    <text class="d-label" x="{{ add $x 22 }}" y="60">{{ add $i 1 }}</text>
+  </g>
+  {{- end }}
+
+  <path class="d-route" d="M24 106h250"/>
+  <rect class="d-tray" x="96" y="118" width="108" height="30" rx="15"/>
+  <circle class="d-dot" cx="116" cy="133" r="6"/>
+  <text class="d-label" x="160" y="138" style="font-size:12px">Wait for yes</text>
+  <text class="d-label d-label--muted" x="150" y="170">Closed list of five</text>
+</svg>

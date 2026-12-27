@@ -1,0 +1,21 @@
+{{- /* Role profiles pin models and fallbacks with shared skills and MCP. */ -}}
+<svg viewBox="0 0 300 184" focusable="false">
+  <circle class="d-ring-bg" cx="62" cy="84" r="24"/>
+  <circle class="d-center-plate" cx="62" cy="84" r="22"/>
+  <circle class="d-dot" cx="62" cy="84" r="9"/>
+  <text class="d-label" x="62" y="132">Router</text>
+
+  <path class="d-ring d-flow" d="M86 76L156 40"/>
+  <path class="d-ring d-flow" d="M86 84h70"/>
+  <path class="d-ring d-flow" d="M86 92l70 36"/>
+
+  {{- range $i, $item := slice (slice 22 "Plan") (slice 66 "Build") (slice 110 "Review") }}
+  <rect class="d-shadow" x="164" y="{{ add (index $item 0) 5 }}" width="118" height="34" rx="8"/>
+  <g class="d-pulse-card d-pulse-{{ add $i 1 }}">
+    <rect class="d-card" x="160" y="{{ index $item 0 }}" width="118" height="34" rx="8"/>
+    <circle class="d-dot" cx="178" cy="{{ add (index $item 0) 17 }}" r="6"/>
+    <text class="d-label" x="224" y="{{ add (index $item 0) 22 }}">{{ index $item 1 }}</text>
+  </g>
+  {{- end }}
+  <text class="d-label d-label--muted" x="219" y="168">Pinned roles</text>
+</svg>

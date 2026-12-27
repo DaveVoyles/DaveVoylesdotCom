@@ -18,21 +18,91 @@
 - id: brief
   name: Brief
   subtitle: The instruction file that stops it guessing
+  leave:
+    - art: brief-tour
+      title: One file gives the tour
+      text: "AGENTS.md sits in your folder and tells the agent what lives there, which commands run, and what never to touch before it starts guessing."
+    - art: brief-layers
+      title: Near beats far
+      text: "Stack a global file, a project file, and nested folder files. Every layer applies, and the instructions closest to the work win when they disagree."
+    - art: brief-prune
+      title: Grow it from failures
+      text: "Start around 30 to 50 lines and point to docs instead of pasting them. Add a line when a mistake repeats, and delete lines that stop mattering."
 - id: remember
   name: Remember
   subtitle: Give it a memory you own
+  leave:
+    - art: rem-tier
+      title: Chat is RAM, vault is SSD
+      text: "Keep disposable one-offs in chat memory. Anything that should still be true next month gets its own Markdown page in a notebook you own."
+    - art: rem-sync
+      title: One shared copy in git
+      text: "GitHub holds the shared truth while clean working copies stay in sync. A note stuck in one chat does not exist for the rest of the roster."
+    - art: rem-owners
+      title: Narrow writers, shared readers
+      text: "Every agent can read the notebook, but specialists update only their own pages and secrets stay out in a secret store."
 - id: equip
   name: Equip
   subtitle: Skills, tools and the keys to your accounts
+  leave:
+    - art: equip-three
+      title: Tools, connectors, and skills
+      text: "Tools are what sits on the desk, connectors are keys to your accounts, and skills are written recipes pinned above it."
+    - art: equip-skill
+      title: A skill fits on one page
+      text: "Write a skill the third time you repeat an instruction: when to use it, the steps to follow, and the check at the end."
+    - art: equip-key
+      title: The service holds the pen
+      text: "Add a scoped connector through a consent screen instead of pasting passwords in chat. Start read-only, and widen one doorway at a time."
 - id: delegate
   name: Delegate
   subtitle: Hand off real work, to one agent or several
+  leave:
+    - art: del-worktree
+      title: One worker, one worktree
+      text: "A coordinator hands a written brief to a coding worker in its own git worktree and branch, so parallel sessions never trample each other."
+    - art: del-route
+      title: Route roles to their fit
+      text: "Narrow role profiles pin their own models and fallbacks, backed by a shared library of more than 100 skills and MCP servers."
+    - art: del-land
+      title: Checks and a fresh read before merge
+      text: "Workers open pull requests that wait for automated checks and a fresh read from a non-author before a single merge command lands them."
 - id: check
   name: Check
   subtitle: How to know the work is right
+  leave:
+    - art: chk-gate
+      title: Verify, then trust
+      text: "Tests, lint, a safety list, and claim safety sit after the work finishes and before anything counts as done. Confidence in chat is not a pass."
+    - art: chk-lights
+      title: Green, amber, and red
+      text: "Green proceeds, red stops, and amber pauses for a person. An unclear result never gets rounded up to green."
+    - art: chk-real
+      title: A gate the agent cannot waive
+      text: "If a check never fails, it is decoration. Keep checks independent, run them to completion, and tie every public number to its source."
 - id: control
   name: Control
   subtitle: Approvals, privacy, keys and cost
+  leave:
+    - art: ctrl-bookends
+      title: Speed in the middle, humans at the edges
+      text: "Let agents run fast on plans, code in a box, and tests. Keep a person at the start and at the finish where someone can get hurt."
+    - art: ctrl-five
+      title: Five stops that wait for your yes
+      text: "Secrets, rewritten history, public sends, spending money, and irreversible deletions never run automatically. They stop and wait for a person."
+    - art: ctrl-brief
+      title: Ask when judgment is needed
+      text: "Agents prepare a decision brief with options, risks, and evidence. A person owns people decisions, coaching, and stakeholder calls."
 - id: run
   name: Let it run
   subtitle: Overnight and on a schedule, safely
+  leave:
+    - art: run-four
+      title: Four switches before night shift
+      text: "An overnight run needs four conditions enforced by the setup: bounded scope, watchable trail, a tested stop switch, and hard caps."
+    - art: run-sched
+      title: Start with a small schedule
+      text: "Run one small scheduled job for a week and read every report before promoting the setup to a longer overnight list."
+    - art: run-report
+      title: The morning report is the product
+      text: "A good morning report fits on one screen and sorts the night into three buckets: what got done, what got skipped and why, and what needs you."

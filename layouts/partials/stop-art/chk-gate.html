@@ -1,0 +1,26 @@
+{{- /* Work finishes, passes through the eval gate, then counts as done. */ -}}
+<svg viewBox="0 0 300 184" focusable="false">
+  <rect class="d-shadow" x="18" y="58" width="76" height="60" rx="10"/>
+  <rect class="d-card" x="14" y="52" width="76" height="60" rx="10"/>
+  <path class="d-ink" d="M28 74h48M28 88h36"/>
+  <text class="d-label d-label--muted" x="52" y="142">Work</text>
+
+  <path class="d-route d-flow" d="M96 82h22"/>
+
+  <rect class="d-shadow" x="126" y="24" width="60" height="122" rx="12"/>
+  <rect class="d-tray" x="122" y="18" width="60" height="122" rx="12"/>
+  {{- range $i, $y := slice 46 80 114 }}
+  <g class="d-tick d-tick-{{ add $i 1 }}">
+    <circle class="d-dot" cx="152" cy="{{ $y }}" r="10"/>
+    <path class="d-check" d="M147 {{ $y }}l3.5 3.5 6.5-7"/>
+  </g>
+  {{- end }}
+  <text class="d-label" x="152" y="164">Gate</text>
+
+  <path class="d-route d-flow" d="M188 82h22M204 76l7 6-7 6"/>
+
+  <rect class="d-shadow" x="220" y="58" width="70" height="60" rx="10"/>
+  <rect class="d-card d-pulse-card d-pulse-3" x="216" y="52" width="70" height="60" rx="10"/>
+  <rect class="d-band" x="230" y="76" width="42" height="10" rx="5"/>
+  <text class="d-label" x="251" y="142">Done</text>
+</svg>

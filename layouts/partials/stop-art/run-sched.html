@@ -1,0 +1,14 @@
+{{- /* One small scheduled job running clean across seven mornings. */ -}}
+<svg viewBox="0 0 300 184" focusable="false">
+  <rect class="d-shadow" x="22" y="42" width="260" height="86" rx="12"/>
+  <rect class="d-card" x="18" y="36" width="260" height="86" rx="12"/>
+  <rect class="d-band" x="34" y="48" width="76" height="7" rx="3.5"/>
+
+  {{- range $i, $x := slice 42 78 114 150 186 222 258 }}
+  <g class="d-tick d-tick-{{ add (mod $i 3) 1 }}">
+    <circle class="d-dot" cx="{{ $x }}" cy="88" r="11"/>
+    <path class="d-check" d="M{{ sub $x 5 }} 88l3.5 3.5 6.5-7"/>
+  </g>
+  {{- end }}
+  <text class="d-label" x="148" y="156">One week of clean runs</text>
+</svg>

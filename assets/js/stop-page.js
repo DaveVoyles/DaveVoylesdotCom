@@ -1,6 +1,7 @@
 // A stop page's own motion: the stage leans toward a mouse pointer, and the
-// three drawings play while they are on screen. With no script, reduced motion,
-// data-saver or ?scene=still the page is the finished picture.
+// three drawings play while they are on screen, synced to the hero scene's
+// Pause motion button so there is only one control on screen. Clicking or
+// activating a takeaway card replays its animation from beat 1.
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const still = () =>
   reduced.matches || navigator.connection?.saveData || new URLSearchParams(location.search).get("scene") === "still";
@@ -22,18 +23,17 @@ if (hero && matchMedia("(hover: hover) and (pointer: fine)").matches) {
 const row = document.querySelector(".stop-page .stop-leave");
 if (row) {
   const button = row.querySelector("[data-leave-motion]");
-  // One pause for the page: this button and the scene's press each other.
   const other = hero?.querySelector(".motion-btn");
   let paused = false;
   let seen = false;
   const update = () => {
-    button.hidden = still();
+    // Only show the fallback button if the hero has no scene motion button.
+    button.hidden = Boolean(other) || still();
     button.classList.toggle("is-paused", paused);
     button.querySelector("span").textContent = paused ? "Play motion" : "Pause motion";
     row.dataset.motion = still() ? "off" : seen && !paused && !document.hidden ? "playing" : "paused";
   };
   button.addEventListener("click", () => {
-    if (other) return other.click();
     paused = !paused;
     update();
   });
@@ -43,11 +43,26 @@ if (row) {
   });
   document.addEventListener("visibilitychange", update);
   reduced.addEventListener("change", update);
-  // Nothing is set up until the row first comes into view, so it starts at the
-  // beginning of its story.
   new IntersectionObserver((entries) => {
     seen = entries.at(-1).isIntersecting;
     if (seen || row.dataset.motion) update();
   }, { threshold: 0.15 }).observe(row);
-  button.hidden = still();
+  button.hidden = Boolean(other) || still();
+
+  // Click or Enter/Space on a takeaway card replays its beat cleanly.
+  row.querySelectorAll(".stop-card").forEach((card) => {
+    const replay = () => {
+      if (still() || paused) return;
+      card.classList.add("is-replaying");
+      void card.offsetWidth;
+      card.classList.remove("is-replaying");
+    };
+    card.addEventListener("click", replay);
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        replay();
+      }
+    });
+  });
 }

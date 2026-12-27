@@ -1,0 +1,27 @@
+{{- /* Three gate states: green proceeds, amber waits for a person, red stops. */ -}}
+<svg viewBox="0 0 300 184" focusable="false">
+  <rect class="d-shadow" x="48" y="24" width="208" height="126" rx="12"/>
+  <rect class="d-card" x="44" y="18" width="208" height="126" rx="12"/>
+
+  <g class="d-pulse-card d-pulse-1">
+    <rect class="d-subcard" x="58" y="32" width="180" height="28" rx="6"/>
+    <circle class="d-state-ok" cx="76" cy="46" r="7"/>
+    <path class="d-ink-soft" d="M94 46h86"/>
+    <text class="d-label" x="210" y="50" style="font-size:11px">Go</text>
+  </g>
+
+  <g class="d-pulse-card d-pulse-2">
+    <rect class="d-tray" x="58" y="68" width="180" height="28" rx="6"/>
+    <circle class="d-state-warn" cx="76" cy="82" r="7"/>
+    <path class="d-ink" d="M94 82h86"/>
+    <text class="d-label" x="210" y="86" style="font-size:11px">Ask</text>
+  </g>
+
+  <g class="d-pulse-card d-pulse-3">
+    <rect class="d-subcard" x="58" y="104" width="180" height="28" rx="6"/>
+    <circle class="d-state-stop" cx="76" cy="118" r="7"/>
+    <path class="d-ink-soft" d="M94 118h86"/>
+    <text class="d-label" x="210" y="122" style="font-size:11px">Stop</text>
+  </g>
+  <text class="d-label" x="148" y="168">Unclear never rounds up</text>
+</svg>
