@@ -25,8 +25,8 @@
       <span class="st1-sub">Intercepts deletes, writes outside scratch space, or commands that matter before they run.</span>
     </button>
     <button type="button" class="st1-node st1-b4-sn4" data-jump="3" data-pt="sn4">
-      <b>2. Must pass its own --self-test</b>
-      <span class="st1-sub">Proves it can fail out loud before being trusted as the floor.</span>
+      <b>2. Proves itself with --self-test</b>
+      <span class="st1-sub">Where a hook defines <code>--self-test</code> (5 of 46 today), it proves it can fail out loud before replacing the floor.</span>
       <span class="st1-badge st1-badge--ok">Can say no &#10003;</span>
     </button>
   </div>
@@ -36,5 +36,5 @@
   <div class="st1-cap" data-i="0"><b>Sticky note (prose):</b> A prompt sentence or design doc asks nicely without blocking anything at runtime.</div>
   <div class="st1-cap" data-i="1"><b>Sticky note (under load):</b> Rushed sessions, cut-short chats, or new command spellings walk right past it.</div>
   <div class="st1-cap" data-i="2"><b>Real lock (hook):</b> A pre-action hook gets a vote before a delete, outside-scratch write, or critical command runs.</div>
-  <div class="st1-cap" data-i="3"><b>Proved lock:</b> Even a hook has to pass its own <code>--self-test</code> instead of being installed because it looks present.</div>
+  <div class="st1-cap" data-i="3"><b>Proved lock:</b> Where a hook defines <code>--self-test</code> (5 of 46 today), the install tests it instead of promoting a file just because it looks present.</div>
 </div>
