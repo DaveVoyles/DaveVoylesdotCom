@@ -132,7 +132,7 @@ class Pages(unittest.TestCase):
             self.assertEqual(len(found) % 8, 0)
 
     def test_map_page_has_the_approved_title_and_description_only_when_on(self):
-        sub = "A plain-English field guide in eight stops, from someone who works with agents every day."
+        sub = "A field guide in eight stops, from someone who works with agents every day."
         for out, title, description in ((self.off, "Old title", "Old description."),
                                         (self.on, "The Agent Field Guide", sub)):
             with self.subTest(out.name):

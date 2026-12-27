@@ -1,5 +1,5 @@
 +++
-title = "Start Here: a map of agents, in plain English"
+title = "Start Here: a map of agents"
 url = "/start-here/"
 # With params.guideMap on, this page is the drawn map and the text below is not
 # shown (plan 0009 D16).
@@ -46,7 +46,7 @@ neighbourhood that matches your problem. That is what the numbers are for.
 
 | # | Name | What it covers |
 |---|---|---|
-| 00 | Start Here (2, more coming) | Plain-English foundations |
+| 00 | Start Here (2, more coming) | Foundations |
 | 10 | Agents at Work (7) | What agents do all day |
 | 20 | Stay in Control (8) | Approvals, boundaries, privacy, cost |
 | 30 | Check the Work (10) | Tests, checks, reviewers, evidence |
@@ -56,7 +56,7 @@ neighbourhood that matches your problem. That is what the numbers are for.
 
 ## 00 · Start Here
 
-Plain-English foundations. What an agent is, how it differs from a chatbot,
+What an agent is, how it differs from a chatbot,
 and one safe first job to give it. This neighbourhood is new and still
 being built, on purpose: it should have existed first.
 
@@ -68,7 +68,7 @@ The one file that stops your AI helper guessing: what to put in it, what
 ruins it, and a template you can steal.
 
 **00.3 · What is an agent, actually?** *(planned)*
-The true first post in this guide. What an agent is in plain words, how it
+The true first post in this guide. What an agent is, how it
 differs from a chatbot, and a first task small enough to be safe.
 
 ## 10 · Agents at Work
@@ -258,7 +258,7 @@ finish. My own notes live in a vault organised with these same numbers,
 which is where this guide borrowed them from.
 
 **60.1 · [The second brain I own (and why chat memory is not enough)](/posts/the-second-brain-i-own/)**
-Why chat memory is not enough, and how a folder of plain notes that my
+Why chat memory is not enough, and how a folder of notes that my
 agents read and write became my second brain.
 
 **60.2 · [Give Your Agent a Map](/posts/give-your-agent-a-map/)** *(also listed at 00.2)*

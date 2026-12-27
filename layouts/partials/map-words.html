@@ -7,6 +7,6 @@
 */ -}}
 {{- $words := dict -}}
 {{- if and .Params.guide_map (partial "guide-map-on.html" .) -}}
-{{- $words = dict "title" "The Agent Field Guide" "description" "A plain-English field guide in eight stops, from someone who works with agents every day." -}}
+{{- $words = dict "title" "The Agent Field Guide" "description" "A field guide in eight stops, from someone who works with agents every day." -}}
 {{- end -}}
 {{- return $words -}}
