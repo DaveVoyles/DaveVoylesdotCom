@@ -323,7 +323,7 @@ main.main:has(> .stop-page) ~ .site-foot { margin-top: 0; }
   color: var(--ds-ink);
 }
 
-.stop-page .stop-leave p {
+.stop-page .stop-card-copy p {
   margin: var(--ds-space-2) 0 0;
   font-size: var(--ds-fs-3);
   line-height: 1.55;

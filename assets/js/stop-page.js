@@ -26,9 +26,10 @@ if (row) {
   const other = hero?.querySelector(".motion-btn");
   let paused = false;
   let seen = false;
+  const hasVisibleHeroBtn = () => Boolean(other && !other.hidden);
   const update = () => {
-    // Only show the fallback button if the hero has no scene motion button.
-    button.hidden = Boolean(other) || still();
+    // Only show the fallback button if the hero has no visible motion button.
+    button.hidden = hasVisibleHeroBtn() || still();
     button.classList.toggle("is-paused", paused);
     button.querySelector("span").textContent = paused ? "Play motion" : "Pause motion";
     row.dataset.motion = still() ? "off" : seen && !paused && !document.hidden ? "playing" : "paused";
@@ -41,13 +42,16 @@ if (row) {
     paused = !paused;
     update();
   });
+  if (other) {
+    new MutationObserver(update).observe(other, { attributes: true, attributeFilter: ["hidden"] });
+  }
   document.addEventListener("visibilitychange", update);
   reduced.addEventListener("change", update);
   new IntersectionObserver((entries) => {
     seen = entries.at(-1).isIntersecting;
     if (seen || row.dataset.motion) update();
   }, { threshold: 0.15 }).observe(row);
-  button.hidden = Boolean(other) || still();
+  button.hidden = hasVisibleHeroBtn() || still();
 
   // Click or Enter/Space on a takeaway card replays its beat cleanly.
   row.querySelectorAll(".stop-card").forEach((card) => {

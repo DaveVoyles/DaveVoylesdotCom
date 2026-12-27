@@ -66,7 +66,7 @@
       text: "Narrow role profiles pin their own models and fallbacks, backed by a shared library of more than 100 skills and MCP servers."
     - art: del-land
       title: Checks and a fresh read before merge
-      text: "Workers open pull requests that wait for automated checks and a fresh read from a non-author before a single merge command lands them."
+      text: "Workers open pull requests that wait for automated checks, plus a fresh read from a non-author on code changes, before a single merge command lands them."
 - id: check
   name: Check
   subtitle: How to know the work is right
@@ -88,8 +88,8 @@
       title: Speed in the middle, humans at the edges
       text: "Let agents run fast on plans, code in a box, and tests. Keep a person at the start and at the finish where someone can get hurt."
     - art: ctrl-five
-      title: Five stops that wait for your yes
-      text: "Secrets, rewritten history, public sends, spending money, and irreversible deletions never run automatically. They stop and wait for a person."
+      title: Five things I will not automate
+      text: "Things you cannot undo, truth about people and work, inventing who built the tools, coaching and athlete trust, and fights only a person can settle stay human."
     - art: ctrl-brief
       title: Ask when judgment is needed
       text: "Agents prepare a decision brief with options, risks, and evidence. A person owns people decisions, coaching, and stakeholder calls."
