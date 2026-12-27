@@ -177,8 +177,6 @@ function initScene(fig) {
         if (tb2 && tb4 && beat === 3) beam(tb2.x + tb2.w, tb2.cy, tb4.x, tb4.cy, col('review'), clock, 3, 0);
       } else {
         if (tb1 && tb2 && (beat === 0 || beat === 1)) beam(tb1.cx, tb1.y + tb1.h, tb2.cx, tb2.y, col('verified'), clock, 3, 0);
-        if (tb2 && tb3 && beat === 2) beam(tb2.cx, tb2.y + tb2.h, tb3.cx, tb3.y, col('agent'), clock, 3, 0);
-        if (tb3 && tb4 && beat === 3) beam(tb3.cx, tb3.y + tb3.h, tb4.cx, tb4.y, col('review'), clock, 3, 0);
       }
     } else if (name === 'ci-queue-and-reaper') {
       const a = pt('rq1'), b = pt('rq2');
