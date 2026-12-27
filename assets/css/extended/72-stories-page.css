@@ -114,7 +114,7 @@ main.main:has(> .stories-page) ~ .site-foot { margin-top: 0; }
   width: 26px;
   height: 26px;
   border-radius: var(--ds-radius-full);
-  background: var(--ds-stop);
+  background: var(--ds-stop-text);
   color: var(--ds-on-btn);
   font: 700 var(--ds-fs-1) / 1 var(--ds-font-display);
 }
@@ -157,8 +157,8 @@ main.main:has(> .stories-page) ~ .site-foot { margin-top: 0; }
   height: 48px;
   border: 3px solid var(--ds-surface);
   border-radius: var(--ds-radius-full);
-  background: var(--ds-stop);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ds-stop) 45%, transparent), var(--ds-shadow-1);
+  background: var(--ds-stop-text);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ds-stop) 55%, transparent), var(--ds-shadow-1);
   color: var(--ds-on-btn);
   font: 700 var(--ds-fs-5) / 1 var(--ds-font-display);
 }
@@ -247,6 +247,11 @@ main.main:has(> .stories-page) ~ .site-foot { margin-top: 0; }
   border-bottom: 1px solid var(--ds-line);
   border-radius: 0;
   background: var(--ds-stop-tint);
+}
+.stories-page .stop-group li.story-card a.ledger-thumb--tile {
+  display: grid;
+  place-items: center;
+  grid-template-columns: none;
 }
 
 .stories-page .story-card .ledger-thumb img {
