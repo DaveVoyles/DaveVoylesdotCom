@@ -1,0 +1,31 @@
+<div class="st1-lock">
+  <div class="st1-lock-entry" data-pt="ec0">
+    <span class="st1-role st1-role--verified">Evolution of one rule</span>
+    <b>Eight drifting copies &rarr; one decider &rarr; bin/land</b>
+    <span class="st1-sub">First collapsed to one decider, then simplified to one deciding file guarded by a build allowlist.</span>
+  </div>
+
+  <div class="st1-lock-branches">
+    <button type="button" class="st1-node st1-b6-ec1" data-jump="0" data-pt="ec1">
+      <span class="st1-badge st1-badge--block">1 &middot; Eight copies</span>
+      <b>Disagreed in 11 places</b>
+      <span class="st1-sub">Four tools grew separate parsers; changing the rule took 7 PRs across 3 repos.</span>
+    </button>
+    <button type="button" class="st1-node st1-b6-ec2" data-jump="1" data-pt="ec2">
+      <span class="st1-badge st1-badge--warn">2 &middot; One decider</span>
+      <b>11 rulings, fail-closed unsure</b>
+      <span class="st1-sub">Replaced 8 copies in November; throwaway PRs caught 4 more real-path holes.</span>
+    </button>
+    <button type="button" class="st1-node st1-b6-ec3" data-jump="2" data-pt="ec3">
+      <span class="st1-badge st1-badge--ok">3 &middot; Simpler gate</span>
+      <b>bin/land + Dec 4 fresh-read gate</b>
+      <span class="st1-sub">Retired decider Nov 24 (<code>620fa15b</code>) with <code>bin/land</code> as sole decider in the allowlist; fresh non-author read on code added Dec 4 (<code>lib/land_gate.py</code>).</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Eight copies:</b> Separate parsers disagreed in 11 places, including missing a BLOCK posted in a formal review body.</div>
+  <div class="st1-cap" data-i="1"><b>One decider:</b> Collapsed all 8 copies to one read-only command with 11 tested rulings and fail-closed <code>unsure</code>.</div>
+  <div class="st1-cap" data-i="2"><b>Simpler gate:</b> Retired the decider on Nov 24 for <code>profile/docs/landing.md</code> and <code>bin/land</code> as the sole deciding file; <code>lib/land_gate.py</code> added the fresh non-author read on Dec 4.</div>
+</div>

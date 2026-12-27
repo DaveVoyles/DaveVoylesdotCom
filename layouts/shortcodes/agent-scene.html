@@ -63,6 +63,11 @@
   "merge-gate-five-stops" (dict "eyebrow" "Merge gate & hard stops" "title" "What enters bin/land vs the closed five hard stops" "beats" (slice "Green head SHA" "Fresh read" "bin/land" "Stops 1–3" "Stops 4–5") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
   "head-sha-freshness" (dict "eyebrow" "Pinned commit SHA" "title" "Why a code push makes Version A's read stale" "beats" (slice "Read on A" "Code push → stale" "Docs-only stays fresh" "Read on B → merge") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
   "cached-tokens-cap-vs-bill" (dict "eyebrow" "Bill vs allowance" "title" "98% cached: tiny bill, 100% of Base cap, 20% of Plus" "beats" (slice "124.9M burst" "Base 100% / 429" "Tiny bill" "Plus 20% + guards") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "decider-four-outcomes" (dict "eyebrow" "Fail-closed decider" "title" "Four verdicts: only SHIP at this commit merges" "beats" (slice "SHIP → yes" "BLOCK → no" "API error → unsure" "Moved → unsure") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "decider-four-holes" (dict "eyebrow" "Review catches" "title" "Four ways the first cut could answer wrong" "beats" (slice "Edited → unsure" "Docs-only → no" "Dismissed → no" "Commit B → unsure") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "eight-copies-to-bin-land" (dict "eyebrow" "Rule consolidation" "title" "Eight drifting copies → one decider → bin/land" "beats" (slice "Eight copies" "One decider" "Nov 24: bin/land") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "recap-hand-vs-unattended" (dict "eyebrow" "Oct 27 practice run" "title" "27 merged PRs: 2/12 public unattended vs 16/17 fixed" "beats" (slice "10/12 private" "Silent green" "Explicit list" "16/17 public") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "recap-two-gates-pipeline" (dict "eyebrow" "Two gates on one path" "title" "Splitting topic sensitivity from private-name redaction" "beats" (slice "Collapsed Gate 1" "Dropped early" "Gate 1: Topic flag" "Gate 2: Name sweep") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
 -}}
 {{- $scene := index $scenes $name -}}
 {{- if not $scene -}}{{- errorf "agent-scene: unknown name %q, at %s" $name .Position -}}{{- end -}}

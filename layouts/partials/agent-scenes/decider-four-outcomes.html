@@ -1,0 +1,37 @@
+<div class="st1-lock">
+  <div class="st1-lock-entry" data-pt="do0">
+    <span class="st1-role st1-role--review">Fail-closed decider</span>
+    <b>Only a clear yes ends in a merge</b>
+    <span class="st1-sub">Every caller asks one read-only decider and treats <code>unsure</code> as no.</span>
+  </div>
+
+  <div class="st1-lock-branches">
+    <button type="button" class="st1-node st1-b6-do1" data-jump="0" data-pt="do1">
+      <span class="st1-badge st1-badge--ok">counted=yes &middot; Merges</span>
+      <b>SHIP at this commit</b>
+      <span class="st1-sub">Clear approval matching the exact commit SHA; only this row merges.</span>
+    </button>
+    <button type="button" class="st1-node st1-b6-do2" data-jump="1" data-pt="do2">
+      <span class="st1-badge st1-badge--block">counted=no &middot; Refuses</span>
+      <b>BLOCK at this commit</b>
+      <span class="st1-sub">Standing block from a comment or formal review body refuses the merge.</span>
+    </button>
+    <button type="button" class="st1-node st1-b6-do3" data-jump="2" data-pt="do3">
+      <span class="st1-badge st1-badge--warn">counted=unsure &middot; Waits</span>
+      <b>API or lookup error</b>
+      <span class="st1-sub">Failed lookup, unreadable answer, or missing setting refuses and waits for a person.</span>
+    </button>
+    <button type="button" class="st1-node st1-b6-do4" data-jump="3" data-pt="do4">
+      <span class="st1-badge st1-badge--warn">counted=unsure &middot; Waits</span>
+      <b>Commit moved while judging</b>
+      <span class="st1-sub">Incomplete SHA or moving target returns unsure so nothing merges without a review.</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>SHIP at this commit:</b> Prints <code>counted=yes</code> and is the only row that ends in a merge.</div>
+  <div class="st1-cap" data-i="1"><b>BLOCK at this commit:</b> Prints <code>counted=no</code> and refuses the merge, whether left as a comment or formal review body.</div>
+  <div class="st1-cap" data-i="2"><b>API error:</b> Fails closed with <code>counted=unsure</code> and waits for a person instead of guessing.</div>
+  <div class="st1-cap" data-i="3"><b>Moving target:</b> If the commit moved while judging, the decider prints <code>counted=unsure</code> and refuses.</div>
+</div>

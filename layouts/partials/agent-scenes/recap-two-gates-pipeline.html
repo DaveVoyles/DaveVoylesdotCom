@@ -1,0 +1,40 @@
+<div class="st1-ba">
+  <div class="st1-ba-col st1-ba-col--bad">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--blocked">Old collapsed Gate 1</span>
+      <b>Private-repo rows dropped before sweep</b>
+    </div>
+    <button type="button" class="st1-node st1-b6-rp1" data-jump="0" data-pt="rp1">
+      <b>1. Two questions shared one flag</b>
+      <span class="st1-sub">A private repository name was enough to mark the whole row <code>public: false</code> at Gate 1.</span>
+    </button>
+    <button type="button" class="st1-node st1-b6-rp2" data-jump="1" data-pt="rp2">
+      <b>2. Dropped before name sweep ran</b>
+      <span class="st1-sub">Nothing leaked and nothing alarmed; ordinary engineering ideas would have quietly vanished from the weekly list.</span>
+      <span class="st1-badge st1-badge--block">Dropped too early</span>
+    </button>
+  </div>
+
+  <div class="st1-ba-col st1-ba-col--good">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--verified">Split into two gates</span>
+      <b>Generous topic flag, strict name sweep</b>
+    </div>
+    <button type="button" class="st1-node st1-b6-rp3" data-jump="2" data-pt="rp3">
+      <b>1. Gate 1: Topic public flag</b>
+      <span class="st1-sub">Nightly recap JSON marks shareable work <code>public: true</code>; weekly blog-bot drops <code>public: false</code> and drafts ideas.</span>
+    </button>
+    <button type="button" class="st1-node st1-b6-rp4" data-jump="3" data-pt="rp4">
+      <b>2. Gate 2: Private-name sweep</b>
+      <span class="st1-sub">Before every handoff and before any PR, blog-bot sweeps internal project names out.</span>
+      <span class="st1-badge st1-badge--ok">Two clean gates &#10003;</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Old Gate 1:</b> Collapsing topic sensitivity and name redaction into one flag caused private-repo rows to be dropped at the idea stage.</div>
+  <div class="st1-cap" data-i="1"><b>Quiet loss:</b> Because over-caution passes every leak check, the weekly idea list would silently shrink.</div>
+  <div class="st1-cap" data-i="2"><b>Gate 1 (public flag):</b> Decides only whether a piece of work can be written about at all, letting non-secret private-repo work through.</div>
+  <div class="st1-cap" data-i="3"><b>Gate 2 (name sweep):</b> Runs before every handoff and before any PR to strip internal project names strictly.</div>
+</div>

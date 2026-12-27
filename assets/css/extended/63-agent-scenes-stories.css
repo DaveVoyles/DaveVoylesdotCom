@@ -251,7 +251,26 @@
 [data-agent-scene="cached-tokens-cap-vs-bill"].is-live[data-beat="0"] .st1-b5-ct1,
 [data-agent-scene="cached-tokens-cap-vs-bill"].is-live[data-beat="1"] .st1-b5-ct2,
 [data-agent-scene="cached-tokens-cap-vs-bill"].is-live[data-beat="2"] .st1-b5-ct3,
-[data-agent-scene="cached-tokens-cap-vs-bill"].is-live[data-beat="3"] .st1-b5-ct4 {
+[data-agent-scene="cached-tokens-cap-vs-bill"].is-live[data-beat="3"] .st1-b5-ct4,
+[data-agent-scene="decider-four-outcomes"].is-live[data-beat="0"] .st1-b6-do1,
+[data-agent-scene="decider-four-outcomes"].is-live[data-beat="1"] .st1-b6-do2,
+[data-agent-scene="decider-four-outcomes"].is-live[data-beat="2"] .st1-b6-do3,
+[data-agent-scene="decider-four-outcomes"].is-live[data-beat="3"] .st1-b6-do4,
+[data-agent-scene="decider-four-holes"].is-live[data-beat="0"] .st1-b6-dh1,
+[data-agent-scene="decider-four-holes"].is-live[data-beat="1"] .st1-b6-dh2,
+[data-agent-scene="decider-four-holes"].is-live[data-beat="2"] .st1-b6-dh3,
+[data-agent-scene="decider-four-holes"].is-live[data-beat="3"] .st1-b6-dh4,
+[data-agent-scene="eight-copies-to-bin-land"].is-live[data-beat="0"] .st1-b6-ec1,
+[data-agent-scene="eight-copies-to-bin-land"].is-live[data-beat="1"] .st1-b6-ec2,
+[data-agent-scene="eight-copies-to-bin-land"].is-live[data-beat="2"] .st1-b6-ec3,
+[data-agent-scene="recap-hand-vs-unattended"].is-live[data-beat="0"] .st1-b6-rh1,
+[data-agent-scene="recap-hand-vs-unattended"].is-live[data-beat="1"] .st1-b6-rh2,
+[data-agent-scene="recap-hand-vs-unattended"].is-live[data-beat="2"] .st1-b6-rh3,
+[data-agent-scene="recap-hand-vs-unattended"].is-live[data-beat="3"] .st1-b6-rh4,
+[data-agent-scene="recap-two-gates-pipeline"].is-live[data-beat="0"] .st1-b6-rp1,
+[data-agent-scene="recap-two-gates-pipeline"].is-live[data-beat="1"] .st1-b6-rp2,
+[data-agent-scene="recap-two-gates-pipeline"].is-live[data-beat="2"] .st1-b6-rp3,
+[data-agent-scene="recap-two-gates-pipeline"].is-live[data-beat="3"] .st1-b6-rp4 {
   opacity: 1;
   border-color: var(--ds-stop);
   box-shadow:

@@ -1,0 +1,40 @@
+<div class="st1-ba">
+  <div class="st1-ba-col st1-ba-col--bad">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--blocked">Unattended run &middot; Recap of Oct 27</span>
+      <b>Hid 9 non-secret rows and passed</b>
+    </div>
+    <button type="button" class="st1-node st1-b6-rh1" data-jump="0" data-pt="rh1">
+      <b>1. 10 of 12 rows marked private</b>
+      <span class="st1-sub">Same 27 merged PRs across 7 repos (6 private); prompt said only <code>public:false for private work</code>.</span>
+    </button>
+    <button type="button" class="st1-node st1-b6-rh2" data-jump="1" data-pt="rh2">
+      <b>2. Checker still passed green</b>
+      <span class="st1-sub">All 12 rows had valid fields and links, so leak-only checks never noticed 9 hidden stories.</span>
+      <span class="st1-badge st1-badge--block">2/12 public &middot; Passed</span>
+    </button>
+  </div>
+
+  <div class="st1-ba-col st1-ba-col--good">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--verified">Hand-built &amp; fixed re-run</span>
+      <b>Default public + concrete sensitive list</b>
+    </div>
+    <button type="button" class="st1-node st1-b6-rh3" data-jump="2" data-pt="rh3">
+      <b>1. Repo visibility is never the test</b>
+      <span class="st1-sub">Mark private only for hostnames/IPs, secrets, family/personal data, client/employer confidential, or unpublished drafts.</span>
+    </button>
+    <button type="button" class="st1-node st1-b6-rh4" data-jump="3" data-pt="rh4">
+      <b>2. 16 of 17 public + thin-recap warn</b>
+      <span class="st1-sub">Re-run matched hand-built 16/17 usable rows; script warns (never refuses) when &ge;5 rows and under half are usable.</span>
+      <span class="st1-badge st1-badge--ok">16/17 public &#10003;</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Unattended first run:</b> On a practice recap of Oct 27, it marked 10 of 12 rows private; only 1 (an unpublished draft) belonged private, while 9 were ordinary engineering work.</div>
+  <div class="st1-cap" data-i="1"><b>Silent green check:</b> Every checker tested for leaks and valid links, so throwing away 10 of 12 rows passed cleanly.</div>
+  <div class="st1-cap" data-i="2"><b>Explicit rule:</b> Flipped the default to public for personal engineering work and listed the exact five categories that make a row private.</div>
+  <div class="st1-cap" data-i="3"><b>Matched &amp; guarded:</b> Re-running the same day produced 16 of 17 public usable rows, backed by a low-usable-ratio warning.</div>
+</div>
