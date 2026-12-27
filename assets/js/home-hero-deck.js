@@ -14,6 +14,8 @@
   if (!total) return;
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  // Matches the CSS breakpoint that shows the deck.
+  const shown = matchMedia("(min-width: 1024px)");
   const forcedStill = new URLSearchParams(location.search).get("scene") === "still";
   let idx = 0;
   let timer = 0;
@@ -59,7 +61,7 @@
 
   function syncState() {
     const still = isStill();
-    const paused = still || isScenePaused() || hovering || focused || document.hidden;
+    const paused = still || isScenePaused() || hovering || focused || document.hidden || !shown.matches;
     deck.dataset.deckStill = still ? "true" : "false";
     deck.dataset.deckPaused = paused ? "true" : "false";
 
@@ -123,6 +125,7 @@
   });
 
   document.addEventListener("visibilitychange", syncState);
+  shown.addEventListener("change", syncState);
   reduced.addEventListener("change", () => {
     if (reduced.matches) apply(0);
     syncState();

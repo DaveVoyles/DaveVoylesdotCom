@@ -170,7 +170,7 @@
     );
   }
   /* the right edge sits on the content column */
-  .home-hero.scene-host--backdrop .motion-btn { top: var(--ds-space-4); right: max(var(--gap), calc((100% - 77rem) / 2 + var(--gap))); }
+  .home-hero.scene-host--backdrop .motion-btn { top: 0; right: max(var(--gap), calc((100% - 77rem) / 2 + var(--gap))); }
   .home--map .home-hero-grid {
     position: relative;
     z-index: 2;
