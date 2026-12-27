@@ -178,6 +178,7 @@ It is not an outline. Never use its items as headings.
 - Bold for the post's single rule and for a term at its first definition,
   at most one span per 120 words.
 - No em dashes in prose.
+- No banned filler words in prose (`plain`, `plainly`, `honest`, `honestly`, case-insensitive whole words; enforced by `banned-word`).
 - A summary of at most three lines, as a callout, and only when the post
   runs over 1,200 words.
 - Terms defined inside the sentence that first needs them. A teaching post
@@ -198,7 +199,8 @@ It is not an outline. Never use its items as headings.
 "Executives hear X, implementers hear Y." "You do not need my setup to
 steal the shape." "Theater" and "folklore" more than once a post. The
 "X is not Y. It is Z." flip more than twice a post. Headings copied from
-the checklist. Outline-as-a-post, corporate filler ("unlock value",
+the checklist. Banned filler words (`plain`, `plainly`, `honest`,
+`honestly`). Outline-as-a-post, corporate filler ("unlock value",
 "leverage the platform") and authorship inflation ("I built" for stacks Dave
 extends and operates).
 

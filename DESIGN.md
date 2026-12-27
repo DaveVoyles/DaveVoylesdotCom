@@ -75,11 +75,11 @@ Values above are from the single `:root` block in `00-tokens.css` (`color-scheme
 
 ## Typography
 
-Inter Tight for body and interface, Schibsted Grotesk 700 for headings, JetBrains Mono for code and tiny labels only. All three are self-hosted latin subsets in `static/fonts/` with their licences, about 110 kB together. Post prose is 17 to 18px (`--ds-fs-prose`) in a `--ds-column` of 35rem (60 to 75 characters), line height 1.7. Anything read or tapped is 16px or more; tiny tags may be 12.
+Inter Tight for body and interface, Schibsted Grotesk 700 for headings, JetBrains Mono for code and tiny labels only. All three are self-hosted latin subsets in `static/fonts/` with their licences, about 110 kB together. Post prose is 17 to 18px (`--ds-fs-prose`) in a `--ds-column` of 46rem (75 to 90 characters), line height 1.7. Anything read or tapped is 16px or more; tiny tags may be 12.
 
 ## Layout
 
-Single centred column. Lists are 56rem, the home page 62rem, the header up to 1440px. A post's contents are a closed fold-out under the title below 1024px and a sticky rail from there. Breakpoints are 640 / 1024 / 1440. Spacing `--ds-space-1..8`.
+Single centred column. Prose is 46rem (`--ds-column`), visual breakouts (`.stop-scene`, `.fig-breakout`, `.agent-scene`) expand up to 64rem (`--ds-column-wide`), title blocks 56rem (`--ds-column-head`), lists 64rem (`--ds-column-list`), the home page 62rem, the header up to 1440px. A post's contents are a closed fold-out under the title below 1024px and a sticky rail from there. Breakpoints are 640 / 1024 / 1440. Spacing `--ds-space-1..8`.
 
 ## Elevation, shapes, motion
 

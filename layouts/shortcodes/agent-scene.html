@@ -1,0 +1,118 @@
+{{- /* {{< agent-scene name="chatbot-vs-agent|agent-loop|safety-gate" >}}
+  Markup is the finished state, so it reads without script; agent-scenes.js rewinds and plays it. */ -}}
+{{- $name := .Get "name" -}}
+{{- $titles := dict "chatbot-vs-agent" (slice "Words versus work" "One request, two results") "agent-loop" (slice "Under the hood" "The loop on one tiny job") "safety-gate" (slice "First jobs" "Safe or not yet?") -}}
+{{- $t := index $titles $name -}}
+{{- if not $t -}}{{- errorf "agent-scene: unknown name %q, at %s" $name .Position -}}{{- end -}}
+{{- $id := printf "agent-scene-%s-%d" $name .Ordinal -}}
+<figure class="agent-scene fig-breakout" data-agent-scene="{{ $name }}" aria-labelledby="{{ $id }}">
+  <div class="as-head">
+    <div>
+      <div class="as-eyebrow">{{ index $t 0 }}</div>
+      <div class="as-title" id="{{ $id }}">{{ index $t 1 }}</div>
+    </div>
+    <button type="button" class="as-play" hidden>Pause</button>
+  </div>
+  <div class="as-stage">
+    <div class="as-tilt">
+      <canvas class="as-canvas" aria-hidden="true"></canvas>
+{{- if eq $name "chatbot-vs-agent" }}
+      <div class="as-prompt" data-pt="prompt">“Tell me what's in this folder and what looks stale.”</div>
+      <div class="as-split">
+        <div class="as-side as-chat">
+          <div class="as-side-name">Chatbot</div>
+          <div class="as-bubble">
+            <div data-stream="1">Great question! Folders tend to get messy over time. A good start is to group files by project or by date.</div>
+            <div data-stream="2">Look for old drafts and duplicates, and consider an archive folder. Naming files consistently helps too.</div>
+          </div>
+          <div class="as-dusty">
+            <span class="as-folder" aria-hidden="true"></span>
+            <span><b>Your folder</b><span>0 files read · untouched</span></span>
+          </div>
+        </div>
+        <div class="as-side as-agent">
+          <div class="as-side-name">Agent</div>
+          <div class="as-files" data-pt="files">
+            {{- range $i, $f := slice (slice "Q1-Budget.xlsx" "XLS" 0 0 "") (slice "Client-Notes-2024.pdf" "PDF" 1 2 "stale") (slice "Final-FINAL-v2.docx" "DOC" 2 1 "") (slice "Logo-Old.png" "PNG" 3 3 "stale") }}
+            <button type="button" class="as-file{{ with index $f 4 }} is-{{ . }}{{ end }}" data-jump="{{ if index $f 4 }}3{{ else }}2{{ end }}" style="--ds-from: {{ index $f 2 }}; --ds-to: {{ index $f 3 }}">
+              <span class="as-ext">{{ index $f 1 }}</span><span class="as-fname">{{ index $f 0 }}</span>{{ with index $f 4 }}<span class="as-stamp">STALE</span>{{ end }}
+            </button>
+            {{- end }}
+            <span class="as-scan" aria-hidden="true"></span>
+          </div>
+          <div class="as-report" data-pt="report">
+            <span class="as-check" aria-hidden="true">✓</span>
+            <span><b>Briefing Report</b><span>4 read · 2 stale · ready for review</span></span>
+          </div>
+        </div>
+      </div>
+{{- else if eq $name "agent-loop" }}
+      <div class="as-job">The job: “Summarize what is in this folder.”</div>
+      <div class="as-orbit">
+        {{- range $i, $n := slice "Read" "Decide" "Act" "Look" "Report" }}
+        <button type="button" class="as-node as-node-{{ $i }}" data-jump="{{ $i }}"><span class="as-num">{{ add $i 1 }}</span><span>{{ $n }}</span></button>
+        {{- end }}
+        <div class="as-telemetry">
+          {{- range $i, $c := slice (slice "Read" "Reads the task, and what you've told it about how you work." "task: summarize this folder") (slice "Decide" "Picks the next step: open the folder." "next: list the files") (slice "Act" "Uses a tool and reads the files." "list_files → 4 found") (slice "Look" "Checks the result. Is this what was asked for?" "4 of 4 read ✓") (slice "Report" "Done. Reports back with the summary." "4 files · 2 look stale") }}
+          <div class="as-tel" data-i="{{ $i }}">
+            <div class="as-tel-step">Step {{ add $i 1 }} of 5 · {{ index $c 0 }}</div>
+            <div class="as-tel-text">{{ index $c 1 }}</div>
+            <code class="as-tel-log">{{ index $c 2 }}</code>
+          </div>
+          {{- end }}
+        </div>
+      </div>
+      <div class="as-note">Job not done? Go round again, then report.</div>
+{{- else }}
+      {{- $jobs := slice
+        (slice "Drafting replies" "safe" "Draft-only mail. The drafts wait for you.")
+        (slice "Summarizing a folder" "safe" "Read-only access. Reading changes nothing.")
+        (slice "Researching a purchase" "safe" "It brings a brief. You decide and pay.")
+        (slice "Sending email" "risk" "Leaves the building")
+        (slice "Spending money" "risk" "Your card & money")
+        (slice "Deleting files" "risk" "No undo") }}
+      <div class="as-yard">
+        <div class="as-belt">
+          <div class="as-bin-name">On the belt</div>
+          {{- range $i, $j := $jobs }}
+          <div class="as-task" data-i="{{ $i }}" data-verdict="{{ index $j 1 }}">{{ index $j 0 }}</div>
+          {{- end }}
+        </div>
+        <div class="as-gate" data-pt="gate">
+          <span class="as-curtain" aria-hidden="true"></span>
+          <span class="as-shield" aria-hidden="true"></span>
+          <b>Permission Gate</b>
+          <span>Read-Only / Draft-Only</span>
+        </div>
+        <div class="as-bins">
+          <div class="as-bin as-tray">
+            <div class="as-bin-name">Review Tray</div>
+            {{- range $i, $j := $jobs }}{{ if eq (index $j 1) "safe" }}
+            <div class="as-slot" data-i="{{ $i }}"><b>{{ index $j 0 }}</b><span class="as-stamp">SAFE · Day 1</span><span class="as-why">{{ index $j 2 }}</span></div>
+            {{- end }}{{ end }}
+          </div>
+          <div class="as-bin as-dock">
+            <div class="as-bin-name">Human Approval Dock</div>
+            {{- range $i, $j := $jobs }}{{ if eq (index $j 1) "risk" }}
+            <div class="as-slot" data-i="{{ $i }}"><b>{{ index $j 0 }}</b><span class="as-stamp">NOT YET</span><span class="as-why">{{ index $j 2 }}</span></div>
+            {{- end }}{{ end }}
+          </div>
+        </div>
+        <div class="as-flyer" aria-hidden="true"></div>
+      </div>
+{{- end }}
+      <span class="as-sheen" aria-hidden="true"></span>
+    </div>
+  </div>
+  <div class="as-bar" role="group" aria-label="{{ if eq $name "safety-gate" }}Send a task to the gate{{ else }}Jump to a step{{ end }}" hidden>
+    {{- $beats := dict "chatbot-vs-agent" (slice "Ask" "Read" "Scan" "Sort" "Report") "agent-loop" (slice "Read" "Decide" "Act" "Look" "Report") "safety-gate" (slice "Drafting replies" "Summarizing a folder" "Researching a purchase" "Sending email" "Spending money" "Deleting files") }}
+    {{- range $i, $b := index $beats $name }}
+    <button type="button" class="as-beat" data-jump="{{ $i }}"><span class="as-beat-fill" aria-hidden="true"></span><span class="as-beat-text">{{ $b }}</span></button>
+    {{- end }}
+  </div>
+</figure>
+{{- if not (.Page.Scratch.Get "agentScenesJs") }}
+{{- .Page.Scratch.Set "agentScenesJs" true }}
+{{- $js := resources.Get "js/agent-scenes.js" | js.Build (dict "minify" true) | fingerprint }}
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{- end }}

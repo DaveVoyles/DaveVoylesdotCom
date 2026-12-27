@@ -67,7 +67,7 @@ I keep the list boring on purpose. Boring is the point. A gate that needs a spec
 {{< /step >}}
 {{< /stepper >}}
 
-*In plain words: the work finishes, the check runs, and only then does the change proceed, pause, or stop.*
+*Put simply: the work finishes, the check runs, and only then does the change proceed, pause, or stop.*
 
 None of that requires a magic model. It requires treating agents like junior engineers with infinite energy and imperfect judgment: **verify, then trust.**
 
@@ -107,9 +107,9 @@ Not every result is a simple pass or fail. In my system it is closer to a traffi
 {{< /step >}}
 {{< /toggle >}}
 
-*In plain words: green goes on, amber waits for a person, and red stops.*
+*Put simply: green goes on, amber waits for a person, and red stops.*
 
-The whole point of amber is that it exists at all. A system with only green and red will eventually get pushed, by an agent chasing speed, into calling a genuinely ambiguous result green, because red felt too harsh. Amber is an honest place to put "I don't know," instead of rounding it up.
+The whole point of amber is that it exists at all. A system with only green and red will eventually get pushed, by an agent chasing speed, into calling a genuinely ambiguous result green, because red felt too harsh. Amber is a real place to put "I don't know," instead of rounding it up.
 
 ## Decoration, or a real check
 
