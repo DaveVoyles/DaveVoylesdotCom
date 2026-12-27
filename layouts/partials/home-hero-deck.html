@@ -1,0 +1,70 @@
+{{- /*
+  Live 3D Field Guide Deck for the homepage hero (rendered only when guideMap is on).
+  Uses hugo.Data.stops exclusively (no post queries, no links inside the deck) so
+  draft/future titles and stop-link count contracts stay exact.
+*/ -}}
+<div class="hero-deck" data-hero-deck aria-label="Field Guide stop previews">
+  <div class="hero-deck-bar">
+    <span class="hero-deck-pill">
+      <span class="hero-deck-live" aria-hidden="true"></span>
+      <span data-deck-status>Auto-playing · 8 stops</span>
+    </span>
+    <span class="hero-deck-step" data-deck-step aria-live="off">01 / 08</span>
+  </div>
+
+  <div class="hero-deck-stage" data-deck-stage>
+    <div class="hero-deck-stack">
+      {{- range $i, $stop := hugo.Data.stops }}
+      {{- $n := add $i 1 }}
+      <div class="hero-deck-card{{ if eq $n 1 }} is-active{{ else if eq $n 2 }} is-next{{ else if eq $n 3 }} is-back{{ end }}"
+           data-deck-card="{{ $i }}"
+           style="{{ printf "--ds-stop:var(--ds-stop-%d);--ds-stop-text:var(--ds-stop-%d-text);--ds-stop-tint:var(--ds-stop-%d-tint)" $n $n $n | safeCSS }}">
+        <div class="hero-deck-head">
+          <span class="hero-deck-badge">
+            <span class="hero-deck-swatch" aria-hidden="true"></span>
+            Stop {{ printf "%02d" $n }}
+          </span>
+          <span class="hero-deck-ring" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28">
+              <circle class="hero-deck-ring-bg" cx="16" cy="16" r="12"/>
+              <circle class="hero-deck-ring-fg" cx="16" cy="16" r="12" pathLength="100"
+                      style="{{ printf "stroke-dasharray:%.1f 100" (mul (div (float $n) 8.0) 100.0) | safeCSS }}"/>
+            </svg>
+          </span>
+        </div>
+
+        <div class="hero-deck-title">{{ $stop.name }}</div>
+        <p class="hero-deck-sub">{{ $stop.subtitle }}</p>
+
+        <div class="hero-deck-meter" aria-hidden="true">
+          {{- range $s := seq 1 8 }}
+          <span class="hero-deck-seg{{ if le $s $n }} is-filled{{ end }}{{ if eq $s $n }} is-here{{ end }}"
+                style="{{ printf "--ds-seg:var(--ds-stop-%d)" $s | safeCSS }}"></span>
+          {{- end }}
+        </div>
+
+        <div class="hero-deck-foot">
+          <div class="hero-deck-track" aria-hidden="true">
+            <span class="hero-deck-fill"></span>
+          </div>
+          <span class="hero-deck-meta">{{ $n }} of 8</span>
+        </div>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+
+  <div class="hero-deck-dots" role="group" aria-label="Jump to a stop preview">
+    {{- range $i, $stop := hugo.Data.stops }}
+    {{- $n := add $i 1 }}
+    <button type="button"
+            class="hero-deck-dot{{ if eq $n 1 }} is-active{{ end }}"
+            data-deck-dot="{{ $i }}"
+            aria-label="Preview stop {{ $n }}: {{ $stop.name }}"
+            aria-pressed="{{ if eq $n 1 }}true{{ else }}false{{ end }}"
+            style="{{ printf "--ds-stop:var(--ds-stop-%d)" $n | safeCSS }}">
+      <span class="hero-deck-dot-pip" aria-hidden="true"></span>
+    </button>
+    {{- end }}
+  </div>
+</div>

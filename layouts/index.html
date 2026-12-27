@@ -22,14 +22,19 @@
   <div class="home-top">
     <section class="home-hero scene-host--backdrop">
       {{- partial "scene.html" (dict "name" "backdrop") }}
-      <div class="home-wrap home-copy">
-        <h1>Get more out of your AI agents.</h1>
-        <p>A plain-English field guide in eight stops, from someone who works with agents every day.</p>
+      <div class="home-wrap home-hero-grid">
+        <div class="home-copy">
+          <h1>Get more out of your AI agents.</h1>
+          <p>A plain-English field guide in eight stops, from someone who works with agents every day.</p>
+          {{- if $mapOn }}
+          <a class="home-btn" href="{{ partial "guide-start-url.html" . }}">Start at stop 1</a>
+          <a class="home-more" href="{{ "start-here/" | relURL }}">See the whole map</a>
+          {{- else }}
+          <a class="home-btn" href="{{ "start-here/" | relURL }}">See the whole map</a>
+          {{- end }}
+        </div>
         {{- if $mapOn }}
-        <a class="home-btn" href="{{ partial "guide-start-url.html" . }}">Start at stop 1</a>
-        <a class="home-more" href="{{ "start-here/" | relURL }}">See the whole map</a>
-        {{- else }}
-        <a class="home-btn" href="{{ "start-here/" | relURL }}">See the whole map</a>
+        {{- partial "home-hero-deck.html" . }}
         {{- end }}
       </div>
     </section>
@@ -95,7 +100,7 @@
 
   {{- if and ($home.show_building | default true) $home.building }}
   <section class="ledger-section" aria-labelledby="ledger-building">
-    <h2 class="sr-only" id="ledger-building">Currently building</h2>
+    <h2 class="ledger-kicker" id="ledger-building">Currently building</h2>
     <ul class="ledger-building">
       {{- range $home.building }}
       <li>
@@ -109,10 +114,36 @@
   </section>
   {{- end }}
 
+  {{- with $home.projects }}
+  <section class="ledger-section" aria-labelledby="ledger-projects">
+    <h2 class="ledger-kicker" id="ledger-projects">Projects</h2>
+    <ul class="ledger-projects">
+      {{- range . }}
+      {{- $p := . }}
+      <li class="project-card">
+        <div class="project-top">
+          <h3 class="project-title">{{ $p.title }}</h3>
+          {{- with $p.badge }}<span class="project-badge">{{ . }}</span>{{ end }}
+        </div>
+        {{- with $p.blurb }}<p class="project-blurb">{{ . }}</p>{{ end }}
+        <div class="project-links">
+          {{- with $p.url }}
+          <a class="project-link project-link--primary" href="{{ . }}"{{ if strings.HasPrefix . "http" }} rel="noopener noreferrer" target="_blank"{{ end }}>{{ $p.url_label | default "View" }}{{ if strings.HasPrefix . "http" }}<span class="sr-only"> (opens in a new tab)</span>{{ end }}</a>
+          {{- end }}
+          {{- with $p.secondary_url }}
+          <a class="project-link" href="{{ . }}"{{ if strings.HasPrefix . "http" }} rel="noopener noreferrer" target="_blank"{{ end }}>{{ $p.secondary_label | default "Live site" }}{{ if strings.HasPrefix . "http" }}<span class="sr-only"> (opens in a new tab)</span>{{ end }}</a>
+          {{- end }}
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
   {{- $topics := site.Taxonomies.topics }}
   {{- if and ($home.show_topic_rails | default true) $topics }}
   <section class="ledger-section" aria-labelledby="ledger-topics">
-    <h2 class="sr-only" id="ledger-topics">Topics</h2>
+    <h2 class="ledger-kicker" id="ledger-topics">Topics</h2>
     <ul class="ledger-chips">
       {{- /* Buckets named in params.home.topic_order lead, in that order; the rest follow by count. */ -}}
       {{- $order := $home.topic_order | default slice | uniq }}
@@ -133,5 +164,9 @@
 
 {{- $homeJS := resources.Get "js/home.js" | resources.Minify | fingerprint }}
 <script src="{{ $homeJS.RelPermalink }}" integrity="{{ $homeJS.Data.Integrity }}" defer></script>
+{{- if $mapOn }}
+{{- $deckJS := resources.Get "js/home-hero-deck.js" | resources.Minify | fingerprint }}
+<script src="{{ $deckJS.RelPermalink }}" integrity="{{ $deckJS.Data.Integrity }}" defer></script>
+{{- end }}
 
 {{- end }}{{/* end main */}}

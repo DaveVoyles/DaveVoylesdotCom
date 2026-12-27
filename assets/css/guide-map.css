@@ -138,9 +138,54 @@
 .home--map .ribbon-words .map-name { font: 700 var(--ds-fs-4) / 1.2 var(--ds-font-display); text-decoration: underline; text-decoration-color: var(--ds-stop); text-decoration-thickness: 2px; text-underline-offset: 0.25rem; }
 .home--map .ribbon-words .map-flag { padding: 3px 8px; font-size: var(--ds-fs-1); }
 .ribbon--linked { container-type: inline-size; }
-.ribbon-stop { position: absolute; display: flex; gap: var(--ds-space-2); color: var(--ds-ink); }
-.ribbon-stop .ribbon-chip { position: static; flex: none; translate: none; }
-.home--map .ribbon-stop:hover .map-name { text-decoration-color: currentColor; }
+.ribbon-stop {
+  position: absolute;
+  display: flex;
+  gap: var(--ds-space-2);
+  color: var(--ds-ink);
+  transition: transform var(--ds-dur-fast) var(--ds-ease);
+}
+.ribbon-stop .ribbon-chip {
+  position: static;
+  flex: none;
+  translate: none;
+  transition:
+    transform var(--ds-dur-fast) var(--ds-ease),
+    box-shadow var(--ds-dur-fast) var(--ds-ease),
+    background-color var(--ds-dur-fast) var(--ds-ease);
+}
+.home--map .ribbon-stop:hover,
+.home--map .ribbon-stop:focus-visible {
+  transform: translateY(-4px);
+}
+.home--map .ribbon-stop:active {
+  transform: translateY(-1px);
+}
+.home--map .ribbon-stop:hover .ribbon-chip,
+.home--map .ribbon-stop:focus-visible .ribbon-chip {
+  transform: scale(1.12);
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--ds-stop) 24%, transparent),
+    0 10px 20px -8px color-mix(in srgb, var(--ds-stop) 55%, transparent);
+}
+.home--map .ribbon-stop:hover .map-name,
+.home--map .ribbon-stop:focus-visible .map-name {
+  text-decoration-color: currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home:has(.scene-art--backdrop[data-scene-state="playing"]) .ribbon-shine {
+    stroke-width: 2.5;
+    stroke-dasharray: 22 140;
+    opacity: 0.88;
+    animation: ribbon-pulse 4.4s linear infinite;
+  }
+}
+
+@keyframes ribbon-pulse {
+  from { stroke-dashoffset: 162; }
+  to { stroke-dashoffset: 0; }
+}
 
 @media not all and (min-width: 640px) {
   .home--map .home-ribbon { padding: 0 var(--ds-space-3); }
@@ -206,9 +251,8 @@
 
 @container map-ribbon (min-width: 1052px) {
   .home--map .ribbon--tablet { display: none; }
-  /* it climbs into the space under the backdrop's slanted edge: the margin takes
-     back the box's own space-6 and then space-7 more */
-  .home--map .ribbon--desktop { display: block; margin-block: calc((var(--ds-space-6) + var(--ds-space-7)) * -1) calc(9rem - var(--ds-space-8)); }
+  /* clear of the right-column 3D Field Guide deck while keeping room below for stop labels */
+  .home--map .ribbon--desktop { display: block; margin-block: var(--ds-space-3) calc(9rem - var(--ds-space-8)); }
 }
 
 /* ---------- the map page ---------- */
