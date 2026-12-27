@@ -27,7 +27,15 @@ const HOLDS = {
   'launchd-path-zero': [2400, 2600, 2800],
   'env-i-guard-check': [2400, 2400, 2400, 2800],
   'age-vs-freshness-filter': [2600, 2600],
-  'blocked-pr-80h-fix': [2600, 2800]
+  'blocked-pr-80h-fix': [2600, 2800],
+  'help-flag-order': [2400, 2600, 2600, 2800],
+  'checkout-scratch-split': [2400, 2600, 2600, 2800],
+  'checkout-artifact-classes': [2400, 2400, 2400, 2600],
+  'receipts-follow-env': [2400, 2600, 2600, 2800],
+  'isolation-failure-modes': [2200, 2200, 2200, 2400, 2600],
+  'two-brains-doors': [2400, 2600, 2600, 2800],
+  'triage-confidence-floor': [2400, 2600, 2600, 2800],
+  'step-map-pr-vs-main': [2400, 2600, 2600, 2800]
 };
 
 function initScene(fig) {
@@ -133,8 +141,16 @@ function initScene(fig) {
       if (lock && target) {
         beam(lock.cx, lock.y + lock.h, target.cx, target.y, colors[beat], clock, 3, 0);
       }
-    } else if (name === 'stacked-pr-paths' || name === 'apad-deadline-fix') {
-      const pfx = name === 'stacked-pr-paths' ? 'sp' : 'ap';
+    } else if (name === 'stacked-pr-paths' || name === 'apad-deadline-fix' || name === 'help-flag-order' || name === 'checkout-scratch-split' || name === 'receipts-follow-env' || name === 'triage-confidence-floor' || name === 'step-map-pr-vs-main') {
+      const pfx = {
+        'stacked-pr-paths': 'sp',
+        'apad-deadline-fix': 'ap',
+        'help-flag-order': 'hf',
+        'checkout-scratch-split': 'cs',
+        'receipts-follow-env': 'rf',
+        'triage-confidence-floor': 'tc',
+        'step-map-pr-vs-main': 'sm'
+      }[name];
       const a = pt(pfx + '1'), b = pt(pfx + '2'), c = pt(pfx + '3'), d = pt(pfx + '4');
       if (a && b && beat <= 1) beam(a.cx, a.y + a.h, b.cx, b.y, col('blocked'), clock, 3, 0);
       if (c && d && beat >= 2) beam(c.cx, c.y + c.h, d.cx, d.y, col('verified'), clock, 3, 0);
@@ -143,14 +159,25 @@ function initScene(fig) {
       if (beat === 0 && rt0 && rt1) beam(rt0.cx, rt0.y + rt0.h, rt1.cx, rt1.y, col('blocked'), clock, 3, 0);
       else if (beat === 1 && rt0 && rt2) beam(rt0.cx, rt0.y + rt0.h, rt2.cx, rt2.y, col('review'), clock, 3, 0);
       else if (beat === 2 && rt2 && rt3) beam(rt2.x + rt2.w, rt2.cy, rt3.x, rt3.cy, col('verified'), clock, 3, 0);
-    } else if (name === 'bats-sleep-leak' || name === 'render-three-outcomes' || name === 'env-i-guard-check') {
+    } else if (name === 'bats-sleep-leak' || name === 'render-three-outcomes' || name === 'env-i-guard-check' || name === 'checkout-artifact-classes') {
       const map = {
         'bats-sleep-leak': ['sl0', ['sl1', 'sl2', 'sl3'], ['review', 'infra', 'blocked']],
         'render-three-outcomes': ['rn0', ['rn1', 'rn2', 'rn3'], ['verified', 'review', 'blocked']],
-        'env-i-guard-check': ['eg0', ['eg1', 'eg2', 'eg3', 'eg4'], ['verified', 'review', 'review', 'verified']]
+        'env-i-guard-check': ['eg0', ['eg1', 'eg2', 'eg3', 'eg4'], ['verified', 'review', 'review', 'verified']],
+        'checkout-artifact-classes': ['ca0', ['ca1', 'ca2', 'ca3', 'ca4'], ['verified', 'verified', 'infra', 'verified']]
       }[name];
       const src = pt(map[0]), dst = pt(map[1][beat]);
       if (src && dst) beam(src.cx, src.y + src.h, dst.cx, dst.y, col(map[2][beat]), clock, 3, 0);
+    } else if (name === 'two-brains-doors') {
+      const tb1 = pt('tb1'), tb2 = pt('tb2'), tb3 = pt('tb3'), tb4 = pt('tb4');
+      const wide = tb1 && tb2 && tb2.x >= tb1.x + tb1.w - 4;
+      if (wide) {
+        if (tb1 && tb2 && (beat === 0 || beat === 1)) beam(tb1.x + tb1.w, tb1.cy - 10, tb2.x, tb2.cy, col('verified'), clock, 3, -12);
+        if (tb1 && tb3 && (beat === 0 || beat === 2)) beam(tb1.x + tb1.w, tb1.cy + 10, tb3.x, tb3.cy, col('agent'), clock + 250, 3, 12);
+        if (tb2 && tb4 && beat === 3) beam(tb2.x + tb2.w, tb2.cy, tb4.x, tb4.cy, col('review'), clock, 3, 0);
+      } else {
+        if (tb1 && tb2 && (beat === 0 || beat === 1)) beam(tb1.cx, tb1.y + tb1.h, tb2.cx, tb2.y, col('verified'), clock, 3, 0);
+      }
     } else if (name === 'ci-queue-and-reaper') {
       const a = pt('rq1'), b = pt('rq2');
       if (a && b && beat <= 1) beam(a.x + a.w, a.cy, b.x, b.cy, col('verified'), clock, 3, 0);

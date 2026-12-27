@@ -38,7 +38,7 @@ In September, the settling move was deliberate and boring: name the two jobs, pu
 - **Capability smokes.** Instead of checking whether a daemon was running, a smoke script sends a fresh one-time nonce and requires that specific brain to echo it back. The mechanics are below.
 - **Isolated review CI.** Unattended pull-request review ran on its own self-hosted GitHub Actions runner label, failed loudly when review credentials were missing, and never merged approved work; a separate bot run landed it.
 
-![Connections diagram showing Dave using direct doors to Bender (Hermes) on the base Mac mini and Maya (OpenClaw) on the Mac mini Pro, parked shared gateways, live nonce checks on both brains, Bender's September 22 move to the Pro, and the isolated review CI runner feeding a separate merger bot run](/images/posts/two-ai-helpers-two-jobs-connections.png "Two brains, two doors, and for the last three weeks of the split, one shared host.")
+{{< agent-scene name="two-brains-doors" >}}
 
 *Two brains, two doors, and for the last three weeks of the split, one shared host.*
 

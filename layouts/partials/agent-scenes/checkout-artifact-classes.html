@@ -1,0 +1,40 @@
+<div class="st1-lock">
+  <div class="st1-lock-entry" data-pt="ca0">
+    <span class="st1-role st1-role--verified">Boundary = the checkout</span>
+    <b>One working copy owns every artifact class</b>
+    <span class="st1-sub">A checkout is a real folder on disk, not a product name. Every file an agent produces stays inside its own space.</span>
+  </div>
+
+  <div class="st1-lock-branches">
+    <button type="button" class="st1-node st1-b3-ca1" data-jump="0" data-pt="ca1">
+      <span class="st1-badge st1-badge--ok">1 · Receipts</span>
+      <b>Check &amp; push evidence</b>
+      <span class="st1-sub">Records what ran and what happened, naming the exact checkout that produced it.</span>
+    </button>
+
+    <button type="button" class="st1-node st1-b3-ca2" data-jump="1" data-pt="ca2">
+      <span class="st1-badge st1-badge--ok">2 · Temp</span>
+      <b>Per-run scratch space</b>
+      <span class="st1-sub">Fresh <code>mktemp -d</code> directories so parallel runs never share predictable paths.</span>
+    </button>
+
+    <button type="button" class="st1-node st1-b3-ca3" data-jump="2" data-pt="ca3">
+      <span class="st1-badge st1-badge--infra">3 · Ledger</span>
+      <b>Session diary (hooks off)</b>
+      <span class="st1-sub">Built with the same per-checkout scheme (<code>register: false</code> today); a record, never a gate.</span>
+    </button>
+
+    <button type="button" class="st1-node st1-b3-ca4" data-jump="3" data-pt="ca4">
+      <span class="st1-badge st1-badge--ok">4 · Tests</span>
+      <b>Captured test output</b>
+      <span class="st1-sub">Suite outputs stay inside their own run folder instead of fixed <code>/tmp</code> filenames.</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Receipts:</b> Push checkpoints only trust receipts that name this checkout.</div>
+  <div class="st1-cap" data-i="1"><b>Temp:</b> Scratch files live per checkout or per run, never in a shared global bin.</div>
+  <div class="st1-cap" data-i="2"><b>Ledger:</b> Designed per checkout as a session diary (currently disabled with <code>register: false</code>), never as proof.</div>
+  <div class="st1-cap" data-i="3"><b>Tests:</b> Test output paths are isolated per run so concurrent suites do not collide.</div>
+</div>

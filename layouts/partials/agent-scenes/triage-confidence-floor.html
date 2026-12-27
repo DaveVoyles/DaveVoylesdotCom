@@ -1,0 +1,42 @@
+<div class="st1-ba">
+  <div class="st1-ba-col st1-ba-col--bad">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--blocked">Before &middot; 0.9 cutoff</span>
+      <b>Busy bot, nearly empty triage</b>
+    </div>
+    <button type="button" class="st1-node st1-b3-tc1" data-jump="0" data-pt="tc1">
+      <b>1. Cutoff eats 10 booleans &amp; 2 scores</b>
+      <span class="st1-sub">Ten booleans had no confidence field at all, and both scores sat below 0.9, so the cutoff dropped all 12.</span>
+      <span class="st1-badge st1-badge--block">12 of 13 dropped</span>
+    </button>
+    <button type="button" class="st1-node st1-b3-tc2" data-jump="1" data-pt="tc2">
+      <b>2. Only change_kind survived</b>
+      <span class="st1-sub">Posted a <code>nits</code> verdict, comment, and label while almost every field read unknown.</span>
+      <code class="st1-code">verdict: nits (mostly unknown)</code>
+    </button>
+  </div>
+
+  <div class="st1-ba-col st1-ba-col--good">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--verified">After &middot; Floor off</span>
+      <b>Keep every answer, show confidence</b>
+    </div>
+    <button type="button" class="st1-node st1-b3-tc3" data-jump="2" data-pt="tc3">
+      <b>1. Disable the confidence floor</b>
+      <span class="st1-sub">Sets <code>min_confidence=0.0</code> and <code>require_confidence=False</code> so all 13 typed outputs survive.</span>
+      <span class="st1-badge st1-badge--ok">13 / 13 kept &#10003;</span>
+    </button>
+    <button type="button" class="st1-node st1-b3-tc4" data-jump="3" data-pt="tc4">
+      <b>2. Print raw confidence column</b>
+      <span class="st1-sub">Shows each answer's raw confidence (blank for booleans) on an advisory-only surface that never merges.</span>
+      <span class="st1-badge st1-badge--ok">Advice only &#10003;</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Before (0.9 cutoff):</b> A borrowed confidence floor threw away all 10 booleans (no confidence field) and both scores.</div>
+  <div class="st1-cap" data-i="1"><b>Before (nearly empty):</b> Only <code>change_kind</code> got through, producing a <code>nits</code> verdict that looked reviewed while saying almost nothing.</div>
+  <div class="st1-cap" data-i="2"><b>After (floor off):</b> Disabling the cutoff preserves all 13 classifier outputs instead of silencing them.</div>
+  <div class="st1-cap" data-i="3"><b>After (raw confidence):</b> Each answer prints beside its raw confidence (blank for booleans), and nothing on this path can merge.</div>
+</div>

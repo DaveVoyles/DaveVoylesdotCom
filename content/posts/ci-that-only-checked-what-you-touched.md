@@ -23,7 +23,7 @@ Here is how that happens. A proofreader who only rereads the pages you marked as
 
 **We fixed it by repairing the list and making the failing self-test name its own case. When the fast check and the full run disagree, the full run is the one I believe.**
 
-![Why the PR was green while main went red: PR #1650 added two library files to test-feed-front without updating its step-map row, so PR --changed skipped both test-feed-front and run-step-selftest-d, while the full run on main caught the stale row and paused pushes; fixed with step-map-gen and the Dec 16 nightly and ci-full split](/images/posts/ci-that-only-checked-what-you-touched-split.png)
+{{< agent-scene name="step-map-pr-vs-main" >}}
 
 *A changed file is looked up in the step map. Because the `test-feed-front` row was stale and `run-step-selftest-d` is not selected on library-only PRs, the PR passed green; the full run on `main` caught the stale row and paused pushes. Regenerating the row with `step-map-gen` fixed selection, and on December 16 the full suite moved to nightly and `ci-full`.*
 
