@@ -11,7 +11,7 @@ stop = "remember"
 post_kind = "guide"
 cover_object = "notebook"
 layout = "guide"
-video_coming = true
+video = "CJf6p73L_AE"
 [cover]
 image = "/images/posts/the-second-brain-i-own-drawn.svg"
 social = "/images/posts/the-second-brain-i-own-drawn-social.png"

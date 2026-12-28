@@ -28,9 +28,14 @@
     {{- end }}
   </header>
 
-  {{- /* The stop's scene tops its guide (plan 0009 D18), with params.guideMap on
-         or off. It takes a drawn cover's place, which is the same object, and
-         that cover's caption moves under it; any other cover stays. */}}
+  {{- /* When a guide has a video, put it in the top hero slot right under the
+         header so readers see it immediately. Otherwise show the stop's scene
+         (plan 0009 D18) in place of a drawn cover. */}}
+  {{- if .Params.video }}
+  <div class="guide-video">
+    <iframe src="https://www.youtube-nocookie.com/embed/{{ .Params.video }}" title="{{ .Title }}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  {{- else }}
   {{- $scene := "" }}
   {{- if eq .Params.post_kind "guide" }}{{ with .Params.stop }}{{ $scene = partial "stop-scene.html" . }}{{ end }}{{ end }}
   {{- $isHidden := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
@@ -48,17 +53,14 @@
   {{- if not $swap }}
   {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $isHidden) }}
   {{- end }}
+  {{- end }}
 
   <div class="post-content md-content guide-body"{{ with .File }} data-post="{{ .ContentBaseName }}"{{ end }}>
     {{- partial "post-body.html" . }}
   </div>
 
-  {{- /* The video slot: nothing at all unless the page has one or asks for the placeholder. */}}
-  {{- if .Params.video }}
-  <div class="guide-video">
-    <iframe src="https://www.youtube-nocookie.com/embed/{{ .Params.video }}" title="{{ .Title }}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-  </div>
-  {{- else if .Params.video_coming }}
+  {{- /* Placeholder only when a guide asks for video_coming without a video yet. */}}
+  {{- if and (not .Params.video) .Params.video_coming }}
   <p class="guide-video guide-video--coming">
     <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M16.5 13.5l10 6.5-10 6.5z"/></svg>
     Video for this stop: coming

@@ -13,7 +13,7 @@ stop = "control"
 post_kind = "guide"
 cover_object = "stop-sign"
 layout = "guide"
-video_coming = true
+video = "oQBX_HRrvpY"
 [cover]
 image = "/images/posts/what-i-will-not-automate-drawn.svg"
 social = "/images/posts/what-i-will-not-automate-drawn-social.png"

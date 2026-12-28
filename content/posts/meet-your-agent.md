@@ -11,7 +11,7 @@ topics = ['Tech']
 stop = "meet"
 post_kind = "guide"
 cover_object = "signpost"
-video_coming = true
+video = "MN_9btvHNzI"
 [cover]
 image = "/images/posts/meet-your-agent-drawn.svg"
 social = "/images/posts/meet-your-agent-drawn-social.png"

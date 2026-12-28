@@ -11,7 +11,7 @@ topics = ['Tech']
 stop = "run"
 post_kind = "guide"
 cover_object = "lantern"
-video_coming = true
+video = "HaXbxcuS1jI"
 [cover]
 image = "/images/posts/let-it-run-drawn.svg"
 social = "/images/posts/let-it-run-drawn-social.png"
