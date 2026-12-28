@@ -31,13 +31,14 @@ function draw(view, t) {
   g.globalAlpha = 1;
   view.line([[118, 163, 0], [280, 163, 0]], colour.text, 4, { dash: [1, 9], offset: -t * 14 });
 
-  // The sheet: through the open gate and past the far post, then a blank one
-  // slides in behind the shut arm.
+  // The sheet: through the open gate and past the far post, lifting slightly as
+  // it exits so it clears the pause button even in narrow desktop windows.
   const x = part < 0.47
     ? track(part, [[0.18, 0], [0.42, 212]])
     : track(part, [[0.52, -39], [0.58, 0]]);
+  const yLift = part < 0.47 ? track(part, [[0.24, 0], [0.42, -34]]) : 0;
   const alpha = track(part, [[0.42, 1], [0.46, 0], [0.52, 0], [0.58, 1]]);
-  const sheet = (points, z = 8) => points.map(([px, py]) => [px + x, py, z]);
+  const sheet = (points, z = 8) => points.map(([px, py]) => [px + x, py + yLift, z]);
   view.face(sheet(rect(42, 64, 64, 94)), colour.surface, { shade: false, width: 3.4, alpha });
   ROWS.forEach((y, i) => {
     view.line(sheet([[76, y + 1], [i < 2 ? 96 : 90, y + 1]], 7), colour.ink, 3, { alpha });

@@ -1,42 +1,62 @@
 {{- /*
-  Site override of PaperMod's search.html: the same page, plus links on to other
-  pages, shown while there are no results, and the line shown when a search finds
-  nothing (assets/js/fastsearch.js).
+  Site override of PaperMod's search.html: Daylight Ribbon search stage with
+  quick-topic suggestion chips, live match count, and onward links while empty.
 */ -}}
 {{- define "main" }}
 
-<header class="page-header">
-    <h1>{{- (printf "%s&nbsp;" .Title ) | htmlUnescape -}}
-        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+<section class="utility-page search-page">
+  <header class="utility-hero">
+    <p class="utility-kicker">Site Search</p>
+    <h1>{{ .Title }}</h1>
+    <p class="utility-lead">Search every guide, field story, and earlier post in one pass. Press <kbd>/</kbd> or <kbd>Esc</kbd> to clear.</p>
+    <div id="searchbox" class="searchbox utility-searchbox">
+      <div class="utility-search-wrap">
+        <svg class="utility-search-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-    </h1>
-    {{- if .Description }}
-    <div class="post-description">
-        {{ .Description }}
+        <input id="searchInput" disabled placeholder="{{ .Params.placeholder | default "Search guides, stories, WebGL, hooks..." }}"
+          aria-label="search" type="search" autocomplete="off" maxlength="64">
+        <span id="searchCount" class="utility-search-count" aria-live="polite" hidden></span>
+      </div>
+      <div class="search-chips" aria-label="Suggested topics">
+        <span class="search-chips-label">Try:</span>
+        <button type="button" class="search-chip" data-search-chip="agent">agent</button>
+        <button type="button" class="search-chip" data-search-chip="hooks">hooks</button>
+        <button type="button" class="search-chip" data-search-chip="merge">merge</button>
+        <button type="button" class="search-chip" data-search-chip="quota">quota</button>
+        <button type="button" class="search-chip" data-search-chip="webgl">webgl</button>
+        <button type="button" class="search-chip" data-search-chip="xbox">xbox</button>
+      </div>
+      <ul id="searchResults" class="searchResults" aria-label="search results"></ul>
     </div>
-    {{- end }}
-    {{- if not (.Param "hideMeta") }}
-    <div class="post-meta">
-        {{- partial "translation_list.html" . -}}
-    </div>
-    {{- end }}
-</header>
+  </header>
 
-<div id="searchbox" class="searchbox">
-    <input id="searchInput" disabled placeholder="{{ .Params.placeholder | default (printf "%s ↵" .Title) }}"
-        aria-label="search" type="search" autocomplete="off" maxlength="64">
-    <ul id="searchResults" class="searchResults" aria-label="search results"></ul>
-</div>
+  <p id="searchStatus" class="onward-note" role="status"></p>
 
-<p id="searchStatus" class="onward-note" role="status"></p>
-
-<nav id="searchNone" class="onward">
-    <a class="onward-main" href="{{ "start-here/" | relURL }}">{{ partial "start-here-label.html" . }}</a>
-    <a href="{{ "archives/" | relURL }}">Archives</a>
-    <a href="{{ "tags/" | relURL }}">Tags</a>
-</nav>
+  <nav id="searchNone" class="utility-onward" aria-label="Explore the site">
+    <a class="utility-card utility-card--primary" href="{{ "start-here/" | relURL }}">
+      <span class="utility-card-kicker">8-stop map</span>
+      <strong>{{ partial "start-here-label.html" . }}</strong>
+      <span>Walk the full Agent Field Guide in order.</span>
+    </a>
+    <a class="utility-card" href="{{ "stories/" | relURL }}">
+      <span class="utility-card-kicker">Field log</span>
+      <strong>Stories</strong>
+      <span>Real build notes grouped by stop.</span>
+    </a>
+    <a class="utility-card" href="{{ "earlier-work/" | relURL }}">
+      <span class="utility-card-kicker">Before 2026</span>
+      <strong>Earlier work</strong>
+      <span>Xbox, WebGL, and game dev archive.</span>
+    </a>
+    <a class="utility-card" href="{{ "tags/" | relURL }}">
+      <span class="utility-card-kicker">Index</span>
+      <strong>Tags</strong>
+      <span>Browse posts by topic tag.</span>
+    </a>
+  </nav>
+</section>
 
 {{- end }}{{/* end main */}}

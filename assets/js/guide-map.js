@@ -125,7 +125,9 @@
       const next = stops[i + 1]?.querySelector(".map-node").getBoundingClientRect();
       if (next) {
         const length = next.top + next.height / 2 - from;
-        stop.style.setProperty("--ds-fill", atEnd ? 1 : Math.min(1, Math.max(0, (head - from) / length)));
+        const prev = parseFloat(stop.style.getPropertyValue("--ds-fill")) || 0;
+        const nextFill = atEnd ? 1 : Math.min(1, Math.max(0, (head - from) / length));
+        stop.style.setProperty("--ds-fill", Math.max(prev, nextFill));
       }
       // Stop 1 is where the reader starts, so it is marked before any scrolling.
       if (i === 0 || atEnd || head >= from) stop.classList.add("is-on");
