@@ -365,4 +365,34 @@ export const OBJECTS = {
 <rect class="s" x="172" y="94" width="46" height="46" rx="6"/>
 <path class="l" d="M184 102v24M196 102v24M208 102v24"/>
 <path d="M106 156v-6M214 156v-6"/>`,
+
+  "checklist": `
+<rect class="a" x="96" y="26" width="128" height="132" rx="12"/>
+<rect class="w" x="108" y="38" width="104" height="108" rx="6"/>
+<rect class="s" x="132" y="20" width="56" height="18" rx="6"/>
+<path class="tick" d="M122 66l7 7 13-14"/>
+<path d="M150 66h48"/>
+<path class="tick" d="M122 94l7 7 13-14"/>
+<path d="M150 94h48"/>
+<path class="tick" d="M122 122l7 7 13-14"/>
+<path d="M150 122h36"/>`,
+
+  "binder": `
+<rect class="a" x="84" y="26" width="152" height="130" rx="10"/>
+<rect class="w" x="120" y="34" width="108" height="114" rx="5"/>
+<rect class="s" x="84" y="26" width="32" height="130" rx="8"/>
+<circle class="w" cx="100" cy="56" r="6"/>
+<circle class="w" cx="100" cy="91" r="6"/>
+<circle class="w" cx="100" cy="126" r="6"/>
+<path d="M136 58h74M136 78h62M136 98h74M136 118h50"/>
+<path class="a" d="M228 46h16v20h-16zM228 76h16v20h-16zM228 106h16v20h-16z"/>`,
+
+  "workbench": `
+<rect class="a" x="72" y="72" width="176" height="18" rx="5"/>
+<path class="s" d="M88 90h16v64H88zM216 90h16v64h-16z"/>
+<path d="M104 134h112" stroke-width="6"/>
+<rect class="w" x="92" y="34" width="56" height="38" rx="6"/>
+<path d="M104 48h32M104 59h22"/>
+<rect class="w" x="172" y="34" width="56" height="38" rx="6"/>
+<path class="tick" d="M188 53l7 7 15-15"/>`,
 };

@@ -130,6 +130,16 @@ The picture is the system. This post is the part the picture cannot do for you: 
 
 Later posts get concrete: how an AI helper proves who it is, and a lock that refuses when a rule is broken.
 
+## Keys, privacy, and cost
+
+Approvals cover what an agent may do. Three quieter controls cover what it can touch, what stays off the public page, and how much it can burn while you are not looking.
+
+| Control | What goes wrong | The floor |
+|---|---|---|
+| **Keys** | A password or token pasted into chat lives in transcripts, summaries, and later prompts ([keep keys out of chat](/posts/dont-paste-your-github-key-in-chat/)). | Store credentials in a secret store or scoped connector that grants narrow access, and rotate any key that ever touches a chat window. |
+| **Privacy** | A vague rule either leaks internal details or hides ordinary work, like when [my nightly recap hid nine items out of twelve](/posts/private-repo-not-private-work/). | Separate what is sensitive from what is merely in a private repo, write a short list of off-limits items (secrets, internal hostnames, personal details, client material, unpublished drafts), and run a check that strips private names before a pull request. |
+| **Cost** | One busy job empties an allowance everyone shares ([shared wallet](/posts/the-budget-everyone-shared/)), or one night of normal work spends the week ([one-night cap](/posts/my-cheap-ai-plan-ran-out-in-one-night/)). | Give each assistant or job its own allowance and hard cap, verify what the cap counts, alert at fifty and eighty percent, and wire a fallback before a background job hits zero. |
+
 ## What this is not
 
 - Not a rant against tools. The middle of the work path is automated on purpose

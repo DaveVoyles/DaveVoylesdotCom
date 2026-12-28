@@ -10,9 +10,8 @@ topics = ["Tech", "AI and Agents"]
 series = ["Agent production system"]
 series_weight = 0
 stop = "delegate"
-post_kind = "guide"
+post_kind = "story"
 cover_object = "conveyor-belt"
-layout = "guide"
 [cover]
 image = "/images/posts/agent-production-system-drawn.svg"
 social = "/images/posts/agent-production-system-drawn-social.png"
