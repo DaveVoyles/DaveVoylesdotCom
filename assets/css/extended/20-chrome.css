@@ -148,10 +148,7 @@
   font-size: var(--ds-fs-3);
 }
 .foot-sign { display: flex; align-items: center; gap: var(--ds-space-2); color: var(--ds-ink); font-weight: 600; }
-.site-foot p:not(.foot-sign) { line-height: 1.75; }
-@media (min-width: 640px) {
-  .site-foot p:not(.foot-sign) { line-height: 2.25; }
-}
+.site-foot p:not(.foot-sign) { line-height: 2.75; } /* two 44px tap areas never meet */
 .site-foot a {
   position: relative;
   color: inherit;

@@ -84,7 +84,9 @@ const showNoMatch = (show, count = 0) => {
     }
     const q = sInput.value.trim().toLowerCase();
     chips.forEach((chip) => {
-        chip.classList.toggle('is-active', chip.dataset.searchChip === q);
+        const active = chip.dataset.searchChip === q;
+        chip.classList.toggle('is-active', active);
+        chip.setAttribute('aria-pressed', String(active));
     });
 };
 
