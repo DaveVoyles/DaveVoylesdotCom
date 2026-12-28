@@ -11,7 +11,7 @@ stop = "brief"
 post_kind = "guide"
 cover_object = "folded-map"
 layout = "guide"
-video_coming = true
+video = "m6gM3AQPyA4"
 [cover]
 image = "/images/posts/give-your-agent-a-map-drawn.svg"
 social = "/images/posts/give-your-agent-a-map-drawn-social.png"

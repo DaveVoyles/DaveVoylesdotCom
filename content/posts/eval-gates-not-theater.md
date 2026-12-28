@@ -13,7 +13,7 @@ stop = "check"
 post_kind = "guide"
 cover_object = "gate"
 layout = "guide"
-video_coming = true
+video = "cDB_W8win7Y"
 [cover]
 image = "/images/posts/eval-gates-not-theater-drawn.svg"
 social = "/images/posts/eval-gates-not-theater-drawn-social.png"

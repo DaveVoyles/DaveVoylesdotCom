@@ -13,7 +13,7 @@ topics = ['Tech']
 stop = "equip"
 post_kind = "guide"
 cover_object = "toolbox"
-video_coming = true
+video = "t-jXzFHi6eQ"
 [cover]
 image = "/images/posts/equip-your-agent-drawn.svg"
 social = "/images/posts/equip-your-agent-drawn-social.png"
