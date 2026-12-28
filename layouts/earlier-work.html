@@ -1,8 +1,40 @@
 {{- /* Every post dated before 2026 (plan 0009 D9). Addresses are unchanged. */ -}}
 {{- define "main" }}
-<header class="page-header">
-  <h1>{{ .Title }}</h1>
-</header>
 {{- $posts := where site.RegularPages "Type" "posts" }}
-{{- partial "year-list.html" (where $posts "Date" "lt" (time.AsTime "2026-01-01")) }}
+{{- $earlier := where $posts "Date" "lt" (time.AsTime "2026-01-01") }}
+{{- $years := $earlier.GroupByPublishDate "2006" }}
+{{- $validYears := slice }}
+{{- range $years }}{{- if ne .Key "0001" }}{{- $validYears = $validYears | append . }}{{- end }}{{- end }}
+{{- $newest := "" }}{{- $oldest := "" }}
+{{- if gt (len $validYears) 0 }}
+  {{- $newest = (index $validYears 0).Key }}
+  {{- $oldest = (index $validYears (sub (len $validYears) 1)).Key }}
+{{- end }}
+
+<section class="utility-page earlier-page">
+  <header class="utility-hero">
+    <p class="utility-kicker">Archive &middot; {{ $oldest }} to {{ $newest }}</p>
+    <h1>{{ .Title }}</h1>
+    <p class="utility-lead">Everything written here before the Agent Field Guide: Xbox, WebGL, game engineering, cloud tools, and developer notes. Every old address stays intact.</p>
+    <div class="utility-stats" aria-label="Archive summary">
+      <span class="utility-stat"><strong>{{ len $earlier }}</strong> posts</span>
+      <span class="utility-stat"><strong>{{ len $validYears }}</strong> years</span>
+      <a class="utility-stat utility-stat--link" href="{{ "start-here/" | relURL }}">Looking for the Agent Field Guide? &rarr;</a>
+    </div>
+    {{- if gt (len $validYears) 0 }}
+    <nav class="year-jump" aria-label="Jump to year">
+      {{- range $validYears }}
+      <a class="year-jump-pill" href="#{{ .Key }}">
+        <span>{{ .Key }}</span>
+        <span class="year-jump-count">{{ len .Pages }}</span>
+      </a>
+      {{- end }}
+    </nav>
+    {{- end }}
+  </header>
+
+  <div class="earlier-years">
+    {{- partial "year-list.html" $earlier }}
+  </div>
+</section>
 {{- end }}

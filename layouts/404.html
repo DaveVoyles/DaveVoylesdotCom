@@ -1,9 +1,28 @@
-{{- /* Site override of PaperMod's 404.html: the number, what happened, and two ways on. */ -}}
+{{- /* Site override of PaperMod's 404.html: off-the-route Daylight Ribbon card with direct ways back. */ -}}
 {{- define "main" }}
-<div class="not-found">404</div>
-<p class="onward-note">Page not found</p>
-<nav class="onward">
-    <a class="onward-main" href="{{ "start-here/" | relURL }}">{{ partial "start-here-label.html" . }}</a>
-    <a href="{{ "" | relURL }}">{{ i18n "home" | default "Home" }}</a>
-</nav>
+<section class="utility-page not-found-page">
+  <div class="not-found-card">
+    <div class="not-found-rail" aria-hidden="true">
+      <span class="nf-dot nf-dot--1"></span>
+      <span class="nf-dot nf-dot--2"></span>
+      <span class="nf-dot nf-dot--3"></span>
+      <span class="nf-dot nf-dot--4"></span>
+      <span class="nf-dot nf-dot--5"></span>
+      <span class="nf-dot nf-dot--6"></span>
+      <span class="nf-dot nf-dot--7"></span>
+      <span class="nf-dot nf-dot--8"></span>
+      <span class="nf-spur"></span>
+      <span class="nf-beacon">404</span>
+    </div>
+    <p class="utility-kicker">Off the map</p>
+    <h1 class="not-found-title">This page is not on the route.</h1>
+    <p class="not-found-lead">The link may be mistyped or moved. Pick a stop below or search the full archive.</p>
+    <nav class="not-found-actions" aria-label="Ways back">
+      <a class="home-btn" href="{{ "start-here/" | relURL }}">{{ partial "start-here-label.html" . }}</a>
+      <a class="nf-btn" href="{{ "stories/" | relURL }}">Stories</a>
+      <a class="nf-btn" href="{{ "search/" | relURL }}">Search</a>
+      <a class="nf-btn" href="{{ "" | relURL }}">{{ i18n "home" | default "Home" }}</a>
+    </nav>
+  </div>
+</section>
 {{- end }}{{/* end main */ -}}

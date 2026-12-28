@@ -460,6 +460,16 @@
   filter: none;
 }
 
+.guide-map .map-line--cards .map-seg path {
+  stroke-width: 5.5;
+}
+
+@media (min-width: 1024px) {
+  .guide-map .map-line--cards .map-seg path {
+    stroke-width: 4;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .guide-map .map-hero-canvas,
   .guide-map .map-hero-actions .motion-btn {

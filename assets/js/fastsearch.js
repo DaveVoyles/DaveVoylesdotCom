@@ -14,6 +14,8 @@ const sInput = document.getElementById('searchInput');
 const searchBox = document.getElementById('searchbox');
 const noMatch = document.getElementById('searchNone');
 const status = document.getElementById('searchStatus');
+const countEl = document.getElementById('searchCount');
+const chips = [...document.querySelectorAll('[data-search-chip]')];
 
 let fuse;
 let currentElement = null;
@@ -68,13 +70,24 @@ const reset = () => {
 
 // The links on show whenever no results are listed; `show` adds the no-match
 // line, in the same words as the Ctrl/Cmd-K palette (cmdk.js).
-const showNoMatch = (show) => {
+const showNoMatch = (show, count = 0) => {
     if (noMatch) {
         noMatch.hidden = resList.childElementCount > 0;
     }
     if (status) {
         status.textContent = show ? `No posts match “${sInput.value.trim()}”` : '';
     }
+    if (countEl) {
+        const hasQuery = Boolean(sInput.value.trim());
+        countEl.hidden = !hasQuery;
+        countEl.textContent = count === 1 ? '1 match' : `${count} matches`;
+    }
+    const q = sInput.value.trim().toLowerCase();
+    chips.forEach((chip) => {
+        const active = chip.dataset.searchChip === q;
+        chip.classList.toggle('is-active', active);
+        chip.setAttribute('aria-pressed', String(active));
+    });
 };
 
 const keepQuery = (query) => {
@@ -157,7 +170,7 @@ const performSearch = () => {
     const searchOptions = params.fuseOpts?.limit ? { limit: params.fuseOpts.limit } : undefined;
     const results = searchOptions ? fuse.search(query, searchOptions) : fuse.search(query);
     renderResults(results);
-    showNoMatch(results.length === 0);
+    showNoMatch(results.length === 0, results.length);
 };
 
 const initSearch = async () => {
@@ -193,6 +206,15 @@ const initSearch = async () => {
 initSearch();
 
 sInput?.addEventListener('input', debounce(performSearch, 150));
+
+chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+        if (!sInput) return;
+        sInput.value = chip.dataset.searchChip || '';
+        sInput.focus();
+        performSearch();
+    });
+});
 
 sInput?.addEventListener('search', () => {
     if (!sInput.value) {
