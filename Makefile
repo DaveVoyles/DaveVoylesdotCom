@@ -33,6 +33,7 @@ check:
 	./scripts/check-content.sh
 	./scripts/check-ds-tokens.sh --token-file assets/css/extended/00-tokens.css assets/css/extended/
 	./scripts/check-ds-tokens.sh assets/css/guide-map.css
+	./scripts/check-ds-tokens.sh assets/css/scenes/
 
 check-voice:
 	./scripts/check-voice.sh

@@ -1,0 +1,50 @@
+{{- /* One small phone page, drawn three times: on the phone, in the builder's lens (as it was meant to look) and in the critic's lens (as it is). */ -}}
+{{- define "partials/inline/l1-mock.html" -}}
+<div class="l1-mock{{ if .meant }} is-meant{{ end }}">
+  <div class="l1-search"><i class="l1-glass"></i><span>Search</span><i class="l1-caret"></i><kbd>/</kbd></div>
+  <span class="l1-badge">STOP 5</span>
+  <span class="l1-h">Delegate your work</span>
+  <i class="l1-ln"></i><i class="l1-ln l1-ln2"></i>
+  <div class="l1-dia">
+    <svg viewBox="0 0 216 184" width="216" height="184" focusable="false">
+      <path class="l1-wire l1-wire-bad" d="M116 32 C214 32 214 152 124 152"/><path class="l1-tip l1-wire-bad" d="M132 145 L122 152 L132 159"/>
+      <path class="l1-wire l1-wire-ok" d="M66 50 V70 M66 110 V130"/><path class="l1-tip l1-wire-ok" d="M60 67 L66 74 L72 67 M60 127 L66 134 L72 127"/>
+    </svg>
+    <span>Ask</span><span>Build</span><span>Check</span>
+  </div>
+  <div class="l1-foot"><span>Guide</span><span>Stories</span><span>About</span></div>
+</div>
+{{- end -}}
+<div class="l1-read">
+  <div class="l1-reader l1-reader-a">
+    <div class="l1-dock"><div class="l1-lens" aria-hidden="true"><div class="l1-lens-in">{{ partial "inline/l1-mock.html" (dict "meant" true) }}</div></div></div>
+    <div class="l1-who"><b>The builder</b><span>Sees what it meant</span></div>
+    <span class="l1-verdict l1-verdict-a is-on">Looks fine</span>
+    <ul class="l1-marks">
+      <li class="is-on">Search key</li><li class="is-on">Stop badge</li><li class="is-on">Diagram</li><li class="is-on">Footer links</li>
+    </ul>
+  </div>
+  <div class="l1-phone" role="img" aria-label="A phone page with four problems: a search key hint that does nothing, a washed-out stop badge, a diagram line that skips the middle box, and footer links whose tap areas overlap.">
+    <div class="l1-screen">
+      {{ partial "inline/l1-mock.html" (dict "meant" false) }}
+      {{- range $i, $f := slice "key" "badge" "wire" "taps" }}
+      <span class="l1-flaw l1-flaw-{{ $f }} is-lit"><i>{{ add $i 1 }}</i></span>
+      {{- end }}
+      <span class="l1-band"></span>
+    </div>
+  </div>
+  <div class="l1-reader l1-reader-b">
+    <div class="l1-dock"><div class="l1-lens" aria-hidden="true"><div class="l1-lens-in">{{ partial "inline/l1-mock.html" (dict "meant" false) }}</div></div></div>
+    <div class="l1-who"><b>The critic</b><span>Sees what is there</span></div>
+    <span class="l1-verdict l1-verdict-b is-on"><span data-count>4 problems</span></span>
+    <ol class="l1-marks">
+      <li class="is-on">Dead shortcut key</li><li class="is-on">Washed-out badge</li><li class="is-on">Line skips a box</li><li class="is-on">Tap areas overlap</li>
+    </ol>
+  </div>
+</div>
+<div class="l1-caps">
+  <p>The builder rereads its own page and sees the one it meant to make.</p>
+  <p>Nothing stands out. The automated checks pass too.</p>
+  <p>A critic from another company looks at the same page.</p>
+  <p class="is-on">Four real problems, caught before merge.</p>
+</div>

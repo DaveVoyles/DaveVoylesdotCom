@@ -1,0 +1,45 @@
+{{- /* Open binder. Every finding is one flag on the page: canvas draws 2,349 of them to scale. */ -}}
+{{- $kinds := slice
+  (slice 1027 "header" "a" 0)
+  (slice 714 "summary" "b" 0)
+  (slice 454 "unlinked pages" "c" 0)
+  (slice 121 "duplicate titles" "d" 0)
+  (slice 33 "broken links" "e" 15) -}}
+<div class="l3-set l3-fd">
+  <div class="l3-fd-page l3-fd-left">
+    <span class="l3-tag">Findings</span>
+    <span class="l3-fd-count" data-count>1,255</span>
+    <span class="l3-swap">
+      <span data-on="0">flags in the shared binder</span>
+      <span data-on="1">three missing rules go in</span>
+      <span data-on="2"><b>1,094</b> cleared in one night</span>
+      <span data-on="3">still there that night</span>
+    </span>
+    <div class="l3-fd-rules">
+      <span class="l3-fd-rule"><svg viewBox="0 0 28 28" aria-hidden="true"><rect class="s-paper" x="4" y="2" width="20" height="24" rx="2"/><path class="s-solid" d="M7 6h14v5H7z"/><path class="s-line" d="M7 15h14M7 19h14M7 23h9"/></svg>One layout</span>
+      <span class="l3-fd-rule"><svg viewBox="0 0 28 28" aria-hidden="true"><path class="s-solid" d="M2 7h9l3 3h12v14H2z"/><path class="s-paper" d="M5 13h18v3H5zM5 18h12v3H5z"/></svg>One folder map</span>
+      <span class="l3-fd-rule"><svg viewBox="0 0 28 28" aria-hidden="true"><path class="s-solid" d="M2 4h24v7H2z"/><path class="s-paper" d="M4 11h20v13H4z"/><path class="s-line" d="M10 15h8"/></svg>One retention table</span>
+    </div>
+  </div>
+  <div class="l3-fd-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="l3-fd-page l3-fd-right">
+    <div class="l3-fd-field" data-pt="field">
+      <div class="l3-fd-static" aria-hidden="true">
+        <div class="l3-fd-stack">{{ range $kinds }}<i class="k-{{ index . 2 }}" style="flex-grow: {{ index . 0 }}"></i>{{ end }}</div>
+        <div class="l3-fd-stack l3-fd-after"><i style="height: {{ printf "%.2f" (mul 100 (div 1255.0 2349.0)) }}%"></i></div>
+      </div>
+      <span class="l3-fd-gone">1,094 cleared</span>
+      <span class="l3-fd-goal" style="bottom: {{ printf "%.2f" (mul 100 (div 1700.0 2349.0)) }}%" aria-hidden="true"></span>
+    </div>
+    <div class="l3-fd-labs">
+      {{- $sum := 0 }}
+      {{- range $kinds }}
+      {{- $mid := mul 100 (div (add $sum (div (index . 0) 2.0)) 2349.0) }}
+      {{- $sum = add $sum (index . 0) }}
+      <span class="l3-fd-lab k-{{ index . 2 }}" style="bottom: calc({{ printf "%.2f" $mid }}% + {{ index . 3 }}px)"><b>{{ lang.FormatNumber 0 (index . 0) }}</b> {{ index . 1 }}</span>
+      {{- end }}
+      <span class="l3-fd-lab l3-fd-target" style="bottom: {{ printf "%.2f" (mul 100 (div 1700.0 2349.0)) }}%"><b>1,700</b> target, or fewer</span>
+      <span class="l3-fd-lab l3-fd-now" style="bottom: {{ printf "%.2f" (mul 100 (div 1255.0 2349.0)) }}%"><b>1,255</b> that night</span>
+    </div>
+  </div>
+</div>

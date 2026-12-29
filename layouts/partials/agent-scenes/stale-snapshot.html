@@ -1,0 +1,29 @@
+<p class="sr-only">A background job takes a new snapshot every 15 minutes. The tool accepts a fresh one. Once a snapshot is more than 60 minutes old, the tool keeps its shutter closed and refuses it.</p>
+<div class="l2-snap" aria-hidden="true">
+  <div class="l2-clock">
+    <svg viewBox="0 0 240 240">
+      <circle class="l2-rim" cx="120" cy="120" r="116" />
+      <circle class="l2-face" cx="120" cy="120" r="104" />
+      <circle class="l2-track" cx="120" cy="120" r="84" />
+      <circle class="l2-age" cx="120" cy="120" r="84" pathLength="60" transform="rotate(-90 120 120)" />
+      <path class="l2-tick l2-tick-q" d="M120 22V34" transform="rotate(0 120 120)" /><path class="l2-tick" d="M120 22V28" transform="rotate(30 120 120)" /><path class="l2-tick" d="M120 22V28" transform="rotate(60 120 120)" /><path class="l2-tick l2-tick-q" d="M120 22V34" transform="rotate(90 120 120)" /><path class="l2-tick" d="M120 22V28" transform="rotate(120 120 120)" /><path class="l2-tick" d="M120 22V28" transform="rotate(150 120 120)" /><path class="l2-tick l2-tick-q" d="M120 22V34" transform="rotate(180 120 120)" /><path class="l2-tick" d="M120 22V28" transform="rotate(210 120 120)" /><path class="l2-tick" d="M120 22V28" transform="rotate(240 120 120)" /><path class="l2-tick l2-tick-q" d="M120 22V34" transform="rotate(270 120 120)" /><path class="l2-tick" d="M120 22V28" transform="rotate(300 120 120)" /><path class="l2-tick" d="M120 22V28" transform="rotate(330 120 120)" />
+      <g class="l2-hand"><path d="M120 41V17" /></g>
+    </svg>
+    <span class="l2-num l2-num-60">60</span><span class="l2-num l2-num-15">15</span><span class="l2-num l2-num-30">30</span><span class="l2-num l2-num-45">45</span>
+    <span class="l2-old"><b data-l2="age">Past 60</b>min old</span>
+  </div>
+  <div class="l2-cam" data-pt="cam">
+    <svg viewBox="0 0 160 118"><path class="l2-cam-body" d="M50 18l10-14h40l10 14h36a10 10 0 0 1 10 10v74a10 10 0 0 1-10 10H14a10 10 0 0 1-10-10V28a10 10 0 0 1 10-10z" /><circle class="l2-cam-ring" cx="80" cy="60" r="33" /><circle class="l2-cam-lens" cx="80" cy="60" r="24" /><circle class="l2-cam-glint" cx="71" cy="51" r="7" /><circle class="l2-cam-led" cx="136" cy="34" r="6" /><rect class="l2-cam-slot" x="36" y="100" width="88" height="7" rx="3.5" /></svg>
+    <span>Every 15 min</span>
+  </div>
+  <div class="l2-tool" data-pt="tool">
+    <div class="l2-screen"><span class="l2-face-ok">Fresh</span><span class="l2-face-no">Refused</span><span class="l2-face-idle">Ready</span></div>
+    <div class="l2-mouth" data-pt="mouth"><span class="l2-shutter"></span></div>
+    <span class="l2-name">agent-cli</span>
+  </div>
+  <div class="l2-belt" data-pt="belt"></div>
+  <div class="l2-photo" data-pt="photo">
+    <div class="l2-print"><i></i><i></i><i></i></div>
+    <span class="l2-late">Too old</span>
+  </div>
+</div>

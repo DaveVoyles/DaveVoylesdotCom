@@ -1,0 +1,35 @@
+{{- /* One desk under a lamp. Papers bury the card, a press blurs it, a short note keeps it sharp. */ -}}
+{{- $junk := slice
+  (slice 16 26 -14 "log" "Log") (slice 78 22 11 "dead" "Dead end") (slice 30 66 8 "out" "Old output") (slice 70 70 -9 "log" "Log")
+  (slice 48 20 4 "out" "Old output") (slice 13 62 17 "dead" "Dead end") (slice 87 56 -17 "out" "Old output") (slice 36 36 -7 "log" "Log")
+  (slice 62 40 13 "dead" "Dead end") (slice 52 72 -4 "log" "Log") (slice 24 44 -19 "out" "Old output") (slice 74 48 6 "log" "Log")
+  (slice 43 54 10 "dead" "Dead end") (slice 57 58 -11 "out" "Old output") -}}
+<div class="l3-set l3-df">
+  <div class="l3-df-desk" data-pt="desk">
+    <span class="l3-df-lamp" aria-hidden="true"></span>
+    <div class="l3-df-card l3-df-plan" aria-hidden="true">
+      <span class="l3-tag">The plan</span>
+      <span><b>File path</b> exact</span><span><b>Branch</b> named</span><span><b>Open checks</b> listed</span>
+    </div>
+    {{- range $i, $j := $junk }}
+    <i class="l3-df-junk is-{{ index $j 3 }}" style="--ds-x: {{ index $j 0 }}%; --ds-y: {{ index $j 1 }}%; --ds-r: {{ index $j 2 }}deg; --ds-i: {{ $i }}" aria-hidden="true">{{ index $j 4 }}</i>
+    {{- end }}
+    <span class="l3-df-jaw l3-df-top" aria-hidden="true"></span>
+    <span class="l3-df-jaw l3-df-bot" aria-hidden="true"></span>
+    <div class="l3-df-card l3-df-sum">
+      <span class="l3-tag">Built-in compaction</span>
+      <span><b>File path</b> <u>some file</u></span><span><b>Branch</b> <u>a branch</u></span><span><b>Open checks</b> <u>mostly fine</u></span>
+    </div>
+    <div class="l3-df-card l3-df-note">
+      <span class="l3-tag">Short handoff note</span>
+      <span><b>File path</b> exact</span><span><b>Branch</b> named</span><span><b>Open checks</b> listed</span>
+    </div>
+    <div class="l3-df-edge"><span>Working memory</span><span class="l3-df-meter" aria-hidden="true"><i></i></span></div>
+  </div>
+  <div class="l3-caps">
+    <p data-on="0">A fresh chat starts with a clear desk.</p>
+    <p data-on="1">Every log and dead end stays on the desk.</p>
+    <p data-on="2">Compaction presses it all into one sheet. The details smear.</p>
+    <p data-on="3">A short note keeps the live details <b>sharp</b>, and the desk is clear.</p>
+  </div>
+</div>

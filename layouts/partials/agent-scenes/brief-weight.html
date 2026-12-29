@@ -1,0 +1,35 @@
+{{- /* One sheet is 1k tokens, so every pile is to scale. */ -}}
+{{- $loads := slice
+  (slice "A codebase lookup" (slice (slice "Stock Explore" 58 false 0) (slice "lean-reader" 5 true 58)))
+  (slice "An edit" (slice (slice "Stock general-purpose" 84 false 0) (slice "lean-implementer" 6 true 84)))
+-}}
+<div class="l1-loads">
+  {{- range $loads }}
+  <div class="l1-pair">
+    <div class="l1-pair-name">{{ index . 0 }}</div>
+    {{- range index . 1 }}
+    {{- $n := index . 1 }}
+    <div class="l1-bay{{ if index . 2 }} is-lean{{ end }}" data-n="{{ $n }}" style="--ds-n: {{ $n }}; --ds-was: {{ index . 3 }}">
+      <div class="l1-lift">
+        {{- if index . 2 }}<span class="l1-ghost is-on" aria-hidden="true"></span>{{ end }}
+        <svg class="l1-pile" viewBox="0 0 120 {{ mul $n 3 }}" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          {{- range $i := seq 0 (sub $n 1) }}
+          <rect x="{{ add 2 (mod (mul $i 7) 5) }}" y="{{ add (mul $i 3) 0.3 }}" width="{{ sub 114 (mod (mul $i 3) 4) }}" height="2.4"/>
+          {{- end }}
+        </svg>
+      </div>
+      <svg class="l1-bot" viewBox="0 0 120 74" aria-hidden="true" focusable="false">
+        <path class="l1-limb" d="M30 36 L14 10 M90 36 L106 10 M46 52 V68 M74 52 V68 M38 70 H52 M68 70 H82"/>
+        <rect class="l1-tray" x="2" y="2" width="116" height="7" rx="3.5"/>
+        <rect class="l1-head" x="28" y="16" width="64" height="40" rx="14"/>
+        <g class="l1-eyes"><ellipse cx="48" cy="35" rx="5" ry="7"/><ellipse cx="72" cy="35" rx="5" ry="7"/></g>
+        <path class="l1-mouth" d="{{ if index . 2 }}M53 46 Q60 51 67 46{{ else }}M53 49 Q60 44 67 49{{ end }}"/>
+      </svg>
+      <span class="l1-num">{{ $n }}k</span>
+      <span class="l1-name">{{ index . 0 }}</span>
+    </div>
+    {{- end }}
+  </div>
+  {{- end }}
+</div>
+<div class="l1-key"><i aria-hidden="true"></i>One sheet = 1k tokens, drawn to scale</div>

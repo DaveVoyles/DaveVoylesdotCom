@@ -37,6 +37,8 @@ My first read-only win is `agent-cli`, a single Python script built using only t
 
 What makes it safe is what it refuses to do. It is read-only toward everything it reports, so it cannot merge a pull request, restart a machine, or alter a login. A background job refreshes a names-only snapshot every 15 minutes, and the tool refuses any snapshot older than 60 minutes. When it checks secrets, it prints key names only, never the values behind them.
 
+{{< agent-scene name="stale-snapshot" >}}
+
 ## Win 2: an inventory that never wakes a server
 
 The second win solves a different day-to-day problem. Most connectors today speak **MCP**, short for Model Context Protocol, the open standard that lets an agent reach outside tools and accounts. Once you have configured a few on a Mac, it is surprisingly easy to lose track of what is plugged in.
@@ -44,6 +46,8 @@ The second win solves a different day-to-day problem. Most connectors today spea
 For that, I wrote `local-mcp-inventory`, a one-page skill backed by a tested script. It gives a read-only inventory of which MCP connectors are configured on a Mac. Just as important is what it never does: it never starts a server, never writes a file, and never touches the network. It only looks through the glass and writes down what is on the shelf.
 
 Config files are also where secrets like to hide, so the script scrubs its own output conservatively. Environment and header values are never printed, and anything that looks like a token becomes `[REDACTED]`. Tests plant fake secrets and confirm those don't appear. It isn't perfect: a short, unlabeled value could still slip through.
+
+{{< agent-scene name="window-not-key" >}}
 
 | Dimension | `agent-cli` | `local-mcp-inventory` |
 | :--- | :--- | :--- |

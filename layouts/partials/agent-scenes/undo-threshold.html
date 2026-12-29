@@ -1,0 +1,56 @@
+{{- /* Three rooms of one house. Each room is a job, and the slider shows what it costs to undo. */ -}}
+<div class="l1-undo">
+  <div class="l1-meter">
+    <div class="l1-track"><span class="l1-line"><span>Plan first from here</span></span><i class="l1-knob" data-knob></i></div>
+    <div class="l1-ends"><span>Easy to undo</span><span>Hard to undo</span></div>
+  </div>
+  <div class="l1-house">
+    <div class="l1-room is-lit">
+      <svg viewBox="0 0 300 200" role="img" aria-label="A picture frame hung straight on one nail" focusable="false">
+        <rect class="l1-wall l1-wall-a" width="300" height="200"/><rect class="l1-floor" y="172" width="300" height="28"/><path class="l1-skirt" d="M0 170 H300"/>
+        <path class="l1-cone" d="M150 0 L60 172 H240 Z"/>
+        <g class="l1-sofa"><rect x="22" y="128" width="92" height="38" rx="10"/><rect x="14" y="142" width="16" height="30" rx="7"/><rect x="106" y="142" width="16" height="30" rx="7"/></g>
+        <g transform="translate(168 34)"><g data-frame>
+          <path class="l1-string" d="M0 0 L-34 22 M0 0 L34 22"/>
+          <rect class="l1-frame" x="-52" y="22" width="104" height="76" rx="4"/><rect class="l1-sky" x="-43" y="31" width="86" height="58"/>
+          <circle class="l1-sun" cx="20" cy="48" r="9"/><path class="l1-hill" d="M-43 89 V74 L-16 52 L6 72 L20 62 L43 80 V89 Z"/>
+        </g><circle class="l1-nail" r="5"/></g>
+        <g transform="translate(262 60)"><g data-undo class="l1-undo-btn"><circle r="22"/><path d="M-9 -3 H4 a7.500 7.500 0 0 1 0 15 H-5 M-3 -10 L-10 -3 L-3 4"/></g></g>
+      </svg>
+      <div class="l1-tag"><b>Hang a picture</b><span>One revert or the Trash undoes it</span><em class="l1-go">Build now</em></div>
+    </div>
+    <div class="l1-room is-lit">
+      <svg viewBox="0 0 300 200" role="img" aria-label="A wall moved into place next to a six-line plan, every line ticked" focusable="false">
+        <rect class="l1-wall l1-wall-b" width="300" height="200"/><rect class="l1-floor" y="172" width="300" height="28"/><path class="l1-skirt" d="M0 170 H300"/>
+        <path class="l1-cone" d="M150 0 L60 172 H240 Z"/>
+        <g class="l1-plan" transform="translate(18 24)"><rect width="88" height="126" rx="5"/><circle class="l1-nail" cx="44" cy="7" r="4"/>
+          {{- range $i := seq 0 5 }}<g transform="translate(12 {{ add 22 (mul $i 17) }})"><path class="l1-row" d="M20 5 H{{ index (slice 62 54 64 48 58 52) $i }}"/><path class="l1-ok is-on" data-part d="M0 5 L4 9 L12 0"/></g>{{ end }}
+        </g>
+        <rect class="l1-was" x="140" y="42" width="34" height="130"/>
+        <path class="l1-measure" d="M157 21 V35 M157 28 H245 M236 20 L245 28 L236 36"/>
+        <g data-slab transform="translate(88 0)"><rect class="l1-slab-side" x="174" y="36" width="10" height="136"/><rect class="l1-slab" x="140" y="42" width="34" height="130"/><path class="l1-slab-top" d="M140 42 L150 36 H184 L174 42 Z"/><path class="l1-stud" d="M140 76 H174 M140 108 H174 M140 140 H174 M157 42 V76 M150 76 V108 M163 108 V140 M154 140 V172"/></g>
+      </svg>
+      <div class="l1-tag"><b>Move a wall</b><span>Takes more than one revert</span><em>Six-part plan, then your go</em></div>
+    </div>
+    <div class="l1-room is-lit">
+      <svg viewBox="0 0 300 200" role="img" aria-label="A kitchen wall scanned to show the pipes behind it, with three questions answered" focusable="false">
+        <rect class="l1-wall l1-wall-c" width="300" height="200"/>
+        <clipPath id="l1-xray"><rect data-xray width="300" height="172"/></clipPath>
+        <g clip-path="url(#l1-xray)"><rect class="l1-behind" width="300" height="118"/><path class="l1-studs" d="M40 0 V118 M100 0 V118 M160 0 V118 M220 0 V118 M280 0 V118"/>
+          <path class="l1-water" d="M0 88 H70 V40 H190 V118"/><path class="l1-power" d="M300 22 H240 V70 H130 V118"/></g>
+        <rect class="l1-floor" y="172" width="300" height="28"/>
+        <g class="l1-units"><rect x="16" y="124" width="268" height="48"/><rect class="l1-top" x="10" y="116" width="280" height="10" rx="3"/><path d="M83 128 V170 M150 128 V170 M217 128 V170 M62 146 H74 M92 146 H104 M196 146 H208 M226 146 H238"/><path class="l1-tap" d="M182 116 V98 q0 -8 8 -8 h6 q6 0 6 8 v4"/><rect class="l1-hob" x="42" y="111" width="60" height="5" rx="2"/></g>
+        <g class="l1-beams"><rect data-beam y="0" width="5" height="116"/><rect data-beam y="0" width="5" height="116"/><rect data-beam y="0" width="5" height="116"/></g>
+        {{- range $i, $x := slice 70 150 230 }}
+        <g transform="translate({{ $x }} 40)"><g class="l1-ask is-on" data-ask><path class="l1-bubble" d="M-24 -20 H24 a8 8 0 0 1 8 8 V10 a8 8 0 0 1 -8 8 H4 L-6 29 V18 H-24 a8 8 0 0 1 -8 -8 V-12 a8 8 0 0 1 8 -8 Z"/><path class="l1-q" d="M-6 -7 a6.500 6.500 0 1 1 9 6 q-3 1.500 -3 5 M0 10.500 v.5"/><path class="l1-ok" d="M-10 -1 L-3 7 L11 -9"/></g></g>
+        {{- end }}
+      </svg>
+      <div class="l1-tag"><b>Remodel the kitchen</b><span>New subsystem, or three or more deliverables</span><em>Scan, interview, then plan</em></div>
+    </div>
+  </div>
+</div>
+<div class="l1-caps">
+  <p>Crooked? Undo it and hang it again. No plan, no waiting.</p>
+  <p>A read-only look, six short parts, then you say go.</p>
+  <p class="is-on">Look behind the drywall and ask first. Then write the plan.</p>
+</div>
