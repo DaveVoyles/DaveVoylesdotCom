@@ -31,6 +31,8 @@ My cut line is simple. If a change can be undone by reverting one **pull request
 
 Asking for approval on one-revert work slows everything down, and it trains you to skim and wave things through out of boredom. There's a second shortcut too: a fix you name yourself is already the go for that fix only. The agent doesn't need to pause and ask if you really meant the change you just asked for.
 
+{{< agent-scene name="undo-threshold" >}}
+
 | Job size | Undo cost | What the agent does first | Starts building |
 | :--- | :--- | :--- | :--- |
 | Small | One reverted pull request or a Trash restore | Reads what it needs, skips the plan | Right away |
@@ -63,6 +65,8 @@ The worst plans are written while big questions stay open. When a change spans t
 Instead, the agent runs a short interview first. It kicks off two or three parallel read-only scans of the repo so it isn't asking what it could look up itself, then asks up to three independent questions per round with a recommended answer first.
 
 If about five rounds pass and the answers aren't converging, stop. More talking won't settle it. Build a **throwaway spike**, a quick test build you delete once it answers the question.
+
+{{< agent-scene name="interview-rounds" >}}
 
 | Signal during the interview | What it means | Next move |
 | :--- | :--- | :--- |

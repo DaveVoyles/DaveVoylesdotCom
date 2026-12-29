@@ -1,6 +1,6 @@
 # HANDOFF: davevoyles.com
 
-**State (2026-12-28, Gemini Neon):** The Daylight Ribbon visual redesign, all eight stop explainer videos, and the curriculum gap-fill for The Agent Field Guide are live on `main` (PRs #398 to #411, plus the Stop 5 scenes and cleanup PR).
+**State (2026-12-29, Hermes Blog; 2026-12-28 work by Gemini Neon):** The Daylight Ribbon visual redesign, all eight stop explainer videos, and the curriculum gap-fill for The Agent Field Guide are live on `main` (PRs #398 to #411, plus the Stop 5 scenes and cleanup PR).
 
 ## What is live
 
@@ -15,12 +15,18 @@
   - Stop 7 (`what-i-will-not-automate`): `oQBX_HRrvpY`
   - Stop 8 (`let-it-run`): `HaXbxcuS1jI`
 - **Curriculum gap-fills:** Added `i-checked-2234-written-commands.md`, `i-cleaned-up-my-notes-and-the-count-fell-nearly-in-half.md`, `delegate-your-work.md` (now the sole Stop 5 guide; `agent-production-system.md` is a story), and 5 beginner on-ramp stories across Stops 1 to 5 (`when-an-agent-goes-off-the-rails`, `when-to-plan-before-an-agent-codes`, `why-a-long-chat-gets-foggy`, `start-read-only-two-small-tools-that-paid-off`, `why-i-use-a-different-companys-model-as-my-critic`).
+- **Scenes on the seven newest stories (2026-12-29):** 15 self-playing `agent-scene` drawings, two or three per post. Their styles live in `assets/css/scenes/<wave>.css` and load only on the posts that use them (`docs/scenes.md`). Figures are centred on phones and tablets (PR `#413`).
 - **Retired posts:** Removed `dont-paste-your-github-key-in-chat.md` and draft `the-brief-that-never-landed.md`, their image assets, and all internal links; regenerated `data/series/agent-production-system.yaml` (8 parts).
 
 ## Scheduled, not live until date
 
 - `i-cleaned-up-my-notes-and-the-count-fell-nearly-in-half.md`: `2026-12-30T00:05:00-05:00`
 - `green-before-it-started.md`: `2026-12-31T00:05:00-05:00`
+
+## Open
+
+- From 1440px up, a scene on a post with a contents list slides over that list while scrolling.
+- The older scene styles (`63` and `66` to `68` in `assets/css/extended/`) still load on every page. Moving them to `assets/css/scenes/` would cut the shared stylesheet.
 
 ## Browser and testing notes
 

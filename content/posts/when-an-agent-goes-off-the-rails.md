@@ -42,6 +42,8 @@ When a person tries a key three times and the lock won't turn, they pause and ch
 
 The clearest version I've seen wasn't an AI agent at all. It was a watchdog, a small program that restarts apps when they look stuck, on my home server on December 21. Between 1:04 and 1:23 AM ET, it tried 28 restarts in 19 minutes across several healthy apps while server load sat between 21 and 30. The apps weren't broken; the machine was just swamped, and every restart piled more work onto it.
 
+{{< agent-scene name="restart-storm" >}}
+
 We fixed it with three guardrails so the watchdog stops piling onto a busy machine:
 
 | Watchdog guardrail | What it does |
@@ -57,6 +59,8 @@ In interactive sessions, the same principle fits in one line: **after three fail
 Eager assistants love to "clean things up while I'm in here." That sounds helpful until they throw out a rule you still needed.
 
 This happened on this site during a rewrite of our image guide. An agent rewrote the page cleanly, the prose read smoothly, and a critic passed it. The catch was that the rewrite quietly dropped the rules on who makes images and who picks them.
+
+{{< agent-scene name="deleted-rule-diff" >}}
 
 The recovery has two parts. Keep unrelated cleanup out of the task so a small edit stays small. Then, before accepting a change, scan the **diff** (the line-by-line record of additions and deletions) for deleted headings and removed rules. Reading the new draft tells you whether it sounds good; reading what got deleted tells you what you're about to lose.
 

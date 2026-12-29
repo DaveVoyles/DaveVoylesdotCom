@@ -71,12 +71,37 @@
   "delegate-desk-isolation" (dict "eyebrow" "Isolation in practice" "title" "Shared scratch folder vs isolated desk and scratch tray" "beats" (slice "Agent A passes" "Agent B overwrites" "Own working copy" "Tagged scratch tray") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
   "delegate-four-part-brief" (dict "eyebrow" "Four-part brief" "title" "Four questions answered before a helper touches a file" "beats" (slice "Goal" "Boundaries" "Done" "Do not touch") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
   "delegate-three-roles" (dict "eyebrow" "Role split" "title" "Coordinator, worker, and fresh reader" "beats" (slice "Coordinator" "Worker" "Fresh reader") "wave" "st1" "bundle" "js/agent-scenes-stories.js")
+  "same-eyes-fresh-eyes" (dict "eyebrow" "Two readers, one page" "title" "The builder reads past it. A fresh critic does not." "beats" (slice "Builder rereads" "All looks fine" "Fresh critic" "Four problems") "wave" "l1" "bundle" "js/agent-scenes-l1.js")
+  "brief-weight" (dict "eyebrow" "Measured October 24" "title" "What a helper carries before it starts" "beats" (slice "Lookup: 58k" "Lookup: 5k" "Edit: 84k" "Edit: 6k") "wave" "l1" "bundle" "js/agent-scenes-l1.js")
+  "fallback-drill" (dict "eyebrow" "Quota runs dry" "title" "A backup you never tested is a note in a file" "beats" (slice "Quota drains" "Nothing engages" "Run the drill" "Backup answers") "wave" "l1" "bundle" "js/agent-scenes-l1.js")
+  "undo-threshold" (dict "eyebrow" "Before any code" "title" "How hard is this to undo?" "beats" (slice "One revert" "Several reverts" "New subsystem") "wave" "l1" "bundle" "js/agent-scenes-l1.js")
+  "interview-rounds" (dict "eyebrow" "Big or fuzzy work" "title" "Keep asking while answers still settle" "beats" (slice "Scan first" "Rounds settle" "Round five, still murky" "Build a spike") "wave" "l1" "bundle" "js/agent-scenes-l1.js")
+  "window-not-key" (dict "eyebrow" "Look, do not touch" "title" "A window in the door, not a key" "beats" (slice "Agent looks in" "Names only" "Values hidden" "Report back") "wave" "l2" "bundle" "js/agent-scenes-l2.js")
+  "stale-snapshot" (dict "eyebrow" "Fresh or refused" "title" "Old news gets refused, not repeated" "beats" (slice "Refresh at 15 min" "Still fresh" "Past 60 min" "Refused") "wave" "l2" "bundle" "js/agent-scenes-l2.js")
+  "restart-storm" (dict "eyebrow" "December 21, 1:04 AM" "title" "28 restarts in 19 minutes" "beats" (slice "Server swamped" "Restarts pile on" "Load check" "Calm") "wave" "l2" "bundle" "js/agent-scenes-l2.js")
+  "deleted-rule-diff" (dict "eyebrow" "Read what left" "title" "The rewrite read well. The rules were gone." "beats" (slice "New draft" "Looks clean" "Check the diff" "Catch the loss") "wave" "l2" "bundle" "js/agent-scenes-l2.js")
+  "desk-fills-up" (dict "eyebrow" "Working memory" "title" "Why a long chat gets foggy" "beats" (slice "Clear desk" "Clutter piles up" "Compaction blurs" "Short note") "wave" "l3" "bundle" "js/agent-scenes-l3.js")
+  "handoff-relay" (dict "eyebrow" "One clean handoff" "title" "The note that crosses the reset" "beats" (slice "Write the note" "Scan for secrets" "Clear the chat" "Load once") "wave" "l3" "bundle" "js/agent-scenes-l3.js")
+  "button-check" (dict "eyebrow" "December 27 run" "title" "Every written step meets the real tool" "beats" (slice "Read the step" "Compare" "Match" "Stop the change") "wave" "l3" "bundle" "js/agent-scenes-l3.js")
+  "blind-spot-printout" (dict "eyebrow" "What it cannot see" "title" "The check prints its own blind spot" "beats" (slice "Seven gaps" "Gaps closed" "124 unknown" "Printed every run") "wave" "l3" "bundle" "js/agent-scenes-l3.js")
+  "findings-drop" (dict "eyebrow" "One night of clean-up" "title" "2,349 findings down to 1,255" "beats" (slice "2,349 findings" "Three rules" "1,094 gone" "1,255 left") "wave" "l3" "bundle" "js/agent-scenes-l3.js")
+  "alarm-unanswered" (dict "eyebrow" "December 22, 8:14 AM" "title" "The light turned red. Nobody came." "beats" (slice "Bad edit lands" "Light turns red" "Nobody acts" "Give it an owner") "wave" "l3" "bundle" "js/agent-scenes-l3.js")
 -}}
 {{- $scene := index $scenes $name -}}
 {{- if not $scene -}}{{- errorf "agent-scene: unknown name %q, at %s" $name .Position -}}{{- end -}}
 {{- $id := printf "agent-scene-%s-%d" $name .Ordinal -}}
 {{- $wave := index $scene "wave" -}}
 {{- $bundle := index $scene "bundle" -}}
+{{- /* A wave with css/scenes/<wave>.css links it once, above its first figure,
+  so only the posts that use it download it and no scene paints unstyled. */ -}}
+{{- $cssKey := printf "agentScenesCss_%s" $wave -}}
+{{- if not (.Page.Scratch.Get $cssKey) }}
+{{- .Page.Scratch.Set $cssKey true }}
+{{- with resources.Get (printf "css/scenes/%s.css" $wave) }}
+{{- $css := . | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- end }}
+{{- end }}
 <figure class="agent-scene fig-breakout" data-agent-scene="{{ $name }}" data-stop-wave="{{ $wave }}" aria-labelledby="{{ $id }}">
   <div class="as-head">
     <div>

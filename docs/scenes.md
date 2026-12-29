@@ -42,6 +42,10 @@ To add one, name it after the stop id and write:
 
 `layouts/partials/stop-scene.html` gives it the stage: the stop's tint, with the pause button over the bottom right of the picture; below 640px it is a 44px icon.
 
+## Story scene styles
+
+A story scene (`{{< agent-scene >}}` in a post) puts its wave's styles in `assets/css/scenes/<wave>.css`; the shortcode links that file above the wave's first figure. Do not add them to `assets/css/extended/`: that is one stylesheet every page downloads, and it slows the first text paint. Shared base rules stay in `65-agent-scenes.css`.
+
 ## The demo
 
 `/scene-demo/` is a draft, so the live build never has it.

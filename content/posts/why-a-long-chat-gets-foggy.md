@@ -23,6 +23,8 @@ That is what happens inside a long AI chat. Every assistant works out of a **con
 
 When a thread gets close to full, most tools try to rescue you with built-in **compaction**, an automatic step that summarizes the whole conversation into a shorter block so you can keep typing. It feels helpful in the moment. In practice, a generic summary smooths over the exact details you need next: which file path you were editing, what branch state you left behind, and which checks are still open. The assistant sounds calm and confident while quietly guessing at things it used to know.
 
+{{< agent-scene name="desk-fills-up" >}}
+
 In [my post on owning a second brain](/posts/the-second-brain-i-own/), I compared chat memory to RAM and a long-term notebook to an SSD. Long chats go foggy when you treat RAM like a storage closet and never clear it out. You don't need a smarter summary of a messy room. You need a shift-change card.
 
 | What matters next | Built-in compaction | Short handoff note |
@@ -40,6 +42,8 @@ Instead of trusting an automatic summary, I use a pattern I call `fast-compact`.
 One rule keeps the note tight: never paste a full `git diff` (the line-by-line list of every code change). A giant diff bloats the fresh desk right back up, and the new session can inspect the files directly when it needs to.
 
 Two safety habits sit around that note so a shortcut never turns into a liability. First, a secret scanner checks the note before it is kept for the next session. If it finds something that looks like a secret, or can't run at all, the note is deleted. Second, any external text, such as web pages, pull request comments, or raw tool output, stays inside quoted untrusted blocks so a fresh session never mistakes pasted text for instructions.
+
+{{< agent-scene name="handoff-relay" >}}
 
 Here is the eight-part template the note fills out every time:
 
