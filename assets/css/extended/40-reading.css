@@ -49,6 +49,11 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
     max-height: calc(100vh - var(--gap) * 2);
     overflow-y: auto;
   }
+  /* Beside a rail the column is off the page's centre, so a scene fills the
+     column; from 1440 the article is centred again and it breaks out. */
+  @media not all and (min-width: 1440px) {
+    .post-shell:not(.post-shell--no-toc) .agent-scene { --ds-wide: 100%; }
+  }
   /* Visual breakout stage for wide figures and agent scenes on posts without a TOC rail. */
   .post-shell--no-toc .post-content .fig-breakout,
   .post-shell--no-toc .post-content .agent-scene {
