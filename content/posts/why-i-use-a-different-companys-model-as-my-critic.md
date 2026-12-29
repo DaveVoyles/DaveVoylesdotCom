@@ -77,7 +77,7 @@ A second-company critic only helps if it pushes back instead of rubber-stamping 
 
 Running models from more than one company is not free magic. You trade single-vendor blind spots for multi-vendor plumbing, and that plumbing can fail quietly right when you expect it to save you.
 
-I learned that the same week when a quota ran dry and the fallback I had assumed would catch it never engaged. I wrote up the full breakdown in [what happened when my cheap AI plan ran out](/posts/my-cheap-ai-plan-ran-out-in-one-night/), and the lesson for multi-vendor routing is simple: a fallback you have not tested is just a note in a config file. Trigger the failure on purpose and watch what happens before you need it.
+I learned that the same week when a quota ran dry and the fallback I had assumed would catch it never engaged. In an earlier, separate run, [when my cheap AI plan ran out in one night](/posts/my-cheap-ai-plan-ran-out-in-one-night/), the fallback worked because I had tested it against an empty plan on purpose. The lesson for multi-vendor routing is simple: a fallback you have not tested is just a note in a config file. Trigger the failure on purpose and watch what happens before you need it.
 
 ## Four questions for your own setup
 
