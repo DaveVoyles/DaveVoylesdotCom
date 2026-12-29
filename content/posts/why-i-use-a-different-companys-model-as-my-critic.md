@@ -19,6 +19,8 @@ When you proofread your own email, your brain reads what you meant to type and s
 
 During this site's late-December redesign, the model building the pages had finished its changes and the automated checks passed. When I sent those changes to an independent reviewer from a different model family for a fresh read, it found real issues before merge. Four of the problems it caught were low contrast on stop badges, a phone diagram whose moving line linked the wrong boxes, a broken keyboard shortcut hint, and overlapping footer tap targets on a 390px phone screen.
 
+{{< agent-scene name="same-eyes-fresh-eyes" >}}
+
 That experience shapes one rule across my setup: **match the model tier to the job, keep each helper's brief narrow, and send finished work to a critic from a different company.**
 
 ## Raise effort before you raise the tier
@@ -52,6 +54,8 @@ I measured this on October 24 while comparing stock helper profiles against stri
 
 Fifty-eight thousand tokens versus five thousand for a lookup, and eighty-four thousand versus six thousand for an edit, means the stock profiles started with about 12 to 14 times more tokens before the helper did anything clever. Narrow profiles cost less, finish faster, and stay focused on the slice of work you handed them instead of wading through pages of unrelated instructions.
 
+{{< agent-scene name="brief-weight" >}}
+
 If you are still working out how to split a big task into small slices for helpers, [delegating work cleanly](/posts/delegate-your-work/) covers how I scope those hand-offs.
 
 ## Why I want a critic from another company
@@ -78,6 +82,10 @@ A second-company critic only helps if it pushes back instead of rubber-stamping 
 Running models from more than one company is not free magic. You trade single-vendor blind spots for multi-vendor plumbing, and that plumbing can fail quietly right when you expect it to save you.
 
 I learned that the same week when a quota ran dry and the fallback I had assumed would catch it never engaged. In an earlier, separate incident, [when my cheap AI plan ran out in one night](/posts/my-cheap-ai-plan-ran-out-in-one-night/), I had no tested fallback and my subagents were locked out. I added one afterward and tested it while the plan was still empty. The lesson for multi-vendor routing is simple: a fallback you have not tested is just a note in a config file. Trigger the failure on purpose and watch what happens before you need it.
+
+{{< agent-scene name="fallback-drill" >}}
+
+*Two separate incidents: the backup that never engaged, and the earlier one I tested on an empty plan.*
 
 ## Four questions for your own setup
 

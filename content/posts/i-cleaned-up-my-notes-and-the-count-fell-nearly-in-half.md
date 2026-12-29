@@ -30,6 +30,8 @@ Instead of hand-editing hundreds of pages one by one, I gave the binder three sh
 
 With those rules in place, the December 21 pass closed all nine contradictions, archived finished projects out of the active folders, and backfilled weekly ship notes for weeks 35 to 51. We also wired an automated alarm onto the shared copy of the notebook: whenever a new or changed page breaks the rules, the shared copy's health light turns red after the edit lands. By the end of that night, the checker's count had dropped from 2,349 to 1,255, cutting 1,094 findings (46.6%, nearly half) and beating the pre-set target of 1,700 or fewer.
 
+{{< agent-scene name="findings-drop" >}}
+
 | Area | Before clean-up | End of December 21 |
 | :--- | :--- | :--- |
 | Automated findings | 2,349 (mostly housekeeping) | 1,255 that night (46.6% removed; target was 1,700 or fewer) |
@@ -46,6 +48,8 @@ Cutting the count nearly in half in one evening looked great on paper, until you
 That first score forced a second round of fixes. Once those landed, the independent re-check came back with 7 goals fully met, 3 partly met, and 1 not met as written. For that last goal, I looked at why it kept failing and agreed to new wording that matched what the notebook actually needed. The count did not freeze at 1,255 either: more fixes landed on December 22, including all 314 remaining header gaps.
 
 December 22 also delivered the sharpest lesson of the week. At 8:14 AM ET, the shared copy's health light turned red after a broken edit landed, and it stayed red until that afternoon. Nobody acted on it, so we counted it as a miss. An alarm is not a lock on the front cover: it warns you after a bad page slips into the binder, and if nobody walks over to fix it, the binder drifts anyway.
+
+{{< agent-scene name="alarm-unanswered" >}}
 
 | Milestone | Result | What it showed |
 | :--- | :--- | :--- |

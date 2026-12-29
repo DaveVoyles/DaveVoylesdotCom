@@ -36,6 +36,8 @@ On December 27, 2026, we put a new automated check in front of the instruction l
 
 Whenever an instruction file is added or edited, the check reads through the text, pulls out the commands written down for agents to run, and compares each option against the real tool. If an instruction names an option that the tool doesn't have, the check fails and stops the change from landing. Nobody has to remember to double-check a switch spelling or notice that a tool retired an old setting last month.
 
+{{< agent-scene name="button-check" >}}
+
 Its first full run gave us a baseline across the library. It scanned 18,880 command mentions and could compare 2,234 of them against a real tool. It found zero invented options, with two recorded exceptions kept alongside written reasons: one was a real option whose tool help page does not list it, and the other was a deliberate "this does not exist" example. When a brand-new safety inspector walks the whole floor and hands back a clean clipboard, the next step is checking whether they looked behind the locked doors.
 
 | What the December 27, 2026 check measured | Result | Why it matters |
@@ -58,6 +60,8 @@ All seven gaps were fixed before the change merged on December 27, 2026, and lan
 The part of this change I like most is what it refuses to pretend. Even after fixing those seven gaps, the check still couldn't confirm 124 command names on that run, and that number can differ on machines where fewer tools are installed.
 
 Instead of quietly skipping those names and printing a cheerful pass, the check prints the list of every command name it couldn't verify on every run. That changes how you read a green check mark. A passing run doesn't claim every line in the binder is guaranteed forever. It says that every button the inspector knows how to verify is really on the machine, two exceptions have written reasons, and here is the exact list of names you still have to watch yourself. Silent gaps are how checklists rot; a printed list of unverified items is a work queue you can shrink over time.
+
+{{< agent-scene name="blind-spot-printout" >}}
 
 ## Before you trust a written checklist
 

@@ -1,0 +1,32 @@
+{{- /* A belt from the old chat, through a secret scanner, to a fresh one. The note sits at the last stop in markup. */ -}}
+<div class="l3-set l3-hr">
+  <div class="l3-hr-win l3-hr-old">
+    <span class="l3-hr-bar">Old chat</span>
+    <div class="l3-hr-talk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <code class="l3-hr-cmd">/clear</code>
+  </div>
+  <div class="l3-hr-gate">
+    <b>Secret scan</b>
+    <span class="l3-swap"><span data-on="0">waiting</span><span data-on="1">checking…</span><span data-on="2 3" class="l3-hr-ok">clean, keep it</span></span>
+    <span class="l3-hr-bin"><svg viewBox="0 0 24 28" aria-hidden="true"><path class="s-solid" d="M2 5h20v3H2zM9 1h6v4H9zM4 10h16l-1.5 17h-13z"/><path class="s-line" d="M9 13v11M15 13v11"/></svg>A hit deletes the note</span>
+  </div>
+  <div class="l3-hr-win l3-hr-new">
+    <span class="l3-hr-bar">Fresh chat</span>
+    <div class="l3-hr-load"><span><b>Loaded once</b></span><span>only if under<br>3 hours old</span></div>
+    <svg class="l3-hr-dial" viewBox="0 0 60 60" aria-hidden="true"><circle class="d-face" cx="30" cy="30" r="27"/><path class="d-ok" d="M30 30V7a23 23 0 0 1 23 23z"/><path class="d-tick" d="M30 5v5M55 30h-5M30 55v-5M5 30h5"/><path class="d-hand" d="M30 30V11"/></svg>
+  </div>
+  <div class="l3-hr-belt" data-pt="belt" aria-hidden="true"></div>
+  <div class="l3-hr-arch" data-pt="arch" aria-hidden="true"></div>
+  <span class="l3-hr-spot l3-hr-s0" data-pt="s0"></span>
+  <span class="l3-hr-spot l3-hr-s1" data-pt="s1"></span>
+  <span class="l3-hr-spot l3-hr-s2" data-pt="s2"></span>
+  <span class="l3-hr-spot l3-hr-s3" data-pt="s3">
+    <span class="l3-hr-note"><b>Handoff note</b>{{ range seq 0 7 }}<i style="--ds-i: {{ . }}"></i>{{ end }}<span>under 8,000 characters</span></span>
+  </span>
+  <div class="l3-caps">
+    <p data-on="0">Eight short parts: only what the next session needs.</p>
+    <p data-on="1">A scanner reads it before it is kept.</p>
+    <p data-on="2">The old chat is wiped. The note is not.</p>
+    <p data-on="3">The fresh chat reads the note <b>once</b> and picks up the job.</p>
+  </div>
+</div>

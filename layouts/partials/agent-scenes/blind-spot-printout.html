@@ -1,0 +1,42 @@
+{{- /* Seven gaps in a barrier, seven shutters, and a printer that lists 124 names. One dash is one name. */ -}}
+<div class="l3-set l3-bp">
+  <div class="l3-bp-yard">
+    <div class="l3-bp-head">
+      <span class="l3-tag">A second reader's fakes</span>
+      <span class="l3-swap l3-bp-score"><span data-on="0"><b>7</b> gaps found</span><span data-on="1 2 3"><b>7</b> gaps fixed</span></span>
+    </div>
+    <div class="l3-bp-field" data-pt="yard">
+      <div class="l3-bp-gate" data-pt="gate" aria-hidden="true">
+        {{- range $i := seq 0 6 }}
+        <i class="l3-bp-block"></i><i class="l3-bp-gap" data-pt="gap-{{ $i }}" style="--ds-i: {{ $i }}"></i>
+        {{- end }}
+        <i class="l3-bp-block"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="l3-bp-printer">
+    <div class="l3-bp-body">
+      <span class="l3-bp-lcd">
+        <b>124</b>
+        <span>names it could<br>not confirm</span>
+        <svg viewBox="0 0 310 40" aria-hidden="true"><defs><pattern id="l3-dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3"/></pattern></defs><rect width="310" height="40" fill="url(#l3-dots)"/></svg>
+      </span>
+      <span class="l3-bp-slot" aria-hidden="true"></span>
+    </div>
+    <div class="l3-bp-out">
+      <div class="l3-bp-paper">
+        <b>Could not confirm</b>
+        <svg viewBox="0 0 200 186" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="l3-names" width="50" height="6" patternUnits="userSpaceOnUse"><path d="M3 3h36"/></pattern></defs><rect width="200" height="186" fill="url(#l3-names)"/></svg>
+        <span>124 names on this run</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="l3-caps">
+    <p data-on="0">Made-up options slip through seven gaps.</p>
+    <p data-on="1">All seven are shut before the check goes live.</p>
+    <p data-on="2">It still cannot confirm 124 command names.</p>
+    <p data-on="3">So it prints the list, <b>every run</b>, instead of hiding it.</p>
+  </div>
+</div>

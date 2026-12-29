@@ -1,0 +1,61 @@
+{{- /* Each grain is an open question. In one jar they settle and lock; in the other they never do. */ -}}
+{{- define "partials/inline/l1-jar.html" -}}
+<svg viewBox="0 0 200 200" role="img" aria-label="{{ .label }}" focusable="false">
+  <ellipse class="l1-shadow" cx="100" cy="190" rx="66" ry="7"/>
+  <clipPath id="l1-jar-{{ .id }}"><path d="M52 44 H148 Q160 54 160 70 V166 Q160 186 140 186 H60 Q40 186 40 166 V70 Q40 54 52 44 Z"/></clipPath>
+  <g clip-path="url(#l1-jar-{{ .id }})"><rect class="l1-jar-back" width="200" height="200"/><rect class="l1-jar-water" x="0" y="60" width="200" height="140"/>
+    <rect class="l1-murk" data-murk x="0" y="60" width="200" height="140"{{ if .clear }} opacity="0"{{ else }} opacity="1"{{ end }}/>
+    {{- $clear := .clear }}
+    {{- range $i := seq 0 26 }}
+    {{- $x := add 52 (mul (mod $i 9) 12) }}{{ $y := sub 178 (mul (div $i 9) 13) }}
+    {{- if not $clear }}{{ $x = add 54 (mod (mul $i 37) 94) }}{{ $y = add 74 (mod (mul $i 53) 104) }}{{ end }}
+    <rect class="l1-grain l1-grain-{{ mod $i 3 }}" data-grain x="-5" y="-5" width="10" height="10" rx="2.500" transform="translate({{ $x }} {{ $y }})"/>
+    {{- end }}
+  </g>
+  <path class="l1-jar-glass" d="M52 44 H148 Q160 54 160 70 V166 Q160 186 140 186 H60 Q40 186 40 166 V70 Q40 54 52 44 Z"/><path class="l1-shine" d="M54 78 V150"/>
+  <rect class="l1-lid" x="46" y="28" width="108" height="18" rx="5"/>
+  <g class="l1-lock{{ if .clear }} is-shut{{ end }}" transform="translate(100 24)"><path class="l1-shackle" d="M-8 2 V-6 a8 8 0 0 1 16 0 V2"/><rect x="-13" y="0" width="26" height="20" rx="4"/></g>
+</svg>
+<div class="l1-pips" aria-hidden="true">{{ range seq 1 5 }}<i{{ if or (not $.clear) (le . 3) }} class="is-on"{{ end }}></i>{{ end }}</div>
+{{- end -}}
+<div class="l1-rounds">
+  <div class="l1-station">
+    <svg viewBox="0 0 200 200" role="img" aria-label="Three read-only scans passing over shelves of files" focusable="false">
+      <ellipse class="l1-shadow" cx="100" cy="190" rx="78" ry="7"/>
+      <rect class="l1-case" x="22" y="18" width="156" height="170" rx="8"/>
+      {{- range $r := seq 0 2 }}
+      <g transform="translate(32 {{ add 28 (mul $r 52) }})"><rect class="l1-bay-in" width="136" height="46" rx="3"/>
+        {{- range $i := seq 0 7 }}<rect class="l1-book l1-book-{{ mod (add (mul $i 5) $r) 4 }}" x="{{ add 5 (mul $i 16) }}" y="{{ add 8 (mod (mul (add $i $r) 7) 11) }}" width="13" height="{{ sub 38 (mod (mul (add $i $r) 7) 11) }}" rx="2"/>{{ end }}
+        <g data-scan transform="translate({{ add 34 (mul $r 34) }} 0)"><path class="l1-scan-fan" d="M-24 0 H4 V46 H-24 Z"/><path class="l1-scan-edge" d="M4 -2 V48"/></g>
+      </g>
+      {{- end }}
+    </svg>
+    <div class="l1-pips l1-pips-none" aria-hidden="true"></div>
+    <div class="l1-tag"><b>Scan first</b><span>Look up what the repo already answers</span></div>
+  </div>
+  <div class="l1-station" data-jar="settle">
+    {{ partial "inline/l1-jar.html" (dict "id" "a" "clear" true "label" "A clear jar. Every question has settled into neat layers and the lid is locked.") }}
+    <div class="l1-tag"><b>Answers settle</b><span>Keep going until the choices lock</span></div>
+  </div>
+  <div class="l1-station" data-jar="murky">
+    {{ partial "inline/l1-jar.html" (dict "id" "b" "clear" false "label" "A murky jar after five rounds. The questions are still adrift and the lid is unlocked.") }}
+    <div class="l1-tag"><b>Round five, still murky</b><span>More talking won't settle it</span></div>
+  </div>
+  <div class="l1-station" data-spike>
+    <svg viewBox="0 0 200 200" role="img" aria-label="A quick test build lights a bulb, then goes in the bin" focusable="false">
+      <ellipse class="l1-shadow" cx="100" cy="190" rx="82" ry="7"/>
+      <g transform="translate(62 62)" class="l1-idea is-on"><path class="l1-rays" d="M0 -46 V-36 M-33 -33 L-26 -26 M33 -33 L26 -26 M-46 0 H-36 M46 0 H36"/><path class="l1-glow-bulb" d="M-11 22 Q-11 14 -18 8 A24 24 0 1 1 18 8 Q11 14 11 22 Z"/><path class="l1-bulb-base" d="M-9 27 H9 M-6 33 H6"/><path class="l1-ok" d="M-9 -4 L-2 4 L11 -11"/></g>
+      <path class="l1-wire-lamp" d="M62 98 V174 M32 180 V190 M92 180 V190"/><rect class="l1-lid" x="20" y="174" width="84" height="8" rx="4"/>
+      <g data-proto transform="translate(150 118) rotate(24)"><g class="l1-proto"><rect data-piece x="-28" y="-6" width="56" height="26" rx="3"/><rect data-piece x="-18" y="-26" width="16" height="20" rx="2"/><path data-piece d="M2 -6 L14 -28 L26 -6 Z"/><path class="l1-tape" data-piece d="M-32 4 L-14 12 M12 14 L30 2"/></g></g>
+      <g class="l1-bin"><path d="M112 130 H188 L181 188 H119 Z"/><path class="l1-bin-ribs" d="M133 140 L136 178 M150 140 V178 M167 140 L164 178"/><rect x="107" y="122" width="86" height="11" rx="4"/></g>
+    </svg>
+    <div class="l1-pips l1-pips-none" aria-hidden="true"></div>
+    <div class="l1-tag"><b>Throwaway spike</b><span>Build it, get the answer, bin it</span></div>
+  </div>
+</div>
+<div class="l1-caps">
+  <p>Two or three read-only scans run first.</p>
+  <p>Each round asks up to three questions and locks what it settles.</p>
+  <p>Five rounds in and nothing is converging. Stop asking.</p>
+  <p class="is-on">Build a quick test, learn the answer, delete it.</p>
+</div>

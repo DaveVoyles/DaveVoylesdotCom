@@ -1,0 +1,57 @@
+{{- /* A front desk, a wall beacon, a clock and an empty chair. Canvas throws the beacon's light on the wall. */ -}}
+<div class="l3-set l3-al">
+  <div class="l3-al-room" data-pt="room">
+    <div class="l3-al-window" aria-hidden="true"><i class="l3-al-sun"></i></div>
+    <span class="l3-al-patch" aria-hidden="true"></span>
+
+    <div class="l3-al-lamp">
+      <span class="l3-al-dome" data-pt="lamp" aria-hidden="true"><i></i></span>
+      <span class="l3-al-base" aria-hidden="true"></span>
+      <span class="l3-al-plate"><span>Who answers?</span><b class="l3-al-owner">A named owner</b></span>
+    </div>
+
+    <div class="l3-al-clock">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="s-rim" cx="50" cy="50" r="48"/><circle class="s-face" cx="50" cy="50" r="42"/>
+        <g class="l3-al-arc">
+          {{- /* 8:14 is 247 degrees on the hour circle; the red fades out because the post only says "that afternoon". */ -}}
+          {{- range $i := seq 0 13 }}
+          <path transform="rotate({{ add 247 (mul $i 12) }} 50 50)" style="--ds-i: {{ $i }}; opacity: {{ printf "%.2f" (sub 0.95 (mul $i 0.066)) }}" d="M50 14a36 36 0 0 1 6.9.67L55.3 23A28 28 0 0 0 50 22.4z"/>
+          {{- end }}
+        </g>
+        <path class="s-tick" d="M50 11v6M50 83v6M11 50h6M83 50h6"/>
+        <path class="s-hand l3-al-min" d="M50 50V18"/><path class="s-hand l3-al-hour" d="M50 50V28"/>
+        <circle class="s-pin" cx="50" cy="50" r="4"/>
+      </svg>
+      <span class="l3-al-time"><span data-on="0 1">8:14 AM ET</span><span data-on="2 3">8:14 AM to afternoon</span></span>
+    </div>
+
+    <svg class="l3-al-chair" viewBox="0 0 120 130" aria-hidden="true">
+      <path class="c-post" d="M54 84h12v46H54z"/><path class="c-back" d="M22 14Q60-4 98 14l6 62Q60 92 16 76z"/><path class="c-lite" d="M30 20q30-13 60 0l2 18q-32-12-64 0z"/>
+      <path class="c-arm" d="M10 82h30v9H10zM80 82h30v9H80z"/>
+    </svg>
+    <span class="l3-al-nobody">Nobody came</span>
+
+    <div class="l3-al-desk" aria-hidden="true"></div>
+
+    <div class="l3-al-binder">
+      <svg viewBox="0 0 240 112" aria-hidden="true">
+        <path class="b-cover" d="M30 24 118 18v80L6 104zM210 24 122 18v80l112 6z"/>
+        <path class="b-edge" d="M34 22 118 15v80L12 101zM206 22 122 15v80l106 6z"/>
+        <path class="b-page" d="M36 18 118 11v80L16 97zM204 18 122 11v80l102 6z"/>
+        <path class="b-line" d="m46 32 60-5M43 46l63-5M40 60l66-5M37 74l45-3M134 27l60 5M134 41l63 5M134 55l66 5"/>
+        <path class="b-ring" d="M112 28q8-10 16 0M112 52q8-10 16 0M112 76q8-10 16 0"/>
+      </svg>
+      <svg class="l3-al-bad" viewBox="0 0 100 88" aria-hidden="true">
+        <path class="p-bad" d="M4 4 84 10 78 20 92 26 96 84 2 78z"/><path class="p-x" d="m30 28 36 32M66 26 32 62"/>
+      </svg>
+      <span class="l3-al-spine">Shared notes</span>
+    </div>
+  </div>
+  <div class="l3-caps">
+    <p data-on="0">A broken edit lands in the shared copy.</p>
+    <p data-on="1">The light turns red <b>after</b> the bad page is already in.</p>
+    <p data-on="2">Red until that afternoon. Nobody acted, so it counts as a miss.</p>
+    <p data-on="3">An alarm warns you. It is <b>not a lock</b>. Someone has to own it.</p>
+  </div>
+</div>

@@ -1,0 +1,52 @@
+{{- $names := slice "Mail" "Calendar" "Files" -}}
+{{- $keys := slice "MAIL_TOKEN" "FILES_KEY" -}}
+<p class="sr-only">An agent looks through a window in a locked door. It lists the connector names on the shelf. Two secret values in a config file reach its report only as [REDACTED]. The door stays locked.</p>
+<div class="l2-win" aria-hidden="true">
+  <div class="l2-door">
+    <div class="l2-glass" data-pt="glass">
+      <span class="l2-lamp"></span>
+      <div class="l2-shelf">
+        {{- range $i, $n := $names }}
+        <div class="l2-con" data-pt="n{{ $i }}"><svg viewBox="0 0 48 40" aria-hidden="true"><path class="l2-pin" d="M17 2v12M31 2v12" /><path class="l2-plug" d="M9 13h30v8a13 13 0 0 1-13 13h-4A13 13 0 0 1 9 21z" /><path class="l2-pin" d="M24 34v6" /></svg><span>{{ $n }}</span></div>
+        {{- end }}
+      </div>
+      <div class="l2-shelf l2-shelf-low">
+        <div class="l2-file">
+          <span class="l2-file-name">config</span>
+          {{- range $i, $k := $keys }}
+          <span class="l2-env">{{ $k }}<i data-pt="v{{ $i }}">fake-secret</i></span>
+          {{- end }}
+        </div>
+      </div>
+      <span class="l2-glare"></span>
+    </div>
+    <div class="l2-latch">
+      <span class="l2-lock"><i></i>Locked</span>
+      <svg viewBox="0 0 96 44"><rect class="l2-metal" x="60" y="2" width="30" height="40" rx="9" /><path class="l2-hole" d="M75 24a4.5 4.5 0 1 0-.1 0zM73 23h4l2 11h-8z" /><rect class="l2-metal" x="4" y="9" width="68" height="13" rx="6.5" /></svg>
+    </div>
+  </div>
+  <div class="l2-win-bot" data-pt="bot"><svg class="l2-bot" viewBox="0 0 120 124" aria-hidden="true">
+    <path class="l2-line" d="M60 22V9" /><circle class="l2-bulb" cx="60" cy="8" r="6" />
+    <path class="l2-shell" d="M38 78h44c12 0 18 8 18 20v26H20V98c0-12 6-20 18-20z" />
+    <rect class="l2-shell" x="14" y="20" width="92" height="62" rx="24" />
+    <rect class="l2-visor" x="24" y="31" width="72" height="40" rx="17" />
+    <g class="l2-eyes"><rect x="40" y="42" width="12" height="18" rx="6" /><rect x="68" y="42" width="12" height="18" rx="6" /></g>
+    <circle class="l2-core" cx="60" cy="103" r="8" />
+  </svg></div>
+  <div class="l2-pad">
+    <b>What I saw</b>
+    {{- range $i, $n := $names }}
+    <span class="l2-row" data-pt="r{{ $i }}">{{ $n }}</span>
+    {{- end }}
+    {{- range $i, $k := $keys }}
+    <span class="l2-row l2-row-key" data-pt="r{{ add $i 3 }}">{{ $k }} <i>[REDACTED]</i></span>
+    {{- end }}
+    <span class="l2-seal">Report ready</span>
+  </div>
+  {{- range $names }}
+  <span class="l2-chip">{{ . }}</span>
+  {{- end }}
+  {{- range $keys }}
+  <span class="l2-chip l2-chip-key"><i>fake-secret</i><i>[REDACTED]</i></span>
+  {{- end }}
+</div>
