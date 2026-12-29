@@ -1,5 +1,5 @@
 +++
-date = "2026-12-30T00:05:00-05:00"
+date = "2026-12-29T16:00:00-05:00"
 draft = false
 title = "I cleaned up my notes and the count fell nearly in half"
 author = "Dave Voyles"

@@ -20,7 +20,6 @@
 
 ## Scheduled, not live until date
 
-- `i-cleaned-up-my-notes-and-the-count-fell-nearly-in-half.md`: `2026-12-30T00:05:00-05:00`
 - `green-before-it-started.md`: `2026-12-31T00:05:00-05:00`
 
 ## Open
