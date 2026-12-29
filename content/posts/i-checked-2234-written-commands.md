@@ -1,5 +1,5 @@
 +++
-date = "2026-12-29T00:05:00-05:00"
+date = "2026-12-28T20:00:00-05:00"
 draft = false
 title = "I checked 2,234 written commands for options that do not exist"
 author = "Dave Voyles"
