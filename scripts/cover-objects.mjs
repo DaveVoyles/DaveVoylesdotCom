@@ -395,4 +395,43 @@ export const OBJECTS = {
 <path d="M104 48h32M104 59h22"/>
 <rect class="w" x="172" y="34" width="56" height="38" rx="6"/>
 <path class="tick" d="M188 53l7 7 15-15"/>`,
+
+  "rail-switch": `
+<path class="s" d="M68 148h184v12H68z"/>
+<path d="M96 148L134 34M164 148L182 34M144 148L224 44M198 148L252 68" stroke-width="6"/>
+<path d="M106 122h56M116 94h54M126 66h52"/>
+<rect class="a" x="78" y="88" width="28" height="44" rx="6"/>
+<path d="M92 88V52" stroke-width="6"/>
+<circle class="w" cx="92" cy="48" r="10"/>`,
+
+  "blueprint": `
+<rect class="a" x="78" y="32" width="164" height="118" rx="8"/>
+<rect class="w" x="92" y="44" width="136" height="94" rx="4"/>
+<path class="l" d="M126 44v94M160 44v94M194 44v94M92 75h136M92 106h136"/>
+<rect class="s" x="108" y="58" width="44" height="36" rx="3"/>
+<rect class="s" x="166" y="82" width="46" height="42" rx="3"/>
+<path class="tick" d="M114 118h36"/>`,
+
+  "index-card": `
+<rect class="s" x="76" y="48" width="168" height="104" rx="8"/>
+<path class="a" d="M84 48V34a6 6 0 0 1 6-6h56a6 6 0 0 1 6 6v14z"/>
+<rect class="w" x="86" y="56" width="148" height="86" rx="4"/>
+<path class="a" d="M86 74h148"/>
+<path d="M104 94h112M104 112h96M104 130h72"/>`,
+
+  "spyglass": `
+<circle class="a" cx="142" cy="82" r="48"/>
+<circle class="w" cx="142" cy="82" r="34"/>
+<path class="s" d="M178 112l44 40a10 10 0 0 1-14 14l-44-40z"/>
+<path class="l" d="M124 70a24 24 0 0 1 28-10"/>
+<path class="tick" d="M128 86l10 10 20-22"/>`,
+
+  "two-lenses": `
+<circle class="s" cx="122" cy="90" r="46"/>
+<circle class="w" cx="122" cy="90" r="32"/>
+<circle class="a" cx="198" cy="90" r="46"/>
+<circle class="w" cx="198" cy="90" r="32"/>
+<path d="M150 66c6 12 6 36 0 48M170 66c-6 12-6 36 0 48"/>
+<path class="tick" d="M184 90l9 9 18-19"/>
+<path d="M76 90H58M244 90h18" stroke-width="6"/>`,
 };
