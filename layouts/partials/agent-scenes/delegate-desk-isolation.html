@@ -1,0 +1,42 @@
+<div class="st1-ba">
+  <div class="st1-ba-col st1-ba-col--bad">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--blocked">Shared scratch folder</span>
+      <b>One filename, two workers</b>
+    </div>
+    <button type="button" class="st1-node st1-b7-dd1" data-jump="0" data-pt="dd1">
+      <span class="st1-badge st1-badge--warn">1 &middot; Agent A finishes</span>
+      <b>Writes a passing receipt</b>
+      <span class="st1-sub">Agent A has its own working copy, runs its checks, and drops a green receipt into the shared scratch folder.</span>
+    </button>
+    <button type="button" class="st1-node st1-b7-dd2" data-jump="1" data-pt="dd2">
+      <span class="st1-badge st1-badge--block">2 &middot; Agent B overwrites</span>
+      <b>Receipt lies, push blocked</b>
+      <span class="st1-sub">Agent B writes a failing receipt to the exact same filename. The checkpoint reads B's failure and blocks Agent A.</span>
+    </button>
+  </div>
+
+  <div class="st1-ba-col st1-ba-col--good">
+    <div class="st1-ba-head">
+      <span class="st1-role st1-role--verified">Isolated desk &amp; tray</span>
+      <b>Own copy, tagged scratch</b>
+    </div>
+    <button type="button" class="st1-node st1-b7-dd3" data-jump="2" data-pt="dd3">
+      <span class="st1-badge st1-badge--ok">3 &middot; Own working copy</span>
+      <b>Separate worktree and branch</b>
+      <span class="st1-sub">Each helper gets a clean copy of the project files it needs, so drafts on desk two never touch desk one.</span>
+    </button>
+    <button type="button" class="st1-node st1-b7-dd4" data-jump="3" data-pt="dd4">
+      <span class="st1-badge st1-badge--ok">4 &middot; Tagged scratch tray</span>
+      <b>Receipts stay bound to the desk</b>
+      <span class="st1-sub">Temp files, test outputs, and receipts live in that helper's own scratch tray, tagged with the desk that wrote them.</span>
+    </button>
+  </div>
+</div>
+
+<div class="st1-caps">
+  <div class="st1-cap" data-i="0"><b>Agent A finishes:</b> Even with separate working copies, writing receipts to a shared scratch folder leaves both helpers sharing one inbox.</div>
+  <div class="st1-cap" data-i="1"><b>Agent B overwrites:</b> Agent B writes a failing receipt to the same filename, and the checkpoint blocks Agent A's passing push.</div>
+  <div class="st1-cap" data-i="2"><b>Own working copy:</b> Each worker runs in its own worktree and branch so half-finished drafts never collide.</div>
+  <div class="st1-cap" data-i="3"><b>Tagged scratch tray:</b> Temp files and test receipts stay inside the helper's own tray, so a failure on desk two never ruins desk one.</div>
+</div>

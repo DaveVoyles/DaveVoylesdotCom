@@ -19,7 +19,7 @@ alt = "Rubber stamp on a pale coral background."
 caption = "If the rule matters, it lives in the program, not in a sticky note."
 +++
 
-Companion to [Don't paste your GitHub key in chat](/posts/dont-paste-your-github-key-in-chat/) and the [agent production system](/posts/agent-production-system/) series.
+Part of the [agent production system](/posts/agent-production-system/) series.
 
 Every agent setup I have run writes some version of "Before merging, run the review step." That sentence is a sticky note, not a lock. When the agent is in a hurry, or the chat got cut short, or it just wants to say done, it can skip the note, and the merge still works.
 
@@ -91,13 +91,12 @@ Chat is not a merge pass. A session that reviewed the change and then offered th
 
 ## Where this sits in the series
 
-This post is the gate itself, with or without a GitHub App. The [key post](/posts/dont-paste-your-github-key-in-chat/) is what you add when you want the gate to merge on its own. [Human approval](/posts/human-approval-merge-button/) is why a person still owns the five hard stops.
+This post is the gate itself, with or without a GitHub App. [Human approval](/posts/human-approval-merge-button/) is why a person still owns the five hard stops.
 
 | Post | Role |
 | --- | --- |
 | [Eval gates](/posts/eval-gates-not-theater/) | Automatic tests before you trust the change |
 | [Human approval](/posts/human-approval-merge-button/) | A person still owns the five hard stops |
-| [Don't paste your GitHub key in chat](/posts/dont-paste-your-github-key-in-chat/) | Your login vs a robot login, if you add a GitHub App |
 | **This post** | The full gate, with or without a GitHub App |
 
 On the About page, [Eval gates](/about/?node=eval) and [Human approval](/about/?node=human) are the idea. A robot that merges is a convenience on top.
@@ -108,7 +107,7 @@ On the About page, [Eval gates](/about/?node=eval) and [Human approval](/about/?
 2. That path needs green checks on the head commit, no standing block, and on code a read pinned to this exact commit from a trusted login other than the author.
 3. With the App token in place, the gate merges one squash commit pinned to the head SHA: on prose directly, on code once the read is there. Without it, `bin/land` exits 6 and the session adds the `land` label for the backstop.
 4. On a refusal, it names the gap and the next step.
-5. Add a robot login when you want the gate itself to merge. The [key post](/posts/dont-paste-your-github-key-in-chat/) is that step.
+5. Add a robot login when you want the gate itself to merge.
 
 | Situation | What happens |
 | --- | --- |

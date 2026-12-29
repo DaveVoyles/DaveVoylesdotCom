@@ -64,6 +64,8 @@ that produced them. I wrote up the collision that forced this change in
 Isolation is about containment, not distrust. A mistake on desk two
 never ruins the finished folder sitting on desk one.
 
+{{< agent-scene name="delegate-desk-isolation" >}}
+
 ## Write the brief before you delegate
 
 A clean desk and scratch tray do not help if you toss a vague request
@@ -89,6 +91,8 @@ the finished packet small enough to review in five minutes.
 There is a bonus to writing the brief first: if you cannot state what
 "done" looks like in two sentences, you do not understand the job well
 enough to delegate it yet.
+
+{{< agent-scene name="delegate-four-part-brief" >}}
 
 ## Route roles to their fit
 
@@ -117,6 +121,8 @@ written up in
 One helper answering calendar pings and landing code through the same
 doorway was a coordination headache. Separate desks let each role fail
 loudly without knocking over the other.
+
+{{< agent-scene name="delegate-three-roles" >}}
 
 ## Checks and a fresh read before anything lands
 
