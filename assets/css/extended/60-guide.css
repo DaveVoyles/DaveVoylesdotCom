@@ -14,10 +14,11 @@
 }
 
 /* Wide visual breakout stage: matches the reading column below 1024px and
-   expands up to --ds-column-wide (64rem) on desktop with zero overflow. */
+   expands up to --ds-column-wide (64rem) on desktop with zero overflow.
+   Agent scenes break out at every width (65-agent-scenes.css): a 100% width here
+   would keep their negative start margin and push them off centre. */
 .guide > .stop-scene,
-.guide .fig-breakout,
-.guide .agent-scene {
+.guide .fig-breakout:not(.agent-scene) {
   width: 100%;
   max-width: 100%;
 }
