@@ -24,7 +24,6 @@
 
 ## Open
 
-- From 1440px up, a scene on a post with a contents list slides over that list while scrolling.
 - The older scene styles (`63` and `66` to `68` in `assets/css/extended/`) still load on every page. Moving them to `assets/css/scenes/` would cut the shared stylesheet.
 
 ## Browser and testing notes

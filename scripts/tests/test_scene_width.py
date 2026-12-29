@@ -58,6 +58,16 @@ class SceneWidthTests(unittest.TestCase):
             found, [("@media (min-width: 1024px)", "@media not all and (min-width: 1440px)")]
         )
 
+    def test_rail_posts_grow_scenes_leftwards_from_1440(self):
+        # Centred on the column, a wide scene slides over the contents rail.
+        found = [
+            media
+            for media, selectors, body in rules("40-reading.css")
+            if ".post-shell:not(.post-shell--no-toc) .agent-scene" in selectors
+            and "margin-inline-start: calc(100% - var(--ds-wide))" in body
+        ]
+        self.assertEqual(found, [("@media (min-width: 1440px)",)])
+
 
 if __name__ == "__main__":
     unittest.main()

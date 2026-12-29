@@ -50,7 +50,7 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
     overflow-y: auto;
   }
   /* Beside a rail the column is off the page's centre, so a scene fills the
-     column; from 1440 the article is centred again and it breaks out. */
+     column; from 1440 the article is centred again and has room on its left. */
   @media not all and (min-width: 1440px) {
     .post-shell:not(.post-shell--no-toc) .agent-scene { --ds-wide: 100%; }
   }
@@ -69,6 +69,8 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
   .post-shell:not(.post-shell--no-toc) > .post-header { grid-column: 2 / -1; }
   .post-shell:not(.post-shell--no-toc) > .post-single { grid-column: 2; }
   .post-toc-rail { grid-column: 3; }
+  /* A wide scene ends at the column's edge and grows into the empty left one. */
+  .post-shell:not(.post-shell--no-toc) .agent-scene { margin-inline-start: calc(100% - var(--ds-wide)); }
 }
 
 /* The theme's fixed go-to-top button covers text where there is no gutter. */
