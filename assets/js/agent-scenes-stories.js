@@ -59,7 +59,10 @@ const HOLDS = {
   'decider-four-holes': [2400, 2400, 2500, 2500],
   'eight-copies-to-bin-land': [2500, 2500, 2600],
   'recap-hand-vs-unattended': [2500, 2500, 2500, 2600],
-  'recap-two-gates-pipeline': [2500, 2500, 2500, 2600]
+  'recap-two-gates-pipeline': [2500, 2500, 2500, 2600],
+  'delegate-desk-isolation': [2500, 2600, 2500, 2600],
+  'delegate-four-part-brief': [2400, 2400, 2500, 2600],
+  'delegate-three-roles': [2500, 2500, 2600]
 };
 
 function initScene(fig) {
@@ -165,7 +168,7 @@ function initScene(fig) {
       if (lock && target) {
         beam(lock.cx, lock.y + lock.h, target.cx, target.y, colors[beat], clock, 3, 0);
       }
-    } else if (name === 'stacked-pr-paths' || name === 'apad-deadline-fix' || name === 'help-flag-order' || name === 'checkout-scratch-split' || name === 'receipts-follow-env' || name === 'triage-confidence-floor' || name === 'step-map-pr-vs-main' || name === 'hermex-visibility-flags' || name === 'sticky-note-vs-lock' || name === 'red-gate-keeps-receipts' || name === 'reviewer-weakest-subject' || name === 'scheduled-vs-unscheduled-ci' || name === 'pipefail-two-answers' || name === 'herestring-vs-pipefail' || name === 'head-sha-freshness' || name === 'cached-tokens-cap-vs-bill' || name === 'recap-hand-vs-unattended' || name === 'recap-two-gates-pipeline') {
+    } else if (name === 'stacked-pr-paths' || name === 'apad-deadline-fix' || name === 'help-flag-order' || name === 'checkout-scratch-split' || name === 'receipts-follow-env' || name === 'triage-confidence-floor' || name === 'step-map-pr-vs-main' || name === 'hermex-visibility-flags' || name === 'sticky-note-vs-lock' || name === 'red-gate-keeps-receipts' || name === 'reviewer-weakest-subject' || name === 'scheduled-vs-unscheduled-ci' || name === 'pipefail-two-answers' || name === 'herestring-vs-pipefail' || name === 'head-sha-freshness' || name === 'cached-tokens-cap-vs-bill' || name === 'recap-hand-vs-unattended' || name === 'recap-two-gates-pipeline' || name === 'delegate-desk-isolation') {
       const pfx = {
         'stacked-pr-paths': 'sp',
         'apad-deadline-fix': 'ap',
@@ -184,7 +187,8 @@ function initScene(fig) {
         'head-sha-freshness': 'hs',
         'cached-tokens-cap-vs-bill': 'ct',
         'recap-hand-vs-unattended': 'rh',
-        'recap-two-gates-pipeline': 'rp'
+        'recap-two-gates-pipeline': 'rp',
+        'delegate-desk-isolation': 'dd'
       }[name];
       const a = pt(pfx + '1'), b = pt(pfx + '2'), c = pt(pfx + '3'), d = pt(pfx + '4');
       if (a && b && beat <= 1) beam(a.cx, a.y + a.h, b.cx, b.y, col('blocked'), clock, 3, 0);
@@ -194,7 +198,7 @@ function initScene(fig) {
       if (beat === 0 && rt0 && rt1) beam(rt0.cx, rt0.y + rt0.h, rt1.cx, rt1.y, col('blocked'), clock, 3, 0);
       else if (beat === 1 && rt0 && rt2) beam(rt0.cx, rt0.y + rt0.h, rt2.cx, rt2.y, col('review'), clock, 3, 0);
       else if (beat === 2 && rt2 && rt3) beam(rt2.x + rt2.w, rt2.cy, rt3.x, rt3.cy, col('verified'), clock, 3, 0);
-    } else if (name === 'bats-sleep-leak' || name === 'render-three-outcomes' || name === 'env-i-guard-check' || name === 'checkout-artifact-classes' || name === 'green-checks-four-gates' || name === 'hook-looks-vs-proved' || name === 'installer-hook-gate' || name === 'reviewer-exam-deck' || name === 'reviewer-scorecard' || name === 'mixed-file-fix-spine' || name === 'grep-three-statuses' || name === 'decider-four-outcomes' || name === 'decider-four-holes' || name === 'eight-copies-to-bin-land') {
+    } else if (name === 'bats-sleep-leak' || name === 'render-three-outcomes' || name === 'env-i-guard-check' || name === 'checkout-artifact-classes' || name === 'green-checks-four-gates' || name === 'hook-looks-vs-proved' || name === 'installer-hook-gate' || name === 'reviewer-exam-deck' || name === 'reviewer-scorecard' || name === 'mixed-file-fix-spine' || name === 'grep-three-statuses' || name === 'decider-four-outcomes' || name === 'decider-four-holes' || name === 'eight-copies-to-bin-land' || name === 'delegate-four-part-brief' || name === 'delegate-three-roles') {
       const map = {
         'bats-sleep-leak': ['sl0', ['sl1', 'sl2', 'sl3'], ['review', 'infra', 'blocked']],
         'render-three-outcomes': ['rn0', ['rn1', 'rn2', 'rn3'], ['verified', 'review', 'blocked']],
@@ -209,7 +213,9 @@ function initScene(fig) {
         'grep-three-statuses': ['gs0', ['gs1', 'gs2', 'gs3'], ['blocked', 'verified', 'review']],
         'decider-four-outcomes': ['do0', ['do1', 'do2', 'do3', 'do4'], ['verified', 'blocked', 'review', 'review']],
         'decider-four-holes': ['dh0', ['dh1', 'dh2', 'dh3', 'dh4'], ['review', 'blocked', 'blocked', 'review']],
-        'eight-copies-to-bin-land': ['ec0', ['ec1', 'ec2', 'ec3'], ['blocked', 'review', 'verified']]
+        'eight-copies-to-bin-land': ['ec0', ['ec1', 'ec2', 'ec3'], ['blocked', 'review', 'verified']],
+        'delegate-four-part-brief': ['dfb0', ['dfb1', 'dfb2', 'dfb3', 'dfb4'], ['verified', 'infra', 'verified', 'blocked']],
+        'delegate-three-roles': ['dr0', ['dr1', 'dr2', 'dr3'], ['infra', 'verified', 'review']]
       }[name];
       const src = pt(map[0]), dst = pt(map[1][beat]);
       if (src && dst) beam(src.cx, src.y + src.h, dst.cx, dst.y, col(map[2][beat]), clock, 3, 0);

@@ -270,7 +270,18 @@
 [data-agent-scene="recap-two-gates-pipeline"].is-live[data-beat="0"] .st1-b6-rp1,
 [data-agent-scene="recap-two-gates-pipeline"].is-live[data-beat="1"] .st1-b6-rp2,
 [data-agent-scene="recap-two-gates-pipeline"].is-live[data-beat="2"] .st1-b6-rp3,
-[data-agent-scene="recap-two-gates-pipeline"].is-live[data-beat="3"] .st1-b6-rp4 {
+[data-agent-scene="recap-two-gates-pipeline"].is-live[data-beat="3"] .st1-b6-rp4,
+[data-agent-scene="delegate-desk-isolation"].is-live[data-beat="0"] .st1-b7-dd1,
+[data-agent-scene="delegate-desk-isolation"].is-live[data-beat="1"] .st1-b7-dd2,
+[data-agent-scene="delegate-desk-isolation"].is-live[data-beat="2"] .st1-b7-dd3,
+[data-agent-scene="delegate-desk-isolation"].is-live[data-beat="3"] .st1-b7-dd4,
+[data-agent-scene="delegate-four-part-brief"].is-live[data-beat="0"] .st1-b7-dfb1,
+[data-agent-scene="delegate-four-part-brief"].is-live[data-beat="1"] .st1-b7-dfb2,
+[data-agent-scene="delegate-four-part-brief"].is-live[data-beat="2"] .st1-b7-dfb3,
+[data-agent-scene="delegate-four-part-brief"].is-live[data-beat="3"] .st1-b7-dfb4,
+[data-agent-scene="delegate-three-roles"].is-live[data-beat="0"] .st1-b7-dr1,
+[data-agent-scene="delegate-three-roles"].is-live[data-beat="1"] .st1-b7-dr2,
+[data-agent-scene="delegate-three-roles"].is-live[data-beat="2"] .st1-b7-dr3 {
   opacity: 1;
   border-color: var(--ds-stop);
   box-shadow:

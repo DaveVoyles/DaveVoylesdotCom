@@ -97,12 +97,13 @@ also measures.
 | Front matter | What it does |
 |---|---|
 | `stop` | Colours the page and prints "Stop N · Guide" above the title. |
-| `video = "<YouTube id>"` | Shows the video. |
-| `video_coming = true` | Shows "Video for this stop: coming". With neither, there is no slot. |
+| `video = "<YouTube id>"` | Shows the video in the top hero slot right under the header (replacing the stop scene). |
+| `video_coming = true` | Shows "Video for this stop: coming" below the body when `video` is unset. With neither, there is no slot. |
 
 The words between shortcodes are the main line, at the reading column.
-With `params.guideMap` on, the next-stop button sits under the video, the
-"you are here" strip sits above the header, and the line above the title
+With `params.guideMap` on, the next-stop button sits at the bottom of
+the guide (under the `video_coming` placeholder when shown), the "you
+are here" strip sits above the header, and the line above the title
 reads "Guide" (the strip names the stop).
 
 ### Boxes

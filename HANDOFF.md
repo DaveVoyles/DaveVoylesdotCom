@@ -1,39 +1,36 @@
-# HANDOFF — davevoyles.com
+# HANDOFF: davevoyles.com
 
-**State (2026-12-25, Claude MBP-2):** [Plan 0009](docs/design/0009-agent-field-guide.md) is approved under the standing rule and its cards are the repository's issues labelled `plan:0009`. It turns the site into a field guide to AI agents: one line of eight stops, one look that Dave picks from three live mock-ups, covers drawn in code, and showpiece motion. Read the plan's "What a visitor sees at each stage" table before touching the menu, the home page or the map.
+**State (2026-12-28, Gemini Neon):** The Daylight Ribbon visual redesign, all eight stop explainer videos, and the curriculum gap-fill for The Agent Field Guide are live on `main` (PRs #398 to #411, plus the Stop 5 scenes and cleanup PR).
 
-**Cards:** D1 to D33 are done (D22 and D23 are the rebuilt stop 2 and stop 3 guides, live on Dave's go; D24 is the rebuilt stop 5 guide, live since pull request 365; D25 is the rebuilt stop 6 guide, live since pull request 367; D13 is the new stop 1 guide, live since pull request 368; D15 is the new stop 8 guide, live since pull request 371; D14 is the new stop 4 guide, live since pull request 373; D26 is the rebuilt stop 7 guide, live since pull request 376). The Grok Build rename in the stop 2 and stop 5 guides is live (pull request 366). The map, stop pages and reading progress are live: `params.guideMap` in `hugo.toml` is on since 2026-12-25, on Dave's word ("Switch the map on"), and setting it to false turns them off again. The plan is not marked `done`; its Execution Tracking says what is unproven.
+## What is live
 
-**Where the rest stands:**
+- **Visual redesign:** All 8 stop pages (`/stops/*`), `/stories/`, interactive `agent-scene` story visuals across stops, and secondary surfaces (`/earlier-work/`, `/search/`, `/topics/`) match the Daylight Ribbon light theme (`#398` to `#408`).
+- **8 Stop explainer videos:** All 8 HyperFrames + ElevenLabs explainer videos are uploaded Public on YouTube and embedded in the top hero slot right under `<header>` on all 8 guide pages (`layouts/_default/guide.html`, PR `#410`).
+  - Stop 1 (`meet-your-agent`): `MN_9btvHNzI`
+  - Stop 2 (`give-your-agent-a-map`): `m6gM3AQPyA4`
+  - Stop 3 (`the-second-brain-i-own`): `CJf6p73L_AE`
+  - Stop 4 (`equip-your-agent`): `t-jXzFHi6eQ`
+  - Stop 5 (`delegate-your-work`): `VYe-nI0qR10` (rebuilt guide + 3 interactive `agent-scene` diagrams)
+  - Stop 6 (`eval-gates-not-theater`): `cDB_W8win7Y`
+  - Stop 7 (`what-i-will-not-automate`): `oQBX_HRrvpY`
+  - Stop 8 (`let-it-run`): `HaXbxcuS1jI`
+- **Curriculum gap-fills:** Added `i-checked-2234-written-commands.md`, `i-cleaned-up-my-notes-and-the-count-fell-nearly-in-half.md`, `delegate-your-work.md` (now the sole Stop 5 guide; `agent-production-system.md` is a story), and 5 beginner on-ramp stories across Stops 1 to 5 (`when-an-agent-goes-off-the-rails`, `when-to-plan-before-an-agent-codes`, `why-a-long-chat-gets-foggy`, `start-read-only-two-small-tools-that-paid-off`, `why-i-use-a-different-companys-model-as-my-critic`).
+- **Retired posts:** Removed `dont-paste-your-github-key-in-chat.md` and draft `the-brief-that-never-landed.md`, their image assets, and all internal links; regenerated `data/series/agent-production-system.yaml` (8 parts).
 
-- Scenes (D18 to D21): merged, one for each of the eight stops, on each guide and stop page. The real-phone check (H5) has not been done, so phones get the lite level.
-- Story pictures: D29, D30 and D31 are merged (pull requests 358, 370 and 374). Pull request 375 made the stop 6 and 7 figures show the colours, sides and shapes their words name (issue 369, [sheet](docs/design/0009-369-figures.md)). The live pages were checked at 390 and 1440, all but `green-before-it-started`, which publishes on 2026-12-31; the issue stays open until that page is checked. The sheet lists two captions left for Dave.
-- Guides: all eight are published (the five rebuilt ones, D22 to D26, and the three new ones, D13 to D15), each on Dave's go.
+## Scheduled, not live until date
 
-**The look:** direction B, "Daylight Ribbon", light theme. Build to [`docs/design/0009-brief.md`](docs/design/0009-brief.md): tokens, approved wording, four changes to try, and the checks every page card runs before review.
+- `i-cleaned-up-my-notes-and-the-count-fell-nearly-in-half.md`: `2026-12-30T00:05:00-05:00`
+- `green-before-it-started.md`: `2026-12-31T00:05:00-05:00`
 
-**Post fields:** every agent post carries `stop`, `post_kind` and `cover_object` (see `docs/authoring-guide.md`).
+## Browser and testing notes
 
-**Reader test:** advisory, nothing is gated on it. There is no question file at present; see [`docs/reader-test.md`](docs/reader-test.md).
+- **Browser target:** Dave confirmed Chromium is sufficient (Safari testing is not required).
+- **Cross-company review:** PRs use independent fresh-read reviews from Claude Opus (`claude-opus-5-6`) via `~/REPOS/fleet/bin/fresh-read-post` before landing via `~/REPOS/fleet/bin/land`.
+- **Series schedule:** Regenerate `data/series/agent-production-system.yaml` with `python3 scripts/sync-series-schedule.py` whenever a series post is added, renamed, or removed.
 
-**December revamp, closed:** the plain-language batches, the Start Here page and "Give Your Agent a Map" are all on main and live (pull requests 282 to 291). Nothing from that work is waiting.
+## Standing lessons
 
-**Scheduled, not live until the date:** `the-brief-that-never-landed` on 2026-12-27 at 00:05 ET and `green-before-it-started` on 2026-12-31 at 00:05 ET. A production build hides future posts.
-
-**Waiting for Dave under plan 0009:** the real-phone check (H5), which no one has done, on a phone or in Safari, and the two captions listed on issue 369. The local clone on MBP-2 also holds branches named `local-0009-…` with early draft wording; they are never pushed, and Dave decides when they go. As before, new or changed guide text is never pushed to this public repository before his go.
-
-**Open small items:**
-
-- The old text of the map page (`content/start-here.md`, including "three posts") is not shown while the map is on; it stays in the file. Do not change it.
-- The content gate's claim-safety date scan only matches an unindented lowercase `date`.
-- `hugo.IsExtended` is deprecated on newer Hugo.
-- Smaller follow-ups from the plan 0009 reviews are collected in issue 363.
-
-**Standing lessons:**
-
-- A pull request's independent reader posts its own review comment, with fleet's `fresh-read-post`, holding only what that reader checked at that head. Whoever runs the work never writes or posts it. Test runs and CI state go in the pull request description.
-- `make check` runs in the deploy job, so a new content gate must land in the same pull request as the change that makes every existing and scheduled post pass it. Otherwise publishing stops.
-- `make check` requires an internal `/posts/` link to have a real `content/posts/<slug>.md`. An alias is not enough for that gate.
-- The site builds on the hosted build's pinned engine (0.164.0) and on the newer local one (0.173). The pin stays; do not use a template field that only one of them has.
-- A newer local Hugo can accept a front-matter key that the pinned one refuses (`kind` did this), so the hosted build is the proof.
-- `make test` lists test files by name, and both the pull request build and the deploy run it; a new test file runs only once it is added there.
+- Every internal `/posts/<slug>/` link must resolve to a non-draft `content/posts/<slug>.md` file (`check-content.sh` enforces this; aliases do not satisfy it).
+- Every agent post requires `stop`, `post_kind`, and a unique `cover_object` drawn by `node scripts/render-covers.mjs <slug>`.
+- Keep the site compatible with both the hosted CI Hugo pin (`0.164.0`) and local Hugo (`0.173+`).
+- `make check` (`scripts/check-ds-tokens.sh`) can be slow locally on bash regex scans; `./scripts/check-content.sh`, `make check-voice`, `make test`, and `hugo --minify` cover the fast local pass while CI runs the full token check.

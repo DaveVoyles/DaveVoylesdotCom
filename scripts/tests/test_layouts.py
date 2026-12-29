@@ -354,6 +354,14 @@ class GuideTest(unittest.TestCase):
         self.assertIn("Video for this stop: coming", self.pages["soon"])
         self.assertNotIn("<iframe", self.pages["soon"])
 
+    def test_video_renders_above_guide_body(self):
+        filmed = self.pages["filmed"]
+        header_end = filmed.index("</header>")
+        video_pos = filmed.index('<div class="guide-video">')
+        body_pos = filmed.index('class="post-content md-content guide-body"')
+        self.assertLess(header_end, video_pos)
+        self.assertLess(video_pos, body_pos)
+
     def test_ids_never_repeat_and_state_rows_and_once_work_on_any_post(self):
         fold = '{{< deeper title="Same" >}}\nx\n{{< /deeper >}}\n'
         body = (

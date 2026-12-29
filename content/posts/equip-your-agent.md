@@ -105,11 +105,9 @@ narrow permission, revocable whenever you say so.
 
 That is why a connector is safer than the alternative: pasting a password
 or a key into a chat window, where it sits in a transcript, usable by
-anyone who ever sees it, for everything the key opens. I wrote a whole
-post about that exact failure, an agent mid-session asking for a wider key
-and a tired human pasting it: [Don't paste your GitHub key in chat](/posts/dont-paste-your-github-key-in-chat/).
-A consent screen can be scoped and revoked. A pasted key can only be
-regretted and replaced.
+anyone who ever sees it, for everything the key opens. A consent screen
+can be scoped and revoked. A pasted key can only be regretted and
+replaced.
 
 {{< agent-scene name="handing-over-key" >}}
 

@@ -173,6 +173,6 @@ If you are setting up a host layer for agents, do four things in order:
 3. **Enforce hardened defaults in CI** (`cap_drop: [ALL]`, `no-new-privileges`, scoped networks, split `read_only` policy, VPN gateway for untrusted traffic).
 4. **Put routine ops on the same ladder as code** (plan, isolate, check, escalate), matching the shape in [human approval](/posts/human-approval-merge-button/).
 
-Earlier in this series, [Eval gates](/posts/eval-gates-not-theater/) and [Human approval](/posts/human-approval-merge-button/) set the gates this host layer runs under. Later posts build on it: [Claim safety](/posts/claim-safety-evidence-before-metrics/), [GitHub tokens](/posts/dont-paste-your-github-key-in-chat/), and [Landing floor](/posts/landing-floor-without-a-github-app/).
+Earlier in this series, [Eval gates](/posts/eval-gates-not-theater/) and [Human approval](/posts/human-approval-merge-button/) set the gates this host layer runs under. Later posts build on it: [Claim safety](/posts/claim-safety-evidence-before-metrics/) and [Landing floor](/posts/landing-floor-without-a-github-app/).
 
 If you cannot draw the host layer, you do not have an agent production system. You have a conversation with nowhere to live.

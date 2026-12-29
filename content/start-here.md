@@ -96,10 +96,6 @@ first run showed about friendly on-ramps.
 My two agents had no way to message each other, so I was carrying notes
 between them by hand. This is the fix.
 
-{{< scheduled "10.6" "the-brief-that-never-landed" "coming December 27" >}}My AI waited 27 minutes for a message I never sent{{< /scheduled >}}
-My script reported "sent" and the task never arrived. On checking the
-receipt instead of trusting the report.
-
 **10.7 · [Twenty-plus containers and agent-operated ops](/posts/where-my-agents-live/)**
 The back room where my agents live: twenty-plus small programs, kept tidy,
 watched, and restarted safely.
@@ -125,10 +121,6 @@ give it.
 **20.4 · [A private repo is not private work: my nightly recap hid 10 of its 12 items that weren't secret](/posts/private-repo-not-private-work/)**
 A locked project folder is not the same as private work. What my nightly
 recap taught me about the difference.
-
-**20.5 · [Don't paste your GitHub key in chat](/posts/dont-paste-your-github-key-in-chat/)**
-Why you never paste a password-like key into a chat window, and what to do
-instead.
 
 **20.6 · [I asked my software for help and it nearly started spending money](/posts/help-that-nearly-spent-money/)**
 Asking a tool how it works should be the safest step there is. On mine, it

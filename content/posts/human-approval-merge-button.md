@@ -100,6 +100,6 @@ Good agent behavior is to surface why a gate fired, package the decision, and ne
 3. Put a gate on code changes that a trusted login other than the author has to pass, pinned to the exact head, and make it fail closed.
 4. Keep the pause list, every time. When a stop fires, the agent packages why, what it checked, and the decision, and waits.
 
-Later posts in this series lean on the same shape: [Landing floor without a GitHub App](/posts/landing-floor-without-a-github-app/), [Don't paste your GitHub key in chat](/posts/dont-paste-your-github-key-in-chat/), [Claim safety: evidence before metrics](/posts/claim-safety-evidence-before-metrics/).
+Later posts in this series lean on the same shape: [Landing floor without a GitHub App](/posts/landing-floor-without-a-github-app/) and [Claim safety: evidence before metrics](/posts/claim-safety-evidence-before-metrics/).
 
 **Bottom line:** if your architecture has no place for a human to say no, you did not build a production system. You built a demo with continuous-integration cosplay.

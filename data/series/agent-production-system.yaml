@@ -37,11 +37,6 @@ parts:
     title: "What I will not automate"
     date: "2026-08-14T09:00:00-04:00"
     draft: false
-  - weight: 7
-    slug: dont-paste-your-github-key-in-chat
-    title: "Don't paste your GitHub key in chat"
-    date: "2026-08-18T09:00:00-04:00"
-    draft: false
   - weight: 8
     slug: landing-floor-without-a-github-app
     title: "The last click is still yours: the gate that refuses a head with no fresh read"
