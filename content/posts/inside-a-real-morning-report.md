@@ -49,6 +49,8 @@ Once the counter measured charged work properly (new input, cache creation, and 
 
 Then came December 30, the night that proved why the slip matters more than the streak. The run hit its three-hour wall-clock cap at 10,812 seconds (cap 10,800) after 240 turns and 1,932,431 charged tokens (with 33,125,460 cached re-reads reported separately and not charged), totaling a $19.25 CLI list-price estimate (not billed spend). Evidence gathering, building, and review-and-land all finished. Five pull requests opened and three merged, while two stayed open as exceptions because their reviewer session left no verdict file. Only the final report-writing phase timed out and exited without creating a report.
 
+{{< agent-scene name="three-nights-ledger" >}}
+
 | Night | Outcome | Pull requests (opened / merged) | CLI list-price estimate (not billed spend) | What the morning slip taught me |
 | :--- | :--- | :--- | :--- | :--- |
 | November 30 | Halted at 448 seconds by monitor | 0 / 0 (initial audit miscounted 1) | Not recorded | 97% of counted tokens were cached re-reads; fix the meter before raising caps |
@@ -68,6 +70,8 @@ On a normal night, the report follows the same seven headings every morning. Tha
 | 5. What wasn't looked at | Skipped checks, blind spots, and what a follow-up should read first | `NOT WRITTEN BY THE RUN` |
 | 6. Decisions made for Dave | Choices I might want to reverse after waking up | `NOT WRITTEN BY THE RUN` |
 | 7. Ideas not built | Useful finds parked for a later night so the cap stays respected | `NOT WRITTEN BY THE RUN` |
+
+{{< agent-scene name="skeleton-morning-slip" >}}
 
 Above those seven empty headers sat the **wrapper receipt**, assembled purely from facts the outer script already owned. Trimmed of local paths and links, the shape looks like this:
 

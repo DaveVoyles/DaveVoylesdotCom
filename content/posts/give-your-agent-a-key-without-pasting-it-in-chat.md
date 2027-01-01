@@ -33,14 +33,7 @@ My setup keeps keys inside a **secret vault**, a separate store for passwords an
 
 When a task needs a key only I hold, the agent calls a small helper called `vault-paste`. Rather than asking me to reply with the value in chat, it tells me in one line which machine opened the window and the uppercase name it wants, such as `OPENROUTER_API_KEY`.
 
-{{< once title="The three-step key handoff" across="true" >}}
-- Agent asks by name {agent}\
-  Opens a visible terminal window and waits up to 45 minutes. It does not ask for the value in chat.
-- You paste into the hidden slot {human}\
-  The window shows one prompt, hides every character, and prints back "saved", "replaced", or "failed".
-- Agent checks the name {verified}\
-  Runs a names-only check that reports "present" or "missing" without reading the value.
-{{< /once >}}
+{{< agent-scene name="locked-drop-box" >}}
 
 That split keeps secrets out of chat transcripts. While the prompt waits, nothing echoes as you paste and hit Enter. After you submit, the value flows directly into the vault writer as private input, skipping command arguments and shell history.
 
@@ -93,6 +86,8 @@ I'd rather flag the sharp edge now than pretend a script fixes every threat.
 The helper hardens itself: it calls vault tools by fixed paths and ignores override flags. That protects the tool itself when you run it.
 
 It cannot stop an agent with shell access from drawing a fake window. Any agent allowed to run commands can print a matching message and grab whatever you type. A **lookalike prompt** breaks the drop box if you paste on autopilot.
+
+{{< agent-scene name="multiline-and-lookalike" >}}
 
 That is why the habit matters as much as the helper: paste only into a window an agent told you to expect, on the machine it named, for the exact key names you agreed to supply. If an unexpected prompt opens up, close it first and ask why it appeared.
 

@@ -29,6 +29,8 @@ On December 15, 2026, I cut the shared global file behind my main machines from 
 
 Long reference blocks moved out to linked pages assistants open only when needed. Three retired processes disappeared instead of riding along on every session forever. That same morning, a new checking script scanned for rules written twice, caught 14 duplicated-rule findings, and every one got fixed. A weekly report now runs that check automatically, keeping the merge-approval rule on one page linked everywhere else. Think of it as the prose twin to [My merge tools had eight copies of one rule](/posts/one-rule-eight-copies/).
 
+{{< agent-scene name="rulebook-diet" >}}
+
 | December 15, 2026 change | Before | After | Result |
 |---|---|---|---|
 | Global instruction file | 26.8 KB | 6.2 KB | Removed over three quarters of startup weight |
@@ -45,6 +47,8 @@ Size hurts more once you see how tools stack instruction files. `AGENTS.md` is a
 Here is the trap: the spec leaves out whether parent files load alongside the nearest file, so each tool picks its own rule.
 
 Codex uses **concatenation**, gluing every layer together from the top down with blank lines. It reads one global file (an override file beats the base file; only the first non-empty one loads), then walks from the Git root down to your launch folder, taking one file per folder. Closer files appear last and win conflicts. Codex builds that chain once per session, caps it at 32 KiB combined, and skips nested files off your launch path. One published source notes 88 nested files inside the main OpenAI repository.
+
+{{< agent-scene name="layer-stack-by-tool" >}}
 
 | Tool | File read | Layering behavior | Main catch |
 |---|---|---|---|

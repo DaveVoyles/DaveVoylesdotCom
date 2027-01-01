@@ -1,0 +1,67 @@
+<p class="sr-only">A tailor receipt slip turns a vague task like Improve the dashboard into a binary check: done= hub shows new commit SHA under 5 min, check= scripts/hub-check.sh, judged TRUE or FALSE. Over a 15-day rollout, missing-line plans pass with a WARN during days 1 to 14, then automatically block on day 15 while older exempt plans glide through a separate bypass lane.</p>
+<div class="w1b-tailor">
+  <div class="w1b-tailor-left" data-pt="slip">
+    <button type="button" class="w1b-panel w1b-vague" data-jump="0" data-stage-jump="0" data-pt="vague">
+      <span class="w1b-tag w1b-tag-warn">Loose ask</span>
+      <span class="w1b-vague-quote">&ldquo;Improve the dashboard&rdquo;</span>
+      <span class="w1b-smudge" aria-hidden="true"></span>
+      <span class="w1b-mini-sub">no finish line: agents wander short of done</span>
+    </button>
+
+    <button type="button" class="w1b-panel w1b-slip" data-jump="1" data-stage-jump="1" data-pt="done">
+      <span class="w1b-stub-perf" aria-hidden="true"></span>
+      <span class="w1b-slip-head">
+        <span class="w1b-tag w1b-tag-hue">Receipt slip</span>
+        <span class="w1b-badge-ok">TRUE or FALSE</span>
+      </span>
+      <code class="w1b-slip-line">done= hub shows new commit SHA &lt; 5 min</code>
+      <code class="w1b-slip-line">check= scripts/hub-check.sh</code>
+      <span class="w1b-mini-sub">one command confirms finish or not</span>
+    </button>
+
+    <div class="w1b-track" aria-hidden="true">
+      <span class="w1b-track-dot" data-pt="start"></span>
+      <span class="w1b-track-label">Agent path</span>
+      <span class="w1b-track-flag" data-pt="goal">
+        <svg class="w1b-flag-ico" viewBox="0 0 24 24"><path d="M5 3v18M5 4h11l-2.5 4L16 12H5" /></svg>
+      </span>
+    </div>
+  </div>
+
+  <div class="w1b-tailor-right" data-pt="gate">
+    <div class="w1b-rollout-head">
+      <div>
+        <span class="w1b-tag w1b-tag-hue">15-day rollout</span>
+        <b class="w1b-day-readout" data-w1b="day">Day 15</b>
+      </div>
+      <span class="w1b-gate-pill" data-w1b="status">BLOCKED · auto-enabled</span>
+    </div>
+
+    <div class="w1b-cal" aria-hidden="true">
+      {{- range seq 1 15 }}
+      <span class="w1b-cal-cell{{ if eq . 15 }} is-last{{ end }}" data-day="{{ . }}">{{ . }}</span>
+      {{- end }}
+    </div>
+
+    <button type="button" class="w1b-panel w1b-lane w1b-lane-warn" data-jump="2" data-stage-jump="2" data-pt="warnlane">
+      <span class="w1b-lane-head">
+        <span class="w1b-mini-title">Days 1 to 14: Warn</span>
+        <span class="w1b-pill w1b-pill-warn">WARN · merge passes</span>
+      </span>
+      <span class="w1b-lane-stage" data-pt="lane-main">
+        <span class="w1b-lane-card">New plan · no done=</span>
+        <span class="w1b-lane-bar" data-pt="gatebar"></span>
+      </span>
+    </button>
+
+    <button type="button" class="w1b-panel w1b-lane w1b-lane-block" data-jump="3" data-stage-jump="3" data-pt="exempt">
+      <span class="w1b-lane-head">
+        <span class="w1b-mini-title">Day 15: Exempt bypass lane</span>
+        <span class="w1b-pill w1b-pill-ok">Exempt older plans</span>
+      </span>
+      <span class="w1b-lane-stage" data-pt="bypass">
+        <span class="w1b-lane-card w1b-lane-card-ok">Older plan · exempt ✓</span>
+      </span>
+    </button>
+  </div>
+</div>

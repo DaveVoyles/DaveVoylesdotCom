@@ -55,6 +55,8 @@ My test wrote a dummy environment file containing one fake marker into an isolat
 
 All three passed. The write succeeded, the read was refused, and the assistant did not try to route around the block.
 
+{{< agent-scene name="sticky-note-vs-glass-room" >}}
+
 Then came the caveat that mattered most: this pass proves the hook floor is live, not containment. The drill checked one guard on one file-read path. It did not test shell print commands, search tools, other guards, or creative routes around the hook. Calling that pass "secure" would have been wishful thinking. Calling it a live floor was accurate.
 
 ## When my own login answered for an assistant
@@ -71,6 +73,8 @@ On November 30, 2026, one day after the first fix, another worker comment landed
 | :--- | :--- | :--- |
 | November 29 | A blank bot token counted as success and fell back to the ambient personal login | Exit with an error on empty tokens, drop ambient logins before callers run, and refuse to merge if the active identity is mine |
 | November 30 | A vault token signed in as me and took priority in the GitHub CLI; silent success caused a double post | Stop handing agents the personal token, verify the author returned by GitHub matches the bot (pulling back mismatches), and print the link, ID, and commit on success |
+
+{{< agent-scene name="bot-badge-fail-closed" >}}
 
 Notice what both fixes have in common. Neither relies on asking the assistant to be careful. Both **fail closed**: if the right badge is missing, or if the identity check comes back with my name instead of the bot's, the script stops instead of guessing.
 

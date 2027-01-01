@@ -42,6 +42,8 @@ done=hub page shows the new commit SHA within 5 min of a push to main ; check=sc
 
 At close-out, the agent quotes that line beside its check result, so anyone reading the change sees whether the work matched the slip.
 
+{{< agent-scene name="tailor-receipt-slip" >}}
+
 ## Fourteen days of warnings before blocking starts
 
 Rules fail when they land as a surprise wall on Monday morning. We shipped the documentation and the automated checker in one pass, then gave ourselves fourteen days of warnings before anything blocked a merge.
@@ -81,16 +83,7 @@ No script flags stiff prose automatically. Broken links fail loudly, while confu
 
 The fix is making blind spots visible right on the receipt slip. Every finished review we write uses four short lines, ending with **not checked**.
 
-{{< once title="The four-part review receipt" across="true" >}}
-- Verdict {verified}\
-  One line: Keep, Fix, or Redo, tied to the version reviewed.
-- Blockers {blocked}\
-  Only issues stopping approval, each with where it lives and proof it fails.
-- Can wait {agent}\
-  Small notes for later, or Nothing.
-- Not checked {human}\
-  Anything unconfirmed, such as a browser view or audio by ear.
-{{< /once >}}
+{{< agent-scene name="green-checks-blind-spots" >}}
 
 When the hidden button slipped past an earlier review, writing "did not open the page in a browser" on the last line would have flagged the risk before approval. Silence reads like green; a written gap tells a person where to look.
 

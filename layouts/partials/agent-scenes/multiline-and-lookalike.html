@@ -1,0 +1,68 @@
+<p class="sr-only">Two checks protect the paste step. On the left, a 3-line certificate block approaches a 1-line recessed slot. A 0.5 second watch window detects the second line and slams diagonal metal shutters closed with 0 bytes saved (with a note about the slow remote link caveat). On the right, an unexpected lookalike terminal prompt is flagged and stopped, while the real prompt matches the expected machine and agreed key name.</p>
+<div class="w1b-dual">
+  <div class="w1b-bay">
+    <div class="w1b-bay-head">
+      <span class="w1b-tag w1b-tag-hue">Left bay</span>
+      <b>Multi-line paste guard</b>
+    </div>
+
+    <button type="button" class="w1b-panel w1b-cert" data-jump="0" data-stage-jump="0" data-pt="cert">
+      <span class="w1b-cert-head">
+        <span class="w1b-mini-title">3-line certificate paste</span>
+        <span class="w1b-pill w1b-pill-warn">3 lines</span>
+      </span>
+      <span class="w1b-cert-lines">
+        <code class="w1b-cert-line">line 1: BEGIN</code>
+        <code class="w1b-cert-line">line 2: BODY</code>
+        <code class="w1b-cert-line">line 3: END</code>
+      </span>
+    </button>
+
+    <button type="button" class="w1b-panel w1b-ml-slot" data-jump="1" data-stage-jump="1" data-pt="slot">
+      <span class="w1b-ml-top">
+        <span class="w1b-mini-title">1-line recessed slot</span>
+        <span class="w1b-timer" data-pt="timer">0.5s</span>
+      </span>
+      <span class="w1b-ml-mouth">
+        <span class="w1b-ml-text">1 line max</span>
+        <span class="w1b-ml-shutter w1b-ml-shutter-l" aria-hidden="true"></span>
+        <span class="w1b-ml-shutter w1b-ml-shutter-r" aria-hidden="true"></span>
+      </span>
+      <span class="w1b-stamp w1b-stamp-bad w1b-ml-stamp">more than one line pasted · 0 bytes saved</span>
+      <span class="w1b-caveat">slow remote link caveat</span>
+    </button>
+  </div>
+
+  <div class="w1b-bay">
+    <div class="w1b-bay-head">
+      <span class="w1b-tag w1b-tag-hue">Right bay</span>
+      <b>Prompt identity check</b>
+    </div>
+
+    <div class="w1b-notice" data-pt="notice">
+      <span class="w1b-notice-dot" aria-hidden="true"></span>
+      <span>Agent notice: expect <strong>OPENROUTER_API_KEY</strong> on expected machine</span>
+    </div>
+
+    <button type="button" class="w1b-panel w1b-term w1b-term-fake" data-jump="2" data-stage-jump="2" data-pt="fake">
+      <span class="w1b-term-bar">
+        <span class="w1b-term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="w1b-badge-bad">UNEXPECTED PROMPT</span>
+      </span>
+      <code class="w1b-term-cmd">&gt; paste secret key here</code>
+      <span class="w1b-mini-sub w1b-txt-bad">no prior notice · close without pasting</span>
+    </button>
+
+    <button type="button" class="w1b-panel w1b-term w1b-term-real" data-jump="3" data-stage-jump="3" data-pt="real">
+      <span class="w1b-term-bar">
+        <span class="w1b-term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="w1b-badge-ok">VERIFIED PROMPT</span>
+      </span>
+      <span class="w1b-checks">
+        <span class="w1b-chk" data-pt="chk-machine">Expected machine ✓</span>
+        <span class="w1b-chk" data-pt="chk-key">Agreed key name ✓</span>
+      </span>
+      <code class="w1b-term-cmd">vault-paste --wait OPENROUTER_API_KEY</code>
+    </button>
+  </div>
+</div>

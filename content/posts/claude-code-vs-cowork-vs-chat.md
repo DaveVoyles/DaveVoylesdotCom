@@ -45,6 +45,8 @@ One timing catch followed the December 2026 merge: local files, the built-in bro
 
 Checking where each wall actually sits beats guessing after a file moves.
 
+{{< agent-scene name="three-rooms-reach" >}}
+
 For consumer Chat, Anthropic has not published a standalone sandbox sheet matching its developer tools. Its separate API code-execution tool runs in a server container with no internet and 5 GiB of memory and disk. That figure describes the API tool rather than the consumer Chat app, so do not treat them as identical. In daily use, expect Chat to see only what you upload or connect.
 
 For Cowork, a third-party write-up summarizing Anthropic's May 25, 2026 engineering post notes that local sessions keep credentials in your device keychain inside that sealed virtual machine. Windows requires the store-style installer plus virtualization turned on. Cloud Cowork sessions route copies of read documents through Anthropic's servers, and scheduled Cowork tasks run remotely without access to local files or desktop apps.
@@ -74,6 +76,8 @@ Setup friction adds up too. You need a paid plan for the Code tab, comfort with 
 ## Match the room to the job
 
 When someone asks me where to start, I ask for one concrete Friday afternoon task.
+
+{{< agent-scene name="friday-task-router" >}}
 
 | Friday task | Smallest room | Why stop there |
 |---|---|---|

@@ -1,0 +1,103 @@
+<p class="sr-only">Three side-by-side rooms compare how far each tool can reach on your computer. Chat sits behind frosted glass and sees only files you upload. Cowork (local) runs inside a sealed virtual machine on your device with access to one mounted folder and credentials kept in your device keychain. Claude Code works in an open workshop by default, reaching Desktop, Home, Terminal, MCP servers, and the web unless you add guardrails.</p>
+<div class="w1a-rooms-wrap">
+  <div class="w1a-rooms-top">
+    <div class="w1a-rooms-legend" aria-hidden="true">
+      <span class="w1a-dot w1a-dot-narrow"></span><span>Uploads</span>
+      <span class="w1a-dot w1a-dot-folder"></span><span>1 folder</span>
+      <span class="w1a-dot w1a-dot-wide"></span><span>Full account</span>
+    </div>
+    <button type="button" class="w1a-pill-btn" data-jump="3" data-stage-jump="3">Compare all walls</button>
+  </div>
+
+  <div class="w1a-rooms">
+    <button type="button" class="w1a-room w1a-room-0" data-pt="room0" data-jump="0" data-stage-jump="0">
+      <span class="w1a-room-head">
+        <span class="w1a-room-title">
+          <svg class="w1a-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="4" x2="12" y2="20" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/><circle cx="7.5" cy="12" r="2" fill="currentColor"/></svg>
+          <strong>Chat</strong>
+        </span>
+        <span class="w1a-chip w1a-chip-stop1">Uploads only</span>
+      </span>
+      <span class="w1a-arch w1a-arch-glass">
+        <span class="w1a-arch-desk" data-pt="desk0">
+          <span class="w1a-bot-badge" aria-hidden="true">AI</span>
+          <span class="w1a-mini-doc">brief.pdf</span>
+        </span>
+        <span class="w1a-glass-pane" data-pt="wall0" aria-hidden="true"><span>glass</span></span>
+        <span class="w1a-arch-out">
+          <span class="w1a-block-tag">Laptop folders</span>
+          <span class="w1a-block-state">Blocked</span>
+        </span>
+      </span>
+      <span class="w1a-meter-row">
+        <span class="w1a-meter-label">Reach</span>
+        <span class="w1a-meter-track" aria-hidden="true"><span class="w1a-meter-fill w1a-mf-0"></span></span>
+        <span class="w1a-meter-val">Narrow</span>
+      </span>
+    </button>
+
+    <button type="button" class="w1a-room w1a-room-1" data-pt="room1" data-jump="1" data-stage-jump="1">
+      <span class="w1a-room-head">
+        <span class="w1a-room-title">
+          <svg class="w1a-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="7" y="8" width="10" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="17" r="1.4" fill="currentColor"/></svg>
+          <strong>Cowork (local)</strong>
+        </span>
+        <span class="w1a-chip w1a-chip-stop2">Device VM</span>
+      </span>
+      <span class="w1a-arch w1a-arch-vm">
+        <span class="w1a-vm-shell" data-pt="wall1">
+          <span class="w1a-arch-desk" data-pt="desk1">
+            <span class="w1a-bot-badge w1a-bot-vm" aria-hidden="true">VM</span>
+            <span class="w1a-lock-mini" aria-hidden="true">
+              <svg viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              <span>Device keychain</span>
+            </span>
+          </span>
+          <span class="w1a-mount-slot" data-pt="slot1">
+            <svg class="w1a-folder-ico" viewBox="0 0 20 16" aria-hidden="true"><path d="M1 3a2 2 0 0 1 2-2h4.2l1.6 2H17a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3z" fill="currentColor"/></svg>
+            <span>Q2-Briefs/</span>
+          </span>
+        </span>
+        <span class="w1a-arch-out">
+          <span class="w1a-block-tag">Other folders</span>
+          <span class="w1a-block-state">Shut</span>
+        </span>
+      </span>
+      <span class="w1a-meter-row">
+        <span class="w1a-meter-label">Reach</span>
+        <span class="w1a-meter-track" aria-hidden="true"><span class="w1a-meter-fill w1a-mf-1"></span></span>
+        <span class="w1a-meter-val">1 folder</span>
+      </span>
+    </button>
+
+    <button type="button" class="w1a-room w1a-room-2" data-pt="room2" data-jump="2" data-stage-jump="2">
+      <span class="w1a-room-head">
+        <span class="w1a-room-title">
+          <svg class="w1a-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h4M20 7V4h-4M4 17v3h4M20 17v3h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="7" y="8" width="10" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 11l1.5 1L10 13M13 13h2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <strong>Claude Code</strong>
+        </span>
+        <span class="w1a-chip w1a-chip-risk">Unsandboxed default</span>
+      </span>
+      <span class="w1a-arch w1a-arch-open">
+        <span class="w1a-bracket w1a-br-l" aria-hidden="true"></span>
+        <span class="w1a-arch-desk" data-pt="desk2">
+          <span class="w1a-bot-badge w1a-bot-open" aria-hidden="true">CC</span>
+          <span class="w1a-risk-tag">Full account reach</span>
+        </span>
+        <span class="w1a-reach-pills">
+          <span class="w1a-rpill" data-pt="rp0">Desktop</span>
+          <span class="w1a-rpill" data-pt="rp1">Home</span>
+          <span class="w1a-rpill" data-pt="rp2">Terminal</span>
+          <span class="w1a-rpill" data-pt="rp3">MCP</span>
+          <span class="w1a-rpill" data-pt="rp4">Web</span>
+        </span>
+        <span class="w1a-bracket w1a-br-r" aria-hidden="true"></span>
+      </span>
+      <span class="w1a-meter-row">
+        <span class="w1a-meter-label">Reach</span>
+        <span class="w1a-meter-track" aria-hidden="true"><span class="w1a-meter-fill w1a-mf-2"></span></span>
+        <span class="w1a-meter-val w1a-val-risk">Whole account</span>
+      </span>
+    </button>
+  </div>
+</div>
