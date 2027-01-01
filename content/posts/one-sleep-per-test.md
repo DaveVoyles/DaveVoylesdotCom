@@ -10,6 +10,9 @@ topics = ['Tech']
 stop = "run"
 post_kind = "story"
 cover_object = "alarm-clock"
+stop_track = "stalls-and-cleanup"
+stop_order = 3
+story_type = "field-note"
 [cover]
 image = "/images/posts/one-sleep-per-test-drawn.svg"
 social = "/images/posts/one-sleep-per-test-drawn-social.png"

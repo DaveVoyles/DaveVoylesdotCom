@@ -15,6 +15,13 @@
     - art: job
       title: One safe first job
       text: "Ask for a one-page summary of a messy folder: what is in it and what looks out of date. Where your tool allows it, give read-only access, then check the report."
+  tracks:
+    - id: first-steps
+      title: First steps
+      blurb: Picking your first assistant and telling it from a chatbot.
+    - id: week-one
+      title: When week one breaks
+      blurb: Early failures and simple habits that get you unstuck.
 - id: brief
   name: Brief
   subtitle: The instruction file that stops it guessing
@@ -28,6 +35,13 @@
     - art: brief-prune
       title: Grow it from failures
       text: "Start around 30 to 50 lines and point to docs instead of pasting them. Add a line when a mistake repeats, and delete lines that stop mattering."
+  tracks:
+    - id: scoping
+      title: Knowing what to ask
+      blurb: Deciding when to write a plan before the agent touches anything.
+    - id: keeping-it-true
+      title: Keeping instructions accurate
+      blurb: Checking the rules and commands you hand over so they do not rot.
 - id: remember
   name: Remember
   subtitle: Give it a memory you own
@@ -41,6 +55,13 @@
     - art: rem-owners
       title: Narrow writers, shared readers
       text: "Every agent can read the notebook, but specialists update only their own pages and secrets stay out in a secret store."
+  tracks:
+    - id: session-memory
+      title: Keeping context sharp
+      blurb: What happens when a chat runs long, and how to hand off cleanly.
+    - id: vault-hygiene
+      title: Keeping your notes clean
+      blurb: Maintaining a notebook you own so every agent reads true facts.
 - id: equip
   name: Equip
   subtitle: Skills, tools and the keys to your accounts
@@ -54,6 +75,13 @@
     - art: equip-key
       title: The service holds the pen
       text: "Add a scoped connector through a consent screen instead of pasting passwords in chat. Start read-only, and widen one doorway at a time."
+  tracks:
+    - id: safe-starts
+      title: Starting small
+      blurb: Read-only tools that earn their keep with little risk.
+    - id: tool-safety
+      title: Making tools safe to call
+      blurb: What goes wrong when a tool acts before you expect it.
 - id: delegate
   name: Delegate
   subtitle: Hand off real work, to one agent or several
@@ -67,6 +95,16 @@
     - art: del-land
       title: Checks and a fresh read before merge
       text: "Workers open pull requests that wait for automated checks, plus a fresh read from a non-author on code changes, before a single merge command lands them."
+  tracks:
+    - id: blueprints
+      title: How the team is shaped
+      blurb: The big picture, roles, and lessons from running real teams.
+    - id: splitting-work
+      title: Splitting jobs and models
+      blurb: Why separate helpers and separate reviewers catch more.
+    - id: isolation-and-comms
+      title: Separate desks and clear handoffs
+      blurb: Workspaces, receipts, and message buses so parallel agents stay out of each other's way.
 - id: check
   name: Check
   subtitle: How to know the work is right
@@ -80,6 +118,19 @@
     - art: chk-real
       title: A gate the agent cannot waive
       text: "If a check never fails, it is decoration. Keep checks independent, run them to completion, and tie every public number to its source."
+  tracks:
+    - id: false-greens
+      title: False greens and skipped tests
+      blurb: When the dashboard says pass because the real check never ran.
+    - id: testing-the-guards
+      title: Testing the checks themselves
+      blurb: Making sure your guards, scripts, and hooks actually fail when they should.
+    - id: reviewers-and-bots
+      title: Checking automated reviewers
+      blurb: Measuring whether AI review and triage helpers actually catch mistakes.
+    - id: proof-and-claims
+      title: Proof before credit
+      blurb: Visible runs and hard evidence before anything counts as done or public.
 - id: control
   name: Control
   subtitle: Approvals, privacy, keys and cost
@@ -93,6 +144,16 @@
     - art: ctrl-brief
       title: Ask when judgment is needed
       text: "Agents prepare a decision brief with options, risks, and evidence. A person owns people decisions, coaching, and stakeholder calls."
+  tracks:
+    - id: approvals-and-rules
+      title: Human sign-off and merge rules
+      blurb: Where a person keeps the final click, and keeping that rule in one place.
+    - id: privacy-and-keys
+      title: Privacy and what stays off the page
+      blurb: Separating real secrets from ordinary work so recaps neither leak nor hide.
+    - id: budgets-and-caps
+      title: Budgets, quotas, and surprise bills
+      blurb: Hard limits and separate allowances before one busy job spends the week.
 - id: run
   name: Let it run
   subtitle: Overnight and on a schedule, safely
@@ -106,3 +167,13 @@
     - art: run-report
       title: The morning report is the product
       text: "A good morning report fits on one screen and sorts the night into three buckets: what got done, what got skipped and why, and what needs you."
+  tracks:
+    - id: where-it-runs
+      title: Always-on home base
+      blurb: The machines and containers that keep agents running when your laptop is closed.
+    - id: stalls-and-cleanup
+      title: Stalls, locks, and leftovers
+      blurb: Deadlines, crash recovery, and tidying up after unattended jobs.
+    - id: alerts-and-sensors
+      title: Signals you can trust
+      blurb: Dashboards and watchers that tell the truth instead of going quiet.

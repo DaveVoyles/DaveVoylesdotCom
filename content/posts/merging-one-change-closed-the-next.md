@@ -8,13 +8,16 @@ categories = ['Programming', 'AI']
 tags = ['Pattern', 'pull requests', 'git', 'automation', 'AI agents']
 topics = ['Tech', 'AI and Agents']
 aliases = ['/posts/landing-closed-the-next-pr/']
-stop = "run"
+stop = "control"
 post_kind = "story"
 cover_object = "dominoes"
+stop_track = "approvals-and-rules"
+stop_order = 4
+story_type = "field-note"
 [cover]
 image = '/images/posts/merging-one-change-closed-the-next-drawn.svg'
 social = '/images/posts/merging-one-change-closed-the-next-drawn-social.png'
-alt = "Falling dominoes on a pale amber background."
+alt = "Falling dominoes on a pale coral background."
 +++
 
 The merge log said everything had gone fine. A reviewed change had been merged, the tool had tidied up after it, and then the next change in line closed. A real piece of work had to be rebuilt, and the only thing that had happened was a successful merge.

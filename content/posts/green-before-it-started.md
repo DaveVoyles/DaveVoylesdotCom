@@ -10,6 +10,9 @@ topics = ['Tech', 'AI and Agents']
 stop = "check"
 post_kind = "story"
 cover_object = "traffic-light"
+stop_track = "false-greens"
+stop_order = 4
+story_type = "field-note"
 [cover]
 image = "/images/posts/green-before-it-started-drawn.svg"
 social = "/images/posts/green-before-it-started-drawn-social.png"

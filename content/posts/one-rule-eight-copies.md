@@ -10,6 +10,9 @@ topics = ['Tech', 'AI and Agents']
 stop = "control"
 post_kind = "story"
 cover_object = "pinned-note"
+stop_track = "approvals-and-rules"
+stop_order = 3
+story_type = "field-note"
 [cover]
 image = "/images/posts/one-rule-eight-copies-drawn.svg"
 social = "/images/posts/one-rule-eight-copies-drawn-social.png"

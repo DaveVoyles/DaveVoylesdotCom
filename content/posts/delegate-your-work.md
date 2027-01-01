@@ -13,6 +13,8 @@ topics = ["Tech", "AI and Agents"]
 stop = "delegate"
 post_kind = "guide"
 cover_object = "workbench"
+stop_track = "blueprints"
+stop_order = 0
 video = "VYe-nI0qR10"
 [cover]
 image = "/images/posts/delegate-your-work-drawn.svg"

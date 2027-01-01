@@ -857,3 +857,154 @@ main.main:has(> .stop-page) ~ .site-foot { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   .stop-page .stop-hero { --ds-lean-x: 0 !important; --ds-lean-y: 0 !important; }
 }
+
+/* ---------- sub-tracks & story-type pills (D3, D5, D10) ---------- */
+.stop-page .stop-track,
+.guide .stop-stories--in-guide .stop-track {
+  margin-top: var(--ds-space-6);
+}
+.stop-page .stop-track:first-of-type,
+.guide .stop-stories--in-guide .stop-track:first-of-type {
+  margin-top: var(--ds-space-4);
+}
+.stop-page .stop-track-head,
+.guide .stop-stories--in-guide .stop-track-head {
+  margin-bottom: var(--ds-space-3);
+  padding-bottom: var(--ds-space-2);
+  border-bottom: 1px solid var(--ds-line);
+}
+.stop-page .stop-track-title,
+.guide .stop-stories--in-guide .stop-track-title {
+  margin: 0;
+  font: 700 var(--ds-fs-5) / 1.25 var(--ds-font-display);
+  letter-spacing: -0.015em;
+  color: var(--ds-ink);
+}
+.stop-page .stop-track-blurb,
+.guide .stop-stories--in-guide .stop-track-blurb {
+  margin: var(--ds-space-1) 0 0;
+  font-size: var(--ds-fs-2);
+  line-height: 1.45;
+  color: var(--ds-ink-secondary);
+}
+
+.stop-page .story-type,
+.guide .stop-stories--in-guide .story-type {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-canvas);
+  color: var(--ds-ink-secondary);
+  font: 600 var(--ds-fs-1) / 1.2 var(--ds-font-mono);
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
+}
+
+.guide .stop-stories--in-guide {
+  max-width: var(--ds-column-wide);
+  margin: var(--ds-space-7) auto 0;
+  padding: var(--ds-space-6) 0 0;
+  border-top: 2px solid color-mix(in srgb, var(--ds-stop) 35%, var(--ds-line));
+}
+.guide .stop-stories--in-guide .stop-stories-head h2 {
+  margin: 0;
+  font: 700 var(--ds-fs-7) / 1.15 var(--ds-font-display);
+  letter-spacing: -0.025em;
+  color: var(--ds-ink);
+}
+.guide .stop-stories--in-guide .stop-kicker {
+  margin: 0 0 var(--ds-space-1);
+  font: 600 var(--ds-fs-1) / 1.2 var(--ds-font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ds-stop-text);
+}
+.guide .stop-stories--in-guide ul.stop-track-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.guide .stop-stories--in-guide .stop-story-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-3);
+  margin: 0;
+  padding: var(--ds-space-4);
+  border: 1px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+  transition:
+    transform var(--ds-dur-fast) var(--ds-ease),
+    box-shadow var(--ds-dur-fast) var(--ds-ease),
+    border-color var(--ds-dur-fast) var(--ds-ease);
+}
+.guide .stop-stories--in-guide .stop-story-card:hover,
+.guide .stop-stories--in-guide .stop-story-card:focus-within {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--ds-stop) 55%, var(--ds-line-strong));
+  box-shadow: var(--ds-shadow-1);
+}
+.guide .stop-stories--in-guide .stop-story-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2);
+  min-width: 0;
+}
+.guide .stop-stories--in-guide .stop-story-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-2);
+  font: 600 var(--ds-fs-1) / 1 var(--ds-font-mono);
+  color: var(--ds-ink-muted);
+}
+.guide .stop-stories--in-guide .stop-story-meta .map-kind {
+  padding: 2px 7px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-stop-tint);
+  color: var(--ds-stop-text);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.guide .stop-stories--in-guide a.stop-story-link {
+  font: 700 var(--ds-fs-4) / 1.3 var(--ds-font-display);
+  color: var(--ds-ink);
+  text-decoration: none;
+  box-shadow: none;
+}
+.guide .stop-stories--in-guide a.stop-story-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.guide .stop-stories--in-guide a.stop-story-link:hover {
+  color: var(--ds-link-hover);
+}
+.guide .stop-stories--in-guide .stop-story-sum {
+  margin: 0;
+  font-size: var(--ds-fs-2);
+  line-height: 1.5;
+  color: var(--ds-ink-secondary);
+}
+.guide .stop-stories--in-guide .ledger-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-md);
+  overflow: hidden;
+  background: var(--ds-stop-tint);
+  box-shadow: none;
+}
+
+@media (min-width: 640px) {
+  .guide .stop-stories--in-guide ul.stop-track-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

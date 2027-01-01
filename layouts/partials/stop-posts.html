@@ -1,9 +1,87 @@
 {{- /*
-  One stop's published posts (plan 0009 D16). Context: the stop id. Returns
-  dict "guides" "stories", newest first. A draft or a post dated in the future
-  is left out even in a preview build that renders them (hugo server -D -F).
+  One stop's published posts (plan 0009 D16, sub-tracks D3/D10). Context: the
+  stop id. Returns dict "guides" "stories" "tracks" "ungrouped" "sequence".
+  A draft, future-dated post, or stop_hidden = true post is left out even in a
+  preview build (hugo server -D -F). Empty tracks are omitted.
 */ -}}
-{{- $posts := where (partial "agent-posts.html" .) "Params.stop" . -}}
+{{- $id := . -}}
+{{- $posts := where (partial "agent-posts.html" .) "Params.stop" $id -}}
 {{- $posts = where $posts "Draft" false -}}
 {{- $posts = where $posts "PublishDate" "le" now -}}
-{{- return dict "guides" (where $posts "Params.post_kind" "guide") "stories" (where $posts "Params.post_kind" "!=" "guide") -}}
+{{- $guides := slice -}}
+{{- $rawStories := slice -}}
+{{- range $posts -}}
+  {{- if ne .Params.stop_hidden true -}}
+    {{- if eq .Params.post_kind "guide" -}}
+      {{- $guides = $guides | append . -}}
+    {{- else -}}
+      {{- $rawStories = $rawStories | append . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Partition before sorting so pages without stop_order never pass nil to sort. */ -}}
+{{- $withOrder := slice -}}
+{{- $noOrder := slice -}}
+{{- range $rawStories -}}
+  {{- if isset .Params "stop_order" -}}
+    {{- $withOrder = $withOrder | append . -}}
+  {{- else -}}
+    {{- $noOrder = $noOrder | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $sortedStories := slice -}}
+{{- if gt (len $withOrder) 1 -}}
+  {{- $sortedStories = sort $withOrder "Params.stop_order" "asc" -}}
+{{- else -}}
+  {{- $sortedStories = $withOrder -}}
+{{- end -}}
+{{- range $noOrder -}}
+  {{- $sortedStories = $sortedStories | append . -}}
+{{- end -}}
+
+{{- $stopTracks := slice -}}
+{{- with hugo.Data.stops -}}
+  {{- range where . "id" $id -}}
+    {{- with .tracks -}}
+      {{- $stopTracks = . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $tracks := slice -}}
+{{- $orderedStories := slice -}}
+{{- $matched := dict -}}
+{{- range $t := $stopTracks -}}
+  {{- $items := slice -}}
+  {{- range $sortedStories -}}
+    {{- if eq (.Params.stop_track | default "") $t.id -}}
+      {{- $items = $items | append . -}}
+      {{- $matched = merge $matched (dict .RelPermalink true) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if gt (len $items) 0 -}}
+    {{- $tracks = $tracks | append (dict "id" $t.id "title" $t.title "blurb" $t.blurb "stories" $items) -}}
+    {{- range $items -}}
+      {{- $orderedStories = $orderedStories | append . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $ungrouped := slice -}}
+{{- range $sortedStories -}}
+  {{- if not (index $matched .RelPermalink) -}}
+    {{- $ungrouped = $ungrouped | append . -}}
+    {{- $orderedStories = $orderedStories | append . -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $sequence := slice -}}
+{{- range $guides -}}
+  {{- $sequence = $sequence | append . -}}
+{{- end -}}
+{{- range $orderedStories -}}
+  {{- $sequence = $sequence | append . -}}
+{{- end -}}
+
+{{- return dict "guides" $guides "stories" $orderedStories "tracks" $tracks "ungrouped" $ungrouped "sequence" $sequence -}}

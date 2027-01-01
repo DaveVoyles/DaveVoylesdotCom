@@ -10,6 +10,9 @@ topics = ['Tech', 'AI and Agents']
 stop = "delegate"
 post_kind = "story"
 cover_object = "telephone"
+stop_track = "isolation-and-comms"
+stop_order = 2
+story_type = "field-note"
 [cover]
 image = '/images/posts/i-gave-my-agents-a-phone-system-drawn.svg'
 social = '/images/posts/i-gave-my-agents-a-phone-system-drawn-social.png'

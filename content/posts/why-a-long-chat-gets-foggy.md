@@ -9,6 +9,9 @@ tags = ["AI agents", "agent tooling", "Pattern", "How-to"]
 stop = "remember"
 post_kind = "story"
 cover_object = "index-card"
+stop_track = "session-memory"
+stop_order = 1
+story_type = "pattern"
 [cover]
 image = "/images/posts/why-a-long-chat-gets-foggy-drawn.svg"
 social = "/images/posts/why-a-long-chat-gets-foggy-drawn-social.png"

@@ -10,6 +10,9 @@ topics = ['Tech', 'AI and Agents']
 stop = "check"
 post_kind = "story"
 cover_object = "clipboard"
+stop_track = "false-greens"
+stop_order = 2
+story_type = "field-note"
 [cover]
 image = '/images/posts/tests-that-never-ran-drawn.svg'
 social = '/images/posts/tests-that-never-ran-drawn-social.png'

@@ -10,6 +10,9 @@ topics = ["Tech", "AI and Agents"]
 stop = "check"
 post_kind = "story"
 cover_object = "padlock"
+stop_track = "testing-the-guards"
+stop_order = 2
+story_type = "pattern"
 [cover]
 image = "/images/posts/prove-hook-before-floor-drawn.svg"
 social = "/images/posts/prove-hook-before-floor-drawn-social.png"

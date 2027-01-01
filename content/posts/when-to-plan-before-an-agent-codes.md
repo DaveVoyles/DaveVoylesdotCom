@@ -9,6 +9,9 @@ tags = ["AI agents", "Pattern", "How-to"]
 stop = "brief"
 post_kind = "story"
 cover_object = "blueprint"
+stop_track = "scoping"
+stop_order = 1
+story_type = "pattern"
 [cover]
 image = "/images/posts/when-to-plan-before-an-agent-codes-drawn.svg"
 social = "/images/posts/when-to-plan-before-an-agent-codes-drawn-social.png"

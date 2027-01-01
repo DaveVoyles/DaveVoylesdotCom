@@ -11,6 +11,8 @@ topics = ['Tech']
 stop = "run"
 post_kind = "guide"
 cover_object = "lantern"
+stop_track = "where-it-runs"
+stop_order = 0
 video = "HaXbxcuS1jI"
 [cover]
 image = "/images/posts/let-it-run-drawn.svg"

@@ -1,8 +1,10 @@
 {{- /*
-  After post body: a post that belonged to the nine-part series links to its
-  stop on the Stories page, then Related Posts (plan 0002 / D4). Relatedness
-  uses curated `topics` (plan 0002 / D1-D3), kept to the post's side of 2026.
+  After post body: on earlier work (pre-2026) keep the legacy series link and
+  curated `topics` Related Posts (plan 0002 / D1-D4). Agent posts (2026+) use
+  stop-scoped navigation instead (D5: here-strip, stop-end, guide sub-stories,
+  and stop-scoped prev/next in post_nav_links.html).
 */ -}}
+{{- if not (and (eq .Type "posts") (ge .Date (time.AsTime "2026-01-01"))) }}
 {{- if .Params.series }}
 {{- with where hugo.Data.stops "id" .Params.stop }}
 {{- range . }}
@@ -20,4 +22,5 @@
     {{- end }}
   </ul>
 </aside>
+{{- end }}
 {{- end }}

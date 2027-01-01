@@ -1,5 +1,5 @@
 # davevoyles.com — common agent/human tasks
-.PHONY: submodules preview build check check-voice test perf list-future list-tags help series-schedule video-draft video-render video-upload video-embed video video-publish
+.PHONY: submodules preview build check check-voice test perf list-future list-tags list-stops help series-schedule video-draft video-render video-upload video-embed video video-publish
 
 help:
 	@echo "make submodules      - init PaperMod theme"
@@ -13,6 +13,7 @@ help:
 	@echo "make perf            - phone speed gate, needs a global Playwright (docs/scenes.md); not run by CI"
 	@echo "make list-future     - posts waiting on publish date"
 	@echo "make list-tags       - unique tags in content/posts"
+	@echo "make list-stops      - 8-stop Field Guide coverage, tracks, order, and guide links"
 	@echo "make video           - preview: draft -> render, stops there (POST=<slug>)"
 	@echo "make video-publish   - after you've watched the render: upload -> embed (POST=<slug> MP4=<path>)"
 	@echo "make video-draft     - draft video narrative from source post"
@@ -70,6 +71,9 @@ list-future: submodules
 
 list-tags:
 	./scripts/list-tags.sh
+
+list-stops:
+	python3 scripts/stop-map.py
 
 video-draft:
 	@if [ -z "$(POST)" ]; then echo "error: POST=<slug> required" >&2; exit 1; fi

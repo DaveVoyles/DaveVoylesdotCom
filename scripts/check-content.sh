@@ -175,8 +175,12 @@ python3 scripts/sync-series-schedule.py --check
 # --- every agent post records a stop, a kind and a cover object, and uses its drawn cover ---
 # The cover half needs the site's static files, so a run on fixture posts skips it.
 covers=()
-[[ "$POSTS_DIR" == content/posts ]] && covers=(static)
-python3 scripts/check-stop-fields.py "$POSTS_DIR" ${covers[@]+"${covers[@]}"} || err "stop-field gate failed (see docs/authoring-guide.md)"
+stop_opts=()
+if [[ "$POSTS_DIR" == content/posts ]]; then
+  covers=(static)
+  stop_opts=(--stops data/stops.yaml --tokens assets/css/extended/00-tokens.css)
+fi
+python3 scripts/check-stop-fields.py "$POSTS_DIR" ${covers[@]+"${covers[@]}"} ${stop_opts[@]+"${stop_opts[@]}"} || err "stop-field gate failed (see docs/authoring-guide.md)"
 
 # --- the guide's map is not switched on while a stop lacks a published guide ---
 # A run on fixture posts reads no config: only the environment can switch it on.

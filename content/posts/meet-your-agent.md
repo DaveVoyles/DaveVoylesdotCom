@@ -11,6 +11,8 @@ topics = ['Tech']
 stop = "meet"
 post_kind = "guide"
 cover_object = "signpost"
+stop_track = "first-steps"
+stop_order = 0
 video = "MN_9btvHNzI"
 [cover]
 image = "/images/posts/meet-your-agent-drawn.svg"

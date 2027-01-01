@@ -10,6 +10,9 @@ topics = ['Tech', 'AI and Agents']
 stop = "check"
 post_kind = "story"
 cover_object = "wristband"
+stop_track = "reviewers-and-bots"
+stop_order = 1
+story_type = "field-note"
 [cover]
 image = "/images/posts/advisory-pr-triage-drawn.svg"
 social = "/images/posts/advisory-pr-triage-drawn-social.png"

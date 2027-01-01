@@ -12,6 +12,8 @@ series_weight = 1
 stop = "check"
 post_kind = "guide"
 cover_object = "gate"
+stop_track = "proof-and-claims"
+stop_order = 0
 layout = "guide"
 video = "cDB_W8win7Y"
 [cover]

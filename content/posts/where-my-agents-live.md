@@ -13,6 +13,9 @@ aliases = ["/posts/docker-homelab-agent-ops/"]
 stop = "run"
 post_kind = "story"
 cover_object = "house"
+stop_track = "where-it-runs"
+stop_order = 1
+story_type = "deep-dive"
 [cover]
 image = "/images/posts/where-my-agents-live-drawn.svg"
 social = "/images/posts/where-my-agents-live-drawn-social.png"

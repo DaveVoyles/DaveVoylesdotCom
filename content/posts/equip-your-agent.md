@@ -13,6 +13,8 @@ topics = ['Tech']
 stop = "equip"
 post_kind = "guide"
 cover_object = "toolbox"
+stop_track = "safe-starts"
+stop_order = 0
 video = "t-jXzFHi6eQ"
 [cover]
 image = "/images/posts/equip-your-agent-drawn.svg"

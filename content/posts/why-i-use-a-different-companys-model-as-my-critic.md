@@ -9,6 +9,9 @@ tags = ["AI agents", "agent tooling", "code review", "Pattern"]
 stop = "delegate"
 post_kind = "story"
 cover_object = "two-lenses"
+stop_track = "splitting-work"
+stop_order = 2
+story_type = "pattern"
 [cover]
 image = "/images/posts/why-i-use-a-different-companys-model-as-my-critic-drawn.svg"
 social = "/images/posts/why-i-use-a-different-companys-model-as-my-critic-drawn-social.png"

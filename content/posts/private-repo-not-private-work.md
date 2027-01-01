@@ -10,6 +10,9 @@ topics = ['Tech', 'AI and Agents']
 stop = "control"
 post_kind = "story"
 cover_object = "folder"
+stop_track = "privacy-and-keys"
+stop_order = 1
+story_type = "field-note"
 [cover]
 image = '/images/posts/private-repo-not-private-work-drawn.svg'
 social = '/images/posts/private-repo-not-private-work-drawn-social.png'

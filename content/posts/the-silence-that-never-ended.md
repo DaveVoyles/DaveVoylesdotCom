@@ -10,6 +10,9 @@ topics = ['Tech', 'AI and Agents']
 stop = "run"
 post_kind = "story"
 cover_object = "hourglass"
+stop_track = "stalls-and-cleanup"
+stop_order = 1
+story_type = "field-note"
 [cover]
 image = '/images/posts/the-silence-that-never-ended-drawn.svg'
 social = '/images/posts/the-silence-that-never-ended-drawn-social.png'

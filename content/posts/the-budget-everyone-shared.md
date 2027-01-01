@@ -10,6 +10,9 @@ topics = ['Tech', 'AI and Agents']
 stop = "control"
 post_kind = "story"
 cover_object = "credit-card"
+stop_track = "budgets-and-caps"
+stop_order = 2
+story_type = "field-note"
 [cover]
 image = '/images/posts/the-budget-everyone-shared-drawn.svg'
 social = '/images/posts/the-budget-everyone-shared-drawn-social.png'

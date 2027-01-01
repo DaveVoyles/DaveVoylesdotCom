@@ -1,0 +1,100 @@
+{{- /*
+  Grouped sub-stories renderer shared by /stops/<id>/, /stories/, and guide
+  footers (D3, D5, D10). Context: dict "here" (result of stop-posts.html) and
+  "variant" ("stop" | "stories" | "guide"). Empty tracks are omitted by
+  stop-posts.html so no orphan heading is ever emitted.
+*/ -}}
+{{- $here := .here -}}
+{{- $variant := .variant | default "stop" -}}
+
+{{- range $here.tracks }}
+<div class="stop-track" id="track-{{ .id }}">
+  <div class="stop-track-head">
+    <h3 class="stop-track-title">{{ .title }}</h3>
+    {{- with .blurb }}
+    <p class="stop-track-blurb">{{ . }}</p>
+    {{- end }}
+  </div>
+  {{- if eq $variant "stories" }}
+  <ul class="stories-grid">
+    {{- range .stories }}
+    <li class="story-card">
+      {{- partial "home-thumb.html" (dict "page" . "eager" false) }}
+      <div class="story-card-body">
+        <div class="story-card-meta">
+          <time class="story-card-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+          {{- with .Params.story_type }}<span class="story-type">{{ replace . "-" " " }}</span>{{ end }}
+        </div>
+        <a class="story-card-link" href="{{ .RelPermalink }}"><span class="post-kind">Story</span> <span>{{ .Title }}</span></a>
+        {{- if (ne (.Param "hideSummary") true) }}
+        <p class="story-card-sum">{{ .Summary | plainify | htmlUnescape | truncate 130 }}</p>
+        {{- end }}
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <ul class="stop-track-list">
+    {{- range .stories }}
+    <li class="stop-story-card">
+      {{- partial "home-thumb.html" (dict "page" . "eager" false) }}
+      <div class="stop-story-body">
+        <div class="stop-story-meta">
+          <span class="map-kind">Story</span>
+          {{- with .Params.story_type }}<span class="story-type">{{ replace . "-" " " }}</span>{{ end }}
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+        </div>
+        <a class="stop-story-link" href="{{ .RelPermalink }}"><span>{{ .Title }}</span></a>
+        {{- if (ne (.Param "hideSummary") true) }}
+        <p class="stop-story-sum">{{ .Summary | plainify | htmlUnescape | truncate 150 }}</p>
+        {{- end }}
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</div>
+{{- end }}
+
+{{- with $here.ungrouped }}
+<div class="stop-track stop-track--ungrouped">
+  {{- if eq $variant "stories" }}
+  <ul class="stories-grid">
+    {{- range . }}
+    <li class="story-card">
+      {{- partial "home-thumb.html" (dict "page" . "eager" false) }}
+      <div class="story-card-body">
+        <div class="story-card-meta">
+          <time class="story-card-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+          {{- with .Params.story_type }}<span class="story-type">{{ replace . "-" " " }}</span>{{ end }}
+        </div>
+        <a class="story-card-link" href="{{ .RelPermalink }}"><span class="post-kind">Story</span> <span>{{ .Title }}</span></a>
+        {{- if (ne (.Param "hideSummary") true) }}
+        <p class="story-card-sum">{{ .Summary | plainify | htmlUnescape | truncate 130 }}</p>
+        {{- end }}
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <ul class="stop-track-list">
+    {{- range . }}
+    <li class="stop-story-card">
+      {{- partial "home-thumb.html" (dict "page" . "eager" false) }}
+      <div class="stop-story-body">
+        <div class="stop-story-meta">
+          <span class="map-kind">Story</span>
+          {{- with .Params.story_type }}<span class="story-type">{{ replace . "-" " " }}</span>{{ end }}
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+        </div>
+        <a class="stop-story-link" href="{{ .RelPermalink }}"><span>{{ .Title }}</span></a>
+        {{- if (ne (.Param "hideSummary") true) }}
+        <p class="stop-story-sum">{{ .Summary | plainify | htmlUnescape | truncate 150 }}</p>
+        {{- end }}
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</div>
+{{- end }}

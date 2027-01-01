@@ -11,6 +11,8 @@ cover:
 stop: "meet"
 post_kind: "story"
 cover_object: "welcome-mat"
+story_type: "field-note"
+stop_hidden: true
 ---
 
 It has been a long stretch since the last real post here: heads-down years at Xbox and Microsoft will do that to a blog.
