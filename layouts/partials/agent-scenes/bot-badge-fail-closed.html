@@ -1,0 +1,81 @@
+{{- $steps := slice "01 Empty token" "02 Ambient leak" "03 Vault trap" "04 Fail-closed" -}}
+<p class="sr-only">A three-stage identity pipeline tracks mint_bot_token() through two latch gates before a GitHub pull request action runs. When the token is empty, old logic lets the ambient Dave login merge a PR on November 29, and personal vault priority creates two identical review blocks on November 30. Adding two fail-closed checks exits with code 1 on empty or wrong identities and lets only the verified bot badge print link, ID, and commit.</p>
+<div class="w1c-badge">
+  <div class="w1c-stage-nav" role="group" aria-label="Jump to identity gate step">
+    {{- range $i, $label := $steps }}
+    <button type="button" class="w1c-tab" data-jump="{{ $i }}" data-stage-jump="{{ $i }}">{{ $label }}</button>
+    {{- end }}
+  </div>
+
+  <div class="w1c-pipe">
+    <section class="w1c-col w1c-minter" data-pt="minter">
+      <div class="w1c-col-kicker">1. Token Minter</div>
+      <div class="w1c-mint-box">
+        <code>mint_bot_token()</code>
+        <span class="w1c-mint-out" data-w1c="mintOut">ghs_bot_verified</span>
+      </div>
+
+      <div class="w1c-id-card w1c-id-bot" data-pt="botbadge">
+        <span class="w1c-id-dot" aria-hidden="true"></span>
+        <div>
+          <b>BOT BADGE</b>
+          <span>Expected GitHub identity</span>
+        </div>
+      </div>
+
+      <div class="w1c-id-card w1c-id-dave" data-pt="davebadge">
+        <span class="w1c-id-dot" aria-hidden="true"></span>
+        <div>
+          <b>DAVE'S LOGIN</b>
+          <span>Ambient shell / vault priority</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="w1c-col w1c-gate-col" data-pt="gate">
+      <div class="w1c-col-kicker">2. Identity Gate</div>
+      <div class="w1c-latch" data-pt="latch1">
+        <span class="w1c-latch-lamp" aria-hidden="true"></span>
+        <div>
+          <b>1. Token non-empty?</b>
+          <span data-w1c="latch1State">CLOSED · exit 1</span>
+        </div>
+      </div>
+
+      <div class="w1c-latch" data-pt="latch2">
+        <span class="w1c-latch-lamp" aria-hidden="true"></span>
+        <div>
+          <b>2. gh api user == BOT?</b>
+          <span data-w1c="latch2State">CLOSED · exit 1</span>
+        </div>
+      </div>
+
+      <div class="w1c-guard-code">
+        <code>[ -n "$tok" ] || exit 1</code>
+        <code>who=$(gh api user --jq .login)</code>
+        <code>[ "$who" = "$BOT" ] || exit 1</code>
+        <code>run_pr_action "$tok"</code>
+      </div>
+    </section>
+
+    <section class="w1c-col w1c-action-col" data-pt="action">
+      <div class="w1c-col-kicker">3. GitHub PR Action</div>
+      <div class="w1c-receipt" data-pt="stamp">
+        <span class="w1c-receipt-tag" data-w1c="stampTag">VERIFIED</span>
+        <b data-w1c="stampTitle">BOT ✓ · link + ID + commit</b>
+        <span data-w1c="stampSub">Fail-closed check matched before write.</span>
+      </div>
+
+      <div class="w1c-incidents">
+        <div class="w1c-inc" data-w1c-inc="1">
+          <b>Nov 29</b>
+          <span>Merged as Dave (Nov 29)</span>
+        </div>
+        <div class="w1c-inc" data-w1c-inc="2">
+          <b>Nov 30</b>
+          <span>2x identical blocks (Nov 30)</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

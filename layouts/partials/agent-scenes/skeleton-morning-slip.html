@@ -1,0 +1,62 @@
+{{- $steps := slice "Normal night" "Clock cap" "Wrapper receipt" "Dec 30 skeleton" -}}
+{{- $headings := slice
+  "Where things are"
+  "What was built"
+  "What was backed out"
+  "What was verified"
+  "What wasn't looked at"
+  "Decisions made for Dave"
+  "Ideas not built"
+-}}
+<p class="sr-only">A printed morning delivery slip compares a normal 7-out-of-7 night report with December 30, when the run hit the 10,800-second cap at 10,812 seconds and exited Phase C with code 124. The outer wrapper receipt records verified facts: wall 10,812s (cap 10,800), turns 240 (cap 360), charged 1,932,431 (cache_read 33,125,460 separate), 3 merged and 2 open, and a CLI list-price estimate of 19.25 dollars (not billed). All seven canonical report headings carry the stamp NOT WRITTEN BY THE RUN, and an invented summary pill is crossed out and refused.</p>
+<div class="w1c-slip-wrap">
+  <div class="w1c-stage-nav" role="group" aria-label="Jump to morning slip state">
+    {{- range $i, $label := $steps }}
+    <button type="button" class="w1c-tab" data-jump="{{ $i }}" data-stage-jump="{{ $i }}">{{ $label }}</button>
+    {{- end }}
+  </div>
+
+  <article class="w1c-slip">
+    <div class="w1c-perf" aria-hidden="true"></div>
+    <header class="w1c-slip-head">
+      <div>
+        <span class="w1c-slip-kicker">MORNING DELIVERY SLIP · DEC 30</span>
+        <b>Overnight Run Report</b>
+      </div>
+      <span class="w1c-slip-status" data-w1c="slipState">7x NOT WRITTEN</span>
+    </header>
+
+    <section class="w1c-wrapper-box" data-pt="wrapper">
+      <div class="w1c-wrapper-title">
+        <span>Wrapper Receipt</span>
+        <em>Outer verified facts</em>
+      </div>
+      <dl class="w1c-kv">
+        <div data-pt="fact0"><dt>wall</dt><dd>10,812s (cap 10,800)</dd></div>
+        <div data-pt="fact1"><dt>turns</dt><dd>240 (cap 360)</dd></div>
+        <div data-pt="fact2"><dt>charged</dt><dd>1,932,431 (cache_read 33,125,460 sep.)</dd></div>
+        <div data-pt="fact3"><dt>prs</dt><dd>merged: 3 · open: 2</dd></div>
+        <div data-pt="fact4"><dt>cost est.</dt><dd>$19.25 (CLI list-price, not billed)</dd></div>
+      </dl>
+    </section>
+
+    <div class="w1c-rows">
+      {{- range $i, $h := $headings }}
+      <div class="w1c-row" data-pt="row{{ $i }}">
+        <span class="w1c-row-idx">{{ add $i 1 }}.</span>
+        <span class="w1c-row-title">{{ $h }}</span>
+        <span class="w1c-row-body" aria-hidden="true"><i></i><i></i></span>
+        <span class="w1c-row-stamp">NOT WRITTEN BY THE RUN</span>
+      </div>
+      {{- end }}
+    </div>
+
+    <footer class="w1c-slip-foot">
+      <span class="w1c-phase-tag" data-w1c="phaseTag">Phase C: exit 124</span>
+      <span class="w1c-ghost" data-pt="ghost">
+        <span>Invented summary</span>
+        <em>Refused</em>
+      </span>
+    </footer>
+  </article>
+</div>

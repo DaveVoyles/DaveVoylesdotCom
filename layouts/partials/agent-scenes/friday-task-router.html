@@ -1,0 +1,49 @@
+{{- $tasks := slice
+  (dict "title" "Polish launch memo" "tag" "Text only" "dock" "0")
+  (dict "title" "12 PDFs to deck" "tag" "1 folder" "dock" "1")
+  (dict "title" "Weekly web brief" "tag" "Schedule" "dock" "2")
+  (dict "title" "Notes + local rules" "tag" "Rules + memory" "dock" "3")
+  (dict "title" "Edit code + PR" "tag" "Git + diff" "dock" "3")
+-}}
+{{- $docks := slice
+  (dict "name" "Chat" "sub" "Uploads only" "tone" "stop1")
+  (dict "name" "Cowork (local)" "sub" "1 mounted folder" "tone" "stop2")
+  (dict "name" "Cowork (cloud)" "sub" "Remote schedule" "tone" "stop2")
+  (dict "name" "Claude Code" "sub" "Local files + git" "tone" "risk")
+-}}
+<p class="sr-only">Five common Friday tasks route to the smallest room that can finish them. Polishing a launch memo goes to Chat. Turning 12 PDFs into a deck goes to Cowork (local). A weekly web brief goes to Cowork (cloud). Notes with local rules and editing code with a pull request go to Claude Code. Three of the five tasks never need Claude Code.</p>
+<div class="w1a-router">
+  <div class="w1a-router-col w1a-router-tasks">
+    <div class="w1a-col-label">Friday task (pick one)</div>
+    {{- range $i, $t := $tasks }}
+    <button type="button" class="w1a-task" data-pt="task{{ $i }}" data-jump="{{ $i }}" data-stage-jump="{{ $i }}" data-target-dock="{{ $t.dock }}">
+      <span class="w1a-task-idx" aria-hidden="true">{{ add $i 1 }}</span>
+      <span class="w1a-task-copy">
+        <strong>{{ $t.title }}</strong>
+        <span class="w1a-task-tag">{{ $t.tag }}</span>
+      </span>
+      <span class="w1a-task-port" aria-hidden="true"></span>
+    </button>
+    {{- end }}
+  </div>
+
+  <div class="w1a-router-col w1a-router-docks">
+    <div class="w1a-col-label">Room dock (smallest fit)</div>
+    {{- range $j, $d := $docks }}
+    <div class="w1a-dock w1a-dock-{{ $j }} w1a-dock-{{ $d.tone }}" data-pt="dock{{ $j }}" data-dock-idx="{{ $j }}">
+      <span class="w1a-dock-port" aria-hidden="true"></span>
+      <span class="w1a-dock-copy">
+        <strong>{{ $d.name }}</strong>
+        <span class="w1a-dock-sub">{{ $d.sub }}</span>
+      </span>
+      <span class="w1a-not-needed">Not needed</span>
+    </div>
+    {{- end }}
+  </div>
+
+  <div class="w1a-verdict" aria-live="polite">
+    <span class="w1a-verdict-k">Smallest room:</span>
+    <strong class="w1a-verdict-room" data-w1a="verdict-room">Claude Code</strong>
+    <span class="w1a-verdict-why" data-w1a="verdict-why">Built for diffs and version control.</span>
+  </div>
+</div>

@@ -12,7 +12,7 @@ stop = "meet"
 post_kind = "story"
 cover_object = "front-door"
 stop_track = "first-steps"
-stop_order = 1
+stop_order = 2
 story_type = "on-ramp"
 [cover]
 image = "/images/posts/trying-a-new-ai-assistant-beside-my-old-one-drawn.svg"

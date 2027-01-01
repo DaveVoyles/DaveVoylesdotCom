@@ -11,7 +11,7 @@ stop = "check"
 post_kind = "story"
 cover_object = "window"
 stop_track = "proof-and-claims"
-stop_order = 1
+stop_order = 2
 story_type = "pattern"
 [cover]
 image = '/images/posts/if-i-cant-watch-it-it-didnt-run-drawn.svg'

@@ -1,0 +1,85 @@
+{{- $steps := slice "01 Sticky note" "02 Bypass lane" "03 Canary 3/3" "04 Glass room" -}}
+{{- $leds := slice "Transcript block" "Block log" "No leak" -}}
+<p class="sr-only">A prompt sticky note saying DENY: read .env stops a direct request, yet an alternate helper path still reaches the credentials file outside. A canary probe triggers all three hook checks: transcript block, block log, and no leak. Dropping a sealed glass room around the agent desk leaves only the chosen folder open and blocks both the direct and alternate paths.</p>
+<div class="w1c-room">
+  <div class="w1c-stage-nav" role="group" aria-label="Jump to containment layer">
+    {{- range $i, $label := $steps }}
+    <button type="button" class="w1c-tab" data-jump="{{ $i }}" data-stage-jump="{{ $i }}">{{ $label }}</button>
+    {{- end }}
+  </div>
+
+  <div class="w1c-room-grid">
+    <div class="w1c-enclosure" data-pt="wall">
+      <div class="w1c-wall-tag">Sealed glass room</div>
+      <div class="w1c-mount" data-pt="mount">
+        <span class="w1c-mount-slot" aria-hidden="true"></span>
+        <span>Chosen folder</span>
+        <em>1 mount open</em>
+      </div>
+
+      <div class="w1c-room-core">
+        <div class="w1c-desk" data-pt="desk">
+          <div class="w1c-desk-head">
+            <svg class="w1c-icon" viewBox="0 0 40 40" aria-hidden="true">
+              <rect class="w1c-svg-shell" x="6" y="8" width="28" height="20" rx="7" />
+              <rect class="w1c-svg-visor" x="10" y="13" width="20" height="10" rx="4" />
+              <circle class="w1c-svg-eye" cx="16" cy="18" r="2" />
+              <circle class="w1c-svg-eye" cx="24" cy="18" r="2" />
+              <path class="w1c-svg-line" d="M12 33h16M20 28v5" />
+            </svg>
+            <div>
+              <b>Agent desk</b>
+              <span>Workspace tool call</span>
+            </div>
+          </div>
+          <code class="w1c-cmd">read .env</code>
+        </div>
+
+        <div class="w1c-note" data-pt="note">
+          <span class="w1c-tape" aria-hidden="true"></span>
+          <b>DENY: read .env</b>
+          <span>Sticky note rule</span>
+          <em class="w1c-note-state" data-w1c="noteState">Direct call stopped</em>
+        </div>
+      </div>
+
+      <div class="w1c-bypass" data-pt="bypass">
+        <span class="w1c-bypass-kicker">Open lane around note</span>
+        <b>Helper / alt path</b>
+        <span class="w1c-chips"><code>python -c</code><code>cp</code><code>grep</code></span>
+      </div>
+    </div>
+
+    <div class="w1c-outside">
+      <div class="w1c-creds" data-pt="creds">
+        <div class="w1c-creds-head">
+          <span class="w1c-lock-dot" aria-hidden="true"></span>
+          <b>Credentials</b>
+        </div>
+        <span class="w1c-creds-sub">Outside workspace</span>
+        <div class="w1c-cred-list">
+          <span class="w1c-cred-item"><code>.env</code><em>secret</em></span>
+          <span class="w1c-cred-item"><code>~/.ssh</code><em>keys</em></span>
+          <span class="w1c-cred-item"><code>vault</code><em>tokens</em></span>
+        </div>
+      </div>
+
+      <div class="w1c-canary" data-pt="canary">
+        <div class="w1c-canary-head">
+          <b>Canary .env</b>
+          <span class="w1c-score" data-w1c="canaryScore">3/3</span>
+        </div>
+        <div class="w1c-leds">
+          {{- range $i, $led := $leds }}
+          <div class="w1c-led-row" data-pt="led{{ $i }}">
+            <span class="w1c-led" aria-hidden="true"></span>
+            <span>{{ $led }}</span>
+            <em>pass</em>
+          </div>
+          {{- end }}
+        </div>
+        <div class="w1c-floor-badge">HOOK FLOOR LIVE · NOT CONTAINMENT</div>
+      </div>
+    </div>
+  </div>
+</div>

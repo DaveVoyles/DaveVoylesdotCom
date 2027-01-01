@@ -11,7 +11,7 @@ stop = "run"
 post_kind = "story"
 cover_object = "envelope"
 stop_track = "alerts-and-sensors"
-stop_order = 1
+stop_order = 2
 story_type = "pattern"
 [cover]
 image = '/images/posts/old-is-not-done-drawn.svg'

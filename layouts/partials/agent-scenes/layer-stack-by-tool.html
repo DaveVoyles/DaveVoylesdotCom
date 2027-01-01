@@ -1,0 +1,88 @@
+<p class="sr-only">Different coding tools read instruction files in different ways. Codex chains Global, Repo root AGENTS.md, and the nested folder card so the closest card wins. Claude Code reads Global and pulls AGENTS.md through a CLAUDE.md import line, leaving linked docs on demand. Zed loads only Global and the repo root, skipping the nested folder card. Stacking too many layers approaches the 32 KiB cap.</p>
+<div class="w1a-layers">
+  <div class="w1a-tool-tabs">
+    <button type="button" class="w1a-step-pill" data-jump="0" data-stage-jump="0">Codex</button>
+    <button type="button" class="w1a-step-pill" data-jump="1" data-stage-jump="1">Claude Code</button>
+    <button type="button" class="w1a-step-pill" data-jump="2" data-stage-jump="2">Zed</button>
+    <button type="button" class="w1a-step-pill" data-jump="3" data-stage-jump="3">32 KiB cap</button>
+  </div>
+
+  <div class="w1a-layer-grid">
+    <div class="w1a-cards-col">
+      <div class="w1a-col-label">Instruction cards on disk</div>
+
+      <div class="w1a-lcard w1a-lcard-0" data-pt="card0">
+        <span class="w1a-lcard-num" aria-hidden="true">1</span>
+        <span class="w1a-lcard-copy">
+          <strong>Global card</strong>
+          <span>Standing preferences</span>
+        </span>
+        <span class="w1a-lcard-port" aria-hidden="true"></span>
+      </div>
+
+      <div class="w1a-lcard w1a-lcard-1" data-pt="card1">
+        <span class="w1a-lcard-num" aria-hidden="true">2</span>
+        <span class="w1a-lcard-copy">
+          <strong>Repo root AGENTS.md</strong>
+          <span>Project commands</span>
+          <span class="w1a-import-badge">CLAUDE.md: @AGENTS.md</span>
+        </span>
+        <span class="w1a-lcard-port" aria-hidden="true"></span>
+      </div>
+
+      <div class="w1a-lcard w1a-lcard-2" data-pt="card2">
+        <span class="w1a-lcard-num" aria-hidden="true">3</span>
+        <span class="w1a-lcard-copy">
+          <strong>Nested folder card</strong>
+          <span>Closest folder rules</span>
+        </span>
+        <span class="w1a-skip-stamp">SKIPPED</span>
+        <span class="w1a-lcard-port" aria-hidden="true"></span>
+      </div>
+
+      <div class="w1a-lazy-row">
+        <span class="w1a-lazy-label">Lazy pointers</span>
+        <span class="w1a-lazy-chip" data-pt="lazy0">docs/database.md</span>
+        <span class="w1a-lazy-chip" data-pt="lazy1">docs/deploy.md</span>
+      </div>
+    </div>
+
+    <div class="w1a-tray" data-pt="tray">
+      <div class="w1a-tray-head">
+        <span>Loaded Session Context</span>
+        <span class="w1a-mode-pill" data-w1a="mode-pill">Capacity check</span>
+      </div>
+
+      <div class="w1a-tray-slots">
+        <div class="w1a-tslot w1a-tslot-0" data-pt="tslot0">
+          <span>1. Global card</span>
+          <span class="w1a-tslot-state" data-w1a="s0">Loaded</span>
+        </div>
+        <div class="w1a-tslot w1a-tslot-1" data-pt="tslot1">
+          <span>2. Repo root AGENTS.md</span>
+          <span class="w1a-tslot-state" data-w1a="s1">Loaded</span>
+        </div>
+        <div class="w1a-tslot w1a-tslot-2" data-pt="tslot2">
+          <span>3. Nested folder card</span>
+          <span class="w1a-tslot-state" data-w1a="s2">Closest wins</span>
+        </div>
+      </div>
+
+      <div class="w1a-cap-box" data-pt="meter">
+        <div class="w1a-cap-meta">
+          <span>Context budget</span>
+          <strong data-w1a="cap-label">Slim links stay safe</strong>
+        </div>
+        <div class="w1a-cap-track" aria-hidden="true">
+          <span class="w1a-cap-fill w1a-cap-bloat"></span>
+          <span class="w1a-cap-fill w1a-cap-slim"></span>
+        </div>
+        <div class="w1a-cap-ticks" aria-hidden="true">
+          <span>0</span>
+          <span>Slim linked stack</span>
+          <span>32 KiB cap</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

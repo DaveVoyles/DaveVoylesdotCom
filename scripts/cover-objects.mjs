@@ -434,4 +434,34 @@ export const OBJECTS = {
 <path d="M150 66c6 12 6 36 0 48M170 66c-6 12-6 36 0 48"/>
 <path class="tick" d="M184 90l9 9 18-19"/>
 <path d="M76 90H58M244 90h18" stroke-width="6"/>`,
+
+  "stacked-pages": `
+<rect class="s" x="116" y="26" width="122" height="98" rx="8"/>
+<rect class="a" x="98" y="42" width="122" height="98" rx="8"/>
+<rect class="w" x="80" y="58" width="122" height="98" rx="8"/>
+<path class="a" d="M80 76h122"/>
+<path d="M98 98h86M98 116h68M98 134h50"/>`,
+
+  "receipt-slip": `
+<path class="w" d="M98 24h124v130l-15-9-16 9-15-9-16 9-16-9-15 9-16-9-15 9z"/>
+<circle class="a" cx="160" cy="62" r="22"/>
+<path class="l" d="M150 62l7 7 14-15" stroke-width="5"/>
+<path d="M122 102h76M122 118h62M122 134h46"/>`,
+
+  "glass-box": `
+<path class="w" d="M104 34h112l24 22v96H80V56z"/>
+<path class="a" d="M80 56h112v96H80z" fill-opacity=".28"/>
+<path d="M104 34l-24 22M216 34l-24 22M192 56v96M240 56h-48"/>
+<rect class="s" x="114" y="84" width="46" height="44" rx="7"/>
+<circle class="w" cx="137" cy="106" r="10"/>
+<path class="l" d="M92 70h16M92 84h8"/>`,
+
+  "three-doors": `
+<path d="M64 152h192" stroke-width="5"/>
+<path class="w" d="M74 152V78a22 22 0 0 1 44 0v74z"/>
+<circle class="s" cx="107" cy="112" r="3.5"/>
+<path class="a" d="M136 152V56a24 24 0 0 1 48 0v96z"/>
+<circle class="w" cx="173" cy="104" r="4"/>
+<path class="s" d="M202 152V38a22 22 0 0 1 44 0v114z"/>
+<circle class="w" cx="235" cy="96" r="3.5"/>`,
 };
