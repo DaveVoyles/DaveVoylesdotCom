@@ -1,6 +1,6 @@
 +++
-date = "2027-01-15T08:00:00-05:00"
-draft = true
+date = "2027-01-01T14:00:00-05:00"
+draft = false
 title = "Inside a real morning report"
 author = "Dave Voyles"
 description = "Before an agent gets an overnight shift, it earns one clean week on a small job. Here is what a real morning report looks like across three real nights: a seven-minute stop, thirteen straight clean runs, and a clock-killed report that refused to guess."

@@ -1,6 +1,6 @@
 +++
-date = "2027-01-05T08:00:00-05:00"
-draft = true
+date = "2027-01-01T09:00:00-05:00"
+draft = false
 title = "Chat, Cowork, or Claude Code: pick the right desk on day one"
 author = "Dave Voyles"
 description = "Most non-engineers open Claude Code too early and hand an unsandboxed tool access to their whole folder tree. Compare Chat, Cowork, and Claude Code by how much room each gets, where the real walls sit, and which jobs fit inside the smallest door."

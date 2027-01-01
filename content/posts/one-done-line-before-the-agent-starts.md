@@ -1,6 +1,6 @@
 +++
-date = "2027-01-11T08:00:00-05:00"
-draft = true
+date = "2027-01-01T12:00:00-05:00"
+draft = false
 title = "One done line before the agent starts"
 author = "Dave Voyles"
 description = "Agents stop early or wander past the finish line when a plan only describes good intentions. One true-or-false done line plus a check, eased in over fourteen days, gives you a real target. Green unit tests still miss what a reader sees, hears, or feels."

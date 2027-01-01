@@ -1,6 +1,6 @@
 +++
-date = "2027-01-09T08:00:00-05:00"
-draft = true
+date = "2027-01-01T11:00:00-05:00"
+draft = false
 title = "Give your agent a key without pasting it in chat"
 author = "Dave Voyles"
 description = "When a connector has no consent screen, pasting an API key into chat leaves it inside every transcript. A hidden terminal prompt, multi-line paste rejection, and names-only verification keep the secret out of the conversation while naming the gap this setup cannot close."

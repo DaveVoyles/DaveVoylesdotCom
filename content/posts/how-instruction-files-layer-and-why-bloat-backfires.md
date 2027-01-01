@@ -1,6 +1,6 @@
 +++
-date = "2027-01-07T08:00:00-05:00"
-draft = true
+date = "2027-01-01T10:00:00-05:00"
+draft = false
 title = "How agent instruction files stack, and why mine shrank to a quarter of its size"
 author = "Dave Voyles"
 description = "AI tools layer AGENTS.md and nested rules differently, and bloated files hide what matters. How global, project, and folder files stack across Codex, Claude Code, and Zed, paired with the December 15 trim that cut my shared rulebook from 26.8 KB to 6.2 KB."

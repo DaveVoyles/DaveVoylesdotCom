@@ -1,6 +1,6 @@
 +++
-date = "2027-01-13T08:00:00-05:00"
-draft = true
+date = "2027-01-01T13:00:00-05:00"
+draft = false
 title = "Permission rules are not sandboxes"
 author = "Dave Voyles"
 description = "Deny and ask rules match the words an assistant writes, not the walls around its desk. Here is why a fake secret file proved only a floor, how my own GitHub login answered for automated assistants twice, and the identity check that stopped it."
