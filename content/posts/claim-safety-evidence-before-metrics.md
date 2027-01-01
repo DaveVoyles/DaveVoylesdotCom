@@ -13,7 +13,7 @@ stop = "check"
 post_kind = "story"
 cover_object = "balance-scale"
 stop_track = "proof-and-claims"
-stop_order = 2
+stop_order = 3
 story_type = "pattern"
 [cover]
 image = "/images/posts/claim-safety-evidence-before-metrics-drawn.svg"

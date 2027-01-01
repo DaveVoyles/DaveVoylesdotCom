@@ -12,7 +12,7 @@ stop = "equip"
 post_kind = "story"
 cover_object = "coffee-cup"
 stop_track = "tool-safety"
-stop_order = 1
+stop_order = 2
 story_type = "field-note"
 [cover]
 image = '/images/posts/help-that-nearly-spent-money-drawn.svg'

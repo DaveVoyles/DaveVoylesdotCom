@@ -11,7 +11,7 @@ stop = "run"
 post_kind = "story"
 cover_object = "motion-sensor"
 stop_track = "alerts-and-sensors"
-stop_order = 2
+stop_order = 3
 story_type = "field-note"
 [cover]
 image = "/images/posts/the-watcher-that-read-zero-drawn.svg"
