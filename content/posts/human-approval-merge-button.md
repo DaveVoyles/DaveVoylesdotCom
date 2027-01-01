@@ -12,6 +12,9 @@ series_weight = 2
 stop = "control"
 post_kind = "story"
 cover_object = "push-button"
+stop_track = "approvals-and-rules"
+stop_order = 1
+story_type = "pattern"
 [cover]
 image = "/images/posts/human-approval-merge-button-drawn.svg"
 social = "/images/posts/human-approval-merge-button-drawn-social.png"

@@ -12,6 +12,9 @@ series_weight = 5
 stop = "check"
 post_kind = "story"
 cover_object = "balance-scale"
+stop_track = "proof-and-claims"
+stop_order = 2
+story_type = "pattern"
 [cover]
 image = "/images/posts/claim-safety-evidence-before-metrics-drawn.svg"
 social = "/images/posts/claim-safety-evidence-before-metrics-drawn-social.png"

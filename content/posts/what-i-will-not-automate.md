@@ -12,6 +12,8 @@ series_weight = 6
 stop = "control"
 post_kind = "guide"
 cover_object = "stop-sign"
+stop_track = "approvals-and-rules"
+stop_order = 0
 layout = "guide"
 video = "oQBX_HRrvpY"
 [cover]
@@ -127,8 +129,6 @@ If you only remember one walk through the picture on [About](/about/):
 
 The picture is the system. This post is the part the picture cannot do for you: agents move work; **gates and people** decide what never gets on the belt.
 {{< /deeper >}}
-
-Later posts get concrete: how an AI helper proves who it is, and a lock that refuses when a rule is broken.
 
 ## Keys, privacy, and cost
 

@@ -12,6 +12,9 @@ series_weight = 0
 stop = "delegate"
 post_kind = "story"
 cover_object = "conveyor-belt"
+stop_track = "blueprints"
+stop_order = 1
+story_type = "deep-dive"
 [cover]
 image = "/images/posts/agent-production-system-drawn.svg"
 social = "/images/posts/agent-production-system-drawn-social.png"
@@ -183,13 +186,6 @@ fleets](/posts/what-xbox-taught-me-about-ai-agents/).
 | [Resume Builder](https://github.com/DaveVoyles/resume-builder) | Evidence-backed job-search tooling with claim discipline |
 | [Philly Lax Viz](https://phillylaxstats.com/) | Production sports web app |
 | [CFB 26 Playbooks](https://davevoyles.github.io/College-Football-26-Playbooks-site) | WebGL coaching and playbook explorer |
-
-## The series
-
-Nine posts make up the series, this one included. Status is computed at build
-time from each post's `date`.
-
-{{< series-schedule >}}
 
 ## What I am watching next
 

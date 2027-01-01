@@ -10,6 +10,9 @@ topics = ['Tech']
 stop = "check"
 post_kind = "story"
 cover_object = "report-card"
+stop_track = "reviewers-and-bots"
+stop_order = 2
+story_type = "field-note"
 [cover]
 image = "/images/posts/tested-my-reviewer-drawn.svg"
 social = "/images/posts/tested-my-reviewer-drawn-social.png"

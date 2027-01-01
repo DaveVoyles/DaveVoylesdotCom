@@ -12,6 +12,9 @@ series_weight = 8
 stop = "control"
 post_kind = "story"
 cover_object = "rubber-stamp"
+stop_track = "approvals-and-rules"
+stop_order = 2
+story_type = "deep-dive"
 [cover]
 image = "/images/posts/landing-floor-without-a-github-app-drawn.svg"
 social = "/images/posts/landing-floor-without-a-github-app-drawn-social.png"

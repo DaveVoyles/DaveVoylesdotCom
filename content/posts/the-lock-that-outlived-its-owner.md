@@ -10,6 +10,9 @@ topics = ['Tech', 'AI and Agents']
 stop = "run"
 post_kind = "story"
 cover_object = "door-sign"
+stop_track = "stalls-and-cleanup"
+stop_order = 2
+story_type = "pattern"
 [cover]
 image = "/images/posts/the-lock-that-outlived-its-owner-drawn.svg"
 social = "/images/posts/the-lock-that-outlived-its-owner-drawn-social.png"

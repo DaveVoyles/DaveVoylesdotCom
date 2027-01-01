@@ -10,6 +10,9 @@ topics = ["Tech", "AI and Agents"]
 stop = "remember"
 post_kind = "story"
 cover_object = "binder"
+stop_track = "vault-hygiene"
+stop_order = 1
+story_type = "field-note"
 [cover]
 image = "/images/posts/i-cleaned-up-my-notes-and-the-count-fell-nearly-in-half-drawn.svg"
 social = "/images/posts/i-cleaned-up-my-notes-and-the-count-fell-nearly-in-half-drawn-social.png"

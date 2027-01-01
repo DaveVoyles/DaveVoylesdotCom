@@ -11,6 +11,9 @@ aliases = ['/posts/green-suites-that-hid-holes/']
 stop = "check"
 post_kind = "story"
 cover_object = "fire-alarm"
+stop_track = "false-greens"
+stop_order = 1
+story_type = "field-note"
 [cover]
 image = "/images/posts/green-checks-that-hid-holes-drawn.svg"
 social = "/images/posts/green-checks-that-hid-holes-drawn-social.png"

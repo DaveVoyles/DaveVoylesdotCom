@@ -13,6 +13,9 @@ series_weight = 4
 stop = "delegate"
 post_kind = "story"
 cover_object = "game-controller"
+stop_track = "blueprints"
+stop_order = 2
+story_type = "deep-dive"
 [cover]
 image = "/images/posts/what-xbox-taught-me-about-ai-agents-drawn.svg"
 social = "/images/posts/what-xbox-taught-me-about-ai-agents-drawn-social.png"

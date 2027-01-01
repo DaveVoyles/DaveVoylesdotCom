@@ -32,7 +32,7 @@
       {{- end }}
       {{- if $here.stories }}
       <details class="map-stories">
-        <summary>Stories from this stop</summary>
+        <summary>Stories from this stop ({{ len $here.stories }})</summary>
         <ul>
           {{- range $here.stories }}
           <li><a href="{{ .RelPermalink }}"><span class="map-kind">Story</span> <span>{{ .Title }}</span></a></li>

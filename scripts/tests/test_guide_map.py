@@ -118,7 +118,7 @@ class Pages(unittest.TestCase):
         self.assertIn("Eight stops. Start anywhere, or start at the beginning.", html)
         ol = html[html.index("<ol"):]
         self.assertEqual(re.findall(r'class="map-name" href="/stops/([a-z]+)/"', ol), list(STOPS))
-        self.assertIn("<summary>Stories from this stop</summary>", ol)
+        self.assertIn("<summary>Stories from this stop (1)</summary>", ol)
 
     def test_home_is_the_map(self):
         html = self.main(self.on, "")
@@ -371,6 +371,88 @@ class Gate(unittest.TestCase):
         self.assertIn("no published guide at stop meet", hole.stderr)
         off = self.check_content(None, posts[1:])
         self.assertEqual(off.returncode, 0, off.stdout + off.stderr)
+
+
+class SubStories(unittest.TestCase):
+    """Sub-tracks, stop_order, stop_hidden, guide footer list, and stop-scoped nav."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        site = Path(cls.tmp.name)
+        for name in ("layouts", "assets", "data", "themes/PaperMod"):
+            shutil.copytree(ROOT / name, site / name)
+        shutil.copytree(ROOT / "content/stops", site / "content/stops")
+        shutil.copy(ROOT / "hugo.toml", site)
+        posts = {
+            "posts/meet-guide.md": post(
+                "Meet Guide", "meet", "guide", date="2026-01-01",
+                extra='layout = "guide"\nstop_track = "first-steps"\nstop_order = 0\n',
+            ),
+            "posts/second-step.md": post(
+                "Second Step", "meet", "story", date="2026-02-01",
+                extra='stop_track = "first-steps"\nstop_order = 2\nstory_type = "pattern"\n',
+            ),
+            "posts/first-step.md": post(
+                "First Step", "meet", "story", date="2026-01-10",
+                extra='stop_track = "first-steps"\nstop_order = 1\nstory_type = "on-ramp"\n',
+            ),
+            "posts/hidden-note.md": post(
+                "Hidden Note", "meet", "story", date="2026-01-05",
+                extra='stop_hidden = true\nstory_type = "field-note"\n',
+            ),
+            "start-here.md": FIXTURE["start-here.md"],
+            "stories.md": '+++\ntitle = "Stories"\nlayout = "stories"\nurl = "/stories/"\n+++\n',
+        }
+        for name, text in posts.items():
+            path = site / "content" / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+        cls.out = build(site, site / "public", "true")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def read(self, address):
+        return (self.out / address / "index.html").read_text(encoding="utf-8")
+
+    def test_tracks_sort_by_stop_order_omit_empty_and_hide_hidden_story(self):
+        stop_html = self.read("stops/meet")
+        self.assertIn("First steps", stop_html)
+        self.assertNotIn("When week one breaks", stop_html)
+        self.assertNotIn("Hidden Note", stop_html)
+        self.assertLess(stop_html.index("First Step"), stop_html.index("Second Step"))
+        self.assertIn('<span class="story-type">on ramp</span>', stop_html)
+        stories_html = self.read("stories")
+        self.assertIn("8 stops &middot; 3 guides and stories", stories_html)
+        self.assertNotIn("Hidden Note", stories_html)
+        map_html = self.read("start-here")
+        self.assertIn("<summary>Stories from this stop (2)</summary>", map_html)
+
+    def test_hidden_post_stays_live_with_next_stop_link_and_no_stop_nav(self):
+        html = self.read("posts/hidden-note")
+        self.assertIn("Hidden Note", html)
+        self.assertIn("data-next-link", html)
+        self.assertNotIn('class="paginav"', html)
+
+    def test_guide_footer_lists_grouped_stories_below_read_marker(self):
+        html = self.read("posts/meet-guide")
+        self.assertLess(html.index('data-guide-end="1"'), html.index('id="guide-stop-stories"'))
+        self.assertIn("First Step", html)
+        self.assertIn("Second Step", html)
+        self.assertNotIn("Hidden Note", html)
+
+    def test_stop_scoped_prev_next_follows_curated_sequence(self):
+        first = self.read("posts/first-step")
+        self.assertIn("Earlier in Meet", first)
+        self.assertIn("Meet Guide", first)
+        self.assertIn("Next in Meet", first)
+        self.assertIn("Second Step", first)
+        second = self.read("posts/second-step")
+        self.assertIn("Earlier in Meet", second)
+        self.assertIn("First Step", second)
+        self.assertNotIn("Next in Meet", second)
 
 
 if __name__ == "__main__":

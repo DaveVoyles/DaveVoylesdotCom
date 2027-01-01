@@ -11,6 +11,9 @@ topics = ['Tech', 'AI and Agents']
 stop = "control"
 post_kind = "story"
 cover_object = "fuel-gauge"
+stop_track = "budgets-and-caps"
+stop_order = 1
+story_type = "field-note"
 [cover]
 image = "/images/posts/my-cheap-ai-plan-ran-out-in-one-night-drawn.svg"
 social = "/images/posts/my-cheap-ai-plan-ran-out-in-one-night-drawn-social.png"

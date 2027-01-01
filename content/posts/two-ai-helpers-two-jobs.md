@@ -11,6 +11,9 @@ aliases = ['/posts/two-brains-bender-maya/']
 stop = "delegate"
 post_kind = "story"
 cover_object = "pager"
+stop_track = "splitting-work"
+stop_order = 1
+story_type = "pattern"
 [cover]
 image = "/images/posts/two-ai-helpers-two-jobs-drawn.svg"
 social = "/images/posts/two-ai-helpers-two-jobs-drawn-social.png"

@@ -1,23 +1,31 @@
 {{- /*
-  Stories (plan 0009 D9, visual redesign): the posts dated 2026 or later,
-  grouped by stop with their drawn cover art as scannable picture cards, the
-  stop's guide leading each group. Scheduled posts appear on their date.
-  Stops: data/stops.yaml. Styles: assets/css/extended/72-stories-page.css.
+  Stories (plan 0009 D9, sub-tracks D3/D10): the visible posts dated 2026 or
+  later, grouped by stop and track with their drawn cover art as scannable
+  picture cards, the stop's guide leading each group. Scheduled posts appear
+  on their date. Stops: data/stops.yaml.
+  Styles: assets/css/extended/72-stories-page.css.
 */ -}}
 {{- define "main" }}
-{{- $posts := partial "agent-posts.html" . }}
 {{- $mapOn := partial "guide-map-on.html" . }}
+{{- $totalCount := 0 }}
+{{- $byStop := slice }}
+{{- range hugo.Data.stops }}
+  {{- $here := partial "stop-posts.html" .id }}
+  {{- $byStop = $byStop | append $here }}
+  {{- $totalCount = add $totalCount (add (len $here.guides) (len $here.stories)) }}
+{{- end }}
 <div class="stories-page">
   <section class="stories-hero">
     <div class="stories-wrap">
-      <p class="stories-pill"><span class="stories-pill-dot" aria-hidden="true"></span>8 stops &middot; {{ len $posts }} guides and stories</p>
+      <p class="stories-pill"><span class="stories-pill-dot" aria-hidden="true"></span>{{ len hugo.Data.stops }} stops &middot; {{ $totalCount }} guides and stories</p>
       <h1>{{ .Title }}</h1>
-      <p class="stories-lead">Every guide and field note along the line, grouped by stop so you can pick by picture.</p>
+      <p class="stories-lead">Every guide and field note along the line, grouped by stop and track so you can pick by picture.</p>
       <nav class="stories-jump" aria-label="Jump to a stop">
         <ol>
           {{- range $i, $stop := hugo.Data.stops }}
           {{- $n := add $i 1 }}
-          {{- $count := len (where $posts "Params.stop" $stop.id) }}
+          {{- $here := index $byStop $i }}
+          {{- $count := add (len $here.guides) (len $here.stories) }}
           <li style="{{ printf "--ds-stop:var(--ds-stop-%d);--ds-stop-text:var(--ds-stop-%d-text);--ds-stop-tint:var(--ds-stop-%d-tint)" $n $n $n | safeCSS }}">
             <a href="#{{ $stop.id }}">
               <span class="stories-jump-num">{{ $n }}</span>
@@ -34,9 +42,7 @@
   <div class="stories-body stories-wrap">
     {{- range $i, $stop := hugo.Data.stops }}
     {{- $n := add $i 1 }}
-    {{- $here := where $posts "Params.stop" $stop.id }}
-    {{- $guides := where $here "Params.post_kind" "guide" }}
-    {{- $stories := where $here "Params.post_kind" "!=" "guide" }}
+    {{- $here := index $byStop $i }}
     <section class="stop-group" id="{{ $stop.id }}" style="{{ printf "--ds-stop:var(--ds-stop-%d);--ds-stop-text:var(--ds-stop-%d-text);--ds-stop-tint:var(--ds-stop-%d-tint)" $n $n $n | safeCSS }}">
       <header class="stop-group-head">
         <span class="stop-group-badge" aria-hidden="true">{{ $n }}</span>
@@ -49,9 +55,9 @@
         <a class="stop-group-link" href="{{ printf "stops/%s/" $stop.id | relURL }}">Open stop &rarr;</a>
         {{- end }}
       </header>
-      {{- if $here }}
-      <ul class="stories-grid">
-        {{- range $guides }}
+      {{- with $here.guides }}
+      <ul class="stories-grid stories-grid--guide">
+        {{- range . }}
         <li class="story-card story-card--guide">
           {{- partial "home-thumb.html" (dict "page" . "eager" (le $n 2)) }}
           <div class="story-card-body">
@@ -63,21 +69,11 @@
           </div>
         </li>
         {{- end }}
-        {{- range $stories }}
-        <li class="story-card">
-          {{- partial "home-thumb.html" (dict "page" . "eager" false) }}
-          <div class="story-card-body">
-            <time class="story-card-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
-            <a class="story-card-link" href="{{ .RelPermalink }}"><span class="post-kind">Story</span> <span>{{ .Title }}</span></a>
-            {{- if (ne (.Param "hideSummary") true) }}
-            <p class="story-card-sum">{{ .Summary | plainify | htmlUnescape | truncate 130 }}</p>
-            {{- end }}
-          </div>
-        </li>
-        {{- end }}
       </ul>
       {{- end }}
-      {{- if not $stories }}
+      {{- if $here.stories }}
+      {{- partial "stop-story-groups.html" (dict "here" $here "variant" "stories") }}
+      {{- else }}
       <p class="stop-empty">Stories land here as they are written.</p>
       {{- end }}
     </section>

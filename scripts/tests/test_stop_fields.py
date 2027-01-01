@@ -221,5 +221,88 @@ class EndToEnd(unittest.TestCase):
             self.assertRegex(r.stderr, rf"forbidden authorship claim in \S+/p{i}\.md")
 
 
+class SubStoryFields(unittest.TestCase):
+    """Optional sub-track metadata, guide layout parity, and cover tint checks."""
+
+    def test_sub_story_metadata_validation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            stops = Path(tmp, "stops.yaml")
+            stops.write_text(
+                "- id: check\n  name: Check\n  tracks:\n    - id: proof\n      title: Proof\n",
+                encoding="utf-8",
+            )
+            posts = Path(tmp, "posts")
+            posts.mkdir()
+            (posts / "good-guide.md").write_text(
+                '+++\ntitle = "G"\ndate = "2026-05-01"\nstop = "check"\npost_kind = "guide"\n'
+                'layout = "guide"\ncover_object = "gate"\nstop_track = "proof"\nstop_order = 0\n+++\n\nBody.\n',
+                encoding="utf-8",
+            )
+            (posts / "s1.md").write_text(
+                '+++\ntitle = "S1"\ndate = "2026-05-02"\nstop = "check"\npost_kind = "story"\n'
+                'cover_object = "key"\nstop_track = "proof"\nstop_order = 1\nstory_type = "on-ramp"\n+++\n\nBody.\n',
+                encoding="utf-8",
+            )
+            errs, count = gate.check(posts, stops_yaml=stops)
+            self.assertEqual((errs, count), ([], 2))
+
+            (posts / "bad.md").write_text(
+                '+++\ntitle = "Bad"\ndate = "2026-05-03"\nstop = "check"\npost_kind = "story"\n'
+                'layout = "guide"\ncover_object = "lamp"\nstop_track = "bogus"\n'
+                'stop_order = 1\nstory_type = "essay"\nstop_hidden = "maybe"\n+++\n\nBody.\n',
+                encoding="utf-8",
+            )
+            (posts / "dup.md").write_text(
+                '+++\ntitle = "Dup"\ndate = "2026-05-04"\nstop = "check"\npost_kind = "story"\n'
+                'cover_object = "bell"\nstop_track = "proof"\nstop_order = 1\nstory_type = "pattern"\n+++\n\nBody.\n',
+                encoding="utf-8",
+            )
+            errs_bad = "\n".join(gate.check(posts, stops_yaml=stops)[0])
+            for expected in (
+                "stop_track 'bogus' is not valid",
+                "story_type 'essay' is not one of",
+                "stop_hidden 'maybe' must be true or false",
+                "stop_order 1 used twice",
+                'layout = "guide" requires post_kind = "guide"',
+            ):
+                self.assertIn(expected, errs_bad)
+
+    def test_quoted_stop_order_and_guide_without_layout_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            stops = Path(tmp, "stops.yaml")
+            stops.write_text("- id: check\n  name: Check\n  tracks:\n    - id: proof\n      title: Proof\n", encoding="utf-8")
+            posts = Path(tmp, "posts")
+            posts.mkdir()
+            (posts / "g.md").write_text(
+                '+++\ntitle = "G"\ndate = "2026-05-01"\nstop = "check"\npost_kind = "guide"\n'
+                'cover_object = "gate"\nstop_order = "1"\n+++\n\nBody.\n',
+                encoding="utf-8",
+            )
+            errs = "\n".join(gate.check(posts, stops_yaml=stops)[0])
+            self.assertIn("stop_order must be a non-negative integer", errs)
+            self.assertIn('post_kind \'guide\' requires layout = "guide"', errs)
+
+    def test_cover_tint_mismatch_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            posts, static = Path(tmp, "posts"), Path(tmp, "static")
+            posts.mkdir()
+            (static / "images/posts").mkdir(parents=True)
+            tokens = Path(tmp, "00-tokens.css")
+            tokens.write_text(
+                ":root {\n  --ds-stop-7-tint: #ffeee8;\n  --ds-stop-8-tint: #fff3dc;\n}\n",
+                encoding="utf-8",
+            )
+            (posts / "a.md").write_text(
+                covered("a").replace('stop = "check"', 'stop = "control"'),
+                encoding="utf-8",
+            )
+            (static / "images/posts/a-drawn.svg").write_text('<svg><rect fill="#fff3dc"/></svg>', encoding="utf-8")
+            (static / "images/posts/a-drawn-social.png").write_text("x", encoding="utf-8")
+            errs = "\n".join(gate.check(posts, static_dir=static, tokens_css=tokens)[0])
+            self.assertIn("cover SVG tint for stop 'control'", errs)
+            (static / "images/posts/a-drawn.svg").write_text('<svg><rect fill="#ffeee8"/></svg>', encoding="utf-8")
+            self.assertEqual(gate.check(posts, static_dir=static, tokens_css=tokens)[0], [])
+
+
 if __name__ == "__main__":
     unittest.main()

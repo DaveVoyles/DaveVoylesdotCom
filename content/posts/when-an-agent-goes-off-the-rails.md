@@ -9,6 +9,9 @@ tags = ["AI agents", "ops", "testing", "How-to"]
 stop = "meet"
 post_kind = "story"
 cover_object = "rail-switch"
+stop_track = "week-one"
+stop_order = 1
+story_type = "pattern"
 [cover]
 image = "/images/posts/when-an-agent-goes-off-the-rails-drawn.svg"
 social = "/images/posts/when-an-agent-goes-off-the-rails-drawn-social.png"

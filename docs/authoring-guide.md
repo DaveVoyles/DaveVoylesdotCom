@@ -51,9 +51,9 @@ posts.
 fails an agent post whose `[cover]` does not name its drawing and share image, or
 whose files are missing.
 
-## Stop, kind and cover object (plan 0009)
+## Stop, kind, track and cover object (plan 0009, D3/D10)
 Every post dated 2026 or later records where it sits on the line of eight
-stops, drafts and scheduled posts included. Put the three fields with the other
+stops, drafts and scheduled posts included. Put these fields with the other
 top-level keys, **above** `[cover]` or any other table. A key written under a
 table belongs to that table and does not count.
 
@@ -61,20 +61,35 @@ table belongs to that table and does not count.
 stop = "check"
 post_kind = "story"
 cover_object = "padlock"
+stop_track = "testing-the-guards"
+stop_order = 2
+story_type = "pattern"
 ```
 
 | Field | Values |
 |---|---|
 | `stop` | `meet`, `brief`, `remember`, `equip`, `delegate`, `check`, `control`, `run` (stops 1 to 8 in that order). These are ids, not wording shown to readers. |
-| `post_kind` | `guide` (explains how something works; at most one per stop) or `story` (everything else). Not `kind`: Hugo reserves that key and the build fails on it. |
+| `post_kind` | `guide` (explains how something works; at most one per stop; requires `layout = "guide"`) or `story` (everything else). Not `kind`: Hugo reserves that key and the build fails on it. |
 | `cover_object` | One simple thing that can be drawn, lowercase, one word or two joined by a hyphen. No two posts share one. |
+| `stop_track` | Optional sub-track id defined under that stop's `tracks:` in [`data/stops.yaml`](../data/stops.yaml). Controls grouping on `/stops/<id>/`, `/stories/`, and guide footers. |
+| `stop_order` | Optional non-negative integer (`0` for guides, `1+` for stories). Controls reading order inside a track and must be unique per `(stop, stop_track)` among visible posts. |
+| `story_type` | Optional pill label on stories: `on-ramp`, `pattern`, `field-note`, or `deep-dive`. |
+| `stop_hidden` | Optional boolean (`true` or `false`). Keeps a post's URL live while leaving it out of stop grids, story counts, and stop-scoped prev/next nav. |
 
-Place a post by what its body is about, not by its title. The first placement,
-with the objects reserved for the planned guides, is in
+**Stop-scoped navigation (2027-01-01):** Posts dated 2026 or later list their
+stop's grouped sub-stories under each guide, link prev/next strictly within the
+same stop (`← Earlier in <Stop>` / `Next in <Stop> →`), and omit the legacy
+`.stop-link` strip and `topics`-based `Related Posts`. Pre-2026 posts keep
+chronological navigation and Related Posts.
+
+Place a post by what its body is about, not by its title. Live coverage and
+tracks are shown by `make list-stops`, and the full table is in
 [`design/0009-stops.md`](design/0009-stops.md). `make check` fails on a missing
-or unknown value, a repeated object, or a second guide at a stop. It also fails
-on a post whose date it cannot read (use TOML or YAML front matter). Posts dated
-before 2026 need none of the three.
+or unknown value, a repeated object, a second guide at a stop, invalid
+`stop_track`/`stop_order`/`story_type`/`stop_hidden`, guide↔layout mismatch, or
+a drawn cover SVG whose tint no longer matches its `stop`. It also fails on a
+post whose date it cannot read (use TOML or YAML front matter). Posts dated
+before 2026 need none of these fields.
 
 ## Tags shown on a post
 
@@ -298,8 +313,10 @@ Edit the front matter as needed:
   required for publish; combined with a future `date`, Hugo still
   withholds it until that time (see auto-publish below).
 - `tags` — optional, add as a TOML array, e.g. `tags = ['hugo', 'meta']`.
-- `stop`, `post_kind`, `cover_object` — required; see
-  [Stop, kind and cover object](#stop-kind-and-cover-object-plan-0009).
+- `stop`, `post_kind`, `cover_object` — required; `stop_track`, `stop_order`,
+  `story_type`, `stop_hidden` — optional (add `layout = "guide"` whenever
+  `post_kind = "guide"`); see
+  [Stop, kind, track and cover object](#stop-kind-track-and-cover-object-plan-0009-d3d10).
 - `[cover]` — fill `stop` and `cover_object`, then run the command in the
   comment. `alt` names the object and the stop's tint.
 

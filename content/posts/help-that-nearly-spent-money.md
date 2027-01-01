@@ -11,6 +11,9 @@ aliases = ['/posts/help-that-spent-money/']
 stop = "equip"
 post_kind = "story"
 cover_object = "coffee-cup"
+stop_track = "tool-safety"
+stop_order = 1
+story_type = "field-note"
 [cover]
 image = '/images/posts/help-that-nearly-spent-money-drawn.svg'
 social = '/images/posts/help-that-nearly-spent-money-drawn-social.png'

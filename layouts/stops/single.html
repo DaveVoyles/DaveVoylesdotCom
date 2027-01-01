@@ -96,23 +96,7 @@
         </div>
       </div>
       {{- if $here.stories }}
-      <ul>
-        {{- range $here.stories }}
-        <li class="stop-story-card">
-          {{- partial "home-thumb.html" (dict "page" . "eager" false) }}
-          <div class="stop-story-body">
-            <div class="stop-story-meta">
-              <span class="map-kind">Story</span>
-              <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
-            </div>
-            <a class="stop-story-link" href="{{ .RelPermalink }}"><span>{{ .Title }}</span></a>
-            {{- if (ne (.Param "hideSummary") true) }}
-            <p class="stop-story-sum">{{ .Summary | plainify | htmlUnescape | truncate 150 }}</p>
-            {{- end }}
-          </div>
-        </li>
-        {{- end }}
-      </ul>
+      {{- partial "stop-story-groups.html" (dict "here" $here "variant" "stop") }}
       {{- else }}
       <p class="map-empty">Stories land here as they are written.</p>
       {{- end }}

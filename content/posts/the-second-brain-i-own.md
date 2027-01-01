@@ -10,6 +10,8 @@ topics = ['Tech', 'AI and Agents']
 stop = "remember"
 post_kind = "guide"
 cover_object = "notebook"
+stop_track = "vault-hygiene"
+stop_order = 0
 layout = "guide"
 video = "CJf6p73L_AE"
 [cover]

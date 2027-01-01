@@ -9,6 +9,9 @@ tags = ["AI agents", "agent tooling", "security", "Pattern", "How-to"]
 stop = "equip"
 post_kind = "story"
 cover_object = "spyglass"
+stop_track = "safe-starts"
+stop_order = 1
+story_type = "on-ramp"
 [cover]
 image = "/images/posts/start-read-only-two-small-tools-that-paid-off-drawn.svg"
 social = "/images/posts/start-read-only-two-small-tools-that-paid-off-drawn-social.png"

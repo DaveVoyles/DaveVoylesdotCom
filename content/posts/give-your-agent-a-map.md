@@ -10,6 +10,8 @@ topics = ['Tech']
 stop = "brief"
 post_kind = "guide"
 cover_object = "folded-map"
+stop_track = "scoping"
+stop_order = 0
 layout = "guide"
 video = "m6gM3AQPyA4"
 [cover]
@@ -188,9 +190,3 @@ Put a map in one folder today. Then, when it works, layer the next one.
 {{< try-it >}}
 Start with the folder your agent touches most. Add the starter file, fill in three lines, and run your next task there.
 {{< /try-it >}}
-
----
-
-*Next in this series: the vault my agents read and write: how long-term
-context changes everything, and why you don't need Obsidian (or anyone's
-"second brain" system) to get it.*

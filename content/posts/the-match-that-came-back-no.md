@@ -11,6 +11,9 @@ thumb = '/images/posts/the-match-that-came-back-no-thumb.png'
 stop = "check"
 post_kind = "story"
 cover_object = "velvet-rope"
+stop_track = "testing-the-guards"
+stop_order = 1
+story_type = "field-note"
 [cover]
 image = '/images/posts/the-match-that-came-back-no-drawn.svg'
 social = '/images/posts/the-match-that-came-back-no-drawn-social.png'

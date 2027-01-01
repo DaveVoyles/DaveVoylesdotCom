@@ -72,6 +72,21 @@
   <div class="guide-next" data-next-stop{{ if and $stopNo (eq .Params.post_kind "guide") }} data-guide-end="{{ $stopNo }}"{{ end }}>{{ with $stopNo }}{{ partial "stop-end.html" (dict "page" $ "n" .) }}{{ end }}</div>
   {{- if and $stopNo (eq .Params.post_kind "guide") }}{{ partial "guide-progress-js.html" . }}{{ end }}
 
+  {{- if and $stopNo (eq .Params.post_kind "guide") }}
+    {{- $here := partial "stop-posts.html" .Params.stop }}
+    {{- if gt (len $here.stories) 0 }}
+    <section class="stop-stories stop-stories--in-guide" aria-labelledby="guide-stop-stories" style="{{ printf "--ds-stop:var(--ds-stop-%d);--ds-stop-text:var(--ds-stop-%d-text);--ds-stop-tint:var(--ds-stop-%d-tint)" $stopNo $stopNo $stopNo | safeCSS }}">
+      <div class="stop-stories-head">
+        <div>
+          <p class="stop-kicker">Field notes</p>
+          <h2 id="guide-stop-stories">Stories from this stop</h2>
+        </div>
+      </div>
+      {{- partial "stop-story-groups.html" (dict "here" $here "variant" "guide") }}
+    </section>
+    {{- end }}
+  {{- end }}
+
   {{- partial "extend_post_content.html" . }}
   {{- partial "post_footer.html" . }}
 </article>

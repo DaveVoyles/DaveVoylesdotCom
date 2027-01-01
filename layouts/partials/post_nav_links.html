@@ -1,16 +1,57 @@
 {{- /*
-  Site override of PaperMod's post_nav_links.html. Same pool of pages as the
-  theme (listed posts in the main section, so unlisted posts are skipped and
-  get no links themselves), kept to the post's side of 2026. They are labelled
-  by time: the older post sits on the left, the newer one on the right. The theme calls the newer post "Prev",
-  which reads backwards on a dated blog. Styles: 40-reading.css, "Older on the left".
+  Site override of PaperMod's post_nav_links.html.
+  - Agent posts (2026+ with a stop): prev/next within the same stop following
+    curated track + stop_order (D5). Hidden posts get no stop nav links.
+  - Earlier work (pre-2026): unchanged chronological navigation (same-era).
+  Styles: 40-reading.css, "Older on the left".
 */ -}}
-{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
-{{- $pages = partial "same-era.html" (dict "page" . "pages" $pages) }}
-{{- if and (gt (len $pages) 1) (in $pages .) }}
-{{- $older := $pages.Prev . }}
-{{- $newer := $pages.Next . }}
-{{- if or $older $newer }}
+{{- if and (eq .Type "posts") (ge .Date (time.AsTime "2026-01-01")) .Params.stop }}
+  {{- if ne .Params.stop_hidden true }}
+    {{- $stopID := .Params.stop -}}
+    {{- $stopName := title $stopID -}}
+    {{- with hugo.Data.stops -}}
+      {{- range where . "id" $stopID -}}
+        {{- $stopName = .name -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $seq := (partial "stop-posts.html" $stopID).sequence -}}
+    {{- $self := .RelPermalink -}}
+    {{- $idx := -1 -}}
+    {{- range $i, $p := $seq -}}
+      {{- if eq $p.RelPermalink $self -}}
+        {{- $idx = $i -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if ge $idx 0 }}
+      {{- $prev := false -}}
+      {{- $next := false -}}
+      {{- if gt $idx 0 }}{{- $prev = index $seq (sub $idx 1) -}}{{- end -}}
+      {{- if lt (add $idx 1) (len $seq) }}{{- $next = index $seq (add $idx 1) -}}{{- end -}}
+      {{- if or $prev $next }}
+<nav class="paginav" aria-label="Earlier and next posts in {{ $stopName }}">
+  {{- with $prev }}
+  <a class="paginav-older" href="{{ .RelPermalink }}" rel="prev">
+    <span class="title">&larr; Earlier in {{ $stopName }}</span>
+    <span class="paginav-name">{{ .LinkTitle }}</span>
+  </a>
+  {{- end }}
+  {{- with $next }}
+  <a class="paginav-newer" href="{{ .RelPermalink }}" rel="next">
+    <span class="title">Next in {{ $stopName }} &rarr;</span>
+    <span class="paginav-name">{{ .LinkTitle }}</span>
+  </a>
+  {{- end }}
+</nav>
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- else }}
+  {{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
+  {{- $pages = partial "same-era.html" (dict "page" . "pages" $pages) }}
+  {{- if and (gt (len $pages) 1) (in $pages .) }}
+  {{- $older := $pages.Prev . }}
+  {{- $newer := $pages.Next . }}
+  {{- if or $older $newer }}
 <nav class="paginav" aria-label="Older and newer posts">
   {{- with $older }}
   <a class="paginav-older" href="{{ .RelPermalink }}" rel="prev">
@@ -25,5 +66,6 @@
   </a>
   {{- end }}
 </nav>
-{{- end }}
+  {{- end }}
+  {{- end }}
 {{- end }}

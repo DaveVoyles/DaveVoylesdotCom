@@ -10,6 +10,9 @@ topics = ['Tech', 'AI and Agents']
 stop = "check"
 post_kind = "story"
 cover_object = "bookmark"
+stop_track = "false-greens"
+stop_order = 3
+story_type = "field-note"
 [cover]
 image = "/images/posts/ci-that-only-checked-what-you-touched-drawn.svg"
 social = '/images/posts/ci-that-only-checked-what-you-touched-drawn-social.png'

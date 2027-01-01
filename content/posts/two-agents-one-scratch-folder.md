@@ -11,6 +11,9 @@ aliases = ['/posts/per-checkout-isolation/']
 stop = "delegate"
 post_kind = "story"
 cover_object = "whiteboard"
+stop_track = "isolation-and-comms"
+stop_order = 1
+story_type = "field-note"
 [cover]
 image = "/images/posts/two-agents-one-scratch-folder-drawn.svg"
 social = "/images/posts/two-agents-one-scratch-folder-drawn-social.png"

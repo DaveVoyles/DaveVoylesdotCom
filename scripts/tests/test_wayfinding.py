@@ -112,8 +112,10 @@ class WayfindingTest(unittest.TestCase):
         self.assertIn('href="https://davevoyles.com/tags/ci/"', new)
         self.assertNotIn('href="https://davevoyles.com/tags/obscure/"', new)
         self.assertTrue((self.out / "tags/obscure/index.html").is_file())
-        self.assertIn('<a href="/stories/#check">Check · How to know the work is right</a>', new)
+        self.assertNotIn('class="stop-link"', new)
+        self.assertNotIn('class="related-posts"', new)
         self.assertIn('href="https://davevoyles.com/tags/udk/"', self.read("posts/old-one"))
+        self.assertIn('class="related-posts"', self.read("posts/old-one"))
 
 
 if __name__ == "__main__":

@@ -10,6 +10,9 @@ topics = ['Tech', 'AI and Agents']
 stop = "run"
 post_kind = "story"
 cover_object = "motion-sensor"
+stop_track = "alerts-and-sensors"
+stop_order = 2
+story_type = "field-note"
 [cover]
 image = "/images/posts/the-watcher-that-read-zero-drawn.svg"
 social = "/images/posts/the-watcher-that-read-zero-drawn-social.png"
