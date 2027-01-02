@@ -251,7 +251,7 @@ const SCENES = {
       const ruleKb = beat < 3 ? '32.8 KB' : mix(32.8, 27.8, e).toFixed(1) + ' KB';
 
       say('tag-count', tagNum);
-      say('tag-sub', beat === 0 ? '231 used once in full audit' : beat === 1 ? '368 in-scope -> 77 (52 canon, 26 names)' : '295 aliases mapped · Sunday report');
+      say('tag-sub', beat === 0 ? '231 used once in full audit' : beat === 1 ? '368 in-scope -> 77 live (78-tag vocab)' : '295 aliases mapped · Sunday report');
       say('box-count', boxNum);
       say('box-sub', beat < 2 ? 'Overdue items from September' : beat === 2 ? '29 closed in one pass · Dec 20: 133' : '120 left · expiry date on each box');
       say('rule-kb', ruleKb);

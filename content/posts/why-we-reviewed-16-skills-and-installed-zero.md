@@ -67,7 +67,7 @@ The race cooled off the hype. Mean quality **tied at 3.3 out of 5** (simple fetc
 | Reddit login wall | Failed (0 bytes) | Passed (3.83s, 317 MB peak) |
 | Tailwind shell blocks | Flattened 12 blocks | Kept all 12 intact |
 
-Disk weight counted too. With no prebuilt binary, compiling took 3 minutes and 19 seconds at 4.06 GB peak memory and left 864 MB on disk (805 MB compiler toolchain, 19 MB binary, 54 MB simple-fetch setup). A static page scrape peaked at 24.3 MB; Chrome rendering Reddit peaked at 317 MB.
+Disk weight counted too. With no prebuilt binary, compiling took 3 minutes and 19 seconds at 4.06 GB peak memory and left an 805 MB compiler toolchain plus a 19 MB binary (824 MB together, beside a 54 MB simple-fetch test setup inside an audit directory reported at 864 MB total). A static page scrape peaked at 24.3 MB; Chrome rendering Reddit peaked at 317 MB.
 
 We kept the tool **narrowly**, strictly for Reddit's JavaScript login wall and Tailwind's documentation where simple fetch flattened 12 shell blocks. Even on a social post preview, simple fetch grabbed the text in 0.48 seconds.
 

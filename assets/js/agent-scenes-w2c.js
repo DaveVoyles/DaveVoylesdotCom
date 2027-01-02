@@ -133,7 +133,7 @@ const SCENES = {
         if (drawers[0]) ring(ctx, drawers[0].x + drawers[0].w - 14, drawers[0].cy, 8 + (moving ? Math.sin(p * PI2) * 3 : 2), cStop, 0.5, 2);
       } else if (beat === 1) {
         // Consolidate 4 competing drawers into the 3 fenced vaults + shield 1Password outside
-        const map = [0, 0, 1, 2];
+        const map = [0, 0, 0, 2];
         const u = ease(seg(p, 0.06, 0.76));
         drawers.forEach((d, i) => {
           const tgt = vaults[map[i]];
@@ -355,8 +355,14 @@ function start(fig) {
   }
   function show(i, done) {
     beat = i; elapsed = done ? def.holds[i] : 0; fig.dataset.beat = i; boxes = {};
-    beats.forEach((b, k) => b.toggleAttribute('aria-current', k === i));
-    stageJumps.forEach((b) => b.toggleAttribute('aria-current', +b.dataset.stageJump === i));
+    beats.forEach((b, k) => {
+      if (k === i) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+    });
+    stageJumps.forEach((b) => {
+      if (+b.dataset.stageJump === i) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+    });
   }
   const running = () => seen && !paused && !still.matches && !document.hidden;
   function frame(now) {
@@ -387,8 +393,9 @@ function start(fig) {
   });
   play.addEventListener('click', () => { paused = !paused; sync(); });
 
-  if (fine.matches && !still.matches) {
+  if (fine.matches) {
     tilt.addEventListener('pointermove', (e) => {
+      if (still.matches) return;
       const r = tilt.getBoundingClientRect();
       if (!r.width || !r.height) return;
       const px = clamp((e.clientX - r.left) / r.width), py = clamp((e.clientY - r.top) / r.height);

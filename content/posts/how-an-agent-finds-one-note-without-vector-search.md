@@ -43,7 +43,7 @@ Strong counterarguments exist. Mem0, which sells a memory product, notes that fl
 
 My broader December 21 cleanup sits in [I cleaned up my notes and the count fell nearly in half](/posts/i-cleaned-up-my-notes-and-the-count-fell-nearly-in-half/), and live message delivery sits in [I gave my agents a phone system](/posts/i-gave-my-agents-a-phone-system/). Between those posts, three targeted cleanups fixed how assistants find and trust notes inside the notebook.
 
-First came the November 17 tag rewrite. The earlier audit counted 385 distinct tags, with 231 single-use labels. The live in-scope rewrite started at 368 tags (skipping archives and exempt logs) and collapsed them to **77**: 52 canonical tags plus 26 kept proper names, backed by 295 mapped aliases. A Sunday report flags stray tags weekly without blocking pushes.
+First came the November 17 tag rewrite. The earlier audit counted 385 distinct tags, with 231 single-use labels. The live in-scope rewrite started at 368 tags (skipping archives and exempt logs) and collapsed them to **77** distinct live tags, backed by a vocabulary of 52 canonical tags, 26 kept proper names (78 defined), and 295 mapped aliases. A Sunday report flags stray tags weekly without blocking pushes.
 
 Second came one mailbox folder per assistant. With six assistants trading notes pairwise, outside assistants had nowhere dependable to leave mail. Each recipient got a dedicated folder, keeping the existing note format intact, and session startup gained a second reader capped at a **4-second budget**. Slow lookups or missing logins report unavailable instead of stalling startup. All four cross-assistant routes passed round-trip tests by November 30, 2026: two replied November 18, the cloud personal assistant answered November 21, and the cloud chat assistant answered November 30 (with one caveat: it only reads its folder during notebook sessions, so urgent items still go through a person).
 
@@ -53,7 +53,7 @@ Third came four December memory sweeps (December 8, December 15, December 20, an
 
 | Cleanup piece | Before | After | Guardrail that stuck |
 |---|---|---|---|
-| In-scope live tags | 368 (385 audit total) | 77 (52 canonical, 26 names) | Weekly Sunday report |
+| In-scope live tags | 368 (385 audit total) | 77 live (78-tag vocab: 52 + 26) | Weekly Sunday report |
 | Cross-assistant inbox | 2 notes unread 14 days | 4 of 4 routes proven Nov 30 | 4-second startup budget |
 | Assistant rulebook | 32.8 KB | 27.8 KB active rules | Stories archived |
 | Open checkboxes | 162 pending | 120 pending (Dec 27) | Expiry date on each box |
