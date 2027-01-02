@@ -141,25 +141,42 @@ def cover_fields(text):
 
 
 def cover_errors(path, text, static_dir, stop="", tints=None):
-    """An agent post's [cover] names its own two drawn files, and no other picture."""
+    """An agent post's [cover] names its own matched pair (drawn SVG or editorial raster)."""
     cover = cover_fields(text)
     errors = []
-    for key, suffix in (("image", "-drawn.svg"), ("social", "-drawn-social.png")):
-        want = f"/images/posts/{path.stem}{suffix}"
-        if cover.get(key) != want:
-            errors.append(f'cover.{key} must be "{want}" in {path}: '
-                          f"node scripts/render-covers.mjs {path.stem}")
-        elif not Path(static_dir, want.lstrip("/")).is_file():
-            errors.append(f"cover file {want} is missing for {path}")
-        elif key == "image" and tints and stop in tints:
-            svg_text = Path(static_dir, want.lstrip("/")).read_text(encoding="utf-8", errors="ignore").lower()
-            expected = tints[stop]
-            if f'fill="{expected}"' not in svg_text:
+    img = cover.get("image", "")
+    soc = cover.get("social", "")
+    editorial_imgs = (f"/images/posts/{path.stem}-cover.jpg", f"/images/posts/{path.stem}-cover.webp")
+    editorial_socs = (f"/images/posts/{path.stem}-cover-social.jpg", f"/images/posts/{path.stem}-cover-social.png")
+    if img in editorial_imgs:
+        if not Path(static_dir, img.lstrip("/")).is_file():
+            errors.append(f"cover file {img} is missing for {path}")
+        if soc not in editorial_socs:
+            errors.append(
+                f'cover.social must be one of {editorial_socs[0]} or {editorial_socs[1]} '
+                f'to match editorial cover.image in {path}'
+            )
+        elif not Path(static_dir, soc.lstrip("/")).is_file():
+            errors.append(f"cover file {soc} is missing for {path}")
+    else:
+        for key, suffix in (("image", "-drawn.svg"), ("social", "-drawn-social.png")):
+            want = f"/images/posts/{path.stem}{suffix}"
+            if cover.get(key) != want:
                 errors.append(
-                    f"cover SVG tint for stop '{stop}' (expected {expected}) missing in {want} for {path}: "
-                    f"re-run node scripts/render-covers.mjs {path.stem}"
+                    f'cover.{key} must be "{want}" (or editorial -cover.jpg/-cover.webp pair) '
+                    f"in {path}: node scripts/render-covers.mjs {path.stem}"
                 )
-    errors += [f"cover.{key} would show another picture than the drawn cover, in {path}"
+            elif not Path(static_dir, want.lstrip("/")).is_file():
+                errors.append(f"cover file {want} is missing for {path}")
+            elif key == "image" and tints and stop in tints:
+                svg_text = Path(static_dir, want.lstrip("/")).read_text(encoding="utf-8", errors="ignore").lower()
+                expected = tints[stop]
+                if f'fill="{expected}"' not in svg_text:
+                    errors.append(
+                        f"cover SVG tint for stop '{stop}' (expected {expected}) missing in {want} for {path}: "
+                        f"re-run node scripts/render-covers.mjs {path.stem}"
+                    )
+    errors += [f"cover.{key} would show another picture than the post cover, in {path}"
                for key in ("mobile", "still", "mobile_still") if key in cover]
     return errors
 

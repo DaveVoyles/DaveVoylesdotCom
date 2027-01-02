@@ -666,12 +666,15 @@ class DrawnCoverTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             result, out = build(tmp, {
                 "posts/drawn.md": post("Drawn", "/images/posts/x-drawn.svg"),
+                "posts/editorial.md": post("Editorial", "/images/posts/x-cover.jpg"),
                 "posts/dark.md": post("Dark", "/images/posts/x.svg"),
             })
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             drawn = (out / "posts/drawn/index.html").read_text(encoding="utf-8")
+            editorial = (out / "posts/editorial/index.html").read_text(encoding="utf-8")
             dark = (out / "posts/dark/index.html").read_text(encoding="utf-8")
         self.assertIn('<figure class="entry-cover entry-cover--drawn">', drawn)
+        self.assertIn('<figure class="entry-cover entry-cover--drawn">', editorial)
         self.assertIn('<figure class="entry-cover">', dark)
         css = (ROOT / "assets/css/extended/custom.css").read_text(encoding="utf-8")
         self.assertIn(".entry-cover.entry-cover--drawn", css)

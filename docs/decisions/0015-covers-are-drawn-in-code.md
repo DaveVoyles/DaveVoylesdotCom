@@ -36,3 +36,12 @@ Option 1. A generator renders each cover as a 16 by 9 image and a 1200 by 630 sh
 - A new post's cover costs minutes and needs no pick among variants; the pick moves to choosing the object.
 - Photoreal and illustrated covers end for agent posts. Earlier-work posts keep the images they have.
 - The generator becomes part of the publishing path and needs the same care as the content gate.
+
+## Amendment (2027-01-01)
+
+Dave approved a cohesive realistic editorial studio cover option alongside drawn SVG covers so agent posts are not limited to minimal flat drawings. An agent post may now pair either:
+
+- `<slug>-drawn.svg` + `<slug>-drawn-social.png` (generated from `scripts/cover-objects.mjs`, tint-checked against `--ds-stop-N-tint`), or
+- `<slug>-cover.jpg` / `<slug>-cover.webp` (1600×900) + `<slug>-cover-social.jpg` / `<slug>-cover-social.png` (1200×630), bright daylight industrial-design still-life photography with zero text, zero logos, and no dark legacy frame.
+
+`cover_object` remains required and unique on every post dated 2026 or later. Mixed pairs and missing files still fail `make check`.

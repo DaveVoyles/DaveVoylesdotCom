@@ -63,10 +63,10 @@ PW_DIR=<dir whose node_modules has playwright> \
 ## The cover rule
 
 An agent post's cover is **drawn in code** ([ADR 0015](decisions/0015-covers-are-drawn-in-code.md)):
-one simple object, no words, tinted by the post's stop. There are no
+one simple object, no words, tinted by the post's stop, or (2027-01-01 amendment) a **realistic editorial studio cover** generated in one locked daylight tabletop style (`<slug>-cover.jpg` or `.webp` at 1600×900 plus `<slug>-cover-social.jpg` or `.png` at 1200×630, zero text/logos/hands, light background so it skips the dark legacy plate). There are no
 variants and no pick; the choice is the object, recorded as
 `cover_object` in front matter. `make check` fails an agent post that
-does not name its own two drawn files, repeats an object, or keeps a
+does not name a matched same-slug pair (`-drawn.svg` + `-drawn-social.png` or `-cover.{jpg,webp}` + `-cover-social.{jpg,png}`), repeats an object, or keeps a
 `mobile`, `still` or `mobile_still` picture in `[cover]`.
 
 1. Set `stop` and `cover_object` in the post's front matter.

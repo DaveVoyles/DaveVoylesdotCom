@@ -1,0 +1,91 @@
+<p class="sr-only">Two parallel traps from late December 2026. On the left, two separate worktree folders shared one repository-level git stash shelf, causing one builder to briefly pull in the other's unfinished screen-recording edit; git stash is now banned while parallel desks are active. On the right, two shared render slots held busy for 130 seconds tripped a 120-second total timer with a false stall alarm. Splitting waiting into a 10-minute budget (logging the holder past 1 second) plus a strict 120-second render timer logged a 128.8-second wait and passed.</p>
+<div class="w3b-wrap">
+  <div class="w3b-topbar">
+    <span class="w3b-kicker">Late Dec 2026 · Shared resource traps</span>
+    <div class="w3b-badges">
+      <span class="w3b-pill w3b-pill-bad">Trap 1: repo git stash</span>
+      <span class="w3b-pill w3b-pill-ok">Trap 2: split wait clock</span>
+    </div>
+  </div>
+
+  <div class="w3b-traps-grid">
+    <section class="w3b-panel w3b-trap-left" data-pt="trapLeft">
+      <div class="w3b-panel-head">
+        <strong>Dec 31 · 2 desks, 1 git stash</strong>
+        <span class="w3b-pill w3b-pill-bad" data-w3b="stashState">1 shared shelf</span>
+      </div>
+
+      <div class="w3b-desks">
+        <div class="w3b-desk w3b-desk-a" data-pt="wtA">
+          <strong>Worktree A</strong>
+          <span data-w3b="wtAState">Separate folder</span>
+        </div>
+        <div class="w3b-desk w3b-desk-b" data-pt="wtB">
+          <strong>Worktree B</strong>
+          <span>Screen-rec edit</span>
+        </div>
+      </div>
+
+      <div class="w3b-stash-gap" aria-hidden="true"></div>
+
+      <div class="w3b-stash" data-pt="stashShelf">
+        <strong><code>git stash</code></strong>
+        <span>Shared across whole repo</span>
+      </div>
+
+      <div class="w3b-rule-bar">
+        <span class="w3b-pill w3b-pill-bad" data-pt="banRule">BAN git stash in parallel</span>
+        <span class="w3b-pill w3b-pill-ok" data-pt="branchChip">Use own branch</span>
+        <span class="w3b-pill w3b-pill-muted" data-pt="waitChip">Or wait to clear</span>
+      </div>
+    </section>
+
+    <section class="w3b-panel w3b-trap-right" data-pt="trapRight">
+      <div class="w3b-panel-head">
+        <strong>Dec 28 · 2 shared render slots</strong>
+        <span class="w3b-pill w3b-pill-ok" data-pt="passPill">PASS</span>
+      </div>
+
+      <div class="w3b-slots">
+        <div class="w3b-slot-row" data-pt="slot1">
+          <div class="w3b-bar-lbl"><span data-w3b="slot1State">Held busy (130s)</span><span>Slot 1</span></div>
+          <div class="w3b-track"><span class="w3b-fill w3b-fill-s1"></span></div>
+        </div>
+        <div class="w3b-slot-row" data-pt="slot2">
+          <div class="w3b-bar-lbl"><span data-w3b="slot2State">Held busy (130s)</span><span>Slot 2</span></div>
+          <div class="w3b-track"><span class="w3b-fill w3b-fill-s2"></span></div>
+        </div>
+      </div>
+
+      <div class="w3b-clock-card w3b-clock-old" data-pt="oldMeter">
+        <div class="w3b-meter-head">
+          <strong>Old: 1 combined timer</strong>
+          <span class="w3b-pill w3b-pill-bad" data-w3b="oldClock">120s · FALSE STALL</span>
+        </div>
+        <div class="w3b-track" data-pt="oldBar"><span class="w3b-fill w3b-fill-old"></span></div>
+      </div>
+
+      <div class="w3b-clock-card w3b-clock-new">
+        <div class="w3b-meter-head">
+          <strong>New: split wait + render</strong>
+          <span class="w3b-pill w3b-pill-ok">Holder logged &gt;1s</span>
+        </div>
+        <div class="w3b-split-bars">
+          <div data-pt="newWaitMeter">
+            <div class="w3b-bar-lbl"><span>Wait budget</span><span data-w3b="waitClock">128.8s / 10m</span></div>
+            <div class="w3b-track" data-pt="newWaitBar"><span class="w3b-fill w3b-fill-wait"></span></div>
+          </div>
+          <div data-pt="newRenderMeter">
+            <div class="w3b-bar-lbl"><span>Pure render</span><span data-w3b="renderClock">120s · PASS</span></div>
+            <div class="w3b-track" data-pt="newRenderBar"><span class="w3b-fill w3b-fill-ren"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="w3b-plate">
+    <span class="w3b-plate-k">Proof &amp; gap</span>
+    <strong>130s hold test passed (128.8s wait).</strong> On Dec 28 the slot holder was inferred rather than proven from logs; waits over 1s now print the holder's name.
+  </div>
+</div>

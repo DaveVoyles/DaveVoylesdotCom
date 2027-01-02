@@ -1,8 +1,9 @@
 {{- with .cxt}} {{/* Apply proper context from dict */}}
 {{- if (and .Params.cover.image (not $.isHidden)) }}
-{{- /* Site override: a drawn cover (scripts/render-covers.mjs) is marked here, so its
-       styles still apply where the picture's address is not its file name. */}}
-<figure class="entry-cover{{ if strings.HasSuffix .Params.cover.image "-drawn.svg" }} entry-cover--drawn{{ end }}">
+{{- /* Site override: a light drawn cover (scripts/render-covers.mjs) or light editorial
+       cover (-cover.jpg/-cover.webp) is marked here so it skips the dark legacy plate. */}}
+{{- $lightCover := or (strings.HasSuffix .Params.cover.image "-drawn.svg") (strings.HasSuffix .Params.cover.image "-cover.jpg") (strings.HasSuffix .Params.cover.image "-cover.webp") }}
+<figure class="entry-cover{{ if $lightCover }} entry-cover--drawn{{ end }}">
     {{- $loading := cond $.IsSingle "eager" "lazy" }}
     {{- $addLink := (and site.Params.cover.linkFullImages $.IsSingle) }}
     {{- $prod := (hugo.IsProduction | or (eq site.Params.env "production")) }}

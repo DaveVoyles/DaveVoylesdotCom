@@ -1,0 +1,73 @@
+<p class="sr-only">A read-only rule audit on December 9, 2026 found ten contradictions across live guidance: three high severity, five medium, and two low. Clashes included Never squash versus Squash via the single merge command, manual API merges allowed versus refused, digest routing straight to owner versus through the coordinator, and twice a day versus every two hours on a weekday schedule that had already been deleted on November 30. All ten were fixed by pinning one canonical source per rule with links back to it. A single stop-marker file wired November 30 to December 1 blocks conversational agents, scheduled jobs, merges, and dispatches together.</p>
+<div class="w3b-wrap">
+  <div class="w3b-topbar" data-pt="sevBar">
+    <span class="w3b-kicker">Dec 9, 2026 · Read-only rule audit</span>
+    <div class="w3b-badges">
+      <span class="w3b-pill w3b-pill-bad" data-w3b="clashCount">10 clashes found</span>
+      <span class="w3b-pill w3b-pill-bad w3b-sev-high" data-pt="sevHigh">3 High</span>
+      <span class="w3b-pill w3b-pill-warn" data-pt="sevMed">5 Med</span>
+      <span class="w3b-pill w3b-pill-muted" data-pt="sevLow">2 Low</span>
+    </div>
+  </div>
+
+  <div class="w3b-audit-grid">
+    <section class="w3b-panel w3b-clash-panel">
+      <div class="w3b-panel-head">
+        <strong>Active pages giving opposite orders</strong>
+        <span class="w3b-pill w3b-pill-hue">Before</span>
+      </div>
+      <div class="w3b-clash-list">
+        <div class="w3b-clash" data-pt="clash0">
+          <div class="w3b-clash-top"><strong>Merging commits</strong></div>
+          <div class="w3b-sides"><span class="w3b-side">Never squash</span><span class="w3b-vs" data-pt="vs0">vs</span><span class="w3b-side">Squash via merge cmd</span></div>
+        </div>
+        <div class="w3b-clash" data-pt="clash1">
+          <div class="w3b-clash-top"><strong>Manual API merges</strong></div>
+          <div class="w3b-sides"><span class="w3b-side">Allowed</span><span class="w3b-vs" data-pt="vs1">vs</span><span class="w3b-side">Refused</span></div>
+        </div>
+        <div class="w3b-clash" data-pt="clash2">
+          <div class="w3b-clash-top"><strong>Digest routing</strong></div>
+          <div class="w3b-sides"><span class="w3b-side">Straight to owner</span><span class="w3b-vs" data-pt="vs2">vs</span><span class="w3b-side">Via coordinator</span></div>
+        </div>
+        <div class="w3b-clash" data-pt="clash3">
+          <div class="w3b-clash-top"><strong>Weekday schedule</strong><span class="w3b-pill w3b-pill-warn">Deleted Nov 30</span></div>
+          <div class="w3b-sides"><span class="w3b-side">Twice a day</span><span class="w3b-vs" data-pt="vs3">vs</span><span class="w3b-side">Every 2 hours</span></div>
+        </div>
+      </div>
+      <span class="w3b-note-small">Also caught: who asks for decisions &amp; review sign-off before merge.</span>
+    </section>
+
+    <section class="w3b-panel w3b-canon-panel" data-pt="canonCard">
+      <div class="w3b-panel-head">
+        <strong>1 canonical rule source</strong>
+        <span class="w3b-pill w3b-pill-ok" data-w3b="canonState">1 source + links</span>
+      </div>
+      <div class="w3b-canon-list">
+        <div class="w3b-canon-row" data-pt="canon0"><strong>Merge policy</strong><span>1 page · link →</span></div>
+        <div class="w3b-canon-row" data-pt="canon1"><strong>API merge gate</strong><span>1 page · link →</span></div>
+        <div class="w3b-canon-row" data-pt="canon2"><strong>Inbox routing</strong><span>1 page · link →</span></div>
+        <div class="w3b-canon-row" data-pt="canon3"><strong>Old schedule</strong><span>canceled · Nov 30</span></div>
+      </div>
+      <span class="w3b-note-small">Edit one paragraph instead of chasing duplicate copies.</span>
+    </section>
+  </div>
+
+  <section class="w3b-stop-wrap">
+    <div class="w3b-stop-file" data-pt="stopCard">
+      <strong>Global stop-marker file (Nov 30 – Dec 1)</strong>
+      <span class="w3b-pill w3b-pill-bad" data-w3b="stopState">STOP active</span>
+    </div>
+    <div class="w3b-stop-bus" data-pt="stopBus" aria-hidden="true"></div>
+    <div class="w3b-targets">
+      <div class="w3b-tgt" data-pt="tgt0"><strong>Conversational agents</strong><span class="w3b-tgt-state" data-w3b="tgtState0">Blocked</span></div>
+      <div class="w3b-tgt" data-pt="tgt1"><strong>Scheduled jobs</strong><span class="w3b-tgt-state" data-w3b="tgtState1">Blocked</span></div>
+      <div class="w3b-tgt" data-pt="tgt2"><strong>Merge tool</strong><span class="w3b-tgt-state" data-w3b="tgtState2">Refused</span></div>
+      <div class="w3b-tgt" data-pt="tgt3"><strong>Dispatch tool</strong><span class="w3b-tgt-state" data-w3b="tgtState3">Blocked</span></div>
+    </div>
+  </section>
+
+  <div class="w3b-plate">
+    <span class="w3b-plate-k">Open gap</span>
+    <strong>Snapshot, not a permanent seal:</strong> new assistants or rule pages can drift again unless read-only audits repeat.
+  </div>
+</div>

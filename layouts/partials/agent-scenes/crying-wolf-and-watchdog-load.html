@@ -1,0 +1,130 @@
+{{- $steps := slice "01 1,059 test alerts" "02 24h auto-expiry" "03 Load 21–30 storm" "04 Sticky + 2x guard" -}}
+{{- $bars := slice 22 30 48 64 56 80 94 86 72 90 100 84 68 88 92 78 62 50 40 -}}
+<p class="sr-only">Two December 2026 alert failures hid each other. On December 24, one automated test posted 1,059 fake failures onto the live warning board (about three-quarters of every warning), while real warnings silently auto-expired after 24 hours with zero fix. Replacing that with a sticky warning key keeps each job open until it runs clean and folds repeat failures into one counted line, while 5 recurring test jobs write to an isolated scratch board. On December 21 between 1:04 and 1:23 AM ET, the storage machine sat at load 21 to 30, causing 28 restarts in 19 minutes on still-running apps. A greater-than-2x CPU load guard now pauses restarts for running apps and sends one quiet notice, keeps restarting fully exited apps, escalates loudly after 3 restarts an hour, and honors a maintenance pause file.</p>
+<div class="w3c-inc">
+  <div class="w3c-stage-nav" role="group" aria-label="Jump to incident step">
+    {{- range $i, $label := $steps }}
+    <button type="button" class="w3c-tab" data-jump="{{ $i }}" data-stage-jump="{{ $i }}">{{ $label }}</button>
+    {{- end }}
+  </div>
+
+  <div class="w3c-inc-grid">
+    <section class="w3c-card w3c-board-card" data-pt="boardCard">
+      <div class="w3c-card-head">
+        <span class="w3c-kicker">Dec 24 · Warning board</span>
+        <span class="w3c-pill w3c-pill-ok" data-w3c="boardPill">STICKY + ISOLATED</span>
+      </div>
+
+      <div class="w3c-stat-row">
+        <b class="w3c-big" data-w3c="boardNum">0 fake</b>
+        <span class="w3c-sub" data-w3c="boardSub">5 test jobs on scratch board</span>
+      </div>
+
+      <div class="w3c-board-meter">
+        <div class="w3c-meter-lbl">
+          <span>Live board mix</span>
+          <span data-w3c="boardMixLbl">After fix: 0 fake on live board (5 test jobs isolated)</span>
+        </div>
+        <div class="w3c-bar-track" aria-hidden="true">
+          <span class="w3c-bar-fake"></span>
+          <span class="w3c-bar-real"></span>
+        </div>
+      </div>
+
+      <div class="w3c-row-stack">
+        <div class="w3c-row w3c-row-fake" data-pt="fakeRow">
+          <div class="w3c-row-top">
+            <b>Automated test output</b>
+            <span class="w3c-pill w3c-pill-bad" data-w3c="fakeTag">OFF BOARD</span>
+          </div>
+          <span class="w3c-row-copy">1,059 fake failures drowned out real alerts before moving off the live wall.</span>
+        </div>
+
+        <div class="w3c-row w3c-row-real" data-pt="realRow">
+          <div class="w3c-row-top">
+            <b>Real job warning</b>
+            <span class="w3c-pill w3c-pill-amber" data-w3c="realTag">STICKY · ×N</span>
+          </div>
+          <span class="w3c-row-copy">Old rule expired after 24h with no fix. Sticky key stays open until clean and folds repeats into one line.</span>
+          <div class="w3c-ttl-track" aria-hidden="true">
+            <span class="w3c-ttl-fill"></span>
+          </div>
+        </div>
+
+        <div class="w3c-scratch-box" data-pt="scratchBox">
+          <span><b>Scratch board:</b> 5 recurring jobs isolated</span>
+          <span class="w3c-pill w3c-pill-ok" data-w3c="scratchTag">5 JOBS MOVED</span>
+        </div>
+
+        <div class="w3c-catch-note">
+          <b>Review catch:</b> check warning subject before closing so a stray pass never silences an unrelated failure.
+        </div>
+      </div>
+    </section>
+
+    <section class="w3c-card w3c-dog-card" data-pt="dogCard">
+      <div class="w3c-card-head">
+        <span class="w3c-kicker">Dec 21 · 1:04–1:23 AM ET · Watchdog</span>
+        <span class="w3c-pill w3c-pill-ok" data-w3c="dogPill">&gt;2× CPU GUARD</span>
+      </div>
+
+      <div class="w3c-stat-row">
+        <b class="w3c-big" data-w3c="dogNum">28 / 19m</b>
+        <span class="w3c-sub" data-w3c="dogSub">Fixed: quiet notice, 3/hr alert</span>
+      </div>
+
+      <div class="w3c-gauge-box">
+        <div class="w3c-meter-lbl">
+          <span>Storage machine load</span>
+          <span data-w3c="loadRead">&gt;2× CPU pauses running apps</span>
+        </div>
+        <div class="w3c-load-track" data-pt="loadTrack" aria-hidden="true">
+          <span class="w3c-load-fill"></span>
+          <span class="w3c-load-guard"></span>
+        </div>
+        <div class="w3c-load-scale">
+          <span>0</span>
+          <span class="w3c-guard-lbl">2× CPU guard</span>
+          <span>load 21–30</span>
+        </div>
+      </div>
+
+      <div class="w3c-spark-wrap" data-pt="sparkWrap">
+        <div class="w3c-meter-lbl">
+          <span>19-minute restart window</span>
+          <span>28 restarts · top-priority pages</span>
+        </div>
+        <svg class="w3c-spark-svg" viewBox="0 0 266 46" aria-hidden="true">
+          <line class="w3c-spark-line" x1="0" y1="42" x2="266" y2="42" />
+          {{- range $i, $h := $bars }}
+          {{- $bh := div (mul $h 38) 100 }}
+          <rect class="w3c-spark-bar is-calm" x="{{ add (mul $i 14) 2 }}" y="{{ sub 42 $bh }}" width="9" height="{{ $bh }}" rx="2" />
+          {{- end }}
+        </svg>
+        <div class="w3c-spark-axis">
+          <span>1:04 AM ET</span>
+          <span>1:23 AM ET</span>
+        </div>
+      </div>
+
+      <div class="w3c-rules-grid">
+        <div class="w3c-rule-chip" data-ok="1" data-pt="ruleRunning">
+          <b>Running apps</b>
+          <span>1 quiet notice</span>
+        </div>
+        <div class="w3c-rule-chip" data-ok="1" data-pt="ruleExited">
+          <b>Exited apps</b>
+          <span>restart now</span>
+        </div>
+        <div class="w3c-rule-chip" data-ok="1" data-pt="ruleEscalate">
+          <b>Loud alert</b>
+          <span>after 3/hr</span>
+        </div>
+        <div class="w3c-rule-chip" data-ok="1" data-pt="rulePause">
+          <b>Pause file</b>
+          <span>maintenance</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,119 @@
+<p class="sr-only">Six repositories measured on December 21, 2026 against an 80 percent code-line coverage gate using open-source MIT CodeGraph 1.6.7 (local SQLite over MCP, roughly 0.2 to 0.3 seconds per query). Only Skills library cleared the gate at about 95 percent and stayed indexed. Website repo (78.3%), Automation repo (56.2%, 139 extensionless scripts / 57,223 lines invisible), Config repo (43.7%), Workflow repo (24.2%), and Video tools (tests only, 9 extensionless tools invisible) were deleted. Two upstream issues (#3819 and #1899) were filed instead of renaming scripts.</p>
+<div class="w3a-wrap">
+  <div class="w3a-top">
+    <div class="w3a-steps" role="group" aria-label="Jump to coverage step">
+      <button type="button" class="w3a-pill-btn" data-jump="0" data-stage-jump="0">Skills: ~95%</button>
+      <button type="button" class="w3a-pill-btn" data-jump="1" data-stage-jump="1">Site: 78.3%</button>
+      <button type="button" class="w3a-pill-btn" data-jump="2" data-stage-jump="2">Shell gaps</button>
+      <button type="button" class="w3a-pill-btn" data-jump="3" data-stage-jump="3">1 kept · 5 cut</button>
+    </div>
+    <div class="w3a-badges">
+      <span class="w3a-chip w3a-chip-muted">CodeGraph v1.6.7 · MIT</span>
+      <span class="w3a-chip w3a-chip-hue">~0.2–0.3s query</span>
+    </div>
+  </div>
+
+  <div class="w3a-cg-grid">
+    <section class="w3a-card" aria-label="Code coverage bar ladder against 80 percent gate">
+      <div class="w3a-card-head">
+        <strong>Six repos vs. 80% code-line gate</strong>
+        <span class="w3a-chip w3a-chip-ok">1 kept · 5 cut</span>
+      </div>
+
+      <div class="w3a-ladder">
+        <div class="w3a-ladder-axis" aria-hidden="true">
+          <span>Repo</span>
+          <div class="w3a-axis-scale">
+            <span class="w3a-ax-0">0%</span>
+            <span class="w3a-ax-80">80%<span class="w3a-ax-gate-word"> GATE</span></span>
+            <span class="w3a-ax-100">100%</span>
+          </div>
+          <span style="text-align:end">Verdict</span>
+        </div>
+
+        <div class="w3a-repo-row is-keep" data-pt="row0">
+          <div class="w3a-repo-name"><b>Skills library</b><span>Almost none hidden</span></div>
+          <div class="w3a-bar-track" data-pt="track0">
+            <div class="w3a-bar-fill w3a-bar-keep" style="width:95%"></div>
+            <span class="w3a-gate-mark" aria-hidden="true"></span>
+          </div>
+          <div class="w3a-repo-stat"><span>~95%</span><span class="w3a-chip w3a-chip-ok">KEEP</span></div>
+        </div>
+
+        <div class="w3a-repo-row" data-pt="row1">
+          <div class="w3a-repo-name"><b>Website repo</b><span>Build/deploy shell</span></div>
+          <div class="w3a-bar-track" data-pt="track1">
+            <div class="w3a-bar-fill w3a-bar-near" style="width:78.3%"></div>
+            <span class="w3a-gate-mark" aria-hidden="true"></span>
+          </div>
+          <div class="w3a-repo-stat"><span>78.3%</span><span class="w3a-chip w3a-chip-bad">CUT</span></div>
+        </div>
+
+        <div class="w3a-repo-row" data-pt="row2">
+          <div class="w3a-repo-name"><b>Automation repo</b><span>139 no-ext scripts</span></div>
+          <div class="w3a-bar-track" data-pt="track2">
+            <div class="w3a-bar-fill w3a-bar-cut" style="width:56.2%"></div>
+            <span class="w3a-gate-mark" aria-hidden="true"></span>
+          </div>
+          <div class="w3a-repo-stat"><span>56.2%</span><span class="w3a-chip w3a-chip-bad">CUT</span></div>
+        </div>
+
+        <div class="w3a-repo-row" data-pt="row3">
+          <div class="w3a-repo-name"><b>Config repo</b><span>Over half hidden</span></div>
+          <div class="w3a-bar-track" data-pt="track3">
+            <div class="w3a-bar-fill w3a-bar-cut" style="width:43.7%"></div>
+            <span class="w3a-gate-mark" aria-hidden="true"></span>
+          </div>
+          <div class="w3a-repo-stat"><span>43.7%</span><span class="w3a-chip w3a-chip-bad">CUT</span></div>
+        </div>
+
+        <div class="w3a-repo-row" data-pt="row4">
+          <div class="w3a-repo-name"><b>Workflow repo</b><span>~76% shell scripts</span></div>
+          <div class="w3a-bar-track" data-pt="track4">
+            <div class="w3a-bar-fill w3a-bar-cut" style="width:24.2%"></div>
+            <span class="w3a-gate-mark" aria-hidden="true"></span>
+          </div>
+          <div class="w3a-repo-stat"><span>24.2%</span><span class="w3a-chip w3a-chip-bad">CUT</span></div>
+        </div>
+
+        <div class="w3a-repo-row" data-pt="row5">
+          <div class="w3a-repo-name"><b>Video tools</b><span>9 no-ext invisible</span></div>
+          <div class="w3a-bar-track" data-pt="track5">
+            <div class="w3a-bar-fill w3a-bar-test" style="width:8%"></div>
+            <span class="w3a-gate-mark" aria-hidden="true"></span>
+          </div>
+          <div class="w3a-repo-stat"><span>Tests</span><span class="w3a-chip w3a-chip-bad">CUT</span></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="w3a-cg-side">
+      <div class="w3a-card w3a-silence-card" data-pt="silence">
+        <div class="w3a-card-head">
+          <strong>Silence lies</strong>
+          <span class="w3a-chip w3a-chip-bad">0 warnings</span>
+        </div>
+        <div class="w3a-stat-big">57,223 lines</div>
+        <p class="w3a-sub">139 extensionless scripts invisible in the automation repo, plus 9 extensionless video tools invisible, with zero errors reported.</p>
+        <span class="w3a-mono-note">Local SQLite · MCP · telemetry off</span>
+      </div>
+
+      <div class="w3a-card" data-pt="issues">
+        <div class="w3a-card-head">
+          <strong>Upstream issues filed</strong>
+          <span class="w3a-chip w3a-chip-hue">Dec 21, 2026</span>
+        </div>
+        <p class="w3a-sub">Refused to rename extensionless commands just to flatter search. Filed upstream instead.</p>
+        <div class="w3a-issue-row">
+          <span class="w3a-chip w3a-chip-ink">#3819</span>
+          <span class="w3a-chip w3a-chip-ink">#1899</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="w3a-plate" aria-live="polite">
+    <span class="w3a-plate-k">Gate result:</span>
+    <strong data-w3a="status">Beat 4/4: 1 kept, 5 deleted. Filed upstream issues #3819 and #1899 instead of renaming.</strong>
+  </div>
+</div>
