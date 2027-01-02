@@ -1,6 +1,6 @@
 +++
-date = "2027-01-02T12:00:00-05:00"
-draft = true
+date = "2027-01-01T20:45:00-05:00"
+draft = false
 title = "One decision inbox, and why high confidence is not approval"
 author = "Dave Voyles"
 description = "Chasing approvals across five assistant chats breaks down fast, yet letting a confident classifier press send breaks trust faster. One four-field decision inbox, strict separation between scores and sign-off, and regular rule audits keep humans in charge without turning every update into clutter."

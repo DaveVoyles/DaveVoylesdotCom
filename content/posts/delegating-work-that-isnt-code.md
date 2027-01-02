@@ -1,6 +1,6 @@
 +++
-date = "2027-01-02T11:00:00-05:00"
-draft = true
+date = "2027-01-01T20:30:00-05:00"
+draft = false
 title = "Handing agents research and video without five sign-offs"
 author = "Dave Voyles"
 description = "Most advice on AI agents assumes every task looks like a code change. Research notes and short video clips need shorter approval gates, one clear record per topic, and a few hard rules about when not to run jobs side by side."
