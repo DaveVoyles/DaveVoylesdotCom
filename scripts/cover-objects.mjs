@@ -533,4 +533,38 @@ export const OBJECTS = {
 <circle class="s" cx="160" cy="89" r="13"/>
 <path class="l" d="M160 79v6" stroke-width="4"/>
 <path class="k" d="M154 44l6 10 6-10z"/>`,
+
+  "bar-chart": `
+<rect class="w" x="68" y="26" width="184" height="128" rx="12"/>
+<path d="M88 134h144M88 134V46" stroke-width="4"/>
+<rect class="a" x="102" y="106" width="22" height="28" rx="3"/>
+<rect class="a" x="134" y="84" width="22" height="50" rx="3"/>
+<rect class="s" x="166" y="64" width="22" height="70" rx="3"/>
+<rect class="a" x="198" y="92" width="22" height="42" rx="3"/>
+<path class="route" d="M113 94l32-22 32-18 32 24" stroke-width="4"/>
+<circle class="w" cx="113" cy="94" r="5"/>
+<circle class="w" cx="145" cy="72" r="5"/>
+<circle class="s" cx="177" cy="54" r="6"/>
+<circle class="w" cx="209" cy="78" r="5"/>`,
+
+  "stopwatch": `
+<path d="M160 40V26M144 26h32" stroke-width="7"/>
+<path d="M204 52l12-12" stroke-width="7"/>
+<path d="M210 34l12 12" stroke-width="6"/>
+<circle class="a" cx="160" cy="98" r="58"/>
+<circle class="w" cx="160" cy="98" r="44"/>
+<path d="M160 60v8M160 128v8M122 98h8M190 98h8M133 71l6 6M187 71l-6 6M133 125l6-6M187 125l-6-6"/>
+<path class="s" d="M160 98V68a30 30 0 0 1 25 14z" opacity=".35"/>
+<path d="M160 98V70M160 98l20-12" stroke-width="6"/>
+<circle class="k" cx="160" cy="98" r="6"/>`,
+
+  "plan-scroll": `
+<rect class="w" x="86" y="38" width="148" height="104" rx="4"/>
+<rect class="a" x="72" y="24" width="176" height="22" rx="11"/>
+<rect class="s" x="72" y="134" width="176" height="22" rx="11"/>
+<circle class="w" cx="84" cy="35" r="5"/>
+<circle class="w" cx="236" cy="145" r="5"/>
+<path d="M106 64h72M106 82h108M106 100h88M106 118h54"/>
+<circle class="s" cx="206" cy="112" r="14"/>
+<path class="l" d="M200 112l4 4 8-9" stroke-width="3.5"/>`,
 };
