@@ -1,0 +1,104 @@
+<p class="sr-only">Two local Git clones on an always-on desktop and a travel laptop sync against one shared GitHub remote on a 15-minute (900-second) timer. Clean and behind fast-forward pulls; clean and ahead pushes; dirty or diverged logs and skips without auto-rebase or force-push; offline laptop logs quietly with zero notification spam. A third clone restored November 10, 2026 stays pull-only. Since November 3, 2026, open write access pairs with named stewards per domain while a hard rule bars secrets, PII, and raw email.</p>
+<div class="w3a-wrap">
+  <div class="w3a-top">
+    <div class="w3a-steps" role="group" aria-label="Jump to sync state">
+      <button type="button" class="w3a-pill-btn" data-jump="0" data-stage-jump="0">Behind → pull</button>
+      <button type="button" class="w3a-pill-btn" data-jump="1" data-stage-jump="1">Ahead → push</button>
+      <button type="button" class="w3a-pill-btn" data-jump="2" data-stage-jump="2">Dirty → skip</button>
+      <button type="button" class="w3a-pill-btn" data-jump="3" data-stage-jump="3">Stewards + rule</button>
+    </div>
+    <div class="w3a-badges">
+      <span class="w3a-chip w3a-chip-hue">Every 15m (900s)</span>
+      <span class="w3a-chip w3a-chip-ok">Local disk only</span>
+    </div>
+  </div>
+
+  <div class="w3a-sync-grid">
+    <section class="w3a-card w3a-desktop-card" data-pt="desk">
+      <div class="w3a-card-head">
+        <strong>Always-On Desktop</strong>
+        <span class="w3a-chip w3a-chip-hue" data-w3a="deskPill">Clean · Open</span>
+      </div>
+      <p class="w3a-sub">Real Git clone on local disk. Never SMB, AFP, or iCloud.</p>
+      <dl class="w3a-clone-kv">
+        <div><dt>State</dt><dd data-w3a="deskState">Named steward</dd></div>
+        <div><dt>Auto-rebase</dt><dd>Disabled</dd></div>
+        <div><dt>Force-push</dt><dd>Disabled</dd></div>
+      </dl>
+    </section>
+
+    <section class="w3a-card w3a-hub" data-pt="hub">
+      <span class="w3a-kicker">Master binder</span>
+      <strong>Shared GitHub Remote</strong>
+      <div class="w3a-ring-wrap" aria-hidden="true">
+        <svg class="w3a-ring-svg" viewBox="0 0 96 96">
+          <circle class="w3a-ring-bg" cx="48" cy="48" r="40" />
+          <circle class="w3a-ring-fg" cx="48" cy="48" r="40" pathLength="100" />
+        </svg>
+        <div class="w3a-ring-txt">
+          <b data-w3a="timer">900s</b>
+          <span>15 min</span>
+        </div>
+      </div>
+      <span class="w3a-reader-strip">3rd clone · Nov 10 · pull-only</span>
+    </section>
+
+    <section class="w3a-card w3a-laptop-card" data-pt="lap">
+      <div class="w3a-card-head">
+        <strong>Laptop</strong>
+        <span class="w3a-chip w3a-chip-ok" data-w3a="lapPill">Clean · Open</span>
+      </div>
+      <p class="w3a-sub">Built for offline or flight work. Failed fetches go to a quiet log.</p>
+      <dl class="w3a-clone-kv">
+        <div><dt>State</dt><dd data-w3a="lapState">Named steward</dd></div>
+        <div><dt>Offline alerts</dt><dd>0 spam</dd></div>
+        <div><dt>Backup rule</dt><dd>Git history</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <div class="w3a-sync-states">
+    <div class="w3a-state-tile" data-active="0">
+      <b>Behind → FF pull</b>
+      <span>Clean copy catches up</span>
+    </div>
+    <div class="w3a-state-tile is-ok" data-active="0">
+      <b>Ahead → Push</b>
+      <span>Shares finished edits</span>
+    </div>
+    <div class="w3a-state-tile is-bad" data-active="0">
+      <b>Dirty → Log &amp; skip</b>
+      <span>Waits for a human</span>
+    </div>
+    <div class="w3a-state-tile" data-active="1">
+      <b>Offline → Quiet log</b>
+      <span>Zero notification spam</span>
+    </div>
+  </div>
+
+  <section class="w3a-steward-bar" aria-label="Ownership evolution and hard fence">
+    <div class="w3a-timeline" data-pt="timeline">
+      <div class="w3a-tl-step">
+        <b>Sep 8, 2026</b>
+        <span>One locked writer (bottleneck)</span>
+      </div>
+      <div class="w3a-tl-step">
+        <b>Sep 26, 2026</b>
+        <span>Auto-filing for reference notes</span>
+      </div>
+      <div class="w3a-tl-step is-now">
+        <b>Nov 3, 2026</b>
+        <span>Open writes + named stewards</span>
+      </div>
+    </div>
+    <div class="w3a-fence-box" data-pt="fence">
+      <span>HARD FENCE · ALWAYS ON</span>
+      <span>No secrets · No PII · No raw email</span>
+    </div>
+  </section>
+
+  <div class="w3a-plate" aria-live="polite">
+    <span class="w3a-plate-k">Sync rule:</span>
+    <strong data-w3a="status">Beat 4/4: Open writes with named stewards per domain; secrets, PII &amp; raw email barred.</strong>
+  </div>
+</div>

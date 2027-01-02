@@ -195,6 +195,32 @@ class Covers(unittest.TestCase):
                 post = covered("a", extra=f'{key} = "/images/posts/old.gif"\n')
                 self.assertIn(f"cover.{key}", self.errors(post))
 
+    def test_editorial_cover_pair_passes_and_rejects_mismatches(self):
+        def editorial(slug, social_path, image_ext="jpg", yaml=False):
+            img = f"/images/posts/{slug}-cover.{image_ext}"
+            if yaml:
+                return (
+                    '---\ndate: 2026-05-01\nstop: check\npost_kind: story\n'
+                    f'cover_object: key\ncover:\n  image: "{img}"\n  social: "{social_path}"\n---\n\nBody.\n'
+                )
+            return toml_post(table=f'[cover]\nimage = "{img}"\nsocial = "{social_path}"\n')
+
+        self.assertEqual(
+            self.errors(editorial("a", "/images/posts/a-cover-social.jpg"), ("cover.jpg", "cover-social.jpg")),
+            "",
+        )
+        self.assertEqual(
+            self.errors(editorial("a", "/images/posts/a-cover-social.png", image_ext="webp", yaml=True), ("cover.webp", "cover-social.png")),
+            "",
+        )
+        for name, post, files in (
+            ("mixed with drawn social", editorial("a", "/images/posts/a-drawn-social.png"), ("cover.jpg", "drawn-social.png")),
+            ("missing social file", editorial("a", "/images/posts/a-cover-social.jpg"), ("cover.jpg",)),
+            ("wrong slug", editorial("b", "/images/posts/b-cover-social.jpg"), ("cover.jpg", "cover-social.jpg")),
+        ):
+            with self.subTest(name):
+                self.assertIn("cover", self.errors(post, files))
+
 
 class EndToEnd(unittest.TestCase):
     def run_script(self, *posts):

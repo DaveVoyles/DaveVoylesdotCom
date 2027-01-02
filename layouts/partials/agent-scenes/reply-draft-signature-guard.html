@@ -1,0 +1,76 @@
+<p class="sr-only">Draft-only email access added September 7 and 11, 2026 lets the assistant place a fresh reply draft anchored to the latest inbound message without pressing Send. Updating an existing draft in place stripped the Gmail signature and risked detaching the conversation thread. A fresh reply draft keeps both intact, omits manual name sign-offs, and bans hollow closings like Appreciate you,. Restricted school and external threads stay manual paste-only, and Send remains locked to a human.</p>
+<div class="w3a-wrap">
+  <div class="w3a-top">
+    <div class="w3a-steps" role="group" aria-label="Jump to draft email step">
+      <button type="button" class="w3a-pill-btn" data-jump="0" data-stage-jump="0">Inbound thread</button>
+      <button type="button" class="w3a-pill-btn" data-jump="1" data-stage-jump="1">Edit in place</button>
+      <button type="button" class="w3a-pill-btn" data-jump="2" data-stage-jump="2">Fresh reply draft</button>
+      <button type="button" class="w3a-pill-btn" data-jump="3" data-stage-jump="3">Human hits Send</button>
+    </div>
+    <div class="w3a-badges">
+      <span class="w3a-chip w3a-chip-hue">Sep 7 &amp; 11, 2026</span>
+      <span class="w3a-chip w3a-chip-ok">Draft-only</span>
+    </div>
+  </div>
+
+  <div class="w3a-mail-grid">
+    <section class="w3a-card" data-pt="inbound">
+      <div class="w3a-card-head">
+        <strong>Inbound thread</strong>
+        <span class="w3a-chip w3a-chip-hue" data-w3a="threadState">Anchored</span>
+      </div>
+      <div class="w3a-msg-box">
+        <div class="w3a-msg-meta"><span>Message 1</span><span>Original subject</span></div>
+        <div class="w3a-msg-line">Initial project question</div>
+      </div>
+      <div class="w3a-msg-box is-anchor">
+        <div class="w3a-msg-meta"><span>Latest inbound</span><span>Anchor target</span></div>
+        <div class="w3a-msg-line">"Can you share the updated schedule?"</div>
+      </div>
+      <span class="w3a-mono-note">School / external mail: manual paste-only.</span>
+    </section>
+
+    <section class="w3a-card w3a-composer-card" data-pt="composer">
+      <div class="w3a-card-head">
+        <strong>Draft composer</strong>
+        <span class="w3a-chip w3a-chip-ok" data-w3a="draftMode">Parked in Drafts</span>
+      </div>
+      <div class="w3a-compose-body">
+        <span class="w3a-kicker">Reply body</span>
+        <p class="w3a-sub">Sharing the updated schedule for review. No manual name sign-off added.</p>
+        <div class="w3a-ban-phrase" data-pt="banPhrase">
+          <span><s>"Appreciate you,"</s></span>
+          <span>BANNED</span>
+        </div>
+      </div>
+      <div class="w3a-sig-block" data-pt="sig" data-w3a-sig data-stripped="0">
+        <div class="w3a-card-head">
+          <b>Gmail signature block</b>
+          <span data-w3a="sigState">Kept intact</span>
+        </div>
+        <span>Supplied by account · never duplicated manually</span>
+      </div>
+    </section>
+
+    <section class="w3a-card" data-pt="tray">
+      <div class="w3a-card-head">
+        <strong>Drafts tray</strong>
+        <span class="w3a-chip w3a-chip-hue" data-w3a="trayState">Ready · Human sends</span>
+      </div>
+      <dl class="w3a-clone-kv">
+        <div><dt>Thread link</dt><dd data-w3a="trayThread">Latest inbound</dd></div>
+        <div><dt>Signature</dt><dd data-w3a="traySig">Account intact</dd></div>
+        <div><dt>Rewrite rule</dt><dd>Discard &amp; rebuild</dd></div>
+      </dl>
+      <div class="w3a-send-lock" data-pt="sendLock">
+        <span>Send button</span>
+        <span class="w3a-lock-dot">HUMAN ONLY</span>
+      </div>
+    </section>
+  </div>
+
+  <div class="w3a-plate" aria-live="polite">
+    <span class="w3a-plate-k">Doorway rule:</span>
+    <strong data-w3a="status">Beat 4/4: Parked in the Drafts tray — Send stays locked to a human.</strong>
+  </div>
+</div>

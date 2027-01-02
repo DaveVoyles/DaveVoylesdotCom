@@ -1,0 +1,142 @@
+{{- $steps := slice "01 Turn cap · 7s" "02 Stop switch · 13s" "03 Token cap · 10s" "04 7 routes unaudited" -}}
+{{- $budget := slice
+  (dict "v" "3h wall" "k" "clock limit")
+  (dict "v" "180→360" "k" "turns")
+  (dict "v" "5M" "k" "tokens")
+  (dict "v" "5 PRs" "k" "pull requests")
+  (dict "v" "$75" "k" "backstop")
+-}}
+{{- $routes := slice "Gateway push" "Handoff queue" "Feed notice" "Heartbeat monitor" -}}
+<p class="sr-only">Before the first overnight run at 11 PM on November 30, 2026, four emergency brakes were rehearsed individually on the clock under five limits: a 3-hour wall clock, 180 turns raised later to 360, 5 million tokens, 5 pull requests, and a $75 backstop. Turn cap hit a 1-turn limit in 7 seconds (Pass). Stop switch halted mid-run in 13 seconds (Pass). Wall-clock kill passed with elapsed time not recorded. Token-cap monitor passed in 21 seconds on November 30 (37,323 tokens vs a 1,000 cap) and re-drilled on December 1 in 10 seconds (38,318 charged tokens vs the same 1,000 cap) after separating cached re-reads. A December 10 audit of 7 alert jobs across 4 routes (gateway push, handoff queue, feed notice, heartbeat monitor) found end-to-end phone push delivery still not verified and one weekly check alert path unread.</p>
+<div class="w3c-drills">
+  <div class="w3c-stage-nav" role="group" aria-label="Jump to brake drill">
+    {{- range $i, $label := $steps }}
+    <button type="button" class="w3c-tab" data-jump="{{ $i }}" data-stage-jump="{{ $i }}">{{ $label }}</button>
+    {{- end }}
+  </div>
+
+  <div class="w3c-plate" data-pt="budgetStrip">
+    <div class="w3c-plate-head">
+      <span>Overnight budget · Before Nov 30, 11 PM</span>
+      <span class="w3c-plate-val">5 hard limits</span>
+    </div>
+    <div class="w3c-budget-grid">
+      {{- range $b := $budget }}
+      <div class="w3c-budget-cell">
+        <b>{{ $b.v }}</b>
+        <span>{{ $b.k }}</span>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+
+  <div class="w3c-tiles-grid">
+    <article class="w3c-tile w3c-tile-0" data-pt="tile0">
+      <div class="w3c-card-head">
+        <span class="w3c-kicker">Brake 01</span>
+        <span class="w3c-pill w3c-pill-ok">PASS</span>
+      </div>
+      <div class="w3c-tile-body">
+        <div class="w3c-dial-wrap">
+          <svg class="w3c-watch-svg" viewBox="0 0 64 64" aria-hidden="true">
+            <circle class="w3c-watch-bg" cx="32" cy="32" r="26" />
+            <circle class="w3c-watch-arc w3c-watch-arc-0" cx="32" cy="32" r="26" pathLength="100" />
+          </svg>
+          <span class="w3c-watch-num" data-w3c="w0Num">7s</span>
+        </div>
+        <div class="w3c-tile-copy">
+          <b>Turn cap</b>
+          <span>1-turn test limit hit and halted cleanly on receipt.</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="w3c-tile w3c-tile-1" data-pt="tile1">
+      <div class="w3c-card-head">
+        <span class="w3c-kicker">Brake 02</span>
+        <span class="w3c-pill w3c-pill-ok">PASS</span>
+      </div>
+      <div class="w3c-tile-body">
+        <div class="w3c-dial-wrap">
+          <svg class="w3c-watch-svg" viewBox="0 0 64 64" aria-hidden="true">
+            <circle class="w3c-watch-bg" cx="32" cy="32" r="26" />
+            <circle class="w3c-watch-arc w3c-watch-arc-1" cx="32" cy="32" r="26" pathLength="100" />
+          </svg>
+          <span class="w3c-watch-num" data-w3c="w1Num">13s</span>
+        </div>
+        <div class="w3c-tile-copy">
+          <b>Stop switch</b>
+          <span>Isolated stop marker dropped mid-run halted the job.</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="w3c-tile w3c-tile-2" data-pt="tile2">
+      <div class="w3c-card-head">
+        <span class="w3c-kicker">Brake 03</span>
+        <span class="w3c-pill w3c-pill-ok">PASS</span>
+      </div>
+      <div class="w3c-tile-body">
+        <div class="w3c-dial-wrap">
+          <svg class="w3c-watch-svg" viewBox="0 0 64 64" aria-hidden="true">
+            <circle class="w3c-watch-bg" cx="32" cy="32" r="26" />
+            <circle class="w3c-watch-arc w3c-watch-arc-2" cx="32" cy="32" r="26" pathLength="100" />
+          </svg>
+          <span class="w3c-watch-num w3c-watch-num-sm">n/r</span>
+        </div>
+        <div class="w3c-tile-copy">
+          <b>Wall-clock kill</b>
+          <span>Wall-clock limit drill passed; exact elapsed time not recorded.</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="w3c-tile w3c-tile-3" data-pt="tile3">
+      <div class="w3c-card-head">
+        <span class="w3c-kicker">Brake 04 · Token cap</span>
+        <span class="w3c-pill w3c-pill-ok">PASS</span>
+      </div>
+      <div class="w3c-tile-body">
+        <div class="w3c-dial-wrap">
+          <svg class="w3c-watch-svg" viewBox="0 0 64 64" aria-hidden="true">
+            <circle class="w3c-watch-bg" cx="32" cy="32" r="26" />
+            <circle class="w3c-watch-arc w3c-watch-arc-3" cx="32" cy="32" r="26" pathLength="100" />
+          </svg>
+          <span class="w3c-watch-num" data-w3c="w3Num">10s</span>
+        </div>
+        <div class="w3c-tile-copy">
+          <b data-w3c="tokRunLbl">Dec 1 re-drill · 10s</b>
+          <span data-w3c="tokCountLbl">38,318 charged vs 1,000 cap</span>
+        </div>
+      </div>
+      <div class="w3c-token-compare">
+        <div class="w3c-tok-row">
+          <span>Nov 30: <b>21s</b> (37,323 vs 1,000)</span>
+          <span>Dec 1: <b>10s</b> (38,318 charged)</span>
+        </div>
+        <div class="w3c-overshoot-track" aria-hidden="true">
+          <span class="w3c-overshoot-cap"></span>
+          <span class="w3c-overshoot-fill"></span>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <section class="w3c-audit-strip" data-pt="auditCard" aria-label="December 10 alert route audit">
+    <div class="w3c-card-head">
+      <span class="w3c-kicker">Dec 10 audit · 7 alert jobs · 4 routes</span>
+      <span class="w3c-pill w3c-pill-amber" data-w3c="auditPill">NOT VERIFIED</span>
+    </div>
+    <div class="w3c-routes-grid">
+      {{- range $i, $r := $routes }}
+      <div class="w3c-route" data-pt="route{{ $i }}">
+        <b>{{ $r }}</b>
+        <span>not verified</span>
+      </div>
+      {{- end }}
+    </div>
+    <div class="w3c-audit-foot">
+      <b>Open gaps:</b> end-to-end phone push not verified (third-party apps outside code); 1 weekly check alert path stayed unread.
+    </div>
+  </section>
+</div>
