@@ -86,12 +86,12 @@
   </figcaption>
 
   {{- if eq $type "line" -}}
-    {{- $padL := 58.0 -}}
-    {{- $padR := 20.0 -}}
-    {{- $padT := 34.0 -}}
-    {{- $padB := 40.0 -}}
+    {{- $padL := 64.0 -}}
+    {{- $padR := 22.0 -}}
+    {{- $padT := 38.0 -}}
+    {{- $padB := 46.0 -}}
     {{- $w := 640.0 -}}
-    {{- $h := 284.0 -}}
+    {{- $h := 296.0 -}}
     {{- $plotW := sub (sub $w $padL) $padR -}}
     {{- $plotH := sub (sub $h $padT) $padB -}}
     {{- $baseY := add $padT $plotH -}}
@@ -110,12 +110,12 @@
     {{- $lastX := cond (gt $count 1) (add $padL $plotW) $padL -}}
     {{- $areaPts = printf "%s %.1f,%.1f" $areaPts $lastX $baseY -}}
     <div class="dc-line-wrap">
-      <svg class="dc-line-svg" viewBox="0 0 640 284" role="img" aria-label="{{ $title }}{{ with $subtitle }}: {{ . }}{{ end }}">
+      <svg class="dc-line-svg" viewBox="0 0 640 296" role="img" aria-label="{{ $title }}{{ with $subtitle }}: {{ . }}{{ end }}">
         {{- range $t := seq 0 $nTicks -}}
           {{- $tv := mul $step (float $t) -}}
           {{- $ty := sub $baseY (mul $plotH (div $tv $yMax)) -}}
           <line class="dc-grid" x1="{{ printf "%.1f" $padL }}" y1="{{ printf "%.1f" $ty }}" x2="{{ printf "%.1f" (add $padL $plotW) }}" y2="{{ printf "%.1f" $ty }}" />
-          <text class="dc-axis-y" x="{{ printf "%.1f" (sub $padL 10.0) }}" y="{{ printf "%.1f" (add $ty 4.0) }}" text-anchor="end">{{ lang.FormatNumberCustom 0 $tv }}</text>
+          <text class="dc-axis-y" x="{{ printf "%.1f" (sub $padL 10.0) }}" y="{{ printf "%.1f" (add $ty 5.0) }}" text-anchor="end">{{ lang.FormatNumberCustom 0 $tv }}</text>
         {{- end -}}
         <polygon class="dc-line-area" points="{{ $areaPts }}" />
         <path class="dc-line-path" pathLength="1" d="{{ strings.TrimSpace $pathD }}" />
@@ -128,11 +128,11 @@
           {{- if $p.peak -}}
             {{- $anchor := "middle" -}}
             {{- $tx := $p.x -}}
-            {{- if gt $p.x (sub (add $padL $plotW) 42.0) }}{{ $anchor = "end" }}{{ $tx = add $p.x 6.0 }}{{ end -}}
-            {{- if lt $p.x (add $padL 42.0) }}{{ $anchor = "start" }}{{ $tx = sub $p.x 6.0 }}{{ end -}}
-            <text class="dc-peak-label" x="{{ printf "%.1f" $tx }}" y="{{ printf "%.1f" (sub $p.y 13.0) }}" text-anchor="{{ $anchor }}">{{ $p.fmt }}{{ $unit }}</text>
+            {{- if gt $p.x (sub (add $padL $plotW) 52.0) }}{{ $anchor = "end" }}{{ $tx = add $p.x 8.0 }}{{ end -}}
+            {{- if lt $p.x (add $padL 52.0) }}{{ $anchor = "start" }}{{ $tx = sub $p.x 8.0 }}{{ end -}}
+            <text class="dc-peak-label" x="{{ printf "%.1f" $tx }}" y="{{ printf "%.1f" (sub $p.y 14.0) }}" text-anchor="{{ $anchor }}">{{ $p.fmt }}{{ $unit }}</text>
           {{- end -}}
-          <text class="dc-axis-x" x="{{ $lx }}" y="{{ printf "%.1f" (add $baseY 22.0) }}" text-anchor="middle">{{ $p.label }}</text>
+          <text class="dc-axis-x" x="{{ $lx }}" y="{{ printf "%.1f" (add $baseY 26.0) }}" text-anchor="middle">{{ $p.label }}</text>
         {{- end -}}
       </svg>
     </div>
@@ -155,23 +155,25 @@
     </ul>
   {{- end -}}
 
-  <table class="sr-only">
-    <caption>{{ $title }}{{ with $subtitle }}: {{ . }}{{ end }}</caption>
-    <thead>
-      <tr>
-        <th scope="col">Label</th>
-        <th scope="col">Value</th>
-      </tr>
-    </thead>
-    <tbody>
-      {{- range $it := $items }}
-      <tr>
-        <th scope="row">{{ $it.label }}</th>
-        <td>{{ $it.fmt }}{{ $unit }}</td>
-      </tr>
-      {{- end }}
-    </tbody>
-  </table>
+  <div class="sr-only">
+    <table>
+      <caption>{{ $title }}{{ with $subtitle }}: {{ . }}{{ end }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Label</th>
+          <th scope="col">Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{- range $it := $items }}
+        <tr>
+          <th scope="row">{{ $it.label }}</th>
+          <td>{{ $it.fmt }}{{ $unit }}</td>
+        </tr>
+        {{- end }}
+      </tbody>
+    </table>
+  </div>
 </figure>
 {{- if not (.Page.Scratch.Get "dc_js_loaded") -}}
   {{- .Page.Scratch.Set "dc_js_loaded" true -}}

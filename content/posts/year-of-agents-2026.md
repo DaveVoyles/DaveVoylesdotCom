@@ -89,7 +89,7 @@ Macroscope measured the wait from ready-for-review to first human approval, whil
 | Fleet repo | ~17 min | 97–100% band | n=280 |
 | Skills library | ~43 min | 97–100% band | n=292 |
 
-*Sample note: timings pull the most recently updated closed pull requests merged in 2026 and skew toward late 2026. Across all three repositories combined, the share merged within one hour falls in the 65–82% band; the REST pull did not split one-hour rates per repository.*
+*Sample note: timings pull the most recently updated closed pull requests merged in 2026 and skew toward late 2026. In each of the three repositories, the share merged within one hour falls in the 65–82% band; the REST pull did not publish separate per-repository one-hour figures.*
 
 For routine pull requests, the fleet mostly reviews and lands its own work, so a human queue never forms. Under my standing rules, a code pull request waits for automated checks plus a **fresh read** from a separate non-author agent that runs the tests. A posted block stops the merge immediately, while prose and configuration edits skip that extra read. Money, irreversible actions, and public work still wait for my approval, under the five stops documented in [How I run an agent production system](/posts/agent-production-system/).
 

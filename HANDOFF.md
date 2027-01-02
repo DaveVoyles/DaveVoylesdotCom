@@ -14,5 +14,5 @@
 
 ## Open / next
 
-- Rex was messaged via fleet bus (`AGENT_INBOX:547`) with three non-blocking addendum questions: exact REST API query snippets for Post 1, whether the 572-PR authorship sample overlaps the `280 + 292` speed samples, and whether to clear a vault direct-commit count.
+- Rex was messaged via the fleet bus with three non-blocking addendum questions: exact REST API query snippets for Post 1, whether the 572-PR authorship sample overlaps the `280 + 292` speed samples, and whether to clear a vault direct-commit count.
 - Wave 2 Field Guide sub-stories remain `draft = true` from `#420`.

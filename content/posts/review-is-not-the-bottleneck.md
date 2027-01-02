@@ -28,7 +28,7 @@ Those clocks overlap because opened-to-merged includes review wait, yet they mea
 | Fleet repo | ~17 min | 97–100% band | n=280 |
 | Skills library | ~43 min | 97–100% band | n=292 |
 
-*Sample note: these timings cover late-2026 samples of the most recently updated closed pull requests merged in 2026, not full-population medians across all 8,211 merges. Across all three repositories combined, merges landing within one hour sit in the 65–82% band; the January 1, 2027 REST pull did not publish per-repository one-hour rates.*
+*Sample note: these timings cover late-2026 samples of the most recently updated closed pull requests merged in 2026, not full-population medians across all 8,211 merges. In each of the three repositories, the share merged within one hour falls in the 65–82% band; the January 1, 2027 REST pull did not publish separate per-repository one-hour figures.*
 
 ## A review queue is a design problem
 

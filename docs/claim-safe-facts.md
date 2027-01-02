@@ -53,7 +53,7 @@ Pulled 2027-01-01 via GitHub's REST API only; monthly REST search counts sum exa
 | Repo coverage | **56 of 126** owned repos (**7,965** merges) · top **15** hold **7,700** (**94%**) | |
 | Top repo descriptors (merged PRs) | Agent chat system **2,170** · fleet repo **1,333** · skills library **1,011** · agent harness **820** · Docker on a Mac mini **614** · planning vault **193** (~2%; **8,018** elsewhere) | Most vault edits commit directly to `main` without a PR |
 | Creation dates cleared | Vault July 9 · blog repo July 18 · fleet & shared config repos August 24 · skills library August 27 | Do not rank against unlisted repos |
-| Merge speed (late-2026 samples) | Agent chat system **~9 min** (`n=233`) · fleet repo **~17 min** (`n=280`) · skills library **~43 min** (`n=292`) | Within 1 hr: **65–82% band** across all three (never split); within 1 day: **97–100% band** |
+| Merge speed (late-2026 samples) | Agent chat system **~9 min** (`n=233`) · fleet repo **~17 min** (`n=280`) · skills library **~43 min** (`n=292`) | Within 1 hr: **65–82% band** in each of the three repos (never split); within 1 day: **97–100% band** |
 | Diff size (newest ~45–50 merged PRs/repo) | Share changing **500+ lines**: blog repo **46%**, fleet repo **38%**, agent chat system **29%**, skills library **16%** | Separate sample from merge speed |
 | Authorship | **93%** (**7,670**) carry Dave's login (sessions run as him; never claim he wrote 93%); in a **572-PR** fleet + skills sample, three explicit bot logins authored **26%**, **11%**, **1%** (agent floor within that sample) | |
 | Vault December cross-check | **18** merged PRs | Confirmed by both REST search and pulls endpoint |
