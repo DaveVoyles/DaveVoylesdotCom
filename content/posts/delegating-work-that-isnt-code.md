@@ -21,7 +21,7 @@ alt = "Studio still life of a blank matte-charcoal cinema clapperboard resting s
 
 A colleague asked me why delegating a thirty-second video clip to AI assistants felt heavier than handing off a software fix. Watching the workflow from outside, the answer stood out right away: I had dragged a feature-film binder onto a desk that only needed a notepad and a clapboard.
 
-In Stop 5 ([Delegate Your Work](/posts/delegate-your-work/)), most advice assumes every handoff is a code change backed by compilers, tests, and pull requests. Research notes and short videos lack that built-in safety net, so teams pile on extra approvals, split simple jobs across too many desks, and then run jobs side by side to claw back time. This post walks through three fixes from my own setup: a five-part research record that stops duplicate work, cutting short-video approvals from five sign-offs down to two, and two shared-resource traps (`git stash` and shared render slots) that punish parallel runs.
+Stop 5 ([Delegate Your Work](/posts/delegate-your-work/)) focuses on coding handoffs backed by compilers, tests, and pull requests. Research notes and short videos lack that built-in safety net, so teams pile on extra approvals, split simple jobs across too many desks, and then run jobs side by side to claw back time. This post walks through three fixes from my own setup: a five-part research record that stops duplicate work, cutting short-video approvals from five sign-offs down to two, and two shared-resource traps (`git stash` and shared render slots) that punish parallel runs.
 
 **Size the approval gate to the piece, keep one record per topic, and never let parallel desks share a scratch shelf or a waiting clock.**
 
