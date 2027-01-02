@@ -1,0 +1,180 @@
+{{- /*
+  {{< chart type="line|bar" title="..." subtitle="..." unit=" PRs" data="Label:Val,..." >}}
+  Renders an accessible, token-styled SVG chart that animates once on scroll,
+  with a screen-reader data table carrying every exact row and value.
+*/ -}}
+{{- $type := strings.ToLower (strings.TrimSpace (printf "%v" (.Get "type" | default ""))) -}}
+{{- if not (in (slice "line" "bar") $type) -}}
+  {{- errorf "chart: type must be \"line\" or \"bar\" (got %q) at %s" $type .Position -}}
+{{- end -}}
+{{- $title := strings.TrimSpace (printf "%v" (.Get "title" | default "")) -}}
+{{- if eq $title "" -}}
+  {{- errorf "chart: title is required at %s" .Position -}}
+{{- end -}}
+{{- $subtitle := strings.TrimSpace (printf "%v" (.Get "subtitle" | default "")) -}}
+{{- $unit := printf "%v" (.Get "unit" | default "") -}}
+{{- $rawData := strings.TrimSpace (printf "%v" (.Get "data" | default "")) -}}
+{{- if eq $rawData "" -}}
+  {{- errorf "chart: data is required at %s" .Position -}}
+{{- end -}}
+
+{{- $items := slice -}}
+{{- $maxVal := 0.0 -}}
+{{- $peakIdx := 0 -}}
+{{- range $idx, $entry := split $rawData "," -}}
+  {{- $trimmed := strings.TrimSpace $entry -}}
+  {{- if eq $trimmed "" }}{{ continue }}{{ end -}}
+  {{- $parts := split $trimmed ":" -}}
+  {{- if ne (len $parts) 2 -}}
+    {{- errorf "chart: malformed data pair %q (expected Label:Value) at %s" $trimmed $.Position -}}
+  {{- end -}}
+  {{- $label := strings.TrimSpace (index $parts 0) -}}
+  {{- $valStr := replace (strings.TrimSpace (index $parts 1)) "," "" -}}
+  {{- if eq $label "" -}}
+    {{- errorf "chart: empty label in data pair %q at %s" $trimmed $.Position -}}
+  {{- end -}}
+  {{- if eq (len (findRE `^-?[0-9]+(\.[0-9]+)?$` $valStr)) 0 -}}
+    {{- errorf "chart: non-numeric value %q in data pair %q at %s" $valStr $trimmed $.Position -}}
+  {{- end -}}
+  {{- $val := float $valStr -}}
+  {{- if lt $val 0.0 -}}
+    {{- errorf "chart: negative values are not supported (%q) at %s" $trimmed $.Position -}}
+  {{- end -}}
+  {{- $decimals := 0 -}}
+  {{- if strings.Contains $valStr "." -}}
+    {{- $decimals = len (index (split $valStr ".") 1) -}}
+  {{- end -}}
+  {{- $fmt := lang.FormatNumberCustom $decimals $val -}}
+  {{- $items = $items | append (dict "label" $label "val" $val "fmt" $fmt) -}}
+  {{- if gt $val $maxVal -}}
+    {{- $maxVal = $val -}}
+    {{- $peakIdx = sub (len $items) 1 -}}
+  {{- end -}}
+{{- end -}}
+{{- $count := len $items -}}
+{{- if eq $count 0 -}}
+  {{- errorf "chart: data produced zero rows at %s" .Position -}}
+{{- end -}}
+
+{{- $step := 1.0 -}}
+{{- if le $maxVal 10.0 -}}
+  {{- $step = 2.0 -}}
+{{- else if le $maxVal 50.0 -}}
+  {{- $step = 10.0 -}}
+{{- else if le $maxVal 250.0 -}}
+  {{- $step = 50.0 -}}
+{{- else if le $maxVal 1000.0 -}}
+  {{- $step = 200.0 -}}
+{{- else if le $maxVal 2500.0 -}}
+  {{- $step = 500.0 -}}
+{{- else if le $maxVal 10000.0 -}}
+  {{- $step = 2000.0 -}}
+{{- else -}}
+  {{- $step = math.Ceil (div $maxVal 4.0) -}}
+{{- end -}}
+{{- $yMax := mul $step (math.Ceil (div $maxVal $step)) -}}
+{{- if le $yMax 0.0 }}{{ $yMax = $step }}{{ end -}}
+{{- $nTicks := int (math.Round (div $yMax $step)) -}}
+{{- if gt $nTicks 6 }}{{ $nTicks = 4 }}{{ $step = div $yMax 4.0 }}{{ end -}}
+
+<figure class="dc-chart dc-chart--{{ $type }}" data-dc-chart>
+  <figcaption class="dc-chart-head">
+    <span class="dc-chart-title">{{ $title }}</span>
+    {{- with $subtitle }}
+    <span class="dc-chart-sub">{{ . }}</span>
+    {{- end }}
+  </figcaption>
+
+  {{- if eq $type "line" -}}
+    {{- $padL := 58.0 -}}
+    {{- $padR := 20.0 -}}
+    {{- $padT := 34.0 -}}
+    {{- $padB := 40.0 -}}
+    {{- $w := 640.0 -}}
+    {{- $h := 284.0 -}}
+    {{- $plotW := sub (sub $w $padL) $padR -}}
+    {{- $plotH := sub (sub $h $padT) $padB -}}
+    {{- $baseY := add $padT $plotH -}}
+    {{- $denom := cond (gt $count 1) (float (sub $count 1)) 1.0 -}}
+    {{- $pathD := "" -}}
+    {{- $areaPts := printf "%.1f,%.1f" $padL $baseY -}}
+    {{- $points := slice -}}
+    {{- range $i, $it := $items -}}
+      {{- $x := add $padL (mul $plotW (div (float $i) $denom)) -}}
+      {{- $y := sub $baseY (mul $plotH (div $it.val $yMax)) -}}
+      {{- $cmd := cond (eq $i 0) "M" "L" -}}
+      {{- $pathD = printf "%s%s%.1f,%.1f " $pathD $cmd $x $y -}}
+      {{- $areaPts = printf "%s %.1f,%.1f" $areaPts $x $y -}}
+      {{- $points = $points | append (dict "label" $it.label "fmt" $it.fmt "val" $it.val "x" $x "y" $y "peak" (eq $i $peakIdx)) -}}
+    {{- end -}}
+    {{- $lastX := cond (gt $count 1) (add $padL $plotW) $padL -}}
+    {{- $areaPts = printf "%s %.1f,%.1f" $areaPts $lastX $baseY -}}
+    <div class="dc-line-wrap">
+      <svg class="dc-line-svg" viewBox="0 0 640 284" role="img" aria-label="{{ $title }}{{ with $subtitle }}: {{ . }}{{ end }}">
+        {{- range $t := seq 0 $nTicks -}}
+          {{- $tv := mul $step (float $t) -}}
+          {{- $ty := sub $baseY (mul $plotH (div $tv $yMax)) -}}
+          <line class="dc-grid" x1="{{ printf "%.1f" $padL }}" y1="{{ printf "%.1f" $ty }}" x2="{{ printf "%.1f" (add $padL $plotW) }}" y2="{{ printf "%.1f" $ty }}" />
+          <text class="dc-axis-y" x="{{ printf "%.1f" (sub $padL 10.0) }}" y="{{ printf "%.1f" (add $ty 4.0) }}" text-anchor="end">{{ lang.FormatNumberCustom 0 $tv }}</text>
+        {{- end -}}
+        <polygon class="dc-line-area" points="{{ $areaPts }}" />
+        <path class="dc-line-path" pathLength="1" d="{{ strings.TrimSpace $pathD }}" />
+        {{- range $p := $points -}}
+          {{- $lx := printf "%.1f" $p.x -}}
+          {{- $ly := printf "%.1f" $p.y -}}
+          <circle class="dc-line-dot{{ if $p.peak }} dc-line-dot--peak{{ end }}" cx="{{ $lx }}" cy="{{ $ly }}" r="{{ cond $p.peak "5.5" "4" }}">
+            <title>{{ $p.label }}: {{ $p.fmt }}{{ $unit }}</title>
+          </circle>
+          {{- if $p.peak -}}
+            {{- $anchor := "middle" -}}
+            {{- $tx := $p.x -}}
+            {{- if gt $p.x (sub (add $padL $plotW) 42.0) }}{{ $anchor = "end" }}{{ $tx = add $p.x 6.0 }}{{ end -}}
+            {{- if lt $p.x (add $padL 42.0) }}{{ $anchor = "start" }}{{ $tx = sub $p.x 6.0 }}{{ end -}}
+            <text class="dc-peak-label" x="{{ printf "%.1f" $tx }}" y="{{ printf "%.1f" (sub $p.y 13.0) }}" text-anchor="{{ $anchor }}">{{ $p.fmt }}{{ $unit }}</text>
+          {{- end -}}
+          <text class="dc-axis-x" x="{{ $lx }}" y="{{ printf "%.1f" (add $baseY 22.0) }}" text-anchor="middle">{{ $p.label }}</text>
+        {{- end -}}
+      </svg>
+    </div>
+  {{- else -}}
+    <ul class="dc-bars" aria-label="{{ $title }}{{ with $subtitle }}: {{ . }}{{ end }}">
+      {{- range $i, $it := $items -}}
+        {{- $pct := 0.0 -}}
+        {{- if gt $maxVal 0.0 }}{{ $pct = mul 100.0 (div $it.val $maxVal) }}{{ end -}}
+        {{- $delay := mul $i 70 -}}
+        <li class="dc-bar-row" style="--ds-dc-delay: {{ $delay }}ms;">
+          <span class="dc-bar-label">{{ $it.label }}</span>
+          <div class="dc-bar-track" aria-hidden="true">
+            <svg class="dc-bar-svg" viewBox="0 0 100 12" preserveAspectRatio="none" focusable="false">
+              <rect class="dc-bar-fill" x="0" y="0" width="{{ printf "%.2f" $pct }}" height="12" rx="4" ry="4" />
+            </svg>
+          </div>
+          <span class="dc-bar-val">{{ $it.fmt }}{{ $unit }}</span>
+        </li>
+      {{- end -}}
+    </ul>
+  {{- end -}}
+
+  <table class="sr-only">
+    <caption>{{ $title }}{{ with $subtitle }}: {{ . }}{{ end }}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Label</th>
+        <th scope="col">Value</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{- range $it := $items }}
+      <tr>
+        <th scope="row">{{ $it.label }}</th>
+        <td>{{ $it.fmt }}{{ $unit }}</td>
+      </tr>
+      {{- end }}
+    </tbody>
+  </table>
+</figure>
+{{- if not (.Page.Scratch.Get "dc_js_loaded") -}}
+  {{- .Page.Scratch.Set "dc_js_loaded" true -}}
+  {{- $js := resources.Get "js/data-charts.js" | resources.Minify | fingerprint -}}
+  <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{- end -}}
