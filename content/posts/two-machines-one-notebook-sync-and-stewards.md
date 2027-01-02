@@ -21,7 +21,9 @@ alt = "Studio still life of two closed silver laptops beside an open indigo line
 
 On December 21, 2026, I asked a new local search index how our merge command works. It replied in under a third of a second with tidy fragments from a similarly named library. The real command sat right there on disk, written without a file extension, and the indexer had stepped past it with zero warning.
 
-That one quiet miss captured the broader challenge of giving AI assistants a memory they can share. I picture our notes like one master binder kept in a central filing cabinet, with working copies on two desks and a directory out front. If desks edit out of turn, people read yesterday's rules. If no one owns a tab, stale instructions linger for months. And if the directory skips half the shelf, fast answers turn into bad guesses. **A shared notebook only holds up when every copy syncs safely, named stewards keep their pages true, and your search index tells you what it left out.**
+In Stop 3 ([The Second Brain I Own](/posts/the-second-brain-i-own/) and [How an agent finds one note without vector search](/posts/how-an-agent-finds-one-note-without-vector-search/)), the shared Markdown notebook is the central memory every AI assistant reads before starting work. Once that notebook leaves a single laptop, keeping it trustworthy breaks into three linked problems: syncing copies across two Macs with Git, deciding who can edit shared pages once rigid locks turn into bottlenecks, and making sure the local code index assistants follow actually reads the files inside your repos.
+
+I picture the whole setup like one master binder in a central filing cabinet, with working copies on two desks and a directory out front. If desks edit out of turn, people read yesterday's rules. If no one owns a tab, stale instructions linger for months. And if the directory skips half the shelf, fast answers turn into bad guesses. **A shared notebook only holds up when every copy syncs safely, named stewards keep their pages true, and your search index tells you what it left out.**
 
 ## Keeping two desks in sync without clobbering edits
 
@@ -56,7 +58,7 @@ On September 26, 2026, we loosened one lane and added auto-filing for login and 
 
 ## The 80 percent gate that deleted five of six indexes
 
-Even a tidy, synced binder slows down when assistants have to hunt through code repos to check how a tool works. On December 21, 2026, we went looking for a local code index. We rejected a cloud-tied option first because we wanted everything on local disk with no vendor lock-in.
+Shared Markdown notes point assistants toward the code repos where real tools live, so code search is the next layer of the same memory problem. On December 21, 2026, we went looking for a local code index. We rejected a cloud-tied option first because we wanted everything on local disk with no vendor lock-in.
 
 We tested open-source MIT **CodeGraph** (version 1.6.7), which runs a local SQLite index over MCP with telemetry off and answers in roughly 0.2 to 0.3 seconds. Its catch: version 1.6.7 skips shell scripts and extensionless commands. In search, silence lies. A missing file leaves zero error behind, so an assistant trusts an incomplete answer as if it were the whole story.
 

@@ -21,7 +21,7 @@ alt = "Memo tray on a pale blue background."
 
 Imagine walking into a budget meeting and asking for a one-page briefing memo. Instead, someone slides over a binder stuffed with hallway chatter, radio static, and a sticky note reading "No action from you." By page four, you still do not know what changed or whether you need to sign anything.
 
-That binder is what unedited AI assistant updates feel like. They echo internal labels, type "acknowledged" from three assistants outside the task, and bury one real decision inside status crumbs. After months of squinting at them, I locked down a simpler habit: write every update like a **briefing memo** a sharp ten-year-old executive could read once and act on without opening a second thread.
+That binder is what unedited AI assistant updates feel like. In Stop 2 ([Give Your Agent a Map](/posts/give-your-agent-a-map/)), I covered the startup instruction file itself. Getting executive-ready briefs took three fixes together: locking updates down to a **briefing memo** a sharp ten-year-old executive could read once and act on without opening a second thread, moving 50-plus assistant rules out of a personal folder so they stopped getting lost, and restating critical rules right beside the work when long chats compact.
 
 **Write full sentences that earn their space, show the action line only when action exists, and restate critical rules right beside the work.**
 
@@ -46,7 +46,7 @@ We also closed the echo chamber. Typing "ACK" in text for pure acknowledgment, s
 
 ## Separating my notes from assistant rules
 
-Clear wording still trips if assistants cannot find where their rules live. By December 2026, my personal folder had turned into a junk drawer. Meant for facts about my life, roughly half of its 100 notes were standing instructions, locks, and rosters for my assistants. Reading past fifty rulebooks just to find one preference wasted attention on both sides.
+Fixing the wording solved half the problem; clear writing still trips if assistants cannot find where their rules live. By December 2026, my personal folder had turned into a junk drawer. Meant for facts about my life, roughly half of its 100 notes were standing instructions, locks, and rosters for my assistants. Reading past fifty rulebooks just to find one preference wasted attention on both sides.
 
 On December 8, 2026, we approved moving those assistant notes into their own dedicated assistant rules folder in one prepared cutover, wrapped up by December 21 with zero duplicate pointer files left behind. Why skip pointers? Because assistants edit these notes themselves, and two copies of one rule invite split-brain edits the next morning.
 
@@ -54,7 +54,7 @@ Three numbers confirmed the move held cleanly: roughly 50 rule, roster, and lock
 
 ## Why putting a rule in a file is not enough
 
-Here is the twist. Neat folders and crisp memos make rules readable, not obeyed every time.
+Once the wording rules were clear and tucked into the right folder, one twist remained. Neat folders and crisp memos make rules readable, not obeyed every time.
 
 In [how agent instruction files stack](/posts/how-instruction-files-layer-and-why-bloat-backfires/), I noted how quickly long rulebooks lose punch. A Hanyang University study, *"I Told You Not To: Coding Agents Break Owner Rules They Can Still See,"* put sharp numbers on it. As secondary coverage in my research notes reports, rules stored only inside an instruction file were broken in 38.1% of runs. Restate the same rule right before the task, and breaks drop to 1.7%. Violations also climb sharply after **chat compaction**, the automatic summary step long threads run to free space, covered in [why a long chat gets foggy](/posts/why-a-long-chat-gets-foggy/).
 

@@ -21,7 +21,7 @@ alt = "Studio still life of a blank matte-charcoal cinema clapperboard resting s
 
 A colleague asked me why delegating a thirty-second video clip to AI assistants felt heavier than handing off a software fix. Watching the workflow from outside, the answer stood out right away: I had dragged a feature-film binder onto a desk that only needed a notepad and a clapboard.
 
-That happens fast when teams move past coding. When an assistant writes software, automated checks catch broken syntax and a reviewer reads the change before anything ships. Research notes and short videos lack that built-in net. Teams react by piling on extra approvals and splitting simple work across too many desks, then try to claw back lost time by running jobs side by side.
+In Stop 5 ([Delegate Your Work](/posts/delegate-your-work/)), most advice assumes every handoff is a code change backed by compilers, tests, and pull requests. Research notes and short videos lack that built-in safety net, so teams pile on extra approvals, split simple jobs across too many desks, and then run jobs side by side to claw back time. This post walks through three fixes from my own setup: a five-part research record that stops duplicate work, cutting short-video approvals from five sign-offs down to two, and two shared-resource traps (`git stash` and shared render slots) that punish parallel runs.
 
 **Size the approval gate to the piece, keep one record per topic, and never let parallel desks share a scratch shelf or a waiting clock.**
 
@@ -62,7 +62,7 @@ Nothing important got skipped. A person still clears the script before rendering
 
 ## Two traps that punished parallel work
 
-Once non-code work looks tidy, running two desks at once sounds like free speed. That holds right up until both jobs touch the same shared piece of the workshop. Two real failures in late December 2026 showed me exactly where to draw the line.
+Once non-code work looks tidy, running two desks at once sounds like free speed. Both failures below follow one rule: separate every shared scratch shelf and every shared waiting clock before opening a second desk. Two real incidents in late December 2026 showed me exactly where to draw that line.
 
 {{< agent-scene name="parallel-traps-stash-and-slots" >}}
 
