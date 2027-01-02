@@ -1,7 +1,7 @@
 +++
 date = "2027-01-01T20:00:00-05:00"
 draft = false
-title = "Two Macs, one notebook, and the pages search skipped"
+title = "Syncing an agent's shared notebook across two Macs, and why I cut 5 of 6 code indexes"
 author = "Dave Voyles"
 description = "Keeping one shared Markdown notebook across two Macs meant solving quiet sync rules, clear page ownership, and a local code index whose silence hid entire repos."
 categories = ["Programming", "AI"]

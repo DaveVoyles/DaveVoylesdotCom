@@ -1,7 +1,7 @@
 +++
 date = "2027-01-01T20:15:00-05:00"
 draft = false
-title = "Drafts before send, plans before pay"
+title = "Letting agents draft Gmail replies and preview audio before spending credits"
 author = "Dave Voyles"
 description = "Widen an agent's access one doorway at a time by keeping email reply drafts anchored safely and checking free audio composition plans before spending a single credit."
 categories = ["Programming", "AI"]

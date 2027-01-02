@@ -1,7 +1,7 @@
 +++
 date = "2027-01-01T21:00:00-05:00"
 draft = false
-title = "My warning board was crying wolf"
+title = "Fixing fake agent alerts and testing four emergency stops before overnight runs"
 author = "Dave Voyles"
 description = "One automated test posted 1,059 fake failures, real warnings vanished after 24 hours, and a watchdog tried 28 restarts in 19 minutes on busy apps. Here is how I made my alerts and emergency brakes tell the truth before running agents overnight."
 categories = ["Programming", "AI"]
