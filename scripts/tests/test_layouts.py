@@ -801,5 +801,47 @@ class SwitchTest(unittest.TestCase):
                 self.assertIn(said, result.stdout + result.stderr)
 
 
+class DataChartShortcodeTest(unittest.TestCase):
+    """Animated stat and chart shortcodes (layouts/shortcodes/stat.html, chart.html)."""
+
+    def test_stat_and_charts_render_accessible_markup_once(self):
+        body = (
+            '{{< stat value="8211" label="PRs merged across my repos in 2026" >}}\n\n'
+            '{{< chart type="line" title="Monthly merges" subtitle="REST API" unit=" PRs" '
+            'data="Jan:1,Feb:22,Mar:1286,Apr:1997" >}}\n\n'
+            '{{< chart type="bar" title="Top projects" subtitle="Top 2" unit=" PRs" '
+            'data="Project A:2170,Project B:1333" >}}\n'
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            result, out = build(tmp, {"posts/metrics.md": page('title = "Metrics"\ndate = "2027-01-01"', body)})
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            html = (out / "posts/metrics/index.html").read_text(encoding="utf-8")
+        self.assertIn("8,211", html)
+        self.assertIn("data-dc-stat", html)
+        self.assertIn('class="dc-line-svg"', html)
+        self.assertIn('class="dc-bars"', html)
+        self.assertEqual(html.count('<div class="sr-only">'), 2)
+        self.assertRegex(html, r'<div class="sr-only">\s*<table>')
+        self.assertIn("1,997 PRs", html)
+        self.assertIn("2,170 PRs", html)
+        self.assertEqual(len(re.findall(r"<script[^>]*/js/data-charts\.", html)), 1)
+        ids = re.findall(r'\sid="?([^" >]+)', html)
+        self.assertEqual(sorted({i for i in ids if ids.count(i) > 1}), [])
+
+    def test_invalid_inputs_fail_the_build(self):
+        for name, body, said in (
+            ("bad-type", '{{< chart type="pie" title="T" data="A:1" >}}', 'type must be "line" or "bar"'),
+            ("missing-title", '{{< chart type="bar" data="A:1" >}}', "title is required"),
+            ("bad-pair", '{{< chart type="bar" title="T" data="OnlyLabel" >}}', "malformed data pair"),
+            ("non-numeric", '{{< chart type="line" title="T" data="A:nope" >}}', "non-numeric value"),
+            ("stat-no-value", '{{< stat label="L" >}}', "value is required"),
+            ("stat-no-label", '{{< stat value="10" >}}', "label is required"),
+        ):
+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
+                result, _ = build(tmp, {"posts/bad.md": page('title = "Bad"', body)})
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(said, result.stdout + result.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

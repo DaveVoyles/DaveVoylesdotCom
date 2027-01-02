@@ -1,0 +1,251 @@
+/* Data stat & chart shortcodes (layouts/shortcodes/stat.html, chart.html).
+ * Daylight Ribbon tokens only; zero raw colors; canonical breakpoints only.
+ * Everything renders at final resting state without JS or under reduced motion. */
+
+.dc-stat {
+  margin: var(--ds-space-6) 0;
+  padding: var(--ds-space-5) var(--ds-space-6);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-line);
+  border-left: 4px solid var(--ds-primary);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-1);
+}
+
+.dc-stat-value {
+  font-family: var(--ds-font-display);
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--ds-ink);
+  font-variant-numeric: proportional-nums;
+}
+
+.dc-stat-label {
+  margin-top: var(--ds-space-2);
+  font-family: var(--ds-font-body);
+  font-size: var(--ds-fs-3);
+  line-height: 1.45;
+  color: var(--ds-ink-secondary);
+}
+
+.dc-chart {
+  margin: var(--ds-space-6) 0;
+  padding: var(--ds-space-5);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-1);
+}
+
+@media (min-width: 640px) {
+  .dc-chart {
+    padding: var(--ds-space-6);
+  }
+}
+
+.dc-chart-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+  margin-bottom: var(--ds-space-4);
+}
+
+.dc-chart-title {
+  font-family: var(--ds-font-display);
+  font-size: var(--ds-fs-5);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ds-ink);
+}
+
+.dc-chart-sub {
+  font-family: var(--ds-font-body);
+  font-size: var(--ds-fs-2);
+  line-height: 1.45;
+  color: var(--ds-ink-muted);
+}
+
+/* Line chart */
+.dc-line-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dc-line-svg {
+  display: block;
+  width: 100%;
+  min-width: 520px;
+  height: auto;
+  overflow: visible;
+}
+
+.dc-grid {
+  stroke: var(--ds-line);
+  stroke-width: 1;
+}
+
+.dc-axis-y,
+.dc-axis-x {
+  font-family: var(--ds-font-mono);
+  font-size: 14px;
+  fill: var(--ds-ink-muted);
+}
+
+.dc-line-area {
+  fill: var(--ds-primary);
+  fill-opacity: 0.12;
+  transition: opacity var(--ds-dur-slow) var(--ds-ease) 180ms;
+}
+
+.dc-line-path {
+  fill: none;
+  stroke: var(--ds-primary);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 900ms var(--ds-ease);
+}
+
+.dc-line-dot {
+  fill: var(--ds-surface);
+  stroke: var(--ds-primary);
+  stroke-width: 2.5;
+  transition: opacity var(--ds-dur-base) var(--ds-ease) 420ms;
+}
+
+.dc-line-dot--peak {
+  fill: var(--ds-primary);
+  stroke: var(--ds-surface);
+  stroke-width: 2;
+}
+
+.dc-peak-label {
+  font-family: var(--ds-font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--ds-ink);
+  transition: opacity var(--ds-dur-base) var(--ds-ease) 560ms;
+}
+
+.dc-chart.is-waiting .dc-line-path {
+  stroke-dashoffset: 1;
+}
+
+.dc-chart.is-waiting .dc-line-area,
+.dc-chart.is-waiting .dc-line-dot,
+.dc-chart.is-waiting .dc-peak-label {
+  opacity: 0;
+}
+
+.dc-chart.is-playing .dc-line-path {
+  stroke-dashoffset: 0;
+}
+
+.dc-chart.is-playing .dc-line-area,
+.dc-chart.is-playing .dc-line-dot,
+.dc-chart.is-playing .dc-peak-label {
+  opacity: 1;
+}
+
+/* Bar chart */
+.dc-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-4);
+}
+
+.dc-bar-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label val"
+    "track track";
+  align-items: baseline;
+  column-gap: var(--ds-space-3);
+  row-gap: var(--ds-space-1);
+}
+
+@media (min-width: 640px) {
+  .dc-bar-row {
+    grid-template-columns: 11.5rem 1fr auto;
+    grid-template-areas: "label track val";
+    align-items: center;
+    row-gap: 0;
+  }
+}
+
+.dc-bar-label {
+  grid-area: label;
+  font-family: var(--ds-font-body);
+  font-size: var(--ds-fs-2);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ds-ink);
+}
+
+.dc-bar-track {
+  grid-area: track;
+  width: 100%;
+  height: 14px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-canvas);
+  border: 1px solid var(--ds-line);
+  overflow: hidden;
+}
+
+.dc-bar-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dc-bar-fill {
+  fill: var(--ds-primary);
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(1);
+  transition: transform 650ms var(--ds-ease) var(--ds-dc-delay, 0ms);
+}
+
+.dc-chart.is-waiting .dc-bar-fill {
+  transform: scaleX(0);
+}
+
+.dc-chart.is-playing .dc-bar-fill {
+  transform: scaleX(1);
+}
+
+.dc-bar-val {
+  grid-area: val;
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-fs-2);
+  font-weight: 600;
+  color: var(--ds-ink-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-chart.is-waiting .dc-line-path {
+    stroke-dashoffset: 0;
+  }
+
+  .dc-chart.is-waiting .dc-line-area,
+  .dc-chart.is-waiting .dc-line-dot,
+  .dc-chart.is-waiting .dc-peak-label {
+    opacity: 1;
+  }
+
+  .dc-chart.is-waiting .dc-bar-fill {
+    transform: scaleX(1);
+  }
+}

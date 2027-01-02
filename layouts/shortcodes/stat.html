@@ -1,0 +1,36 @@
+{{- /*
+  {{< stat value="8211" label="PRs merged across my repos in 2026" >}}
+  Optional: prefix="$", suffix="%".
+  Renders the formatted figure immediately (no-JS and reduced-motion safe),
+  and animates up on scroll via assets/js/data-charts.js.
+*/ -}}
+{{- $raw := .Get "value" -}}
+{{- $label := .Get "label" -}}
+{{- if or (eq $raw nil) (eq (strings.TrimSpace (printf "%v" $raw)) "") -}}
+  {{- errorf "stat: value is required at %s" .Position -}}
+{{- end -}}
+{{- if or (eq $label nil) (eq (strings.TrimSpace (printf "%v" $label)) "") -}}
+  {{- errorf "stat: label is required at %s" .Position -}}
+{{- end -}}
+{{- $rawStr := strings.TrimSpace (printf "%v" $raw) -}}
+{{- $clean := replace $rawStr "," "" -}}
+{{- $prefix := .Get "prefix" | default "" -}}
+{{- $suffix := .Get "suffix" | default "" -}}
+{{- $isNum := gt (len (findRE `^-?[0-9]+(\.[0-9]+)?$` $clean)) 0 -}}
+{{- $formatted := $rawStr -}}
+{{- $decimals := 0 -}}
+{{- if $isNum -}}
+  {{- if strings.Contains $clean "." -}}
+    {{- $decimals = len (index (split $clean ".") 1) -}}
+  {{- end -}}
+  {{- $formatted = lang.FormatNumberCustom $decimals (float $clean) -}}
+{{- end -}}
+<figure class="dc-stat"{{ if $isNum }} data-dc-stat data-stat-value="{{ $clean }}" data-stat-decimals="{{ $decimals }}" data-stat-prefix="{{ $prefix }}" data-stat-suffix="{{ $suffix }}"{{ end }}>
+  <div class="dc-stat-value" aria-live="off">{{ $prefix }}{{ $formatted }}{{ $suffix }}</div>
+  <figcaption class="dc-stat-label">{{ $label }}</figcaption>
+</figure>
+{{- if not (.Page.Scratch.Get "dc_js_loaded") -}}
+  {{- .Page.Scratch.Set "dc_js_loaded" true -}}
+  {{- $js := resources.Get "js/data-charts.js" | resources.Minify | fingerprint -}}
+  <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{- end -}}
