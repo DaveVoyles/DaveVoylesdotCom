@@ -1,6 +1,6 @@
 +++
-date = "2027-01-02T11:00:00-05:00"
-draft = true
+date = "2027-01-01T17:00:00-05:00"
+draft = false
 title = "How an agent finds one note without vector search"
 author = "Dave Voyles"
 description = "Two notes sat unread for 14 days beside 385 tags and 231 one-off labels. Here is how a three-layer Markdown card catalog, a 4-second mailbox check, and weekly shelf sweeps keep AI memory sharp without vector search."

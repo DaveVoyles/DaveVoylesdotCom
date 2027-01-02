@@ -1,6 +1,6 @@
 +++
-date = "2027-01-02T10:00:00-05:00"
-draft = true
+date = "2027-01-01T16:00:00-05:00"
+draft = false
 title = "Stop explaining like a log file: briefs an executive can read"
 author = "Dave Voyles"
 description = "Assistants love dumping status chatter, invented labels, and silent instruction rules nobody reads after compaction. How a two-step wording cleanup, an assistant rules folder split, and one sobering study changed how I write briefs leaders can act on."

@@ -1,6 +1,6 @@
 +++
-date = "2027-01-02T13:00:00-05:00"
-draft = true
+date = "2027-01-01T19:00:00-05:00"
+draft = false
 title = "Moving all my agent secrets into one store, and the restore gap"
 author = "Dave Voyles"
 description = "Between December 1 and December 12, 2026, I retired old competing secret stores into three fenced projects, ran a 72-hour soak across four home Macs, and hit a surprise server error. A December 31 audit then caught a stale offline cache and an unproven live restore."

@@ -1,6 +1,6 @@
 +++
-date = "2027-01-02T09:00:00-05:00"
-draft = true
+date = "2027-01-01T15:00:00-05:00"
+draft = false
 title = "Teach an agent by showing it once: a read-only fantasy football brief"
 author = "Dave Voyles"
 description = "A mid-season fantasy football pilot taught an assistant where my lineup lives through a live browser walkthrough instead of a video clip, caught two broken shortcut links early, and kept the job read-only and on demand until one clean week passes."

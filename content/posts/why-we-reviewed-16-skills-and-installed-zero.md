@@ -1,6 +1,6 @@
 +++
-date = "2027-01-02T12:00:00-05:00"
-draft = true
+date = "2027-01-01T18:00:00-05:00"
+draft = false
 title = "Why we reviewed 16 popular skills and installed zero"
 author = "Dave Voyles"
 description = "A popular 16-skill pack had 13,048 stars and zero bundled scripts. Three reviewers audited it against our 100-plus skill library, installed zero whole packages, and repeated the same narrow-keep rule in a 10-URL fetch test."
