@@ -21,7 +21,7 @@ alt = "Sorting tray on a pale violet background."
 
 Picture standing in a kitchen store holding a shiny 16-piece gadget box while your drawer at home already holds more than a hundred tools. Most pieces look handy. Two duplicate your best knives, another ships a fat manual for four measurements, and shoving the whole tray inside means the drawer stops shutting. You copy four numbers onto an index card and leave the bulky box on the shelf.
 
-That is the call we made on November 29, 2026, on a widely shared AI skill pack. **Most popular add-on packs are worth mining for exact numbers and leaving on the shelf, so your drawer still shuts.**
+That is the call we made on November 29, 2026, on a widely shared AI skill pack. In Stop 4 ([Equip Your Agent](/posts/equip-your-agent/)), adding tools is easy while keeping context lean and predictable is hard. This post applies one rule, inspect and measure before wiring it in, to two popular add-ons: a 16-skill community pack (mined for four numbers, zero installed) and a local browser-backed web scraper raced across 10 live URLs against simple HTTP fetch. **Most popular add-on packs are worth mining for exact numbers and leaving on the shelf, so your drawer still shuts.**
 
 ## The strongest case for taking the whole box
 

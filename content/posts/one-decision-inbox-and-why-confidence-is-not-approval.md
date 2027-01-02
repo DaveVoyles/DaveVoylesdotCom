@@ -19,11 +19,11 @@ social = "/images/posts/one-decision-inbox-and-why-confidence-is-not-approval-co
 alt = "Studio still life of a brushed-aluminum and ivory desktop decision inbox with four coral-edged stepped divider tabs holding a blank cream card above a solid-brass mechanical toggle switch under a clear hinged acrylic cover."
 +++
 
-Every team running more than two AI assistants should put all human approvals into one inbox tray, and treat a classifier's confidence score as advice rather than permission.
+Every team running more than two AI assistants should put all human approvals into one inbox tray, and treat a classifier's confidence score as advice rather than permission. In Stop 7 ([What I Will Not Automate](/posts/what-i-will-not-automate/)), I laid out the human boundaries themselves; this post covers the daily machinery that enforces them across several specialist assistants.
 
 Here is the strongest argument against that stance: funneling every choice through one tray and insisting on a human yes sounds like rebuilding the exact bottleneck you hired assistants to clear. When a routing tool reports high confidence, pausing for a person feels cautious and slow. I thought so too, until approvals hid across five chats and two rulebooks gave opposite orders.
 
-Scattered approvals rarely move faster. You end up chasing missed deadlines across separate threads and rubber-stamping changes without seeing the tradeoffs. **Route every ask that needs judgment into one four-field decision packet, keep confidence scores advisory, and pin every rule to one source.**
+Scattered approvals rarely move faster, so my setup pairs four layers of human control: one four-field decision inbox for real asks, strict separation between classifier confidence and sign-off, read-only audits that catch colliding rule pages, and one shared stop file wired across every desk. **Route every ask that needs judgment into one four-field decision packet, keep confidence scores advisory, and pin every rule to one source.**
 
 ## One inbox tray instead of five quizzes
 

@@ -21,7 +21,7 @@ alt = "Studio still life of an ivory and brushed-aluminum tabletop safety switch
 
 Imagine a building with a smoke alarm panel by the front door. Every time someone presses a practice button down the hall, the lobby light blinks red. If a real detector trips and nobody resets it by tomorrow afternoon, the panel turns green on its own and calls the building safe.
 
-That was my status board on December 24, 2026. When I looked into why I kept ignoring alerts, two faults had been hiding each other all month. First, one automated test posted 1,059 fake failures onto the live board, about three-quarters of every warning on screen. Second, real warnings auto-expired after 24 hours whether anyone fixed the job or not, making broken tasks look healed.
+That was my status board on December 24, 2026. In Stop 8 ([Let It Run](/posts/let-it-run/) and [Inside a real morning report](/posts/inside-a-real-morning-report/)), letting agents work overnight depends on two halves of trustworthy alarms: warning boards and self-healing helpers that stop crying wolf, and proof that your alert routes and emergency brakes actually stop a run on the clock. Below, I work back from the noisy December 24 board (1,059 fake test failures, about three-quarters of every warning on screen, plus real warnings that auto-expired after 24 hours) and the December 21 restart loop, through the December 10 alert-route audit, to the four brake drills I ran on November 30 before Night 1.
 
 **Keep warnings open until their job runs clean, keep helpers from piling stress onto a busy machine, and pull every emergency brake on purpose before you sleep.**
 
