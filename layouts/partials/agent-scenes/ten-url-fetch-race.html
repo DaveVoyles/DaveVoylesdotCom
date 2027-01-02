@@ -1,0 +1,108 @@
+<p class="sr-only">Across 10 live URLs with a 90-second limit each, simple fetch tied local Chrome scraping (firecrawl-local 0.1.0, cloud off) at 3.3 out of 5 mean quality. Simple fetch finished in 3.12 seconds (9 of 10 read, GitHub Docs 0.29s) versus 4.61 seconds for firecrawl-local (10 of 10, 48 percent slower, GitHub Docs 2.32s, 864 MB scratch dir, 317 MB peak RAM). Chrome kept only two narrow wins: Reddit's JavaScript login wall and 12 Tailwind shell blocks.</p>
+<div class="w2b-race-wrap">
+  <div class="w2b-top">
+    <div class="w2b-steps">
+      <button type="button" class="w2b-step-pill" data-jump="0" data-stage-jump="0">1. 8x gap</button>
+      <button type="button" class="w2b-step-pill" data-jump="1" data-stage-jump="1">2. JS wall</button>
+      <button type="button" class="w2b-step-pill" data-jump="2" data-stage-jump="2">3. 12 blocks</button>
+      <button type="button" class="w2b-step-pill" data-jump="3" data-stage-jump="3">4. Fallback</button>
+    </div>
+    <span class="w2b-chip w2b-chip-stop4">Mean quality tied: 3.3 / 5</span>
+  </div>
+
+  <div class="w2b-lanes" data-pt="race">
+    <div class="w2b-lane w2b-lane-a" data-pt="laneA">
+      <div class="w2b-panel-head">
+        <strong>Simple fetch (default)</strong>
+        <span class="w2b-chip w2b-chip-ok">Bulk winner</span>
+      </div>
+      <div class="w2b-lane-stat">
+        <span class="w2b-race-num" data-w2b="fetch-time">3.12s</span>
+        <span class="w2b-lane-sub" data-w2b="fetch-sub">9 of 10 read · 54 MB setup</span>
+      </div>
+      <div class="w2b-track-box" data-pt="trackA">
+        <div class="w2b-rbar-row">
+          <span>All 10</span>
+          <span class="w2b-rbar-track"><span class="w2b-rbar-fill w2b-rf-a-bulk"></span></span>
+          <span>3.12s</span>
+        </div>
+        <div class="w2b-rbar-row">
+          <span>GH Docs</span>
+          <span class="w2b-rbar-track"><span class="w2b-rbar-fill w2b-rf-a-gh"></span></span>
+          <span>0.29s</span>
+        </div>
+      </div>
+      <div class="w2b-badges">
+        <span class="w2b-chip w2b-chip-ok">Preview 0.48s</span>
+        <span class="w2b-chip w2b-chip-err">Reddit: 0 B</span>
+      </div>
+    </div>
+
+    <div class="w2b-lane w2b-lane-b" data-pt="laneB">
+      <div class="w2b-panel-head">
+        <strong>firecrawl-local 0.1.0</strong>
+        <span class="w2b-chip w2b-chip-stop4">Cloud off</span>
+      </div>
+      <div class="w2b-lane-stat">
+        <span class="w2b-race-num" data-w2b="crawl-time">4.61s</span>
+        <span class="w2b-lane-sub" data-w2b="crawl-sub">10 of 10 read · +48% slower</span>
+      </div>
+      <div class="w2b-track-box" data-pt="trackB">
+        <div class="w2b-rbar-row">
+          <span>All 10</span>
+          <span class="w2b-rbar-track"><span class="w2b-rbar-fill w2b-rf-b-bulk"></span></span>
+          <span>4.61s</span>
+        </div>
+        <div class="w2b-rbar-row">
+          <span>GH Docs</span>
+          <span class="w2b-rbar-track"><span class="w2b-rbar-fill w2b-rf-b-gh"></span></span>
+          <span>2.32s</span>
+        </div>
+      </div>
+      <div class="w2b-badges">
+        <span class="w2b-chip w2b-chip-warn">8x slower docs</span>
+        <span class="w2b-chip w2b-chip-muted">Static 24.3 MB</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="w2b-race-foot">
+    <div class="w2b-wins" data-pt="wins">
+      <div class="w2b-win-card w2b-win-0" data-pt="win0">
+        <div class="w2b-win-head">
+          <strong>Narrow win 1: Reddit JS wall</strong>
+          <span class="w2b-chip w2b-chip-stop4">Chrome kept</span>
+        </div>
+        <div class="w2b-win-pair">
+          <span>Simple: 0 bytes</span>
+          <span>Chrome: 3.83s · 317 MB peak</span>
+        </div>
+      </div>
+      <div class="w2b-win-card w2b-win-1" data-pt="win1">
+        <div class="w2b-win-head">
+          <strong>Narrow win 2: Tailwind shell blocks</strong>
+          <span class="w2b-chip w2b-chip-ok">12 kept intact</span>
+        </div>
+        <div class="w2b-win-pair">
+          <span>Simple: flattened 12</span>
+          <span>Chrome: kept all 12</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="w2b-cost-card" data-pt="cost">
+      <div class="w2b-label">Footprint cost</div>
+      <div class="w2b-cost-list">
+        <div class="w2b-cost-row"><span>Scratch dir total</span><strong>864 MB</strong></div>
+        <div class="w2b-cost-row"><span>Toolchain / bin</span><strong>805 / 19 MB</strong></div>
+        <div class="w2b-cost-row"><span>Build time / RAM</span><strong>3m 19s · 4.06 GB</strong></div>
+        <div class="w2b-cost-row"><span>Reddit peak RAM</span><strong>317 MB</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="w2b-plate" aria-live="polite">
+    <span class="w2b-plate-k">Rule:</span>
+    <strong data-w2b="race-verdict">Keep simple fetch by default; route only those 2 narrow walls to Chrome.</strong>
+  </div>
+</div>

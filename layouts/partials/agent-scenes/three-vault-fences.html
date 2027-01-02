@@ -1,0 +1,152 @@
+{{- $steps := slice "01 Scattered" "02 3 fenced vaults" "03 In-memory" "04 72h soak" -}}
+{{- $rail := slice
+  (dict "n" "1" "t" "Names-only" "s" "inventory")
+  (dict "n" "2" "t" "Encrypted" "s" "backup drive")
+  (dict "n" "3" "t" "Fingerprint" "s" "in memory")
+  (dict "n" "4" "t" "Restore drill" "s" "scratch copy")
+  (dict "n" "5" "t" "72h soak" "s" "four home Macs")
+  (dict "n" "6" "t" "Human confirm" "s" "approve & delete")
+-}}
+<p class="sr-only">Scattered local settings files and four competing password projects consolidate into three fenced Infisical projects: a central agent store for ordinary assistants, an isolated reviewer store for the code review bot only, and an admin-only vault reserved for the owner. 1Password stays outside the agent fence with zero command-line access. A helper injects each key into temporary process memory for a single command without writing a project file or pasting into chat. Six safe retirement steps finish with a 72-hour soak across four home Macs and human confirmation before deleting the old projects.</p>
+<div class="w2c-vaults">
+  <div class="w2c-stage-nav" role="group" aria-label="Jump to consolidation step">
+    {{- range $i, $label := $steps }}
+    <button type="button" class="w2c-tab" data-jump="{{ $i }}" data-stage-jump="{{ $i }}">{{ $label }}</button>
+    {{- end }}
+  </div>
+
+  <div class="w2c-board">
+    <section class="w2c-lane w2c-lane-old" data-pt="oldLane">
+      <div class="w2c-lane-head">
+        <span class="w2c-kicker">Before · Dec 1</span>
+        <span class="w2c-pill w2c-pill-old" data-w2c="oldStatus">Retired Dec 11</span>
+      </div>
+
+      <div class="w2c-loose" data-pt="looseFiles">
+        <span class="w2c-loose-tag">Scattered local settings</span>
+        <span class="w2c-loose-chips"><code>config files</code><code>shell exports</code><code>old notes</code></span>
+      </div>
+
+      <div class="w2c-drawers">
+        <div class="w2c-drawer" data-pt="drawer0">
+          <span class="w2c-drawer-dot" aria-hidden="true"></span>
+          <div><b>Legacy shared</b><span>Overlapping keys</span></div>
+          <em>retired</em>
+        </div>
+        <div class="w2c-drawer" data-pt="drawer1">
+          <span class="w2c-drawer-dot" aria-hidden="true"></span>
+          <div><b>Old per-agent</b><span>Duplicate copies</span></div>
+          <em>retired</em>
+        </div>
+        <div class="w2c-drawer" data-pt="drawer2">
+          <span class="w2c-drawer-dot" aria-hidden="true"></span>
+          <div><b>Newer central</b><span>Folded into fence</span></div>
+          <em>merged</em>
+        </div>
+        <div class="w2c-drawer" data-pt="drawer3">
+          <span class="w2c-drawer-dot" aria-hidden="true"></span>
+          <div><b>Old admin</b><span>Unclear source</span></div>
+          <em>merged</em>
+        </div>
+      </div>
+
+      <div class="w2c-snag-note">
+        <b>Dec 1 snag:</b> empty DELETE body returned <code>500</code>; empty JSON body fixed it.
+      </div>
+    </section>
+
+    <section class="w2c-lane w2c-lane-new" data-pt="fences">
+      <div class="w2c-lane-head">
+        <span class="w2c-kicker">After · Three fenced vaults</span>
+        <span class="w2c-pill w2c-pill-ok" data-w2c="fenceStatus">3 active + 1 outside</span>
+      </div>
+
+      <div class="w2c-vault-stack">
+        <article class="w2c-vault w2c-v-central" data-pt="vault0">
+          <div class="w2c-vault-top">
+            <span class="w2c-badge-num">01</span>
+            <b>Central agent store</b>
+            <span class="w2c-role-tag">Assistants</span>
+          </div>
+          <p>Day-to-day tool keys and tokens. Shared project boundary on free tier (no folder fences).</p>
+        </article>
+
+        <article class="w2c-vault w2c-v-review" data-pt="vault1">
+          <div class="w2c-vault-top">
+            <span class="w2c-badge-num">02</span>
+            <b>Isolated reviewer store</b>
+            <span class="w2c-role-tag">Review bot</span>
+          </div>
+          <p>Approval tokens only. Coding assistants cannot read or self-approve pull requests.</p>
+        </article>
+
+        <article class="w2c-vault w2c-v-admin" data-pt="vault2">
+          <div class="w2c-vault-top">
+            <span class="w2c-badge-num">03</span>
+            <b>Admin-only vault</b>
+            <span class="w2c-role-tag">Owner only</span>
+          </div>
+          <p>Server and setup credentials. Never mounted or reachable by any AI assistant.</p>
+        </article>
+      </div>
+
+      <div class="w2c-outside-fence" data-pt="onepw">
+        <span class="w2c-fence-label">Outside agent fence</span>
+        <div class="w2c-outside-row">
+          <b>1Password</b>
+          <span>Personal logins &amp; backup passphrases</span>
+          <em class="w2c-zero-cli">0 CLI access</em>
+        </div>
+      </div>
+    </section>
+
+    <section class="w2c-lane w2c-lane-mem" data-pt="memory">
+      <div class="w2c-lane-head">
+        <span class="w2c-kicker">Runtime path</span>
+        <span class="w2c-pill w2c-pill-mem" data-w2c="memState">Process memory</span>
+      </div>
+
+      <div class="w2c-mem-box" data-pt="memCore">
+        <div class="w2c-mem-title">
+          <svg class="w2c-ico" viewBox="0 0 28 28" aria-hidden="true">
+            <rect class="w2c-ico-body" x="4" y="6" width="20" height="16" rx="4" />
+            <path class="w2c-ico-line" d="M8 12h12M8 16h7" />
+          </svg>
+          <div>
+            <b>Single-command helper</b>
+            <span>Loads key for one process only</span>
+          </div>
+        </div>
+        <div class="w2c-ttl-track" aria-hidden="true">
+          <span class="w2c-ttl-fill"></span>
+        </div>
+        <dl class="w2c-kv">
+          <div><dt>Lifetime</dt><dd data-w2c="memLife">Cleared on exit</dd></div>
+          <div><dt>Disk file</dt><dd class="w2c-no">None written</dd></div>
+          <div><dt>Chat log</dt><dd class="w2c-no">Never pasted</dd></div>
+        </dl>
+      </div>
+
+      <div class="w2c-blocked-lanes">
+        <span class="w2c-ban" data-pt="banDisk">Project file · blocked</span>
+        <span class="w2c-ban" data-pt="banChat">Chat paste · blocked</span>
+      </div>
+    </section>
+  </div>
+
+  <section class="w2c-rail-wrap" data-pt="soak" aria-label="Six safe retirement steps">
+    <div class="w2c-rail-head">
+      <span class="w2c-kicker">Six steps before deleting old projects</span>
+      <span class="w2c-rail-badge" data-w2c="soakBadge">6/6 complete · Dec 11</span>
+    </div>
+    <ol class="w2c-rail">
+      {{- range $i, $step := $rail }}
+      <li class="w2c-step{{ if eq $i 4 }} is-key{{ end }}{{ if eq $i 5 }} is-final{{ end }}" data-pt="step{{ $i }}">
+        <span class="w2c-step-num">{{ $step.n }}</span>
+        <b>{{ $step.t }}</b>
+        <span>{{ $step.s }}</span>
+      </li>
+      {{- end }}
+    </ol>
+  </section>
+</div>

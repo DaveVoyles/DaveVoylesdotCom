@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 320 180">
+<style>
+g.art{fill:none;stroke:#0a2540;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.w{fill:#ffffff}.a{fill:#8d47ea}.s{fill:#6f2fc4}.k{fill:#0a2540;stroke:none}
+.tick{stroke:#6f2fc4;stroke-width:5}.route{stroke:#6f2fc4;stroke-width:6;stroke-dasharray:10 9}
+</style>
+<rect width="320" height="180" fill="#f3ebfd"/>
+<path d="M0 138L320 50v56L0 180z" fill="#8d47ea" opacity=".16"/>
+<path d="M0 138L320 50" stroke="#ffffff" stroke-width="1.5"/>
+<ellipse cx="160" cy="161" rx="86" ry="5" fill="#6f2fc4" opacity=".16"/>
+<g class="art">
+<g transform="rotate(-8 160 82)">
+<rect class="a" x="98" y="42" width="22" height="20" rx="3"/>
+<rect class="s" x="134" y="38" width="24" height="24" rx="3"/>
+<rect class="a" x="172" y="44" width="20" height="18" rx="3"/>
+<rect class="w" x="204" y="40" width="22" height="22" rx="3"/>
+<rect class="w" x="78" y="62" width="164" height="32" rx="5"/>
+<path d="M102 62v32M126 62v32M150 62v32M174 62v32M198 62v32M222 62v32M78 78h164"/>
+<rect class="a" x="70" y="54" width="12" height="48" rx="4"/>
+<rect class="a" x="238" y="54" width="12" height="48" rx="4"/>
+<rect class="s" x="70" y="90" width="180" height="11" rx="4"/>
+</g>
+<path d="M118 112v12M160 108v14M198 102v18" stroke-dasharray="4 5"/>
+<circle class="s" cx="118" cy="136" r="9"/>
+<circle class="w" cx="144" cy="148" r="7"/>
+<circle class="a" cx="168" cy="134" r="8"/>
+<circle class="s" cx="198" cy="142" r="10"/>
+<circle class="w" cx="222" cy="126" r="6"/>
+</g>
+</svg>
