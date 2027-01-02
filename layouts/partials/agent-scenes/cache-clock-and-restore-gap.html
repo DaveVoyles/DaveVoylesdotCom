@@ -1,0 +1,103 @@
+{{- $steps := slice "01 Nightly dump" "02 7.9d cache" "03 Key missing" "04 Restore drill" -}}
+<p class="sr-only">A December 31 audit checks the 7-day offline cache clock and backup restore path. The freshness dial needle sweeps past the 7.0-day limit into the red overrun zone at 7.9 days, meaning offline fallback would fail immediately if the home server went offline. Beside it, nightly database dumps save to a network backup drive with 7-day retention, but intentionally omit the master encryption key. A partial rehearsal ran on December 24, yet a full live restore drill from scratch remains unproven and required to close the gap.</p>
+<div class="w2c-audit">
+  <div class="w2c-stage-nav" role="group" aria-label="Jump to audit finding">
+    {{- range $i, $label := $steps }}
+    <button type="button" class="w2c-tab" data-jump="{{ $i }}" data-stage-jump="{{ $i }}">{{ $label }}</button>
+    {{- end }}
+  </div>
+
+  <div class="w2c-audit-grid">
+    <section class="w2c-card w2c-dial-card" data-pt="dialCard">
+      <div class="w2c-lane-head">
+        <span class="w2c-kicker">7-day offline cache clock</span>
+        <span class="w2c-pill w2c-pill-bad" data-w2c="cachePill">EXPIRED · +0.9d</span>
+      </div>
+
+      <div class="w2c-dial-stage" data-pt="dial">
+        <svg class="w2c-dial-svg" viewBox="0 0 260 156" aria-hidden="true">
+          <!-- track spans 0d (180 deg) to 9d (0 deg), center (130, 122), r = 82 -->
+          <path class="w2c-arc-base" d="M 48 122 A 82 82 0 0 1 212 122" />
+          <path class="w2c-arc-ok" d="M 48 122 A 82 82 0 0 1 192.8 69.3" />
+          <path class="w2c-arc-over" d="M 192.8 69.3 A 82 82 0 0 1 212 122" />
+          <path class="w2c-arc-live" data-pt="dialArc" d="M 48 122 A 82 82 0 0 1 212 122" pathLength="90" />
+          <!-- 7.0d limit tick at 40 deg -->
+          <line class="w2c-limit-tick" x1="183.6" y1="77.0" x2="202.0" y2="61.6" />
+          <!-- outer-ring pointer stays completely outside the centered readout -->
+          <g class="w2c-needle-grp" data-pt="needle">
+            <line class="w2c-needle-stem" x1="130" y1="122" x2="130" y2="122" />
+            <path class="w2c-needle-ptr" d="M 40 122 L 66 116 L 66 128 Z" />
+          </g>
+          <text class="w2c-svg-lbl" x="48" y="143" text-anchor="middle">0d</text>
+          <text class="w2c-svg-lbl w2c-lbl-limit" x="206" y="57" text-anchor="start">7.0d</text>
+          <text class="w2c-svg-lbl" x="212" y="143" text-anchor="middle">9d</text>
+        </svg>
+        <div class="w2c-dial-readout">
+          <b class="w2c-dial-num" data-w2c="ageNum">7.9d</b>
+          <span class="w2c-dial-sub" data-w2c="ageSub">past 7.0d limit</span>
+        </div>
+      </div>
+
+      <dl class="w2c-dial-meta">
+        <div><dt>Fallback state</dt><dd data-w2c="fallbackState">Fails at once</dd></div>
+        <div><dt>Limit</dt><dd>7.0 days</dd></div>
+        <div><dt>Live host</dt><dd>One home server</dd></div>
+      </dl>
+    </section>
+
+    <section class="w2c-card w2c-restore-card" data-pt="restoreCard">
+      <div class="w2c-lane-head">
+        <span class="w2c-kicker">Backup vs. restore gap</span>
+        <span class="w2c-pill w2c-pill-warn" data-w2c="restorePill">UNPROVEN GAP</span>
+      </div>
+
+      <div class="w2c-stack">
+        <div class="w2c-row-box w2c-row-dump" data-pt="dump">
+          <div class="w2c-row-icon" aria-hidden="true">
+            <svg class="w2c-ico" viewBox="0 0 28 28">
+              <ellipse class="w2c-ico-body" cx="14" cy="8" rx="9" ry="3.5" />
+              <path class="w2c-ico-line" d="M5 8v12c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5V8M5 14c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5" />
+            </svg>
+          </div>
+          <div class="w2c-row-copy">
+            <b>Nightly database dump</b>
+            <span>Network backup drive · 7-day retention · partial Dec 24 rehearsal</span>
+          </div>
+          <span class="w2c-tag w2c-tag-ok" data-w2c="dumpTag">RUNS</span>
+        </div>
+
+        <div class="w2c-row-box w2c-row-key" data-pt="masterkey">
+          <div class="w2c-row-icon" aria-hidden="true">
+            <svg class="w2c-ico" viewBox="0 0 28 28">
+              <circle class="w2c-ico-body-bad" cx="10" cy="14" r="5" />
+              <path class="w2c-ico-line-bad" d="M15 14h9M21 14v4M18 14v3" />
+            </svg>
+          </div>
+          <div class="w2c-row-copy">
+            <b>Master encryption key</b>
+            <span>Omitted from nightly dumps · off-server copy unverified</span>
+          </div>
+          <span class="w2c-tag w2c-tag-bad" data-w2c="keyTag">MISSING</span>
+        </div>
+
+        <div class="w2c-row-box w2c-row-drill" data-pt="drill">
+          <div class="w2c-row-icon" aria-hidden="true">
+            <svg class="w2c-ico" viewBox="0 0 28 28">
+              <path class="w2c-ico-body-warn" d="M14 4l9 4v6c0 5-3.8 8.6-9 10-5.2-1.4-9-5-9-10V8l9-4z" />
+              <path class="w2c-ico-line-warn" d="M14 10v5M14 18.5h.01" />
+            </svg>
+          </div>
+          <div class="w2c-row-copy">
+            <b>Full live restore drill</b>
+            <span>Combine dump + external master key → prove a fresh vault opens</span>
+          </div>
+          <span class="w2c-tag w2c-tag-warn" data-w2c="drillTag">REQUIRED</span>
+        </div>
+      </div>
+
+      <div class="w2c-audit-foot" data-w2c="auditFoot">
+        A backup copy is still a theory until a full live restore opens the door.
+      </div>
+    </section>
+  </div>
+</div>

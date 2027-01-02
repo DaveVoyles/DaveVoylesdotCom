@@ -1,0 +1,75 @@
+<p class="sr-only">Side-by-side transformation from noisy raw log chatter to a one-screen executive briefing memo. Spectator ACK replies, retired labels like Soft Keep Kill, and standing No action from you footers are stripped away. The finished brief shows a conditional Action from you line only when a real decision exists, Keep and Kill labels with reasons, and one thumbs-up reaction from the involved assistant only.</p>
+<div class="w2a-wrap">
+  <div class="w2a-topbar">
+    <div class="w2a-legend" aria-hidden="true">
+      <span class="w2a-legend-item"><span class="w2a-dot w2a-dot-warn"></span>Noise stripped</span>
+      <span class="w2a-legend-item"><span class="w2a-dot w2a-dot-s2"></span>Signal kept</span>
+      <span class="w2a-legend-item"><span class="w2a-dot w2a-dot-ok"></span>One-screen memo</span>
+    </div>
+    <span class="w2a-chip w2a-chip-s2" data-w2a="noise-stat">Noise: 0 · Clean memo</span>
+  </div>
+
+  <div class="w2a-lfb-grid">
+    <div class="w2a-chat-card" data-pt="rawCard">
+      <div class="w2a-card-head">
+        <strong>Raw log chatter</strong>
+        <button type="button" class="w2a-chip w2a-chip-warn" data-jump="0" data-stage-jump="0">Inspect</button>
+      </div>
+      <div class="w2a-raw-row is-cut" data-pt="raw0">
+        <span><b>Assistant A:</b> ACK</span>
+        <span class="w2a-chip w2a-chip-bad">Spectator</span>
+      </div>
+      <div class="w2a-raw-row is-cut" data-pt="raw1">
+        <span><b>Assistant B:</b> ACK · seen</span>
+        <span class="w2a-chip w2a-chip-bad">Spectator</span>
+      </div>
+      <div class="w2a-raw-row is-kept" data-pt="raw2">
+        <span><b>Assistant C:</b> Soft Keep Kill: lineup job</span>
+        <span class="w2a-chip w2a-chip-s2">Jargon</span>
+      </div>
+      <div class="w2a-raw-row is-cut" data-pt="raw3">
+        <span><b>Assistant C:</b> No action from you.</span>
+        <span class="w2a-chip w2a-chip-warn">Footer</span>
+      </div>
+      <div class="w2a-raw-row is-cut" data-pt="raw4">
+        <span><b>Assistant D:</b> ACK · agreed</span>
+        <span class="w2a-chip w2a-chip-bad">Spectator</span>
+      </div>
+    </div>
+
+    <div class="w2a-bridge" data-pt="filterGate">
+      <span class="w2a-kicker">Filter</span>
+      <span data-w2a="filter-label">Executive brief</span>
+    </div>
+
+    <div class="w2a-memo-card" data-pt="briefCard">
+      <div class="w2a-card-head">
+        <strong>Executive brief</strong>
+        <span class="w2a-chip w2a-chip-ok">One screen</span>
+      </div>
+
+      <div class="w2a-action-box" data-pt="actionBox">
+        <div class="w2a-action-head">
+          <strong>Action from you</strong>
+          <span class="w2a-chip w2a-chip-s2" data-w2a="action-chip">Only when real</span>
+        </div>
+        <span class="w2a-action-copy" data-w2a="action-copy">Approve Sunday lineup before 10:00 AM ET.</span>
+      </div>
+
+      <div class="w2a-dec-row" data-pt="keepRow">
+        <span class="w2a-chip w2a-chip-ok">Keep</span>
+        <span>Current schedule stays on-demand until one quiet manual week passes.</span>
+      </div>
+
+      <div class="w2a-dec-row" data-pt="killRow">
+        <span class="w2a-chip w2a-chip-bad">Kill</span>
+        <span>Retire internal shorthand labels and standing empty footers.</span>
+      </div>
+
+      <div class="w2a-react-bar" data-pt="reactBox">
+        <span class="w2a-react-chip" aria-label="One thumbs up reaction">👍 1</span>
+        <span class="w2a-react-note">Involved assistant only · no pile-on</span>
+      </div>
+    </div>
+  </div>
+</div>

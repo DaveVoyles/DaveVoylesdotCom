@@ -1,0 +1,90 @@
+<p class="sr-only">A three-layer Markdown card catalog lets an AI assistant find one exact note without running a vector search server. A question arrives beside a 4-second mailbox check covering four proven cross-assistant routes. The assistant reads index.md, opens one matching note from disk alongside immutable raw sources and short house rules, and appends a dated entry to log.md with git history underneath.</p>
+<div class="w2b-cat">
+  <div class="w2b-top">
+    <div class="w2b-steps">
+      <button type="button" class="w2b-step-pill" data-jump="0" data-stage-jump="0">1. Question</button>
+      <button type="button" class="w2b-step-pill" data-jump="1" data-stage-jump="1">2. index.md</button>
+      <button type="button" class="w2b-step-pill" data-jump="2" data-stage-jump="2">3. Exact note</button>
+      <button type="button" class="w2b-step-pill" data-jump="3" data-stage-jump="3">4. log.md</button>
+    </div>
+    <div class="w2b-badges">
+      <span class="w2b-chip w2b-chip-ok">0 vector DB</span>
+      <span class="w2b-chip w2b-chip-stop3">Git diffs underneath</span>
+    </div>
+  </div>
+
+  <div class="w2b-cat-grid">
+    <div class="w2b-cat-col">
+      <div class="w2b-label">Entry + Inbox</div>
+      <div class="w2b-panel" data-pt="inbox">
+        <div class="w2b-query-box" data-pt="query">
+          <span class="w2b-query-meta">Question arrives</span>
+          <span class="w2b-query-q">"Where is the inbox rule?"</span>
+        </div>
+        <div class="w2b-mailbox" data-pt="mailbox">
+          <div class="w2b-mail-row">
+            <span>Startup mailbox check</span>
+            <span class="w2b-chip w2b-chip-ok" data-w2b="inbox-badge">4/4 routes proven</span>
+          </div>
+          <div class="w2b-mail-track" aria-hidden="true"><span class="w2b-mail-fill"></span></div>
+          <div class="w2b-routes">
+            <span class="w2b-route-dot">Route 1 · Nov 18</span>
+            <span class="w2b-route-dot">Route 2 · Nov 18</span>
+            <span class="w2b-route-dot">Route 3 · Nov 21</span>
+            <span class="w2b-route-dot">Route 4 · Nov 30</span>
+          </div>
+          <span class="w2b-meter-sub">4-second budget · 2 unread caught after 14 days</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="w2b-cat-col">
+      <div class="w2b-label">Layer 2 · Maintained wiki</div>
+      <div class="w2b-panel w2b-panel-wiki" data-pt="wiki">
+        <div class="w2b-panel-head">
+          <strong>index.md</strong>
+          <span class="w2b-chip w2b-chip-stop3">One line per page</span>
+        </div>
+        <div class="w2b-index-list" data-pt="index">
+          <div class="w2b-idx-row"><code>tags-policy.md</code><span>77 live</span></div>
+          <div class="w2b-idx-row w2b-idx-hit" data-pt="matchrow"><code>inbox-routing.md</code><span>4s cap</span></div>
+          <div class="w2b-idx-row"><code>sweep-rules.md</code><span>Expiry</span></div>
+          <div class="w2b-idx-row"><code>archive-guide.md</code><span>Old notes</span></div>
+        </div>
+        <div class="w2b-log-box" data-pt="log">
+          <div class="w2b-log-line"><span>log.md (append-only)</span><span>Stamps every change</span></div>
+          <div class="w2b-log-line"><span>Nov 17 · tag rewrite</span><span>368 to 77</span></div>
+          <div class="w2b-log-live" data-w2b="log-live">Nov 30 · 4/4 routes passed</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="w2b-cat-col">
+      <div class="w2b-label">Layers 1 & 3 + Match</div>
+      <div class="w2b-shelf-mini" data-pt="raw">
+        <strong>Raw sources</strong>
+        <span>~100 immutable</span>
+      </div>
+      <div class="w2b-panel w2b-note-card" data-pt="note">
+        <div class="w2b-panel-head">
+          <strong>inbox-routing.md</strong>
+          <span class="w2b-chip w2b-chip-ok">Exact hit</span>
+        </div>
+        <div class="w2b-note-body">Dedicated folder per assistant. Startup checks within a 4-second cap; slow reads report unavailable.</div>
+        <div class="w2b-badges">
+          <span class="w2b-chip w2b-chip-muted">0 embeddings</span>
+          <span class="w2b-chip w2b-chip-ok">Read from disk</span>
+        </div>
+      </div>
+      <div class="w2b-shelf-mini" data-pt="rules">
+        <strong>House rules</strong>
+        <span>Short conventions</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="w2b-plate" aria-live="polite">
+    <span class="w2b-plate-k">Lookup path:</span>
+    <strong data-w2b="cat-status">Step 4 of 4: Appends one dated line to log.md; next session sees it.</strong>
+  </div>
+</div>

@@ -1,0 +1,102 @@
+<p class="sr-only">Progression track showing how a read-only fantasy football check earns automation. Day 1 runs strictly on demand by manual trigger. After one full clean week of seven quiet checks, it qualifies for pre-lock schedule slots around Thursday 6 PM ET and Sunday 10 AM ET. Three automatic brakes pause the schedule if a login wall appears, league or team IDs change, or the 2026 season ends.</p>
+<div class="w2a-wrap">
+  <div class="w2a-topbar">
+    <div class="w2a-legend" aria-hidden="true">
+      <span class="w2a-legend-item"><span class="w2a-dot w2a-dot-s1"></span>Active gate</span>
+      <span class="w2a-legend-item"><span class="w2a-dot w2a-dot-ok"></span>Clean run</span>
+      <span class="w2a-legend-item"><span class="w2a-dot w2a-dot-bad"></span>Auto-pause</span>
+    </div>
+    <span class="w2a-chip w2a-chip-s1" data-w2a="sched-pill">Halted</span>
+  </div>
+
+  <div class="w2a-prog-row">
+    <button type="button" class="w2a-stage-node" data-pt="stage0" data-jump="0" data-stage-jump="0">
+      <span class="w2a-stage-head">
+        <strong>Day 1: On-demand</strong>
+        <span class="w2a-chip w2a-chip-s1">Now</span>
+      </span>
+      <span class="w2a-stage-sub">Triggered manually each check.</span>
+    </button>
+
+    <button type="button" class="w2a-stage-node" data-pt="stage1" data-jump="1" data-stage-jump="1">
+      <span class="w2a-stage-head">
+        <strong>Week 1: Clean bar</strong>
+        <span class="w2a-chip w2a-chip-ok">7 runs</span>
+      </span>
+      <span class="w2a-stage-sub">Zero surprises across a real week.</span>
+    </button>
+
+    <button type="button" class="w2a-stage-node" data-pt="stage2" data-jump="2" data-stage-jump="2">
+      <span class="w2a-stage-head">
+        <strong>Pre-lock schedule</strong>
+        <span class="w2a-chip w2a-chip-muted">Held off</span>
+      </span>
+      <span class="w2a-stage-sub">Thu ~6 PM ET &amp; Sun ~10 AM ET.</span>
+    </button>
+  </div>
+
+  <div class="w2a-sched-grid">
+    <div class="w2a-panel">
+      <div class="w2a-panel-head">
+        <span class="w2a-kicker">Clean week tracker</span>
+        <span class="w2a-chip w2a-chip-ok" data-w2a="week-status">Paused · Human alert</span>
+      </div>
+      <div class="w2a-days" role="list" aria-label="Seven day clean run tracker">
+        <div class="w2a-day is-ok" data-pt="day0" role="listitem"><span>M</span><span class="w2a-day-mark">✓</span></div>
+        <div class="w2a-day is-ok" data-pt="day1" role="listitem"><span>T</span><span class="w2a-day-mark">✓</span></div>
+        <div class="w2a-day is-ok" data-pt="day2" role="listitem"><span>W</span><span class="w2a-day-mark">✓</span></div>
+        <div class="w2a-day is-ok" data-pt="day3" role="listitem"><span>T</span><span class="w2a-day-mark">✓</span></div>
+        <div class="w2a-day is-ok" data-pt="day4" role="listitem"><span>F</span><span class="w2a-day-mark">✓</span></div>
+        <div class="w2a-day is-warn" data-pt="day5" role="listitem"><span>S</span><span class="w2a-day-mark">!</span></div>
+        <div class="w2a-day is-warn" data-pt="day6" role="listitem"><span>S</span><span class="w2a-day-mark">!</span></div>
+      </div>
+
+      <span class="w2a-kicker">Proposed pre-lock slots</span>
+      <div class="w2a-slots">
+        <div class="w2a-slot is-halted" data-pt="slotThu">
+          <strong>Thu ~6 PM ET</strong>
+          <span>Pre-lock brief check</span>
+        </div>
+        <div class="w2a-slot is-halted" data-pt="slotSun">
+          <strong>Sun ~10 AM ET</strong>
+          <span>Pre-lock brief check</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="w2a-panel">
+      <div class="w2a-panel-head">
+        <span class="w2a-kicker">Automatic pause switches</span>
+        <span class="w2a-chip w2a-chip-bad">Fail-closed</span>
+      </div>
+      <div class="w2a-brakes">
+        <button type="button" class="w2a-brake is-tripped" data-pt="brk0" data-jump="3" data-stage-jump="3">
+          <span class="w2a-brake-copy">
+            <strong>Login wall</strong>
+            <span>Session expired; alert human</span>
+          </span>
+          <span class="w2a-chip w2a-chip-bad" data-w2a="b0-state">Tripped</span>
+        </button>
+        <button type="button" class="w2a-brake" data-pt="brk1" data-jump="3" data-stage-jump="3">
+          <span class="w2a-brake-copy">
+            <strong>ID changed</strong>
+            <span>League or team mismatch stops run</span>
+          </span>
+          <span class="w2a-chip w2a-chip-warn" data-w2a="b1-state">Armed</span>
+        </button>
+        <button type="button" class="w2a-brake" data-pt="brk2" data-jump="3" data-stage-jump="3">
+          <span class="w2a-brake-copy">
+            <strong>Season ended</strong>
+            <span>Turns off after 2026 playoffs</span>
+          </span>
+          <span class="w2a-chip w2a-chip-warn" data-w2a="b2-state">Armed</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="w2a-verdict-bar">
+    <span class="w2a-verdict-k">Rule</span>
+    <span data-w2a="sched-verdict">Login wall trips the brake immediately; zero silent failures.</span>
+  </div>
+</div>

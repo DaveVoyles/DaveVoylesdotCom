@@ -464,4 +464,73 @@ export const OBJECTS = {
 <circle class="w" cx="173" cy="104" r="4"/>
 <path class="s" d="M202 152V38a22 22 0 0 1 44 0v114z"/>
 <circle class="w" cx="235" cy="96" r="3.5"/>`,
+
+  "playbook-card": `
+<rect class="a" x="72" y="24" width="176" height="132" rx="12"/>
+<rect class="w" x="82" y="34" width="156" height="112" rx="6"/>
+<path d="M84 100h152" stroke-dasharray="8 8"/>
+<circle class="w" cx="108" cy="122" r="9"/>
+<circle class="w" cx="144" cy="122" r="9"/>
+<circle class="s" cx="180" cy="122" r="9"/>
+<path d="M101 63l14 14M115 63l-14 14M149 55l14 14M163 55l-14 14M186 77l14 14M200 77l-14 14" stroke-width="5"/>
+<path class="route" d="M180 112c2-24 26-26 38-60"/>
+<path class="tick" d="M205 56l13-7 3 15"/>`,
+
+  "memo-tray": `
+<path class="s" d="M88 94h144l14 16v38a8 8 0 0 1-8 8H82a8 8 0 0 1-8-8v-38z"/>
+<g transform="rotate(-3 160 80)">
+<rect class="w" x="104" y="24" width="112" height="104" rx="6"/>
+<path class="a" d="M104 30a6 6 0 0 1 6-6h100a6 6 0 0 1 6 6v14H104z"/>
+<path d="M120 62h52M120 76h66M120 90h56M120 104h38"/>
+<circle class="a" cx="204" cy="94" r="18"/>
+<path class="l" stroke-width="5" d="M196 94l5 6 11-12"/>
+</g>
+<path class="a" d="M74 114h56a10 10 0 0 0 10 10h40a10 10 0 0 0 10-10h56v34a8 8 0 0 1-8 8H82a8 8 0 0 1-8-8z"/>`,
+
+  "card-drawer": `
+<rect class="s" x="86" y="24" width="148" height="82" rx="8"/>
+<rect class="k" x="98" y="34" width="124" height="62" rx="3"/>
+<path class="a" d="M110 56h60V44a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v12h4v44H110z"/>
+<path class="w" d="M104 69h38V57a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v12h38v35H104z"/>
+<path class="w" d="M98 82h6V70a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v12h82v24H98z"/>
+<path d="M112 94h64"/>
+<path class="a" d="M72 104l26-28v28zM248 104l-26-28v28z"/>
+<rect class="a" x="72" y="104" width="176" height="50" rx="6"/>
+<rect class="w" x="128" y="114" width="64" height="22" rx="4"/>
+<path class="s" d="M140 136h40a8 8 0 0 1-8 8h-24a8 8 0 0 1-8-8z"/>`,
+
+  "sorting-tray": `
+<g transform="rotate(-8 160 82)">
+<rect class="a" x="98" y="42" width="22" height="20" rx="3"/>
+<rect class="s" x="134" y="38" width="24" height="24" rx="3"/>
+<rect class="a" x="172" y="44" width="20" height="18" rx="3"/>
+<rect class="w" x="204" y="40" width="22" height="22" rx="3"/>
+<rect class="w" x="78" y="62" width="164" height="32" rx="5"/>
+<path d="M102 62v32M126 62v32M150 62v32M174 62v32M198 62v32M222 62v32M78 78h164"/>
+<rect class="a" x="70" y="54" width="12" height="48" rx="4"/>
+<rect class="a" x="238" y="54" width="12" height="48" rx="4"/>
+<rect class="s" x="70" y="90" width="180" height="11" rx="4"/>
+</g>
+<path d="M118 112v12M160 108v14M198 102v18" stroke-dasharray="4 5"/>
+<circle class="s" cx="118" cy="136" r="9"/>
+<circle class="w" cx="144" cy="148" r="7"/>
+<circle class="a" cx="168" cy="134" r="8"/>
+<circle class="s" cx="198" cy="142" r="10"/>
+<circle class="w" cx="222" cy="126" r="6"/>`,
+
+  "vault-dial": `
+<rect class="s" x="86" y="22" width="148" height="134" rx="22"/>
+<rect class="w" x="72" y="44" width="22" height="22" rx="5"/>
+<rect class="w" x="72" y="112" width="22" height="22" rx="5"/>
+<path d="M83 44v90" stroke-width="4"/>
+<rect class="w" x="224" y="48" width="24" height="14" rx="5"/>
+<rect class="w" x="224" y="82" width="24" height="14" rx="5"/>
+<rect class="w" x="224" y="116" width="24" height="14" rx="5"/>
+<circle class="a" cx="160" cy="89" r="52"/>
+<circle class="w" cx="160" cy="89" r="36"/>
+<path d="M160 56v9M160 113v9M127 89h9M184 89h9M137 66l6 6M177 106l6 6M183 66l-6 6M143 106l-6 6"/>
+<path d="M160 89V66M160 89l20 12M160 89l-20 12" stroke-width="6"/>
+<circle class="s" cx="160" cy="89" r="13"/>
+<path class="l" d="M160 79v6" stroke-width="4"/>
+<path class="k" d="M154 44l6 10 6-10z"/>`,
 };
