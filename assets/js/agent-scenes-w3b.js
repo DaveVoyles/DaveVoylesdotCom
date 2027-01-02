@@ -181,8 +181,7 @@ const SCENES = {
       const s1 = g('slot1', true), s2 = g('slot2', true);
       if (!wtA || !wtB || !shelf || !oldBar || !waitBar || !renBar) return;
 
-      const ph = moving ? p : 0.78;
-      // Bars & labels strictly grounded in post numbers: 130s hold, 120s timer, 128.8s wait / 10m budget, 120s render
+      const ph = moving ? p : 1;
       const sHold = beat >= 2 ? mix(40, 100, ease(seg(ph, 0.04, 0.8))) : 35 + 25 * Math.sin(ph * PI2);
       put('s1-w', sHold.toFixed(1) + '%');
       put('s2-w', sHold.toFixed(1) + '%');
@@ -381,19 +380,49 @@ const SCENES = {
           if (ph > 0.72) strokeBox(ctx, dst, 1.5, 10, cVer, 0.75, 2.2);
         });
       } else {
-        // Horizontal bus rail inside the gutter above the 4 target cards
+        // Horizontal bus rail inside the gutter above the target cards (outer gutters on 2x2 mobile grid)
         const busY = stopBus ? stopBus.cy : (stopFile.y + stopFile.h + tgts[0].y) / 2;
         const u = ease(seg(ph, 0.04, 0.85));
+        const twoRow = tgts.length === 4 && tgts[2].y > tgts[0].y + tgts[0].h;
         ln(ctx, stopFile.cx, stopFile.y + stopFile.h, stopFile.cx, busY, cBad, 2.6);
-        ln(ctx, mix(stopFile.cx, tgts[0].cx, clamp(u * 1.2)), busY, mix(stopFile.cx, tgts[tgts.length - 1].cx, clamp(u * 1.2)), busY, cBad, 2.6);
-        tgts.forEach((t, i) => {
-          const reach = clamp((u - 0.1 - i * 0.14) * 3);
-          if (reach <= 0) return;
-          const ey = mix(busY, t.y, reach);
-          ln(ctx, t.cx, busY, t.cx, ey, cBad, 2.4);
-          dot(ctx, t.cx, ey, 3.8, cBad, 1);
-          if (reach >= 0.95) strokeBox(ctx, t, 1.5, 10, cBad, 0.75, 2.2);
-        });
+        if (twoRow) {
+          const lx = Math.max(4, tgts[0].x - 7);
+          const rx = Math.min(stopFile.x + stopFile.w + 4, tgts[3].x + tgts[3].w + 7);
+          ln(ctx, mix(stopFile.cx, lx, clamp(u * 1.2)), busY, mix(stopFile.cx, rx, clamp(u * 1.2)), busY, cBad, 2.6);
+          [0, 1].forEach((i) => {
+            const t = tgts[i];
+            const reach = clamp((u - 0.1 - i * 0.14) * 3);
+            if (reach <= 0) return;
+            const ey = mix(busY, t.y, reach);
+            ln(ctx, t.cx, busY, t.cx, ey, cBad, 2.4);
+            dot(ctx, t.cx, ey, 3.8, cBad, 1);
+            if (reach >= 0.95) strokeBox(ctx, t, 1.5, 10, cBad, 0.75, 2.2);
+          });
+          [2, 3].forEach((i, k) => {
+            const t = tgts[i];
+            const gx = k === 0 ? lx : rx;
+            const reach = clamp((u - 0.38 - k * 0.12) * 3);
+            if (reach <= 0) return;
+            const ey = mix(busY, t.cy, reach);
+            ln(ctx, gx, busY, gx, ey, cBad, 2.4);
+            dot(ctx, gx, ey, 3.8, cBad, 1);
+            if (reach >= 0.95) {
+              const ex = k === 0 ? t.x : t.x + t.w;
+              ln(ctx, gx, t.cy, ex, t.cy, cBad, 2.2);
+              strokeBox(ctx, t, 1.5, 10, cBad, 0.75, 2.2);
+            }
+          });
+        } else {
+          ln(ctx, mix(stopFile.cx, tgts[0].cx, clamp(u * 1.2)), busY, mix(stopFile.cx, tgts[tgts.length - 1].cx, clamp(u * 1.2)), busY, cBad, 2.6);
+          tgts.forEach((t, i) => {
+            const reach = clamp((u - 0.1 - i * 0.14) * 3);
+            if (reach <= 0) return;
+            const ey = mix(busY, t.y, reach);
+            ln(ctx, t.cx, busY, t.cx, ey, cBad, 2.4);
+            dot(ctx, t.cx, ey, 3.8, cBad, 1);
+            if (reach >= 0.95) strokeBox(ctx, t, 1.5, 10, cBad, 0.75, 2.2);
+          });
+        }
         strokeBox(ctx, stopFile, 2, 10, cBad, moving ? 0.55 + 0.35 * Math.sin(p * PI2) : 0.8, 2.5);
       }
     },

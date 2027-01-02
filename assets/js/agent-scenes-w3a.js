@@ -111,11 +111,11 @@ const SCENES = {
       say('status', [
         'Beat 1/4: Clean & behind runs a fast-forward pull from GitHub.',
         'Beat 2/4: Clean & ahead pushes finished edits to the master binder.',
-        'Beat 3/4: Dirty or offline skips and logs quietly — no auto-rebase, no force-push.',
+        'Beat 3/4: Dirty or offline skips and logs quietly: no auto-rebase, no force-push.',
         'Beat 4/4: Open writes with named stewards per domain; secrets, PII & raw email barred.',
       ][beat]);
       fig.querySelectorAll('.w3a-state-tile').forEach((el, i) => {
-        el.dataset.active = beat === 2 ? (i === 2 || i === 3 ? '1' : '0') : i === beat ? '1' : '0';
+        el.dataset.active = beat === 2 ? (i === 2 || i === 3 ? '1' : '0') : beat === 3 ? '0' : (i === beat ? '1' : '0');
       });
 
       const desk = g('desk'), hub = g('hub'), lap = g('lap'), fence = g('fence'), tl = g('timeline');
@@ -161,9 +161,9 @@ const SCENES = {
     render({ beat, p, g, ctx, col, say, fig, moving }) {
       const ph = moving ? p : 0.72;
       say('status', [
-        'Beat 1/4: Skills library clears the 80% gate at ~95% — only repo kept indexed.',
-        'Beat 2/4: Website repo stops at 78.3% — build/deploy shell scripts cost it the gate.',
-        'Beat 3/4: Silence lies — 139 extensionless scripts (57,223 lines) & 9 video tools stay invisible.',
+        'Beat 1/4: Skills library clears the 80% gate at ~95%: only repo kept indexed.',
+        'Beat 2/4: Website repo stops at 78.3%: build/deploy shell scripts cost it the gate.',
+        'Beat 3/4: Silence lies: 139 extensionless scripts (57,223 lines) & 9 video tools stay invisible.',
         'Beat 4/4: 1 kept, 5 deleted. Filed upstream issues #3819 and #1899 instead of renaming.',
       ][beat]);
       fig.querySelectorAll('.w3a-repo-row').forEach((el, i) => {
@@ -223,7 +223,7 @@ const SCENES = {
         'Beat 1/4: Inbound thread anchors the reply target; school/external mail stays manual paste-only.',
         'Beat 2/4: Editing a draft in place strips the Gmail signature and risks splitting the thread.',
         'Beat 3/4: Building a fresh reply draft keeps thread + signature intact; no hollow closing.',
-        'Beat 4/4: Parked in the Drafts tray — Send stays locked to a human.',
+        'Beat 4/4: Parked in the Drafts tray: Send stays locked to a human.',
       ][beat]);
 
       const inbound = g('inbound'), composer = g('composer'), sig = g('sig'), tray = g('tray'), lock = g('sendLock'), ban = g('banPhrase');
@@ -260,7 +260,7 @@ const SCENES = {
     render({ beat, p, g, ctx, col, say, fig, moving }) {
       const ph = moving ? p : 0.72;
       say('status', [
-        'Beat 1/4: Write all 5 style dimensions — skipped slots fall back to generic defaults.',
+        'Beat 1/4: Write all 5 style dimensions; skipped slots fall back to generic defaults.',
         'Beat 2/4: Call the 0-credit composition plan first (≤30 chunks, 3–120s each, 3–600s total).',
         'Beat 3/4: Dec 31 guardrails require no-vocals per chunk and refuse 30s vs 180s pre-bill.',
         'Beat 4/4: Paid render pins music_v2_5 (music_v1 retires Jan 31, 2027).',

@@ -523,9 +523,9 @@
   stroke-dasharray: 100 100;
 }
 .w3c-watch-arc-0 { stroke-dashoffset: calc(100 - var(--ds-w3c-w0, 58)); }
-.w3c-watch-arc-1 { stroke-dashoffset: calc(100 - var(--ds-w3c-w1, 78)); }
+.w3c-watch-arc-1 { stroke-dashoffset: calc(100 - var(--ds-w3c-w1, 81)); }
 .w3c-watch-arc-2 { stroke: var(--ds-w3c-hue); stroke-dasharray: 6 6; stroke-dashoffset: 0; }
-.w3c-watch-arc-3 { stroke-dashoffset: calc(100 - var(--ds-w3c-w3, 84)); stroke: var(--ds-w3c-hue); }
+.w3c-watch-arc-3 { stroke-dashoffset: calc(100 - var(--ds-w3c-w3, 42)); stroke: var(--ds-w3c-hue); }
 .w3c-watch-num {
   position: relative;
   font: 800 var(--ds-fs-3) / 1 var(--ds-font-display);

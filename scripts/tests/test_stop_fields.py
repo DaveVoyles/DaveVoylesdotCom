@@ -215,6 +215,8 @@ class Covers(unittest.TestCase):
         )
         for name, post, files in (
             ("mixed with drawn social", editorial("a", "/images/posts/a-drawn-social.png"), ("cover.jpg", "drawn-social.png")),
+            ("drawn image with editorial social", toml_post(table='[cover]\nimage = "/images/posts/a-drawn.svg"\nsocial = "/images/posts/a-cover-social.jpg"\n'), ("drawn.svg", "cover-social.jpg")),
+            ("missing image file", editorial("a", "/images/posts/a-cover-social.jpg"), ("cover-social.jpg",)),
             ("missing social file", editorial("a", "/images/posts/a-cover-social.jpg"), ("cover.jpg",)),
             ("wrong slug", editorial("b", "/images/posts/b-cover-social.jpg"), ("cover.jpg", "cover-social.jpg")),
         ):

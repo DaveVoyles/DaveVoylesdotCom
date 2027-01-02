@@ -10,7 +10,7 @@ topics = ["Tech", "AI and Agents"]
 stop = "run"
 post_kind = "story"
 stop_track = "alerts-and-sensors"
-stop_order = 4
+stop_order = 5
 story_type = "field-note"
 cover_object = "toggle-switch"
 [cover]

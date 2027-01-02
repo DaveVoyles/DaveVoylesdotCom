@@ -10,7 +10,7 @@ topics = ["Tech", "AI and Agents"]
 stop = "remember"
 post_kind = "story"
 stop_track = "vault-hygiene"
-stop_order = 3
+stop_order = 4
 story_type = "pattern"
 cover_object = "book-pair"
 [cover]

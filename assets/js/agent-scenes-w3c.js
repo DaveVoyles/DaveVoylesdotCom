@@ -86,7 +86,7 @@ const SCENES = {
 
       const cStop = col('stop-8'), cVer = col('verified'), cBad = col('blocked');
       const ph = moving ? p : 0.72;
-      const u = ease(seg(ph, 0.04, 0.85));
+      const u = moving ? ease(seg(ph, 0.04, 0.85)) : 1;
 
       if (beat === 0) {
         const fakeCount = Math.round(mix(180, 1059, u));
@@ -236,7 +236,7 @@ const SCENES = {
       if (tiles.length < 4 || !audit) return;
 
       const cStop = col('stop-8'), cVer = col('verified'), cBad = col('blocked');
-      const ph = moving ? p : 0.86;
+      const ph = moving ? p : 1;
       const u = ease(seg(ph, 0.05, 0.8));
 
       // Default finished watch positions
